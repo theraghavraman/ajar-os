@@ -349,7 +349,7 @@ def main() -> int:
         # restart the machine before the logs can be collected.
         s.run("sudo mkdir -p /run/ajartest/logs; (while sleep 5; do sudo cp -f /tmp/*.log /tmp/anaconda-tb* "
               "/run/ajartest/logs/ 2>/dev/null; sudo cp -rf /tmp/ajar-install-logs /run/ajartest/logs/ 2>/dev/null; "
-              "sync; done) >/dev/null 2>&1 &", timeout=30)
+              "sync; done) >/dev/null 2>&1 & true", timeout=30)
         s.send(
             "sudo bash -c 'anaconda --cmdline --kickstart /run/ajartest/ks-full.cfg "
             "</dev/null >/run/ajartest/anaconda-console.log 2>&1; rc=$?; "
