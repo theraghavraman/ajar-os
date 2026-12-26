@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Phase 1 build script for the main Ajar image.
+# Build script for the main Ajar image.
 set -xeuo pipefail
 
 : "${IMAGE_REF:?}" "${IMAGE_TAG:?}" "${BASE_IMAGE:?}"
@@ -29,7 +29,10 @@ systemctl enable rpm-ostreed-automatic.timer
 # Start the graphical login screen by default.
 systemctl set-default graphical.target
 
-# 5. Record what this image was built from, for STATUS.md and bug reports.
+# 5. Phase 2: Windows apps, the Universal Installer and file types.
+/ctx/apps.sh
+
+# 6. Record what this image was built from, for STATUS.md and bug reports.
 mkdir -p /usr/share/ajar
 cat >/usr/share/ajar/build-info <<INFO
 IMAGE_REF=${IMAGE_REF}

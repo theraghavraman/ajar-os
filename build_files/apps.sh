@@ -1,0 +1,51 @@
+#!/usr/bin/bash
+# Phase 2: apps and tools so that almost any app or file opens on
+# double-click.  Everything here is free software from Fedora's own
+# repositories (licences: see LICENSES.md), except umu-launcher, which is
+# downloaded from its official GitHub release and checked against a
+# fixed checksum.
+set -xeuo pipefail
+
+UMU_VERSION=1.4.4
+UMU_SHA256=eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851
+
+packages=(
+    # Windows programs: Wine with its .NET (Mono) and web (Gecko) parts,
+    # winetricks, and tools to read program details and icons.
+    wine wine-mono mingw32-wine-gecko mingw64-wine-gecko winetricks
+    python3-pefile icoutils
+    # Our helper apps (Qt), and tools the Universal Installer uses to read
+    # packages without installing them.
+    python3-pyqt6 dpkg binutils squashfs-tools fuse-libs
+    # Documents (Microsoft Office, OpenDocument, Apple iWork), PDF, e-books
+    libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-draw
+    libreoffice-base libreoffice-kf6 libreoffice-langpack-en
+    okular
+    # Images, video, audio
+    gwenview haruna elisa-player
+    # 3D models, databases, email, subtitles, torrents, USB writer, web
+    f3d sqlitebrowser thunderbird aegisub ktorrent mediawriter firefox
+)
+dnf5 -y install --setopt=install_weak_deps=False "${packages[@]}"
+
+# umu-launcher (runs games with Proton). Not packaged by Fedora 45.
+tmp=$(mktemp -d)
+curl -fsSL --retry 3 -o "$tmp/umu.tar" \
+    "https://github.com/Open-Wine-Components/umu-launcher/releases/download/${UMU_VERSION}/umu-launcher-${UMU_VERSION}-zipapp.tar"
+echo "${UMU_SHA256}  $tmp/umu.tar" | sha256sum -c -
+mkdir -p /usr/lib/ajar/umu
+tar -xf "$tmp/umu.tar" -C /usr/lib/ajar/umu
+umu_run=$(find /usr/lib/ajar/umu -name umu-run -type f | head -1)
+test -n "$umu_run"
+chmod 755 "$umu_run"
+ln -sf "$umu_run" /usr/bin/umu-run
+rm -rf "$tmp"
+
+# Our file types, menu cache and default apps.
+update-mime-database /usr/share/mime
+update-desktop-database /usr/share/applications
+/ctx/default-apps.sh /ctx/default-apps.txt
+
+# Record versions for STATUS.md and the tests.
+rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE}\n' "${packages[@]}" > /usr/share/ajar/phase2-packages.txt
+echo "umu-launcher ${UMU_VERSION}" >> /usr/share/ajar/phase2-packages.txt

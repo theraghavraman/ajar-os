@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Ajar Test App" Language="1033" Version="1.0.0" Manufacturer="Ajar tests"
+           UpgradeCode="6f0a3c55-6a1e-4c1e-9c39-6c8e4f7b2a11">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+    <Media Id="1" Cabinet="app.cab" EmbedCab="yes"/>
+    <Icon Id="AppIcon.ico" SourceFile="icon.ico"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="Ajar Test App">
+          <Component Id="MainExe" Guid="3a6d2c4e-8f1b-4d6a-9e2f-1b7c5d9e0a21" Win64="yes">
+            <File Id="AjarTestExe" Name="ajartest.exe" Source="ajartest.exe" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ProgramMenuDir" Name="Ajar Test App">
+          <Component Id="ProgramMenuDir" Guid="9b1e4f7a-2c3d-4e5f-8a9b-0c1d2e3f4a5b" Win64="yes">
+            <Shortcut Id="StartMenuShortcut" Name="Ajar Test App" Target="[INSTALLDIR]ajartest.exe"
+                      WorkingDirectory="INSTALLDIR" Icon="AppIcon.ico"/>
+            <RemoveFolder Id="ProgramMenuDir" On="uninstall"/>
+            <RegistryValue Root="HKCU" Key="Software\AjarTest" Type="string" Value="" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Level="1">
+      <ComponentRef Id="MainExe"/>
+      <ComponentRef Id="ProgramMenuDir"/>
+    </Feature>
+  </Product>
+</Wix>

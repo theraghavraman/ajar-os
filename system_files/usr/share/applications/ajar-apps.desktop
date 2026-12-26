@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ajar Apps
+GenericName=App Center
+Comment=Find, update and remove apps from Flathub, other Linux systems and Windows
+Exec=ajar-apps
+Icon=ajar-logo-icon
+Terminal=false
+Categories=System;PackageManager;Settings;
+Keywords=store;install;update;remove;flatpak;apt;dnf;pacman;appimage;
