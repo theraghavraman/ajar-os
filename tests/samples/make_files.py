@@ -12,7 +12,6 @@ import sqlite3
 import struct
 import subprocess
 import sys
-import urllib.request
 import zipfile
 
 out, work = sys.argv[1], sys.argv[2]
@@ -94,27 +93,12 @@ add("sample.pdf", "application/pdf", "documents")
 with open(p("sample.csv"), "w") as f:
     f.write("name,value\napples,3\npears,5\n")
 add("sample.csv", "text/csv", "documents")
-# Apple iWork: LibreOffice's own test files (MPL-2.0), fetched for the test
-iwork = {
-    "sample.pages": ("application/vnd.apple.pages", "writerperfect/qa/unit/data/writer/libetonyek"),
-    "sample.numbers": ("application/vnd.apple.numbers", "writerperfect/qa/unit/data/calc/libetonyek"),
-    "sample.key": ("application/vnd.apple.keynote", "writerperfect/qa/unit/data/impress/libetonyek"),
-}
-for name, (mime, folder) in iwork.items():
-    ext = name.rsplit(".", 1)[1]
-    try:
-        req = urllib.request.Request(f"https://api.github.com/repos/LibreOffice/core/contents/{folder}",
-                                     headers={"Accept": "application/vnd.github+json",
-                                              **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]}
-                                                 if os.environ.get("GH_TOKEN") else {})})
-        entries = json.load(urllib.request.urlopen(req, timeout=60))
-        cand = [e for e in entries if e["type"] == "file" and e["name"].endswith("." + ext)]
-        if cand:
-            cand.sort(key=lambda e: e["size"])
-            urllib.request.urlretrieve(cand[0]["download_url"], p(name))
-            print("iwork:", name, "<-", cand[0]["path"])
-    except Exception as e:  # noqa: BLE001
-        print("iwork:", name, e)
+# Apple iWork: copied by make_samples.sh from LibreOffice's test files (MPL-2.0)
+for name, mime in (("sample.pages", "application/vnd.apple.pages"),
+                   ("sample.numbers", "application/vnd.apple.numbers"),
+                   ("sample.key", "application/vnd.apple.keynote")):
+    if os.path.exists(w(name)):
+        shutil.copy(w(name), p(name))
     add(name, mime, "documents")
 
 # --- E-books ---------------------------------------------------------------

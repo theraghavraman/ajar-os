@@ -143,6 +143,17 @@ mksquashfs "$work/snap" "$out/packages/hello_1.0_amd64.snap" -noappend -quiet
 # Installer script
 printf '#!/bin/sh\necho "installer ran" > "$HOME/.cache/ajar-test-script.txt"\n' > "$out/packages/install-tool.sh"
 
+# --- Apple iWork samples from LibreOffice's own test files (MPL-2.0) -------
+lo="$work/lo-core"
+if git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/LibreOffice/core.git "$lo"; then
+    for ext in pages numbers key; do
+        f=$(git -C "$lo" ls-tree -r --name-only HEAD | grep -E "qa/.*\.${ext}$" | head -1 || true)
+        if [ -n "$f" ]; then
+            git -C "$lo" checkout -q HEAD -- "$f" && cp "$lo/$f" "$work/sample.$ext" && echo "iWork sample: $f"
+        fi
+    done
+fi
+
 # --- File samples ---------------------------------------------------------
 python3 "$here/make_files.py" "$out/files" "$work"
 ls -la "$out"/*

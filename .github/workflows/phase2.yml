@@ -75,7 +75,7 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends \
             qemu-system-x86 qemu-utils ovmf python3-pil openssh-client jq attr \
             mingw-w64 wixl icoutils imagemagick dpkg-dev rpm squashfs-tools ffmpeg \
-            libheif-examples libjxl-tools djvulibre-bin p7zip-full xorriso dosfstools mtools \
+            libheif-examples libheif-plugin-x265 libjxl-tools fonts-urw-base35 djvulibre-bin p7zip-full xorriso dosfstools mtools \
             fonts-dejavu-core fontconfig python3-pip python3-numpy \
             libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui
           python3 -m pip install --break-system-packages -q odfpy python-docx openpyxl python-pptx pidng
