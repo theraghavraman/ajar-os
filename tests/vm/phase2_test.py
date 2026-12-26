@@ -41,6 +41,7 @@ class Results:
         mark = "PASS" if ok else ("FAIL" if required else "WARN")
         print(f"[{mark}] {name}: {str(detail).strip()[:400]}", flush=True)
         self.write()
+        self.publish("running")
 
     def write(self):
         (self.out / "results.json").write_text(json.dumps(self.items, indent=2))
