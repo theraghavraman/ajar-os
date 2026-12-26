@@ -135,6 +135,13 @@ sed -i '/<entry name="launchers" type="StringList">/,/<\/entry>/ s/<default>[^<]
 mkdir -p /etc/skel/.config
 printf '[Wallet]\nEnabled=false\n' >/etc/skel/.config/kwalletrc
 
-chmod +x /usr/bin/ajar-live-welcome
+# KDE's Welcome Center already greets people with "Welcome to Ajar!" and an
+# install button. Give the installer Ajar's logo (the base has no Fedora logos,
+# so its icon was blank in the VM test).
+for f in /usr/share/icons/hicolor/scalable/apps/org.fedoraproject.AnacondaInstaller.svg \
+         /usr/share/icons/hicolor/48x48/apps/org.fedoraproject.AnacondaInstaller.svg; do
+    install -Dm0644 /usr/share/pixmaps/ajar-logo.svg "$f"
+done
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
 
 dnf5 clean all

@@ -26,6 +26,9 @@ fi
 #    menu (ostree keeps the old deployment).
 systemctl enable rpm-ostreed-automatic.timer
 
+# Start the graphical login screen by default.
+systemctl set-default graphical.target
+
 # 5. Record what this image was built from, for STATUS.md and bug reports.
 mkdir -p /usr/share/ajar
 cat >/usr/share/ajar/build-info <<INFO

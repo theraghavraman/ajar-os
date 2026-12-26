@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Welcome to Ajar
-Exec=/usr/bin/ajar-live-welcome
-Icon=ajar-logo
-X-KDE-autostart-phase=2

@@ -146,6 +146,7 @@ rootpw --lock
 user --name=tester --groups=wheel --iscrypted --password={password_hash}
 sshkey --username=tester "{pubkey}"
 services --enabled=sshd
+xconfig --startxonboot
 
 %post
 echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-ajar-test
@@ -481,11 +482,11 @@ def main() -> int:
         found = re.findall(r"OSNAME=\[([^\]$]*)\] \[([^\]$]*)\]", outp)
         R.add("Installed system is named Ajar", bool(found) and found[-1][0] == "Ajar",
               f"NAME={found[-1][0]!r}, PRETTY_NAME={found[-1][1]!r}" if found else outp[-200:])
-        rc, outp = ssh("systemctl is-active sddm; sleep 20")
+        rc, outp = ssh("systemctl is-active display-manager; sleep 20")
         png = vm.qmp.screenshot(shots / "03-installed-login-screen.png")
         colours = unique_colors(png)
         R.add("Installed system shows its graphical login screen", outp.startswith("active") and colours >= DESKTOP_COLOURS,
-              f"sddm {outp.splitlines()[0] if outp else '?'}; {colours} colours on screen")
+              f"display manager {outp.splitlines()[0] if outp else '?'}; {colours} colours on screen")
 
         rc, outp = ssh("rpm-ostree status")
         origin = next((line.strip() for line in outp.splitlines() if "ostree-" in line), outp[:200])

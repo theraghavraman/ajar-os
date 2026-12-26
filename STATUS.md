@@ -1,33 +1,41 @@
 # STATUS
 
 Last updated: 2026-12-26. Only things a test has shown are listed as working.
+Latest VM test results and screenshots: the `test-results` branch.
 
 ## Phase 1: a basic KDE Plasma ISO that boots, installs, updates and rolls back
 
 | Item | State | Evidence |
 |---|---|---|
-| Image builds from `ghcr.io/ublue-os/kinoite-main:45` (Fedora 45) | works | Build Ajar image run 51907384340 (Dec 26 2026): build, rechunk and tagging passed |
-| Ajar name and logo in os-release, no Fedora logos | untested | build log prints os-release and the logos check |
-| Image signed with cosign and signature verified | left out for now | Raghav chose on Dec 26 2026 to go ahead without a signing key. Images are published unsigned and updates are not signature-checked. To turn signing on: add SIGNING_SECRET, commit `cosign.pub` and `system_files/etc/pki/containers/ajar-os.pub`. Systems installed before that need `sudo bootc switch --enforce-container-sigpolicy ghcr.io/theraghavraman/ajar-os:latest` once. |
-| Live ISO builds (Titanoboa) | untested | ISO workflow |
-| ISO size | unknown | measured by the ISO workflow; GitHub release files must be under 2 GiB |
-| ISO boots through its menu with Secure Boot on, reaches a desktop | untested | VM test check 1 |
-| Live KDE Plasma session starts | untested | VM test check 2 |
-| Installer installs onto the chosen disk | untested | VM test (kickstart using the same install steps as the graphical installer) |
-| A disk that was not chosen is unchanged | untested | VM test, sha256 of the whole disk before and after |
-| Installed system boots with Secure Boot, shows login screen | untested | VM test |
-| Installed system takes updates from `ghcr.io/theraghavraman/ajar-os` | untested | VM test |
-| Background update service stages a new version | untested | VM test, local registry |
-| Update applied after restart; previous version kept in boot menu | untested | VM test |
-| Rollback with one command and a restart | untested | VM test |
+| Image builds from `ghcr.io/ublue-os/kinoite-main:45` (Fedora 45) | works | daily "Build Ajar image" runs since Dec 26 2026 |
+| Ajar name and logo in os-release, no Fedora logos | works | build log: `fedora-logos` not installed, `generic-logos` installed; VM test reads `NAME="Ajar"` |
+| Daily image published to `ghcr.io/theraghavraman/ajar-os` | works | public tags `latest`, `latest-YYYYMMDD` |
+| Image signed with cosign | left out for now | Raghav's choice on Dec 26 2026; see "Signing" below |
+| Live ISO builds (Titanoboa) | works | ISO workflow |
+| ISO size | 4.55 GiB | measured: 4,881,534,976 bytes; too big for one GitHub release file (2 GiB) |
+| ISO boots through its menu with Secure Boot on, reaches a desktop | works | VM test run 51942335716 |
+| Live KDE Plasma session starts, named Ajar | works | VM test, screenshot 02 |
+| Installer (Anaconda) installs onto the chosen disk | works (automated) | VM test: Anaconda with a kickstart and Ajar's own install steps reported "Installation complete" |
+| A disk that was not chosen is unchanged | works | VM test: sha256 of the whole second disk identical after install, updates and rollback |
+| Installed system boots with Secure Boot | works | VM test: `SecureBoot enabled`, boot in 19 s |
+| Installed system takes updates from `ghcr.io/theraghavraman/ajar-os` | works | VM test: origin `ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os:latest` |
+| Background update service stages a new version | works | VM test: staged by `rpm-ostreed-automatic` from a test registry |
+| Update applied after restart; previous version kept in boot menu | works | VM test: marker file present, two boot entries |
+| Rollback with one command and a restart | works | VM test: `bootc rollback` then restart, marker gone |
+| Graphical login screen on the installed system | fixing | VM test showed a text login after the automated (text-mode) install; default target set to graphical, re-test pending |
 
 ### Known gaps in phase 1
-- The graphical installer's clicks are not automated. The test drives the
-  same installer (Anaconda) and the same install steps with a kickstart file.
+- The graphical installer's clicks are not automated. Live-mode installs
+  ignore kickstart files, so the test runs Anaconda in its normal mode with a
+  kickstart and the same install steps (`/usr/share/anaconda/ajar-payload.ks`)
+  that the graphical installer uses.
   With only one disk in the computer, Anaconda pre-selects that disk on its
   disk screen; it still asks for confirmation before erasing. Phase 3 adds the
   full disk-choice screen that shows each disk's name, size and contents.
 - The live USB has no extra apps yet (no Flatpaks embedded).
+- Signing: the post-install step that turns on signature checks failed in the
+  VM test ("Switching: No such file or directory") and is switched off while
+  images are unsigned. It must be fixed and tested before signing is turned on.
 - The ISO file itself is not signed yet (it has a SHA-256 checksum). Signing
   ISOs is planned with phase 7's release work.
 - Hosting: if the ISO is over 2 GiB, a free host is needed (decision for
