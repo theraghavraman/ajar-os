@@ -1,0 +1,11 @@
+label: "Ajar-Live"
+grub2:
+  default: 0
+  timeout: 10
+  entries:
+    - name: "Try or install Ajar"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Ajar-Live enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Try or install Ajar (basic graphics)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Ajar-Live enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"

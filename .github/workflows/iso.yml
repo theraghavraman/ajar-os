@@ -1,0 +1,160 @@
+---
+name: Build and test the live ISO
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 11 * * 0'  # Sundays 11:35 UTC, after that day's image build
+  push:
+    branches:
+      - main
+    paths:
+      - 'Containerfile'
+      - 'build_files/**'
+      - 'system_files/**'
+      - 'branding/**'
+      - 'iso/**'
+      - 'tests/vm/**'
+      - '.github/workflows/iso.yml'
+
+env:
+  IMAGE_REF: "ghcr.io/theraghavraman/ajar-os:latest"
+  ISO_NAME: "ajar-live-amd64.iso"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  iso:
+    name: Build ISO and test it in a VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: read
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+
+      - name: Put container storage on a compressed btrfs file
+        run: |
+          set -x
+          df -h
+          sudo truncate -s 110G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o compress-force=zstd:2,discard=async,noatime "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/tmp /mnt/podman-storage/work
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build the Ajar image
+        run: |
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer \
+            --build-arg IMAGE_REF="${IMAGE_REF%:*}" --build-arg IMAGE_TAG="${IMAGE_REF##*:}" \
+            -t "$IMAGE_REF" .
+          sudo podman run --rm "$IMAGE_REF" cat /usr/lib/os-release /usr/share/ajar/build-info /usr/share/ajar/logos-check.txt
+
+      - name: Build the live USB environment
+        run: |
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman save --format oci-archive \
+            -o iso/payload/ajar-os.oci.tar "$IMAGE_REF"
+          ls -lh iso/payload/
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman build \
+            --cap-add sys_admin --security-opt label=disable \
+            --build-arg BASE_IMAGE="$IMAGE_REF" \
+            --build-arg PAYLOAD_REF="$IMAGE_REF" \
+            -t localhost/ajar-live:latest iso/
+          sudo rm -f iso/payload/ajar-os.oci.tar
+          sudo df -h /mnt/podman-storage /
+
+      - name: Make the ISO (Titanoboa)
+        id: titanoboa
+        uses: ublue-os/titanoboa@cb43b4bd9a015fa70dd12a92668fb8d928128416
+        with:
+          image-ref: localhost/ajar-live:latest
+          iso-dest: ${{ github.workspace }}/output/${{ env.ISO_NAME }}
+
+      - name: Checksum and size
+        id: size
+        run: |
+          cd output
+          sha256sum "$ISO_NAME" | tee "$ISO_NAME-CHECKSUM"
+          bytes=$(stat -c %s "$ISO_NAME")
+          gib=$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1073741824 }')
+          echo "bytes=$bytes" >> "$GITHUB_OUTPUT"
+          {
+            echo "## ISO"
+            echo "- File: \`$ISO_NAME\`"
+            echo "- Size: ${gib} GiB ($bytes bytes)"
+            if [ "$bytes" -lt 2147483648 ]; then
+              echo "- Fits in a GitHub release (under 2 GiB)."
+            else
+              echo "- Too big for a single GitHub release file (2 GiB limit)."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up the VM test tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q qemu-system-x86 qemu-utils ovmf mtools dosfstools libarchive-tools python3-pil openssh-client jq
+          ls -l /dev/kvm /usr/share/OVMF/
+
+      - name: Run the phase 1 VM test
+        id: vmtest
+        run: |
+          python3 tests/vm/phase1_test.py \
+            --iso "output/$ISO_NAME" \
+            --payload-image "$IMAGE_REF" \
+            --workdir /mnt/podman-storage/work \
+            --out "${{ github.workspace }}/vm-results"
+
+      - name: Test summary
+        if: always()
+        run: |
+          if [ -f vm-results/results.md ]; then
+            { echo "## VM test results"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          mkdir -p vm-results/logs
+          for d in /mnt/podman-storage/work/*/; do
+            n=$(basename "$d")
+            for f in serial.log qemu-command.txt qemu-stderr.log; do
+              [ -f "$d/$f" ] && sudo cp "$d/$f" "vm-results/logs/$n-$f" || true
+            done
+          done
+          sudo chown -R "$(id -u):$(id -g)" vm-results
+
+      - name: Upload VM test results and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vm-test-results
+          path: vm-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Large downloads only from the public repository (private repositories
+      # have a 500 MB artifact quota on the free plan).
+      - name: Upload the ISO
+        if: success() && !github.event.repository.private
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ajar-live-iso
+          path: |
+            output/${{ env.ISO_NAME }}
+            output/${{ env.ISO_NAME }}-CHECKSUM
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

@@ -1,0 +1,12 @@
+cosign.key
+_build_*
+output
+_build-*/**
+*_chunkah_*
+*_rpm-ostree_*
+iso/payload/*
+!iso/payload/.gitkeep
+*.iso
+*.qcow2
+tests/vm/_work/
+__pycache__/

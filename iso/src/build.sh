@@ -1,0 +1,130 @@
+#!/usr/bin/bash
+# Turns the Ajar image into a live USB system with the installer.
+# Based on Universal Blue's Titanoboa examples and Bazzite's installer
+# (both Apache-2.0); see LICENSES.md.
+set -xeuo pipefail
+
+SRC=/src/src
+: "${PAYLOAD_REF:?}"
+
+# Create the directory that /root is symlinked to
+mkdir -p "$(realpath /root)"
+
+# --- 1. The image the installer copies to disk -------------------------------
+# CI saves the freshly built image next to this script; otherwise pull it.
+if [[ -f /src/payload/ajar-os.oci.tar ]]; then
+    loaded=$(podman load -q -i /src/payload/ajar-os.oci.tar | sed -n 's/^Loaded image[^:]*: //p' | tail -1)
+    podman tag "$loaded" "$PAYLOAD_REF"
+else
+    podman pull "$PAYLOAD_REF"
+fi
+podman images
+
+# --- 2. Live boot support ----------------------------------------------------
+dnf5 install -y dracut-live
+kernel=$(kernel-install list --json pretty | jq -r '.[] | select(.has_kernel == true) | .version')
+DRACUT_NO_XATTR=1 dracut -v --force --reproducible --no-hostonly \
+    --add "dmsquash-live dmsquash-live-autooverlay" \
+    "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
+
+dnf5 install -y livesys-scripts
+sed -i "s/^livesys_session=.*/livesys_session=kde/" /etc/sysconfig/livesys
+systemctl enable livesys.service livesys-late.service
+
+# --- 3. Installer ------------------------------------------------------------
+dnf5 install -y --allowerasing \
+    anaconda-live libblockdev-btrfs libblockdev-lvm libblockdev-dm udisks2-btrfs \
+    firefox yad
+mkdir -p /var/lib/rpm-state # Needed for Anaconda Web UI
+
+cp -avf "$SRC/system_files/." /
+
+# The lines that install Ajar live in one file, shared by the graphical
+# installer's defaults and by the automatic VM test, so the test checks the
+# same steps a person gets.
+cat >/usr/share/anaconda/ajar-payload.ks <<KS
+bootc --source-imgref=containers-storage:${PAYLOAD_REF} --target-imgref=${PAYLOAD_REF}
+
+# Fedora Atomic ignores btrfs mount options from fstab; keep compression on.
+bootloader --append "rootflags=compress=zstd:1"
+
+%pre
+mkdir -p /tmp/ajar-install-logs
+%end
+
+%post --erroronfail --log=/tmp/ajar-install-logs/signed-updates.log
+# From now on, only accept updates signed with Ajar's key.
+bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ${PAYLOAD_REF}
+%end
+
+# Must run last because set-kargs writes a new bootversion.
+%include /usr/share/anaconda/post-scripts/set-vconsole-keymap.ks
+KS
+
+# Default kickstart used by the graphical installer. It never selects a disk:
+# the person picks the disk and confirms in the installer.
+cat >>/usr/share/anaconda/interactive-defaults.ks <<'KS'
+
+%include /usr/share/anaconda/ajar-payload.ks
+KS
+cat /usr/share/anaconda/interactive-defaults.ks
+
+# --- 4. ISO boot files -------------------------------------------------------
+dnf5 install -y grub2-efi-x64-cdboot
+mkdir -p /boot/efi
+cp -av /usr/lib/efi/*/*/EFI /boot/efi/
+cp -v /boot/efi/EFI/fedora/grubx64.efi /boot/efi/EFI/BOOT/fbx64.efi
+
+mkdir -p /usr/lib/bootc-image-builder
+cp "$SRC/iso.yaml" /usr/lib/bootc-image-builder/iso.yaml
+
+# --- 5. Live session tweaks --------------------------------------------------
+rm -f /etc/localtime
+systemd-firstboot --timezone UTC
+
+# ostree needs lots of room in /var/tmp; give it a bigger tmpfs on the live system.
+rm -rf /var/tmp
+mkdir /var/tmp
+cat >/etc/systemd/system/var-tmp.mount <<'UNIT'
+[Unit]
+Description=Larger tmpfs for /var/tmp on live system
+
+[Mount]
+What=tmpfs
+Where=/var/tmp
+Type=tmpfs
+Options=size=50%%,nr_inodes=1m
+
+[Install]
+WantedBy=local-fs.target
+UNIT
+systemctl enable var-tmp.mount
+
+# systemd-tmpfiles fails to label the install target when /mnt is a symlink
+rm -f /mnt
+mkdir -p /mnt
+
+# No background updates or update checks on the live USB.
+for s in rpm-ostreed-automatic.timer rpm-ostree-countme.timer uupd.timer \
+    flatpak-add-fedora-repos.service ublue-system-setup.service; do
+    if systemctl list-unit-files "$s" >/dev/null 2>&1; then
+        systemctl disable "$s" || true
+    fi
+done
+for s in podman-auto-update.timer ublue-user-setup.service; do
+    if systemctl --global list-unit-files "$s" >/dev/null 2>&1; then
+        systemctl --global disable "$s" || true
+    fi
+done
+
+# Keep only the browser, installer and file manager in the taskbar.
+sed -i '/<entry name="launchers" type="StringList">/,/<\/entry>/ s/<default>[^<]*<\/default>/<default>applications:liveinst.desktop,preferred:\/\/browser,preferred:\/\/filemanager<\/default>/' \
+    /usr/share/plasma/plasmoids/org.kde.plasma.taskmanager/contents/config/main.xml || true
+
+# No KDE Wallet prompts on the live USB.
+mkdir -p /etc/skel/.config
+printf '[Wallet]\nEnabled=false\n' >/etc/skel/.config/kwalletrc
+
+chmod +x /usr/bin/ajar-live-welcome
+
+dnf5 clean all
