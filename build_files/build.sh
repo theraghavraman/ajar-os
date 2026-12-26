@@ -11,9 +11,15 @@ cp -avf /ctx/system_files/. /
 /ctx/branding.sh
 
 # 3. Image signature verification for updates of this image.
-#    The public key is shipped in the image; the private key only lives in
-#    the GitHub repository secret SIGNING_SECRET.
-/ctx/signing.sh
+#    Only switched on once a signing key exists: the public key goes in
+#    system_files/etc/pki/containers/ajar-os.pub and the private key only in
+#    the GitHub repository secret SIGNING_SECRET. Until then (Raghav's choice,
+#    Dec 26 2026) images are published unsigned.
+if [[ -f /ctx/system_files/etc/pki/containers/ajar-os.pub ]]; then
+    /ctx/signing.sh
+else
+    echo "No signing key yet: updates of this image are not signature-checked."
+fi
 
 # 4. Updates: download and stage new images in the background; they are
 #    applied on the next restart and the previous version stays in the boot

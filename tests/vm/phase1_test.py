@@ -373,8 +373,16 @@ def main() -> int:
               f"sddm {outp.splitlines()[0] if outp else '?'}; {colours} colours on screen")
 
         rc, outp = ssh("rpm-ostree status")
-        R.add("Updates of Ajar must carry a valid signature", "ostree-image-signed:docker://" in outp,
-              next((line.strip() for line in outp.splitlines() if "ostree-" in line), outp[:200]))
+        origin = next((line.strip() for line in outp.splitlines() if "ostree-" in line), outp[:200])
+        R.add("Installed system gets its updates from the published Ajar image",
+              "ghcr.io/theraghavraman/ajar-os" in outp, origin)
+        has_key, _ = ssh("test -f /etc/pki/containers/ajar-os.pub")
+        if has_key == 0:
+            R.add("Updates of Ajar must carry a valid signature", "ostree-image-signed:docker://" in outp, origin)
+        else:
+            R.add("Updates are signature-checked", False,
+                  "no signing key yet (left out for now by choice), so updates are not signature-checked",
+                  required=False)
         rc1, t = ssh("systemctl is-enabled rpm-ostreed-automatic.timer")
         rc2, pol = ssh("grep -h '^AutomaticUpdatePolicy' /etc/rpm-ostreed.conf")
         R.add("Background updates are switched on", t.strip() == "enabled" and "stage" in pol, f"timer {t.strip()}; {pol.strip()}")

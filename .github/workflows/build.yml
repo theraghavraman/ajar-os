@@ -15,8 +15,7 @@ on:
 
 env:
   IMAGE_REGISTRY: "ghcr.io/${{ github.repository_owner }}"  # do not edit
-  # Nothing is published until the signing key is in the SIGNING_SECRET secret,
-  # so every published image is signed.
+  # Signing runs once the signing key is in the SIGNING_SECRET secret.
   HAS_SIGNING_KEY: ${{ secrets.SIGNING_SECRET != '' }}
 
 concurrency:
@@ -106,18 +105,18 @@ jobs:
             "${DEFAULT_TAG}" \
             "${ALIAS_TAGS}"
 
-      # Publishing only happens from the default branch of a PUBLIC repository
-      # that has its signing key, so every published image is signed.
+      # Publishing only happens from the default branch of a PUBLIC repository.
+      # Images are signed once the SIGNING_SECRET secret exists.
       - name: Login to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !github.event.repository.private && env.HAS_SIGNING_KEY == 'true'
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !github.event.repository.private
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push To GHCR
-        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !github.event.repository.private && env.HAS_SIGNING_KEY == 'true'
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !github.event.repository.private
         id: push-image
         env:
           ALIAS_TAGS: ${{ steps.gen-build-tags.outputs.alias_tags }}

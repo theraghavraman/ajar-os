@@ -32,6 +32,12 @@ sed -i "s/^livesys_session=.*/livesys_session=kde/" /etc/sysconfig/livesys
 systemctl enable livesys.service livesys-late.service
 
 # --- 3. Installer ------------------------------------------------------------
+# Enforce signed updates only when the image ships Ajar's public key.
+if [[ -f /etc/pki/containers/ajar-os.pub ]]; then
+    SIGPOLICY_FLAG="--enforce-container-sigpolicy"
+else
+    SIGPOLICY_FLAG=""
+fi
 dnf5 install -y --allowerasing \
     anaconda-live libblockdev-btrfs libblockdev-lvm libblockdev-dm udisks2-btrfs \
     firefox yad
@@ -52,9 +58,9 @@ bootloader --append "rootflags=compress=zstd:1"
 mkdir -p /tmp/ajar-install-logs
 %end
 
-%post --erroronfail --log=/tmp/ajar-install-logs/signed-updates.log
-# From now on, only accept updates signed with Ajar's key.
-bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ${PAYLOAD_REF}
+%post --erroronfail --log=/tmp/ajar-install-logs/update-source.log
+# Get updates from the published image (signature-checked once Ajar has a signing key).
+bootc switch --mutate-in-place ${SIGPOLICY_FLAG} --transport registry ${PAYLOAD_REF}
 %end
 
 # Must run last because set-kargs writes a new bootversion.

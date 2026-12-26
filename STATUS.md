@@ -6,9 +6,9 @@ Last updated: 2026-12-26. Only things a test has shown are listed as working.
 
 | Item | State | Evidence |
 |---|---|---|
-| Image builds from `ghcr.io/ublue-os/kinoite-main:45` (Fedora 45) | untested | first CI run pending |
+| Image builds from `ghcr.io/ublue-os/kinoite-main:45` (Fedora 45) | works | Build Ajar image run 51907384340 (Dec 26 2026): build, rechunk and tagging passed |
 | Ajar name and logo in os-release, no Fedora logos | untested | build log prints os-release and the logos check |
-| Image signed with cosign and signature verified | waiting | Raghav creates the signing key on his Mac and adds it as the SIGNING_SECRET secret; publishing is skipped until then. `cosign.pub` will be replaced with his public key. |
+| Image signed with cosign and signature verified | left out for now | Raghav chose on Dec 26 2026 to go ahead without a signing key. Images are published unsigned and updates are not signature-checked. To turn signing on: add SIGNING_SECRET, commit `cosign.pub` and `system_files/etc/pki/containers/ajar-os.pub`. Systems installed before that need `sudo bootc switch --enforce-container-sigpolicy ghcr.io/theraghavraman/ajar-os:latest` once. |
 | Live ISO builds (Titanoboa) | untested | ISO workflow |
 | ISO size | unknown | measured by the ISO workflow; GitHub release files must be under 2 GiB |
 | ISO boots through its menu with Secure Boot on, reaches a desktop | untested | VM test check 1 |
@@ -16,7 +16,7 @@ Last updated: 2026-12-26. Only things a test has shown are listed as working.
 | Installer installs onto the chosen disk | untested | VM test (kickstart using the same install steps as the graphical installer) |
 | A disk that was not chosen is unchanged | untested | VM test, sha256 of the whole disk before and after |
 | Installed system boots with Secure Boot, shows login screen | untested | VM test |
-| Updates must be signed by Ajar's key | untested | VM test checks `ostree-image-signed` origin |
+| Installed system takes updates from `ghcr.io/theraghavraman/ajar-os` | untested | VM test |
 | Background update service stages a new version | untested | VM test, local registry |
 | Update applied after restart; previous version kept in boot menu | untested | VM test |
 | Rollback with one command and a restart | untested | VM test |
@@ -34,7 +34,7 @@ Last updated: 2026-12-26. Only things a test has shown are listed as working.
   Raghav; nothing published without his yes).
 
 ## What comes next
-1. Signing key: Raghav generates it and adds the secret (GitHub doesn't let Claude's sessions write Actions secrets).
+1. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 2. Run both workflows, fix whatever fails, fill in the table above.
 3. Phase 2: Windows apps, the Universal Installer and file types.
 
