@@ -52,9 +52,10 @@ cat > "$cil" <<CIL
 (filecon "${wow64}(/.*)?" any (system_u object_r textrel_shlib_t ((s0) (s0))))
 CIL
 cat "$cil"
-semodule --verbose --install "$cil"
+semodule --noreload --verbose --install "$cil"
 semodule --list-modules | grep ajar_wine32
-matchpathcon "${wow64}/ntdll.dll"
+matchpathcon "${wow64}/ntdll.dll" || true
+grep -F "$wow64" /etc/selinux/targeted/contexts/files/file_contexts
 
 # Our file types, menu cache and default apps.
 update-mime-database /usr/share/mime
