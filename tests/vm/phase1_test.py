@@ -130,7 +130,11 @@ def make_bystander(path: Path):
 
 
 def make_kickstart(work: Path, pubkey: str, password_hash: str) -> Path:
-    ks = f"""# Automatic test install for the Ajar phase 1 VM test.
+    # Live installs ignore a --kickstart file, so the test adds these answers to
+    # the installer's own defaults (interactive-defaults.ks) inside the running
+    # live VM. Those defaults already hold Ajar's install steps.
+    ks = f"""
+# ---- Added by the Ajar phase 1 VM test (answers a person would give) ----
 # Generated at test time; the password and SSH key are created per run.
 lang en_US.UTF-8
 keyboard us
@@ -142,9 +146,6 @@ rootpw --lock
 user --name=tester --groups=wheel --iscrypted --password={password_hash}
 sshkey --username=tester "{pubkey}"
 services --enabled=sshd
-
-# The same install steps the graphical installer uses:
-%include /usr/share/anaconda/ajar-payload.ks
 
 %post
 echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-ajar-test
@@ -328,8 +329,11 @@ def main() -> int:
 
         s.run("sudo mkdir -p /run/ajartest && sudo mount -o rw LABEL=AJARTEST /run/ajartest", timeout=60)
         s.send(
-            "sudo env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus XDG_RUNTIME_DIR=/run/user/$(id -u) "
-            "bash -c 'anaconda --liveinst --cmdline --kickstart /run/ajartest/ks.cfg "
+            "sudo bash -c 'cat /run/ajartest/ks.cfg >> /usr/share/anaconda/interactive-defaults.ks' && "
+            "sudo env PKEXEC_UID=$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus "
+            "XDG_RUNTIME_DIR=/run/user/$(id -u) "
+            "bash -c 'cp /usr/share/anaconda/interactive-defaults.ks /run/ajartest/interactive-defaults-used.ks; "
+            "anaconda --liveinst --cmdline "
             "</dev/null >/run/ajartest/anaconda-console.log 2>&1; rc=$?; "
             "mkdir -p /run/ajartest/logs; cp -r /tmp/*.log /tmp/ajar-install-logs /run/ajartest/logs/ 2>/dev/null; "
             "sync; echo ANACONDA-EXIT=$rc'\n"

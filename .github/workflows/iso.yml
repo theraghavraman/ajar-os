@@ -14,7 +14,6 @@ on:
       - 'system_files/**'
       - 'branding/**'
       - 'iso/**'
-      - 'tests/vm/**'
       - '.github/workflows/iso.yml'
 
 env:
