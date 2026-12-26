@@ -41,6 +41,9 @@ chmod 755 "$umu_run"
 ln -sf "$umu_run" /usr/bin/umu-run
 rm -rf "$tmp"
 
+# 32-bit Windows programs need SELinux's selinuxuser_execmod switch.
+systemctl enable ajar-wine-selinux.service
+
 # Our file types, menu cache and default apps.
 update-mime-database /usr/share/mime
 update-desktop-database /usr/share/applications

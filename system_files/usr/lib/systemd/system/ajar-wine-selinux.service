@@ -1,0 +1,17 @@
+[Unit]
+Description=Allow Wine's 32-bit Windows support under SELinux
+Documentation=https://github.com/theraghavraman/ajar-os/blob/main/STATUS.md
+# Wine loads 32-bit Windows libraries that must be patched in memory after
+# loading ("text relocations"). SELinux blocks this unless the
+# selinuxuser_execmod switch is on, and 32-bit Windows programs then hang.
+# The switch only affects programs that run without an SELinux confinement.
+ConditionSecurity=selinux
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/setsebool selinuxuser_execmod 1
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
