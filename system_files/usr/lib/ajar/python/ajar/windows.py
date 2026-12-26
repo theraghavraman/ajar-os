@@ -406,6 +406,8 @@ def harvest_menu_entries(app):
         if path in known:
             continue
         de = common.read_desktop(path)
+        if de.get("NoDisplay", "").lower() == "true":
+            continue
         name = de.get("Name") or os.path.splitext(os.path.basename(path))[0]
         if re.search(r"^uninstall|uninstall$|^remove ", name, re.I):
             continue

@@ -119,15 +119,22 @@ class SSH:
         return False
 
 
-ENV_SCRIPT = f"""
+ENV_SCRIPT = r"""
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
-export WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE
-export KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland
-x=$(ls $XDG_RUNTIME_DIR/xauth_* 2>/dev/null | head -1); [ -n "$x" ] && export XAUTHORITY=$x
-export AJAR_TEST_ANSWERS={ANSWERS} AJAR_TEST_LOG={LOG}
+# Take the display settings from the running Plasma session
+pid=$(pgrep -u "$(id -u)" -x plasmashell | head -1)
+if [ -n "$pid" ]; then
+    while IFS= read -r -d '' kv; do
+        case "$kv" in
+            WAYLAND_DISPLAY=*|DISPLAY=*|XAUTHORITY=*|XDG_SESSION_TYPE=*|XDG_CURRENT_DESKTOP=*|KDE_SESSION_VERSION=*|KDE_FULL_SESSION=*|XDG_SESSION_ID=*|QT_QPA_PLATFORMTHEME=*|XDG_DATA_DIRS=*)
+                export "$kv" ;;
+        esac
+    done < /proc/$pid/environ
+fi
+export AJAR_TEST_ANSWERS=@ANSWERS@ AJAR_TEST_LOG=@LOG@
 export PATH=$HOME/.local/bin:$PATH
-"""
+""".replace("@ANSWERS@", ANSWERS).replace("@LOG@", LOG)
 
 
 class Session:
@@ -351,8 +358,9 @@ def windows_diagnostics(t: Session, R: Results):
         "echo DISPLAY=$DISPLAY WAYLAND=$WAYLAND_DISPLAY XAUTH=$XAUTHORITY; ls -la /tmp/.X11-unix $XDG_RUNTIME_DIR | head -30",
         "getenforce; rpm -qa | grep -i -E '^wine' | sort | head -30; ls /usr/lib64/wine /usr/lib/wine 2>&1 | head",
         "ls -Z /usr/lib64/wine/i386-windows/ntdll.dll /usr/bin/wine 2>&1",
-        f"rm -rf /tmp/plainpfx; WINEPREFIX=/tmp/plainpfx WINEDEBUG=err+all timeout 300 wine {W}/hello32.exe 2>&1 | tail -15; "
-        "cat /tmp/plainpfx/drive_c/ajar-test/hello32.txt",
+        f"rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout 300 wine {W}/hello32.exe 2>&1 | grep -v MESA | tail -15; "
+        "cat ~/plainpfx/drive_c/ajar-test/hello32.txt; rpm -ql wine-core | grep -E 'i386-windows/ntdll|x86_64-windows/ntdll|wow64'",
+        "env | grep -E 'DISPLAY|XAUTH|WAYLAND'",
         "sudo ausearch -m avc -ts boot 2>/dev/null | tail -25 || sudo journalctl -k --no-pager | grep -i avc | tail -25",
         "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /var/home --bind /tmp /tmp cat /proc/self/mountinfo | "
         "grep -E ' / | /tmp | /usr ' | head",
@@ -665,6 +673,7 @@ def main():
                 desktop = True
                 break
             time.sleep(5)
+        tester(f"cat > ~/ajar-env.sh <<'EOF'\n{ENV_SCRIPT}\nEOF")
         # Keep the screen on and unlocked during the test
         tester("source ~/ajar-env.sh; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; "
                "kwriteconfig6 --file kscreenlockerrc --group Daemon --key LockOnResume false; "
