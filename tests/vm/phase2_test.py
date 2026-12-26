@@ -381,7 +381,7 @@ def windows_diagnostics(t: Session, R: Results):
         "cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
         "sudo journalctl --no-pager -b | grep -i -E 'avc:.*denied' | tail -15; getsebool selinuxuser_execmod; "
         "ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')",
-        f"old=$(getsebool selinuxuser_execmod | awk '{print $3}'); sudo setsebool selinuxuser_execmod 1; WINEPREFIX=$HOME/plainpfx3 WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
+        f"old=$(getsebool selinuxuser_execmod | awk '{{print $3}}'); sudo setsebool selinuxuser_execmod 1; WINEPREFIX=$HOME/plainpfx3 WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
         "> ~/plain32c.log 2>&1; WINEPREFIX=$HOME/plainpfx3 wineserver -k; sudo setsebool selinuxuser_execmod $old; "
         "grep -v MESA ~/plain32c.log | tail -8; echo EXECMOD-RESULT; cat ~/plainpfx3/drive_c/ajar-test/hello32.txt",
         f"sudo setenforce 0; WINEPREFIX=$HOME/plainpfx2 WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
