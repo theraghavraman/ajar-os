@@ -223,6 +223,19 @@ def image_ref(status: dict, slot: str) -> str:
         return ""
 
 
+def print_install_logs(logs: Path, work: Path):
+    """Show the installer's logs in the job log, since artifacts are not always reachable."""
+    def show(path: Path, lines: int):
+        if path.exists():
+            text = path.read_text(errors="replace").splitlines()
+            print(f"===== {path.name} (last {lines} lines) =====")
+            print("\n".join(text[-lines:]), flush=True)
+    show(logs / "anaconda-console.log", 120)
+    for name in ("anaconda.log", "storage.log", "packaging.log", "program.log"):
+        show(logs / "logs" / name, 80)
+    show(work / "2-live-install" / "serial.log", 80)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--iso", required=True, type=Path)
@@ -256,7 +269,8 @@ def main() -> int:
             p.unlink()
     sh(f"ssh-keygen -q -t ed25519 -N '' -C ajar-vm-test -f {key}")
     password = secrets.token_urlsafe(24)
-    pw_hash = sh(f"openssl passwd -6 '{password}'", capture_output=True).stdout.strip()
+    pw_hash = subprocess.run(["openssl", "passwd", "-6", "-stdin"], input=password, capture_output=True,
+                             text=True, check=True).stdout.strip()  # not echoed to the log
     ks_img = make_kickstart(work, Path(str(key) + ".pub").read_text().strip(), pw_hash)
 
     # ---------------------------------------------------------------- 1. ISO boot
@@ -302,8 +316,9 @@ def main() -> int:
         if m.group(1) == "Password:":
             s.send("\n")
             s.expect(r"\$ ", timeout=60)
-        rc, outp = s.run("grep -E '^(NAME|PRETTY_NAME)=' /etc/os-release", timeout=30)
-        R.add("Live system is named Ajar", rc == 0 and 'NAME="Ajar"' in outp, outp.splitlines()[-1] if outp else "")
+        rc, outp = s.run(". /etc/os-release; echo \"OSNAME=[$NAME] [$PRETTY_NAME]\"", timeout=30)
+        m = re.search(r"OSNAME=\[([^\]]*)\] \[([^\]]*)\]", outp)
+        R.add("Live system is named Ajar", bool(m) and m.group(1) == "Ajar", m.group(0) if m else outp[-200:])
 
         rc, _ = s.run("timeout 900 bash -c 'until pgrep -x plasmashell >/dev/null; do sleep 5; done'", timeout=960)
         time.sleep(30)
@@ -319,9 +334,12 @@ def main() -> int:
         )
         m = s.expect(r"ANACONDA-EXIT=(\d+)", timeout=5400)
         install_ok = m.group(1) == "0"
-        s.run("sudo umount /run/ajartest; sync", timeout=60)
+        s.run("sudo umount /run/ajartest; sync", timeout=120)
         s.send("sudo systemctl poweroff\n")
-        vm.wait_exit(300)
+        try:
+            vm.wait_exit(180)
+        except TestFailure:
+            print("live system did not power off by itself; stopping the VM", flush=True)
     except TestFailure as e:
         R.add("Installer runs to the end", False, str(e))
     finally:
@@ -329,6 +347,8 @@ def main() -> int:
         logs = out / "install-logs"
         logs.mkdir(exist_ok=True)
         sh(f"mcopy -s -n -i {ks_img} ::* {logs}/", check=False)
+    if not install_ok:
+        print_install_logs(out / "install-logs", work)
     if not any(i["name"] == "Installer runs to the end" for i in R.items):
         tail = ""
         console = out / "install-logs" / "anaconda-console.log"
@@ -364,8 +384,9 @@ def main() -> int:
                        "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c "
                        "| awk '{print ($NF==1) ? \"SecureBoot enabled\" : \"SecureBoot disabled\"}'")
         R.add("Secure Boot is on in the installed system", "SecureBoot enabled" in outp, outp)
-        rc, outp = ssh("grep -E '^(NAME|PRETTY_NAME)=' /etc/os-release")
-        R.add("Installed system is named Ajar", 'NAME="Ajar"' in outp, outp)
+        rc, outp = ssh(". /etc/os-release; echo \"OSNAME=[$NAME] [$PRETTY_NAME]\"")
+        m = re.search(r"OSNAME=\[([^\]]*)\] \[([^\]]*)\]", outp)
+        R.add("Installed system is named Ajar", bool(m) and m.group(1) == "Ajar", m.group(0) if m else outp[-200:])
         rc, outp = ssh("systemctl is-active sddm; sleep 20")
         png = vm.qmp.screenshot(shots / "03-installed-login-screen.png")
         colours = unique_colors(png)

@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     permissions:
-      contents: read
+      contents: write   # only to publish test results to the test-results branch
     steps:
       - name: Free disk space
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
@@ -140,6 +140,31 @@ jobs:
             done
           done
           sudo chown -R "$(id -u):$(id -g)" vm-results
+
+      - name: Publish test results to the test-results branch
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ISO_BYTES: ${{ steps.size.outputs.bytes }}
+        run: |
+          [ -d vm-results ] || exit 0
+          cd vm-results
+          {
+            echo "# Latest VM test results"
+            echo
+            echo "- Commit: ${GITHUB_SHA::7}"
+            echo "- Run: $RUN_URL"
+            echo "- ISO size: ${ISO_BYTES:-unknown} bytes"
+            echo
+            cat results.md 2>/dev/null || echo "No results file."
+          } > README.md
+          git init -q -b test-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "VM test results for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results
 
       - name: Upload VM test results and screenshots
         if: always()
