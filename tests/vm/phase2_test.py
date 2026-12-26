@@ -217,6 +217,8 @@ printf '[Autologin]\\nUser=tester\\nSession=plasma.desktop\\nRelogin=true\\n' > 
 printf '[Autologin]\\nUser=tester\\nSession=plasma.desktop\\nRelogin=true\\n' >> /etc/plasmalogin.conf
 systemctl status display-manager --no-pager | head -5 || true
 touch /etc/ajar/test-mode
+# Skip KDE's first-start setup (it creates the first account; the test makes its own)
+touch /etc/plasma-setup-done
 loginctl enable-linger tester
 """
     rc, out = root(f"bash -c {shlex.quote(script)}")
