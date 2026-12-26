@@ -354,9 +354,12 @@ def test_windows(t: Session, R: Results):
     # Game mode (Proton through umu-launcher)
     t.set_answers(**{"windows-first-run": {"answer": True, "checkboxes": {"game": True, "add_menu": False}},
                      "proton-download": {"answer": True}})
-    rc, out = t(f"ajar-windows {W}/game.exe", timeout=2400)
+    rc, gout = t(f"ajar-windows {W}/game.exe", timeout=2400)
     rc, out = t("cat ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/game.txt")
-    R.add("Game mode runs a Windows program with Proton (umu-launcher)", "arch=x64" in out, out, required=False)
+    glog = t("tail -n 30 ~/.local/share/ajar/windows/game*/last-run.log; ls ~/.local/share/umu "
+             "~/.local/share/Steam/compatibilitytools.d 2>&1 | head", quiet=True)[1]
+    R.add("Game mode runs a Windows program with Proton (umu-launcher)", "arch=x64" in out,
+          out if "arch=x64" in out else gout[-800:] + "\n" + glog[-2500:], required=False)
     R.add("Game mode hides personal files", "home-visible=no" in out, out, required=False)
 
     # Screenshot of the real first-run dialog (not answered by the test)

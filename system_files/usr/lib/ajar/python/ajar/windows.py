@@ -308,6 +308,8 @@ def run_game(app, target):
     start = time.time()
     proc = subprocess.run([UMU, target], env=env, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True, errors="replace")
+    with open(os.path.join(d, "last-run.log"), "w") as f:
+        f.write(proc.stdout)
     ui.log_event("windows-run", "windows-run", slug=app["slug"], mode="proton",
                  rc=proc.returncode, seconds=round(time.time() - start, 1))
     return proc.returncode, proc.stdout, time.time() - start
