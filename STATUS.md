@@ -22,7 +22,7 @@ Latest VM test results and screenshots: the `test-results` branch.
 | Background update service stages a new version | works | VM test: staged by `rpm-ostreed-automatic` from a test registry |
 | Update applied after restart; previous version kept in boot menu | works | VM test: marker file present, two boot entries |
 | Rollback with one command and a restart | works | VM test: `bootc rollback` then restart, marker gone |
-| Graphical login screen on the installed system | works | VM test run 51945154851: display manager active, screenshot 03 |
+| Graphical first start on the installed system | works, partly tested | VM test run 51945154851: display manager active; screenshot 03 shows KDE's first-start setup ("Begin Setup", where you create your account). Completing that setup is not tested yet (phase 3). |
 
 ### Known gaps in phase 1
 - The graphical installer's clicks are not automated. Live-mode installs
