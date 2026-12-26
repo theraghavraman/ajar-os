@@ -35,12 +35,12 @@ def _test_answer(dialog_id, default):
     return _answers.get(dialog_id, default)
 
 
-def log_event(kind, dialog_id, **fields):
+def log_event(event, dialog_id, **fields):
     path = os.environ.get("AJAR_TEST_LOG")
     if not path or not os.path.exists(TEST_FLAG):
         return
-    entry = {"time": time.time(), "kind": kind, "id": dialog_id}
-    entry.update(fields)
+    entry = {"time": time.time(), "kind": event, "id": dialog_id}
+    entry.update({("detail_" + k if k in ("kind", "id", "time") else k): v for k, v in fields.items()})
     with open(path, "a") as f:
         f.write(json.dumps(entry) + "\n")
 

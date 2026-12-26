@@ -211,8 +211,11 @@ echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
 install -d -o tester -g tester -m 700 {HOME}/.ssh
 install -o tester -g tester -m 600 /root/.ssh/authorized_keys {HOME}/.ssh/authorized_keys 2>/dev/null || \
   install -o tester -g tester -m 600 /var/roothome/.ssh/authorized_keys {HOME}/.ssh/authorized_keys
-mkdir -p /etc/sddm.conf.d /etc/ajar
+mkdir -p /etc/sddm.conf.d /etc/plasmalogin.conf.d /etc/ajar
 printf '[Autologin]\\nUser=tester\\nSession=plasma\\n' > /etc/sddm.conf.d/zz-ajar-test.conf
+printf '[Autologin]\\nUser=tester\\nSession=plasma.desktop\\nRelogin=true\\n' > /etc/plasmalogin.conf.d/zz-ajar-test.conf
+printf '[Autologin]\\nUser=tester\\nSession=plasma.desktop\\nRelogin=true\\n' >> /etc/plasmalogin.conf
+systemctl status display-manager --no-pager | head -5 || true
 touch /etc/ajar/test-mode
 loginctl enable-linger tester
 """
@@ -236,6 +239,10 @@ def test_windows(t: Session, R: Results):
                  "; xdg-mime query default application/x-msi")
     R.add("Windows programs open with Ajar's Windows App Runner", "ajar-windows.desktop" in mime, mime)
 
+    def debug():
+        return t("tail -n 15 ~/.local/share/ajar/windows/*/last-run.log 2>/dev/null | tail -n 40; "
+                 f"tail -n 5 {LOG}", quiet=True)[1]
+
     def win_file(slug, name):
         rc, out = t(f"cat ~/.local/share/ajar/windows/{slug}/prefix/drive_c/ajar-test/{name}.txt 2>/dev/null")
         return out if rc == 0 else ""
@@ -251,7 +258,7 @@ def test_windows(t: Session, R: Results):
           bool(ev) and ev[0].get("warning") is True and "came from" in ev[0].get("text", ""),
           (ev[0].get("text", "")[:200] if ev else "no dialog logged"))
     rc, out = t("cat ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt")
-    R.add("64-bit Windows program runs (double-click)", "arch=x64" in out, out)
+    R.add("64-bit Windows program runs (double-click)", "arch=x64" in out, out if "arch=x64" in out else out + debug())
     R.add("Windows program can't see personal files by default",
           "home-visible=no" in out and "docs-visible=no" in out, out)
     rc, ents = t("grep -l 'ajar-windows' ~/.local/share/applications/ajar-win-*.desktop; "
@@ -272,7 +279,7 @@ def test_windows(t: Session, R: Results):
     t.set_answers(**{"windows-first-run": {"answer": True, "checkboxes": {"add_menu": False}}})
     t(f"ajar-windows {W}/hello32.exe", timeout=900)
     rc, out = t("cat ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello32.txt")
-    R.add("32-bit Windows program runs", "arch=x86" in out, out)
+    R.add("32-bit Windows program runs", "arch=x86" in out, out if "arch=x86" in out else out + debug())
 
     # Allowed personal folders
     t.set_answers(**{"windows-first-run": {"answer": True, "checkboxes": {"allow_files": True, "add_menu": False}}})
@@ -292,7 +299,7 @@ def test_windows(t: Session, R: Results):
     rc, out = t(f"ajar-windows {W}/ajar-test-app.msi", timeout=1200)
     rc, ents = t("grep -l 'Ajar Test App' ~/.local/share/applications/ajar-win-*.desktop")
     R.add(".msi installer installs and adds a menu entry", rc == 0 and ".desktop" in ents,
-          ents + "\n" + json.dumps(t.events("windows-installed"))[:300])
+          ents + "\n" + json.dumps(t.events("windows-installed"))[:300] + ("" if rc == 0 else debug()))
     desk = next((l for l in ents.splitlines() if l.endswith(".desktop")), "")
     if desk:
         t.launch_entry(desk)
@@ -313,9 +320,9 @@ def test_windows(t: Session, R: Results):
     t(f"ajar-windows {W}/broken.exe", timeout=900)
     ev = t.events("windows-failed")
     urls = t.events("open-url")
-    R.add("When a Windows program fails, Linux, web and virtual machine choices are offered",
-          bool(ev) and set(ev[0].get("options", [])) >= {"linux", "web", "vm"} and bool(urls),
-          json.dumps(ev[:1])[:300] + " " + json.dumps(urls[:1])[:200])
+    ok = bool(ev) and set(ev[0].get("options", [])) >= {"linux", "web", "vm"} and bool(urls)
+    R.add("When a Windows program fails, Linux, web and virtual machine choices are offered", ok,
+          json.dumps(ev[:1])[:300] + " " + json.dumps(urls[:1])[:200] + ("" if ok else debug()))
 
     # Game mode (Proton through umu-launcher)
     t.set_answers(**{"windows-first-run": {"answer": True, "checkboxes": {"game": True, "add_menu": False}},
@@ -427,8 +434,8 @@ def test_terminal_and_center(t: Session, R: Results):
     rc, out = t("bash -ic 'type -p dnf apt pacman'")
     R.add("dnf, apt and pacman in a terminal point to the compatibility boxes",
           out.count("/usr/libexec/ajar/shims/") >= 3, out)
-    rc, out = t("bash -ic 'dnf install -y tree' 2>&1 | tail -5; ~/.local/bin/tree --version", timeout=900)
-    R.add("'dnf install' in a terminal installs into the Fedora box and the command works", "tree v" in out, out)
+    rc, out = t("bash -ic 'dnf install -y cowsay' 2>&1 | tail -5; ~/.local/bin/cowsay moo", timeout=900)
+    R.add("'dnf install' in a terminal installs into the Fedora box and the command works", "moo" in out and "<" in out, out[-500:])
     rc, out = t("bash -ic 'apt install -y figlet' 2>&1 | tail -3; ~/.local/bin/figlet Ajar", timeout=900)
     R.add("'apt install' in a terminal installs into the Ubuntu box", rc == 0 and "|" in out, out[-400:])
     rc, out = t("ajar-apps --list --json")
@@ -608,7 +615,7 @@ def main():
         tester = SSH(key, "tester")
         tester(f"cat > ~/ajar-env.sh <<'EOF'\n{ENV_SCRIPT}\nEOF")
         tester.put(a.samples, S)
-        root("systemctl restart sddm")
+        root("systemctl restart display-manager")
         t = Session(tester, vm, a.out)
         desktop = False
         for _ in range(60):
