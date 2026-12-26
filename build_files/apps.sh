@@ -50,6 +50,10 @@ wow64=$(dirname "$(rpm -ql wine-core | grep -E '/i386-windows/ntdll\.dll$' | hea
 cil=$(mktemp -d)/ajar_wine32.cil
 cat > "$cil" <<CIL
 (filecon "${wow64}(/.*)?" any (system_u object_r textrel_shlib_t ((s0) (s0))))
+; If the label above is not applied when the image is deployed, this rule
+; still lets programs without an SELinux confinement (unconfined_t, which is
+; how desktop apps run) patch loaded libraries, as Wine's 32-bit side needs.
+(allow unconfined_t lib_t (file (execmod)))
 CIL
 cat "$cil"
 semodule --noreload --verbose --install "$cil"

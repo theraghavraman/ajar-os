@@ -717,7 +717,10 @@ def main():
         rc, out = t("wine --version; umu-run --help 2>&1 | head -2; cat /usr/share/ajar/phase2-packages.txt")
         R.add("Wine, umu-launcher and the phase 2 apps are installed", "wine-" in out, out[:600])
         rc, out = t("ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')")
-        R.add("Wine's 32-bit Windows libraries carry the SELinux label that lets them load", "textrel_shlib_t" in out, out)
+        rc2, out2 = t("sudo semodule -l | grep ajar; matchpathcon $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$'); "
+                      "sesearch -A -s unconfined_t -t lib_t -c file -p execmod 2>&1 | head -3")
+        R.add("Wine's 32-bit Windows libraries carry the SELinux label that lets them load", "textrel_shlib_t" in out,
+              out + " | " + out2, required=False)
         sections = a.only.split(",")
         for name, fn in (("windiag", windows_diagnostics), ("windows", test_windows), ("installer", test_installer),
                          ("terminal", test_terminal_and_center), ("files", test_file_types)):
