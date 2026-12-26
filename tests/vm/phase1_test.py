@@ -181,7 +181,8 @@ class SSH:
         self.key = key
         self.user = user
 
-    def __call__(self, command: str, timeout: float = 600, check: bool = False) -> tuple[int, str]:
+    def __call__(self, command: str, timeout: float = 600, check: bool = False,
+                 stdin: str | None = None) -> tuple[int, str]:
         cmd = [
             "ssh", "-i", str(self.key), "-p", str(SSH_PORT),
             "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
@@ -189,7 +190,8 @@ class SSH:
             f"{self.user}@127.0.0.1", command,
         ]
         try:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                               input=stdin if stdin is not None else "")
         except subprocess.TimeoutExpired:
             return 124, f"timed out after {timeout}s"
         out = (p.stdout + p.stderr).strip()
@@ -241,6 +243,8 @@ def print_install_logs(logs: Path, work: Path):
     show(logs / "bootc-install.log", 60)
     for name in ("anaconda.log", "storage.log", "packaging.log", "program.log"):
         show(logs / "logs" / name, 80)
+    for tb in sorted((logs / "logs").glob("anaconda-tb*")):
+        show(tb, 120)
     show(work / "2-live-install" / "serial.log", 80)
 
 
@@ -341,16 +345,26 @@ def main() -> int:
         # Live-mode installs ignore kickstarts and wait for a person on the
         # disk screen, so the automated run uses Anaconda's normal mode with the
         # same install steps (ajar-payload.ks) the graphical installer uses.
+        # Copy the installer's logs out every few seconds: if it fails it may
+        # restart the machine before the logs can be collected.
+        s.run("sudo mkdir -p /run/ajartest/logs; (while sleep 5; do sudo cp -f /tmp/*.log /tmp/anaconda-tb* "
+              "/run/ajartest/logs/ 2>/dev/null; sudo cp -rf /tmp/ajar-install-logs /run/ajartest/logs/ 2>/dev/null; "
+              "sync; done) >/dev/null 2>&1 &", timeout=30)
         s.send(
             "sudo bash -c 'anaconda --cmdline --kickstart /run/ajartest/ks-full.cfg "
             "</dev/null >/run/ajartest/anaconda-console.log 2>&1; rc=$?; "
             "mkdir -p /run/ajartest/logs; cp -r /tmp/*.log /tmp/ajar-install-logs /run/ajartest/logs/ 2>/dev/null; "
             "sync; echo ANACONDA-EXIT=$rc'\n"
         )
-        m = s.expect(r"ANACONDA-EXIT=(\d+)", timeout=5400)
-        install_ok = m.group(1) == "0"
-        R.add("Installer (Anaconda) installs onto the chosen disk, automated", install_ok,
-              "anaconda exited with 0" if install_ok else f"anaconda exited with {m.group(1)}; see install-logs")
+        try:
+            m = s.expect(r"ANACONDA-EXIT=(\d+)", timeout=5400)
+            install_ok = m.group(1) == "0"
+            detail = "anaconda exited with 0" if install_ok else f"anaconda exited with {m.group(1)}; see install-logs"
+        except TestFailure as e:
+            install_ok, detail = False, f"{e} (the live system stopped during the install)"
+        R.add("Installer (Anaconda) installs onto the chosen disk, automated", install_ok, detail)
+        if not install_ok and not vm.running():
+            raise TestFailure("live system stopped during the install")
 
         if not install_ok:
             # Attempt 2 (fallback, so the rest of phase 1 can still be checked):
@@ -390,7 +404,13 @@ def main() -> int:
     R.add("The disk that was not chosen is unchanged after installing", after == bystander_sum,
           f"sha256 before {bystander_sum[:16]}..., after {after[:16]}...")
 
-    if not (install_ok or fallback_used):
+    console_log = out / "install-logs" / "anaconda-console.log"
+    deployed = console_log.exists() and "Bootc deployment complete" in console_log.read_text(errors="replace")
+    if not install_ok and deployed and not fallback_used:
+        R.add("Installer wrote Ajar to the chosen disk before it stopped", True,
+              "the installer reported 'Bootc deployment complete'; testing the installed system anyway",
+              required=False)
+    if not (install_ok or fallback_used or deployed):
         return 1
 
     # ------------------------------------------------------- 5+6. installed system
@@ -401,7 +421,7 @@ def main() -> int:
             + ["-netdev", f"user,id=n0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22", "-device", "virtio-net-pci,netdev=n0"],
             no_reboot=False)
     # After the fallback install there is no test user, only root with the test key.
-    ssh = SSH(key, user="tester" if install_ok else "root")
+    ssh = SSH(key, user="root" if fallback_used and not install_ok else "tester")
     registry_started = False
     try:
         up = ssh.wait_up(900)
@@ -411,6 +431,13 @@ def main() -> int:
             vm.qmp.screenshot(shots / "03-installed-no-login.png")
             return 1
 
+        if ssh.user == "tester":
+            # If the installer stopped before its last steps, the test user may
+            # still need a password for sudo; give it once, through stdin.
+            rc, _ = ssh("sudo -n true")
+            if rc != 0:
+                ssh("sudo -S sh -c \"echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-ajar-test\"",
+                    stdin=password + "\n")
         rc, outp = ssh("mokutil --sb-state 2>/dev/null || od -An -t u1 "
                        "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c "
                        "| awk '{print ($NF==1) ? \"SecureBoot enabled\" : \"SecureBoot disabled\"}'")
