@@ -16,6 +16,11 @@ on:
         required: false
         type: string
         default: ""
+      urls:
+        description: "Space-separated URLs to download and print the SHA-256 of"
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -29,8 +34,13 @@ jobs:
         env:
           PKGS: ${{ inputs.packages }}
           RELS: ${{ inputs.releases }}
+          URLS: ${{ inputs.urls }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          for u in $URLS; do
+            curl -fsSL -o dl.bin "$u" && echo "SHA256 $(sha256sum dl.bin | cut -d' ' -f1) $(stat -c %s dl.bin) $u"
+            case "$u" in *.tar) echo "CONTENTS"; tar -tvf dl.bin | head -20;; esac
+          done
           for r in $RELS; do
             echo "RELEASE $r"
             gh api "repos/$r/releases/latest" --jq '"TAG \(.tag_name) \(.published_at)", (.assets[] | "ASSET \(.name) \(.size)")' || echo "RELEASE-ERROR $r"
