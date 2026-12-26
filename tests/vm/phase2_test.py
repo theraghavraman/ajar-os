@@ -171,7 +171,7 @@ def make_disk(image: str, work: Path, key: Path) -> Path:
        f"-v /var/lib/containers:/var/lib/containers -v /dev:/dev -v {work}:/work {image} "
        f"bootc install to-disk --via-loopback --generic-image --wipe --filesystem btrfs "
        f"--root-ssh-authorized-keys /work/{key.name}.pub "
-       f"--karg console=tty0 --karg console=ttyS0,115200 "
+       f"--karg console=tty0 --karg console=ttyS0,115200 --karg systemd.wants=sshd.service "
        f"--target-imgref ghcr.io/theraghavraman/ajar-os:latest /work/disk.raw")
     sh(f"sudo chown $(id -u):$(id -g) {disk}")
     return disk
