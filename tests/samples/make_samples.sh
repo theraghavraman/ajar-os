@@ -91,11 +91,13 @@ pkgdesc="Test package for the Ajar Universal Installer"
 arch=('any')
 license=('MIT')
 depends=('jq')
+options=('!debug' '!strip')
 package() { cp -a "$startdir/root/." "$pkgdir/"; }
 PKG
 chmod -R a+rwX "$a"
 docker run --rm -v "$a:/build" docker.io/library/archlinux:latest bash -c \
-    'useradd -m b && chown -R b /build && su b -c "cd /build && makepkg --nodeps --noconfirm"'
+    'pacman -Sy --noconfirm --needed base-devel >/dev/null && useradd -m b && chown -R b /build &&
+     su b -c "cd /build && makepkg --nodeps --noconfirm"'
 cp "$a"/ajar-test-arch-1.0.0-1-any.pkg.tar.zst "$out/packages/"
 # AppImage
 ai="$work/AppDir"; mkdir -p "$ai"

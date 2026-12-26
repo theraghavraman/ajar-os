@@ -63,7 +63,7 @@ jobs:
           sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer \
             --build-arg IMAGE_REF="${IMAGE_REF%:*}" --build-arg IMAGE_TAG="${IMAGE_REF##*:}" \
             -t "$IMAGE_REF" .
-          sudo podman run --rm "$IMAGE_REF" sh -c 'cat /usr/share/ajar/phase2-packages.txt; grep -c ^OK /usr/share/ajar/default-apps-report.txt; grep ^MISSING /usr/share/ajar/default-apps-report.txt || true'
+          sudo podman run --rm "$IMAGE_REF" sh -c 'cat /usr/share/ajar/phase2-packages.txt; grep -c ^OK /usr/share/ajar/default-apps-report.txt; grep ^MISSING /usr/share/ajar/default-apps-report.txt || true; ls /usr/share/applications | grep -i -E "thunder|aegis|kfont|f3d|sqlite|firefox|ktorrent|okular|gwenview|haruna|elisa|libreoffice|ark|kate"'
           sudo podman images
 
       - name: Install tools for the test files and the VM

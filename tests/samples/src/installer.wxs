@@ -2,7 +2,7 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="Ajar Test App" Language="1033" Version="1.0.0" Manufacturer="Ajar tests"
            UpgradeCode="6f0a3c55-6a1e-4c1e-9c39-6c8e4f7b2a11">
-    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine"/>
     <Media Id="1" Cabinet="app.cab" EmbedCab="yes"/>
     <Icon Id="AppIcon.ico" SourceFile="icon.ico"/>
     <Directory Id="TARGETDIR" Name="SourceDir">

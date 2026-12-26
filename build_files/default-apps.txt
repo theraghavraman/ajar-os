@@ -184,13 +184,13 @@ application/x-sqlite3 sqlitebrowser.desktop org.sqlitebrowser.sqlitebrowser.desk
 application/x-msaccess libreoffice-base.desktop
 application/vnd.oasis.opendocument.database libreoffice-base.desktop
 # --- Email
-message/rfc822 mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
-application/mbox mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
-x-scheme-handler/mailto mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+message/rfc822 net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+application/mbox net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+x-scheme-handler/mailto net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
 # --- Subtitles
-application/x-subrip org.aegisub.aegisub.desktop aegisub.desktop
-text/x-ssa org.aegisub.aegisub.desktop aegisub.desktop
-text/vtt org.aegisub.aegisub.desktop aegisub.desktop
+application/x-subrip org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/x-ssa org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/vtt org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
 # --- Torrents
 application/x-bittorrent org.kde.ktorrent.desktop
 x-scheme-handler/magnet org.kde.ktorrent.desktop
