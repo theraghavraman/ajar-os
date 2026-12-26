@@ -90,6 +90,8 @@ jobs:
 
       - name: Run the phase 2 VM test
         env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           ONLY: ${{ inputs.only || 'windows,installer,terminal,files' }}
         run: |
           python3 tests/vm/phase2_test.py --image "$IMAGE_REF" --samples "$PWD/samples" \

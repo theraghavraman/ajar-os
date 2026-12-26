@@ -51,6 +51,32 @@ class Results:
             lines.append(f"| {i['name']} | {res} | {d} |")
         (self.out / "results.md").write_text("\n".join(lines) + "\n")
 
+    def publish(self, note=""):
+        """Push the results so far to the test-results-phase2 branch, so a
+        long run can be followed while it is still going."""
+        import os
+        import tempfile
+        token, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+        if not token or not repo:
+            return
+        d = tempfile.mkdtemp()
+        try:
+            subprocess.run(f"cp -r {shlex.quote(str(self.out))}/. {d}/", shell=True)
+            run = os.environ.get("RUN_URL", "")
+            (Path(d) / "README.md").write_text(
+                f"# Phase 2 VM test results\n\n- Commit: {os.environ.get('GITHUB_SHA', '')[:7]}\n"
+                f"- Run: {run}\n- State: {note or 'running'}\n\n" + (self.out / "results.md").read_text())
+            subprocess.run(
+                "git init -q -b test-results-phase2 && git add -A && "
+                "git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com "
+                "commit -q -m 'Phase 2 results (in progress)' && "
+                f"git push -q -f https://x-access-token:{token}@github.com/{repo}.git test-results-phase2",
+                shell=True, cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        except Exception as e:  # noqa: BLE001
+            print("publish failed:", e)
+        finally:
+            subprocess.run(["rm", "-rf", d])
+
     @property
     def failed(self):
         return any(not i["ok"] and i["required"] for i in self.items)
@@ -204,7 +230,7 @@ def md5_uri(path):
 def test_windows(t: Session, R: Results):
     W = f"{S}/windows"
     t(f"mkdir -p ~/Downloads ~/Documents && echo secret > ~/secret-home.txt && echo secret > ~/Documents/secret-docs.txt"
-      f" && cp {W}/hello64.exe ~/Downloads/ && setfattr -n user.xdg.origin.url "
+      f" && chmod -R a-x+X {S} && cp {W}/hello64.exe ~/Downloads/ && setfattr -n user.xdg.origin.url "
       f"-v https://downloads.example.invalid/hello64.exe ~/Downloads/hello64.exe")
     rc, mime = t("xdg-mime query filetype ~/Downloads/hello64.exe; xdg-mime query default application/x-ms-dos-executable"
                  "; xdg-mime query default application/x-msi")
@@ -601,11 +627,13 @@ def main():
                          ("terminal", test_terminal_and_center), ("files", test_file_types)):
             if name not in sections:
                 continue
+            R.publish(f"running: {name}")
             try:
                 fn(t, R)
             except Exception as e:  # noqa: BLE001
                 traceback.print_exc()
                 R.add(f"{name} tests crashed", False, repr(e))
+            R.publish(f"finished: {name}")
         t.ssh(f"cp {LOG} /tmp/ 2>/dev/null; cat {LOG}", quiet=True)
         rc, log = t.ssh(f"cat {LOG}", quiet=True)
         (a.out / "dialog-log.jsonl").write_text(log)
