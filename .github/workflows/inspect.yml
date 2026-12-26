@@ -1,0 +1,43 @@
+---
+name: Inspect the image (developer tool)
+
+# Prints which packages the published image has and which are available from
+# its repositories, so build changes can be planned without guessing.
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space-separated package names to look up"
+        required: false
+        type: string
+        default: ""
+
+permissions: {}
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Inspect
+        env:
+          PKGS: ${{ inputs.packages }}
+        run: |
+          IMG=ghcr.io/theraghavraman/ajar-os:latest
+          sudo podman pull -q "$IMG"
+          echo "## Installed packages" >> "$GITHUB_STEP_SUMMARY"
+          sudo podman run --rm "$IMG" rpm -qa --qf '%{NAME}\n' | sort > installed.txt
+          wc -l installed.txt
+          cat installed.txt
+          echo "## Enabled repositories"
+          sudo podman run --rm "$IMG" dnf5 repolist
+          if [ -n "$PKGS" ]; then
+            echo "## Lookups"
+            for p in $PKGS; do
+              if grep -qx "$p" installed.txt; then echo "INSTALLED $p"; continue; fi
+              # shellcheck disable=SC2086
+              v=$(sudo podman run --rm "$IMG" dnf5 -q repoquery --latest-limit 1 --qf '%{name}-%{version}-%{release} %{repoid}\n' "$p" 2>/dev/null | head -1)
+              if [ -n "$v" ]; then echo "AVAILABLE $p -> $v"; else echo "MISSING $p"; fi
+            done | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
