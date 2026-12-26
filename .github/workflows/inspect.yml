@@ -11,6 +11,11 @@ on:
         required: false
         type: string
         default: ""
+      releases:
+        description: "Space-separated GitHub owner/repo names whose latest release to list"
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -23,7 +28,13 @@ jobs:
       - name: Inspect
         env:
           PKGS: ${{ inputs.packages }}
+          RELS: ${{ inputs.releases }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          for r in $RELS; do
+            echo "RELEASE $r"
+            gh api "repos/$r/releases/latest" --jq '"TAG \(.tag_name) \(.published_at)", (.assets[] | "ASSET \(.name) \(.size)")' || echo "RELEASE-ERROR $r"
+          done
           IMG=ghcr.io/theraghavraman/ajar-os:latest
           sudo podman pull -q "$IMG"
           echo "## Installed packages" >> "$GITHUB_STEP_SUMMARY"
