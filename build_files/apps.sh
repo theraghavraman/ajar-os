@@ -46,10 +46,15 @@ rm -rf "$tmp"
 # libraries labelled textrel_shlib_t, so label them that way (tested in the
 # phase 2 VM test: with the default lib_t label 32-bit programs hang).
 wow64=$(dirname "$(rpm -ql wine-core | grep -E '/i386-windows/ntdll\.dll$' | head -1)")
-test -n "$wow64"
-echo "${wow64}(/.*)?    system_u:object_r:textrel_shlib_t:s0" \
-    >> /etc/selinux/targeted/contexts/files/file_contexts.local
-cat /etc/selinux/targeted/contexts/files/file_contexts.local
+[ -n "$wow64" ] && [ "$wow64" != . ]
+cil=$(mktemp -d)/ajar_wine32.cil
+cat > "$cil" <<CIL
+(filecon "${wow64}(/.*)?" any (system_u object_r textrel_shlib_t ((s0) (s0))))
+CIL
+cat "$cil"
+semodule --verbose --install "$cil"
+semodule --list-modules | grep ajar_wine32
+matchpathcon "${wow64}/ntdll.dll"
 
 # Our file types, menu cache and default apps.
 update-mime-database /usr/share/mime
