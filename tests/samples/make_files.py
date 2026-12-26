@@ -371,7 +371,7 @@ add("sample.qcow2", "application/x-qemu-disk", "disk-images")
 
 # --- Files that need identifying by content -------------------------------------------------
 with open(p("mystery.xyzq"), "wb") as f:
-    f.write(os.urandom(4096))
+    f.write(bytes(range(256)) * 16)  # bytes that match no known file type
 add("mystery.xyzq", "application/octet-stream", "unknown")
 shutil.copy(p("sample.png"), p("photo-without-ending"))
 add("photo-without-ending", "image/png", "unknown")

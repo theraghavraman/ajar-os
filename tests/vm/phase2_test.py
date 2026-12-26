@@ -190,6 +190,25 @@ class Session:
             print("screenshot failed:", e)
             return None
 
+    def windows(self):
+        """Captions of the open windows, read with a small KWin script."""
+        js = ("const ws = workspace.windowList ? workspace.windowList() : workspace.clientList();"
+              "let out = []; for (const w of ws) { if (w.normalWindow) out.push(w.caption + ' |' + w.resourceClass); }"
+              "print('AJARWIN ' + JSON.stringify(out));")
+        self.ssh(f"cat > ~/ajarwin.js <<'EOF'\n{js}\nEOF", quiet=True)
+        rc, out = self("q=$(command -v qdbus6 || command -v qdbus-qt6 || echo qdbus); "
+                       "$q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ajarwin >/dev/null 2>&1; "
+                       "id=$($q org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript $HOME/ajarwin.js ajarwin); "
+                       "$q org.kde.KWin /Scripting/Script$id org.kde.kwin.Script.run >/dev/null 2>&1 || "
+                       "$q org.kde.KWin /$id org.kde.kwin.Script.run >/dev/null 2>&1; sleep 1; "
+                       "$q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ajarwin >/dev/null 2>&1; "
+                       "journalctl --user --since '-20s' --no-pager -o cat | grep AJARWIN | tail -1", quiet=True)
+        line = out.strip().splitlines()[-1] if out.strip() else ""
+        try:
+            return json.loads(line.split("AJARWIN ", 1)[1])
+        except (IndexError, ValueError):
+            return None
+
     def launch_entry(self, desktop, timeout=60):
         """Start a menu entry the way the menu does."""
         rc, out = self(f"timeout {timeout} kioclient exec {shlex.quote(desktop)}", timeout=timeout + 30)
@@ -605,11 +624,20 @@ def test_file_types(t: Session, R: Results):
             pattern = PROCESS.get(prog, prog)
             t(f"pkill -u tester -f {shlex.quote(pattern)} || true; sleep 1; "
               f"(xdg-open {shlex.quote(path)} >/dev/null 2>&1 &)", quiet=True)
-            seen = False
-            for _ in range(20):
+            seen, win = False, None
+            app_name = t(f"grep -m1 '^Name=' /usr/share/applications/{app} | cut -d= -f2", quiet=True)[1].strip()
+            for _ in range(25):
                 time.sleep(2)
-                if t(f"pgrep -u tester -f {shlex.quote(pattern)}", quiet=True)[0] == 0:
+                if t(f"pgrep -u tester -f {shlex.quote(pattern)}", quiet=True)[0] != 0:
+                    continue
+                wins = t.windows()
+                if wins is None:  # window list not available: fall back to the process
                     seen = True
+                    break
+                stem = f["file"].rsplit(".", 1)[0]
+                match = [w for w in wins if stem in w or (app_name and app_name.split()[0].lower() in w.lower())]
+                if match:
+                    seen, win = True, match[0]
                     break
             if seen:
                 oks += 1
@@ -617,7 +645,7 @@ def test_file_types(t: Session, R: Results):
                     time.sleep(10)
                     t.screenshot(f"07-open-{f['file'].replace('.', '-')}.png")
             else:
-                problems.append(f"{f['file']}: {mime} -> {app}, {pattern} didn't start")
+                problems.append(f"{f['file']}: {mime} -> {app}, no {pattern} window appeared")
             t(f"pkill -u tester -f {shlex.quote(pattern)} || true", quiet=True)
         R.add(f"File types: {group} ({oks}/{len(files)} open with a good default app)", not problems,
               "; ".join(problems) or ", ".join(f["file"] for f in files))
@@ -638,8 +666,15 @@ def test_file_types(t: Session, R: Results):
             rc, _ = t(f"ls ~/.cache/thumbnails/*/{h}.png", quiet=True)
             (thumbs_ok if rc == 0 else thumbs_missing).append(f["file"])
     t("pkill -u tester dolphin || true", quiet=True)
-    R.add(f"Thumbnails shown for {len(thumbs_ok)} of {len(thumbs_ok) + len(thumbs_missing)} sample files",
-          len(thumbs_ok) >= len(thumbs_missing), "no thumbnail: " + ", ".join(thumbs_missing), required=False)
+    expect = {"sample.png", "sample.jpg", "sample.gif", "sample.webp", "sample.tiff", "sample.bmp", "sample.svg",
+              "sample.psd", "sample.heic", "sample.avif", "sample.jxl", "sample.dng", "sample.pdf", "sample.docx",
+              "sample.pptx", "sample.mp4", "sample.mkv", "sample.webm", "sample.mov", "sample.avi",
+              "sample.ttf", "sample.otf", "sample.stl", "sample.obj", "sample.ply", "sample.gltf", "sample.glb"}
+    missing_expected = sorted(expect & set(thumbs_missing))
+    R.add(f"Thumbnails for pictures, videos, PDFs, fonts and 3D models ({len(expect) - len(missing_expected)} of {len(expect)})",
+          not missing_expected, "missing: " + ", ".join(missing_expected) if missing_expected else "all shown")
+    R.add(f"Thumbnails for other files ({len(thumbs_ok)} of {len(thumbs_ok) + len(thumbs_missing)} in total)", True,
+          "shown as icons: " + ", ".join(sorted(set(thumbs_missing) - expect)), required=False)
     # Files identified by content
     t.clear_log()
     t.set_answers(**{"whatis-known": "open", "whatis-unknown": "text"})
@@ -653,7 +688,10 @@ def test_file_types(t: Session, R: Results):
           json.dumps(t.events("whatis-unknown"))[:300])
     # Disk image: browse inside
     t.clear_log()
-    t(f"ajar-disk-image {S}/files/sample.iso", timeout=120)
+    # Started through the user's service manager, like an app started from the
+    # desktop (a command run over SSH would count as a remote login, which
+    # udisks doesn't allow to set up disk images).
+    t(f"systemd-run --user --wait --collect --quiet ajar-disk-image {S}/files/sample.iso", timeout=180)
     ev = t.events("disk-mounted")
     mounts = ev[0].get("mounts") if ev else []
     rc, out = t(f"cat {shlex.quote(mounts[0])}/readme.txt" if mounts else "false")
@@ -708,6 +746,7 @@ def main():
                 break
             time.sleep(5)
         tester(f"cat > ~/ajar-env.sh <<'EOF'\n{ENV_SCRIPT}\nEOF")
+        tester("pkill -u tester plasma-welcome; true", quiet=True)
         # Keep the screen on and unlocked during the test
         tester("source ~/ajar-env.sh; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; "
                "kwriteconfig6 --file kscreenlockerrc --group Daemon --key LockOnResume false; "
