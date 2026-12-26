@@ -12,6 +12,7 @@ import os
 import re
 import socket
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -111,30 +112,48 @@ class Serial:
                 time.sleep(0.5)
         self.sock.settimeout(1.0)
         self.buf = ""
+        self.closed = False
+        self.lock = threading.Lock()
         self.log = open(log, "a", encoding="utf-8", errors="replace")
+        # Always read the serial port in the background, so the VM never waits
+        # on a full serial buffer.
+        self.thread = threading.Thread(target=self._reader, daemon=True)
+        self.thread.start()
+
+    def _reader(self):
+        while not self.closed:
+            try:
+                data = self.sock.recv(65536)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            if not data:
+                break
+            text = data.decode("utf-8", errors="replace")
+            with self.lock:
+                self.log.write(text)
+                self.log.flush()
+                self.buf += text
+                if len(self.buf) > 200_000:
+                    self.buf = self.buf[-100_000:]
+        self.closed = True
 
     def _pump(self):
-        try:
-            data = self.sock.recv(65536)
-        except socket.timeout:
-            return
-        if not data:
+        """Wait a little for more serial output (the reader thread collects it)."""
+        if self.closed:
             raise TestFailure("serial console closed (VM stopped?)")
-        text = data.decode("utf-8", errors="replace")
-        self.log.write(text)
-        self.log.flush()
-        self.buf += text
-        if len(self.buf) > 200_000:
-            self.buf = self.buf[-100_000:]
+        time.sleep(0.2)
 
     def expect(self, pattern: str, timeout: float) -> re.Match:
         rx = re.compile(pattern)
         deadline = time.time() + timeout
         while True:
-            m = rx.search(self.buf)
-            if m:
-                self.buf = self.buf[m.end():]
-                return m
+            with self.lock:
+                m = rx.search(self.buf)
+                if m:
+                    self.buf = self.buf[m.end():]
+                    return m
             if time.time() > deadline:
                 raise TestFailure(f"timed out after {timeout:.0f}s waiting for {pattern!r}")
             self._pump()
@@ -148,26 +167,31 @@ class Serial:
     def run(self, command: str, timeout: float = 300) -> tuple[int, str]:
         """Run a shell command at a logged-in prompt and return (rc, output)."""
         tag = f"AJ{int(time.time() * 1000) % 10_000_000}"
-        self.buf = ""
+        with self.lock:
+            self.buf = ""
         self.send(f"{command}; echo {tag}-RC=$?-END\n")
         rx = re.compile(rf"{tag}-RC=(\d+)-END")
         deadline = time.time() + timeout
         while True:
-            m = rx.search(self.buf)
-            if m:
-                out = self.buf[: m.start()]
-                self.buf = self.buf[m.end():]
-                return int(m.group(1)), out
+            with self.lock:
+                m = rx.search(self.buf)
+                if m:
+                    out = self.buf[: m.start()]
+                    self.buf = self.buf[m.end():]
+                    return int(m.group(1)), out
             if time.time() > deadline:
                 raise TestFailure(f"timed out after {timeout:.0f}s running {command!r}")
             self._pump()
 
     def close(self):
+        self.closed = True
         try:
             self.sock.close()
         except OSError:
             pass
-        self.log.close()
+        self.thread.join(timeout=3)
+        with self.lock:
+            self.log.close()
 
 
 class VM:

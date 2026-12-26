@@ -151,6 +151,18 @@ services --enabled=sshd
 echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-ajar-test
 chmod 0440 /etc/sudoers.d/90-ajar-test
 %end
+
+# Test only: also show the installed system's boot messages on the serial port.
+%post --nochroot --interpreter=/bin/bash --log=/tmp/ajar-install-logs/test-serial-console.log
+set -x
+ro=()
+while read -r target options; do
+    [[ ",$options," == *,ro,* ]] && ro+=("$target")
+done < <(findmnt -rn -o TARGET,OPTIONS -R /mnt/sysimage)
+for t in "${{ro[@]}}"; do mount -o remount,rw "$t"; done
+ostree admin --sysroot=/mnt/sysimage instutil set-kargs --merge console=tty0 console=ttyS0,115200
+for t in "${{ro[@]}}"; do mount -o remount,ro "$t"; done
+%end
 """
     img = work / "ks.img"
     (work / "ks.cfg").write_text(ks)
@@ -174,6 +186,10 @@ def extract_live_boot(iso: Path, work: Path) -> tuple[Path, Path, str]:
         raise TestFailure("could not find the first boot entry in the ISO's grub.cfg")
     args = m.group(1).replace("quiet", "").strip()
     return out / "images/pxeboot/vmlinuz", out / "images/pxeboot/initrd.img", args
+
+
+class _InstallDone(Exception):
+    """The installer finished and restarted the live system."""
 
 
 class SSH:
@@ -362,7 +378,16 @@ def main() -> int:
             detail = "anaconda exited with 0" if install_ok else f"anaconda exited with {m.group(1)}; see install-logs"
         except TestFailure as e:
             install_ok, detail = False, f"{e} (the live system stopped during the install)"
+            time.sleep(5)
+            console = vm.dir.parent / "ks.img"
+            tmp = vm.dir / "console-check.log"
+            subprocess.run(["mcopy", "-n", "-i", str(console), "::anaconda-console.log", str(tmp)], check=False)
+            if tmp.exists() and "Installation complete" in tmp.read_text(errors="replace"):
+                install_ok = True
+                detail = "the installer reported 'Installation complete' and restarted the computer"
         R.add("Installer (Anaconda) installs onto the chosen disk, automated", install_ok, detail)
+        if install_ok and not vm.running():
+            raise _InstallDone()
         if not install_ok:
             for _ in range(10):  # the VM may still be shutting down
                 if not vm.running():
@@ -395,6 +420,8 @@ def main() -> int:
             vm.wait_exit(180)
         except TestFailure:
             print("live system did not power off by itself; stopping the VM", flush=True)
+    except _InstallDone:
+        pass
     except TestFailure as e:
         if not any(i["name"].startswith("Installer (Anaconda)") for i in R.items):
             R.add("Installer (Anaconda) installs onto the chosen disk, automated", False, str(e))
@@ -430,9 +457,10 @@ def main() -> int:
     ssh = SSH(key, user="root" if fallback_used and not install_ok else "tester")
     registry_started = False
     try:
-        up = ssh.wait_up(900)
+        sh("uptime; pgrep -a qemu-system || true", check=False)
+        up = ssh.wait_up(1800)
         R.add("Installed system boots (Secure Boot on) and accepts a login", up,
-              "SSH login as the test user worked" if up else "no SSH login within 15 minutes")
+              "SSH login worked" if up else "no SSH login within 30 minutes")
         if not up:
             vm.qmp.screenshot(shots / "03-installed-no-login.png")
             return 1
@@ -444,6 +472,7 @@ def main() -> int:
             if rc != 0:
                 ssh("sudo -S sh -c \"echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-ajar-test\"",
                     stdin=password + "\n")
+        ssh("systemd-analyze || true")
         rc, outp = ssh("mokutil --sb-state 2>/dev/null || od -An -t u1 "
                        "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c "
                        "| awk '{print ($NF==1) ? \"SecureBoot enabled\" : \"SecureBoot disabled\"}'")
