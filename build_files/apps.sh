@@ -54,6 +54,10 @@ cat > "$cil" <<CIL
 ; still lets programs without an SELinux confinement (unconfined_t, which is
 ; how desktop apps run) patch loaded libraries, as Wine's 32-bit side needs.
 (allow unconfined_t lib_t (file (execmod)))
+; On Fedora Atomic, /usr is a composefs (overlay) mount. The kernel checks the
+; backing file with the credentials of whoever mounted it at boot (kernel_t),
+; so that context needs the same permission (seen in the phase 2 VM test).
+(allow kernel_t lib_t (file (execmod)))
 CIL
 cat "$cil"
 semodule --noreload --verbose --install "$cil"
