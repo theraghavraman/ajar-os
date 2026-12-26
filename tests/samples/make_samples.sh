@@ -14,8 +14,12 @@ work=$(mktemp -d)
 convert -size 64x64 xc:none -fill '#2a6df4' -draw 'roundrectangle 4,4 60,60 12,12' \
     -fill white -draw 'rectangle 26,14 38,50' "$work/icon.png"
 icotool -c -o "$work/icon.ico" "$work/icon.png"
-x86_64-w64-mingw32-gcc -O2 -DNAME='"hello64"' -o "$out/windows/hello64.exe" "$src/hello.c"
-i686-w64-mingw32-gcc -O2 -DNAME='"hello32"' -o "$out/windows/hello32.exe" "$src/hello.c"
+# Programs carry an icon, like real ones, so the menu-entry icon can be checked
+cp "$src/gui.rc" "$work/hello.rc"
+(cd "$work" && x86_64-w64-mingw32-windres hello.rc -O coff -o hello64.res &&
+    i686-w64-mingw32-windres hello.rc -O coff -o hello32.res)
+x86_64-w64-mingw32-gcc -O2 -DNAME='"hello64"' -o "$out/windows/hello64.exe" "$src/hello.c" "$work/hello64.res"
+i686-w64-mingw32-gcc -O2 -DNAME='"hello32"' -o "$out/windows/hello32.exe" "$src/hello.c" "$work/hello32.res"
 x86_64-w64-mingw32-gcc -O2 -DNAME='"allowed"' -o "$out/windows/allowed-files.exe" "$src/hello.c"
 x86_64-w64-mingw32-gcc -O2 -DNAME='"game"' -o "$out/windows/game.exe" "$src/hello.c"
 cp "$src/gui.c" "$src/gui.rc" "$src/installer.wxs" "$work/"
