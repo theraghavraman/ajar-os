@@ -379,7 +379,11 @@ def windows_diagnostics(t: Session, R: Results):
         f"rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
         "> ~/plain32.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; grep -v MESA ~/plain32.log | tail -12; "
         "cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
-        "sudo journalctl -k --no-pager | grep -i -E 'avc|denied' | tail -15; sudo dmesg | grep -i avc | tail -5",
+        "sudo journalctl --no-pager -b | grep -i -E 'avc:.*denied' | tail -15; getsebool selinuxuser_execmod; "
+        "ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')",
+        f"sudo setsebool selinuxuser_execmod 1; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
+        "> ~/plain32c.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; sudo setsebool selinuxuser_execmod 0; "
+        "grep -v MESA ~/plain32c.log | tail -8; echo EXECMOD-RESULT; cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
         f"sudo setenforce 0; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
         "> ~/plain32b.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; sudo setenforce 1; "
         "grep -v MESA ~/plain32b.log | tail -8; echo PERMISSIVE-RESULT; cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
