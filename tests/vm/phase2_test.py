@@ -146,7 +146,10 @@ class Session:
         self.answers: dict = {}
 
     def __call__(self, command, timeout=600, quiet=False):
-        return self.ssh(f"source ~/ajar-env.sh; {command}", timeout=timeout, quiet=quiet)
+        # timeout inside the VM too, so a stuck program can't hold up the test
+        limit = max(30, int(timeout) - 20)
+        return self.ssh(f"source ~/ajar-env.sh; timeout -k 15 {limit} bash -c {shlex.quote(command)}",
+                        timeout=timeout, quiet=quiet)
 
     def set_answers(self, **answers):
         self.answers.update(answers)
@@ -260,10 +263,17 @@ def test_windows(t: Session, R: Results):
     # 64-bit program, downloaded: warning must be shown, files hidden
     t.clear_log()
     t.set_answers(**{"windows-first-run": {"answer": True, "checkboxes": {"add_menu": True}}})
-    rc, out = t("xdg-open ~/Downloads/hello64.exe; sleep 2; for i in $(seq 90); do "
+    # Double-click in the file manager: open Dolphin with the file selected, press Enter
+    t("pkill -u tester dolphin; (setsid dolphin --new-window --select ~/Downloads/hello64.exe >/dev/null 2>&1 &); sleep 12",
+      timeout=60)
+    t.screenshot("02a-dolphin-before-enter.png")
+    t.vm.qmp.send_keys(["ret"])
+    time.sleep(6)
+    t.screenshot("02b-after-double-click.png")
+    rc, out = t("for i in $(seq 90); do "
                 "ls ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt 2>/dev/null && break; sleep 4; done",
                 timeout=900)
-    t.screenshot("02a-after-double-click.png")
+    t("pkill -u tester dolphin || true", quiet=True)
     ev = t.events("windows-first-run")
     R.add("Warning shown before a downloaded Windows program runs",
           bool(ev) and ev[0].get("warning") is True and "came from" in ev[0].get("text", ""),
@@ -691,7 +701,7 @@ def main():
         rc, out = t("wine --version; umu-run --help 2>&1 | head -2; cat /usr/share/ajar/phase2-packages.txt")
         R.add("Wine, umu-launcher and the phase 2 apps are installed", "wine-" in out, out[:600])
         sections = a.only.split(",")
-        for name, fn in (("windows", test_windows), ("windiag", windows_diagnostics), ("installer", test_installer),
+        for name, fn in (("windiag", windows_diagnostics), ("windows", test_windows), ("installer", test_installer),
                          ("terminal", test_terminal_and_center), ("files", test_file_types)):
             if name not in sections:
                 continue

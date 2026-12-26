@@ -201,6 +201,8 @@ def sandbox_args(app, extra_ro=()):
         "XDG_DATA_HOME": os.path.join(home, ".local/share"),
         "XDG_CACHE_HOME": os.path.join(home, ".cache"),
         "WINEDEBUG": os.environ.get("WINEDEBUG", "err+all,fixme-all"),
+        # No Wine crash dialog: Ajar shows its own help when a program fails
+        "WINEDLLOVERRIDES": "winedbg.exe=d",
     }
     for k, v in env.items():
         args += ["--setenv", k, v]
