@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import re
-import shlex
 import shutil
 import subprocess
 import time
@@ -172,23 +171,60 @@ def read_desktop(path):
     return out
 
 
+def _unescape_string(value):
+    """Undo the string-level escapes of a desktop file value."""
+    out, i = [], 0
+    while i < len(value):
+        c = value[i]
+        if c == "\\" and i + 1 < len(value):
+            n = value[i + 1]
+            out.append({"s": " ", "n": "\n", "t": "\t", "r": "\r", "\\": "\\"}.get(n, "\\" + n))
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def tokenize_exec(exec_value):
+    """Split an Exec value the way the Desktop Entry spec says: arguments are
+    separated by spaces; inside double quotes a backslash escapes " ` $ and
+    backslash.  Outside quotes, a backslash before a space keeps the space
+    (written by some programs, e.g. Wine), other backslashes are literal."""
+    value = _unescape_string(exec_value)
+    args, cur, i, quoted, have = [], [], 0, False, False
+    while i < len(value):
+        c = value[i]
+        if quoted:
+            if c == "\\" and i + 1 < len(value) and value[i + 1] in '"`$\\':
+                cur.append(value[i + 1]); i += 2; continue
+            if c == '"':
+                quoted = False; i += 1; continue
+            cur.append(c); i += 1; continue
+        if c == '"':
+            quoted, have = True, True; i += 1; continue
+        if c == "\\" and i + 1 < len(value) and value[i + 1] == " ":
+            cur.append(" "); have = True; i += 2; continue
+        if c in " \t":
+            if cur or have:
+                args.append("".join(cur))
+            cur, have = [], False
+            i += 1
+            continue
+        cur.append(c); have = True; i += 1
+    if cur or have:
+        args.append("".join(cur))
+    return args
+
+
 def split_exec(exec_value):
-    """Undo desktop-file escaping and split into arguments, dropping %f etc."""
-    value = exec_value.replace("\\\\", "\\")
-    try:
-        parts = shlex.split(value)
-    except ValueError:
-        parts = value.split()
-    return [p for p in parts if not re.fullmatch(r"%[fFuUdDnNickvm]", p)]
+    """Arguments of an Exec value, without field codes such as %f."""
+    return [p for p in tokenize_exec(exec_value) if not re.fullmatch(r"%[fFuUdDnNickvm]", p)]
 
 
 def exec_with_file(exec_value, path):
     args = []
-    value = exec_value.replace("\\\\", "\\")
-    try:
-        parts = shlex.split(value)
-    except ValueError:
-        parts = value.split()
+    parts = tokenize_exec(exec_value)
     used = False
     for p in parts:
         if p in ("%f", "%F", "%u", "%U"):

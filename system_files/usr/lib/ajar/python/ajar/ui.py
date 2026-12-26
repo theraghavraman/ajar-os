@@ -20,15 +20,26 @@ _app = None
 _answers = None
 
 
+def _test_file(env, name):
+    """Test answers and the dialog log come from the environment, or from
+    fixed files in the user's data folder (apps started by the desktop do
+    not always inherit the test's environment)."""
+    if os.environ.get(env):
+        return os.environ[env]
+    p = os.path.join(os.path.expanduser("~/.local/share/ajar/test"), name)
+    return p if (name == "log.jsonl" or os.path.exists(p)) and \
+        os.path.exists(os.path.expanduser("~/.local/share/ajar/test/answers.json")) else None
+
+
 def test_mode():
-    return os.path.exists(TEST_FLAG) and bool(os.environ.get("AJAR_TEST_ANSWERS"))
+    return os.path.exists(TEST_FLAG) and bool(_test_file("AJAR_TEST_ANSWERS", "answers.json"))
 
 
 def _test_answer(dialog_id, default):
     global _answers
     if _answers is None:
         try:
-            with open(os.environ["AJAR_TEST_ANSWERS"]) as f:
+            with open(_test_file("AJAR_TEST_ANSWERS", "answers.json")) as f:
                 _answers = json.load(f)
         except (OSError, ValueError):
             _answers = {}
@@ -36,7 +47,7 @@ def _test_answer(dialog_id, default):
 
 
 def log_event(event, dialog_id, **fields):
-    path = os.environ.get("AJAR_TEST_LOG")
+    path = _test_file("AJAR_TEST_LOG", "log.jsonl")
     if not path or not os.path.exists(TEST_FLAG):
         return
     entry = {"time": time.time(), "kind": event, "id": dialog_id}

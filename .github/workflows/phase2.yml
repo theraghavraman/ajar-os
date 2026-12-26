@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Test sections to run (windows,installer,terminal,files)"
+        description: "Test sections to run (windows,windiag,installer,terminal,files)"
         required: false
-        default: "windows,installer,terminal,files"
+        default: "windows,windiag,installer,terminal,files"
   push:
     branches:
       - phase2
@@ -92,7 +92,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          ONLY: ${{ inputs.only || 'windows,installer,terminal,files' }}
+          ONLY: ${{ inputs.only || 'windows,windiag,installer,terminal,files' }}
         run: |
           python3 tests/vm/phase2_test.py --image "$IMAGE_REF" --samples "$PWD/samples" \
             --workdir /mnt/podman-storage/work --out "$PWD/vm-results" --only "$ONLY"

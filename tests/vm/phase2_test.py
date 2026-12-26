@@ -27,8 +27,8 @@ from qemu_vm import VM, TestFailure, unique_colors  # noqa: E402
 SSH_PORT = 2222
 HOME = "/var/home/tester"
 S = f"{HOME}/ajar-samples"
-LOG = f"{HOME}/ajar-test-log.jsonl"
-ANSWERS = f"{HOME}/ajar-test-answers.json"
+LOG = f"{HOME}/.local/share/ajar/test/log.jsonl"          # fixed paths: apps started by
+ANSWERS = f"{HOME}/.local/share/ajar/test/answers.json"   # the desktop read them too
 
 
 class Results:
@@ -143,7 +143,7 @@ class Session:
     def set_answers(self, **answers):
         self.answers.update(answers)
         data = json.dumps(self.answers)
-        return self.ssh(f"cat > {ANSWERS} <<'EOF'\n{data}\nEOF", quiet=True)
+        return self.ssh(f"mkdir -p $(dirname {ANSWERS}) && cat > {ANSWERS} <<'EOF'\n{data}\nEOF", quiet=True)
 
     def log(self):
         rc, out = self.ssh(f"cat {LOG} 2>/dev/null", quiet=True)
@@ -255,6 +255,7 @@ def test_windows(t: Session, R: Results):
     rc, out = t("xdg-open ~/Downloads/hello64.exe; sleep 2; for i in $(seq 90); do "
                 "ls ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt 2>/dev/null && break; sleep 4; done",
                 timeout=900)
+    t.screenshot("02a-after-double-click.png")
     ev = t.events("windows-first-run")
     R.add("Warning shown before a downloaded Windows program runs",
           bool(ev) and ev[0].get("warning") is True and "came from" in ev[0].get("text", ""),
@@ -341,6 +342,32 @@ def test_windows(t: Session, R: Results):
           ">/dev/null 2>&1 &) ; sleep 12", timeout=60)
     t.screenshot("03-windows-first-run-dialog.png")
     t("pkill -f 'ajar-windows .*another-program' || true")
+
+
+def windows_diagnostics(t: Session, R: Results):
+    """Facts for fixing Windows problems; not pass/fail checks."""
+    W = f"{S}/windows"
+    cmds = [
+        "echo DISPLAY=$DISPLAY WAYLAND=$WAYLAND_DISPLAY XAUTH=$XAUTHORITY; ls -la /tmp/.X11-unix $XDG_RUNTIME_DIR | head -30",
+        "getenforce; rpm -qa | grep -i -E '^wine' | sort | head -30; ls /usr/lib64/wine /usr/lib/wine 2>&1 | head",
+        "ls -Z /usr/lib64/wine/i386-windows/ntdll.dll /usr/bin/wine 2>&1",
+        f"rm -rf /tmp/plainpfx; WINEPREFIX=/tmp/plainpfx WINEDEBUG=err+all timeout 300 wine {W}/hello32.exe 2>&1 | tail -15; "
+        "cat /tmp/plainpfx/drive_c/ajar-test/hello32.txt",
+        "sudo ausearch -m avc -ts boot 2>/dev/null | tail -25 || sudo journalctl -k --no-pager | grep -i avc | tail -25",
+        "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /var/home --bind /tmp /tmp cat /proc/self/mountinfo | "
+        "grep -E ' / | /tmp | /usr ' | head",
+        "p=$(ls -d ~/.local/share/ajar/windows/ajar-test-app*/prefix | head -1); "
+        "WINEPREFIX=$p timeout 60 wine 'C:\\Program Files\\Ajar Test App\\ajartest.exe' 2>&1 | tail -8; "
+        "cat $p/drive_c/ajar-test/msi-app.txt; ls -R \"$p/drive_c/ProgramData/Microsoft/Windows/Start Menu\" | head -20; "
+        "find ~/.local/share/ajar/windows/ajar-test-app*/home/.local/share/applications -name '*.desktop' -exec cat {} \\;",
+        "tail -n 40 ~/.local/share/ajar/windows/game*/last-run.log 2>/dev/null; ls ~/.local/share/umu ~/.local/share/Steam 2>&1 | head",
+    ]
+    out = []
+    for c in cmds:
+        rc, o = t(c, timeout=420)
+        out.append(f"$ {c}\n{o}")
+    (t.out / "windows-diagnostics.txt").write_text("\n\n".join(out))
+    R.add("Windows diagnostics collected", True, "see windows-diagnostics.txt", required=False)
 
 
 def test_installer(t: Session, R: Results):
@@ -584,7 +611,7 @@ def main():
     ap.add_argument("--samples", required=True, type=Path)
     ap.add_argument("--workdir", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--only", default="windows,installer,terminal,files")
+    ap.add_argument("--only", default="windows,windiag,installer,terminal,files")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     work = a.workdir / "phase2"
@@ -632,7 +659,7 @@ def main():
         rc, out = t("wine --version; umu-run --help 2>&1 | head -2; cat /usr/share/ajar/phase2-packages.txt")
         R.add("Wine, umu-launcher and the phase 2 apps are installed", "wine-" in out, out[:600])
         sections = a.only.split(",")
-        for name, fn in (("windows", test_windows), ("installer", test_installer),
+        for name, fn in (("windows", test_windows), ("windiag", windows_diagnostics), ("installer", test_installer),
                          ("terminal", test_terminal_and_center), ("files", test_file_types)):
             if name not in sections:
                 continue

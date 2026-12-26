@@ -409,15 +409,31 @@ def harvest_menu_entries(app):
         name = de.get("Name") or os.path.splitext(os.path.basename(path))[0]
         if re.search(r"^uninstall|uninstall$|^remove ", name, re.I):
             continue
-        exec_args = common.split_exec(de.get("Exec", ""))
-        # winemenubuilder writes: env WINEPREFIX="..." wine C:\\path\\to.lnk
-        try:
-            wine_i = next(i for i, a in enumerate(exec_args) if os.path.basename(a) in ("wine", "wine64"))
-        except StopIteration:
-            continue
-        win_args = exec_args[wine_i + 1:]
-        if not win_args:
-            continue
+        # The shortcut (.lnk) the installer made sits at the same place in the
+        # Start menu folder as this file does in wine's applications folder.
+        rel = os.path.relpath(path, wine_apps)
+        rel = rel.split(os.sep, 1)[1] if rel.startswith("Programs" + os.sep) else rel
+        lnk_rel = os.path.splitext(rel)[0] + ".lnk"
+        prefix = os.path.join(app_dir(app["slug"]), "prefix", "drive_c")
+        lnk = None
+        for start in glob.glob(os.path.join(prefix, "ProgramData/Microsoft/Windows/Start Menu/Programs")) + \
+                glob.glob(os.path.join(prefix, "users/*/AppData/Roaming/Microsoft/Windows/Start Menu/Programs")) + \
+                glob.glob(os.path.join(prefix, "users/*/Desktop")) + glob.glob(os.path.join(prefix, "users/Public/Desktop")):
+            cand = os.path.join(start, lnk_rel)
+            if os.path.exists(cand):
+                lnk = cand
+                break
+        if lnk:
+            win_args = ["unix-lnk", lnk]
+        else:
+            exec_args = common.split_exec(de.get("Exec", ""))
+            try:
+                wine_i = next(i for i, a in enumerate(exec_args) if os.path.basename(a) in ("wine", "wine64"))
+            except StopIteration:
+                continue
+            win_args = exec_args[wine_i + 1:]
+            if not win_args:
+                continue
         idx = len(entries)
         icon = None
         src_icon = de.get("Icon", "")
@@ -570,8 +586,10 @@ def run_app(slug, entry=None):
         except (IndexError, ValueError, KeyError):
             return 1
         if e.get("args"):
-            target = e["args"][0]
-            rc, out, secs = run_in_sandbox(app, target, "winpath")
+            if e["args"][0] == "unix-lnk":
+                rc, out, secs = run_in_sandbox(app, e["args"][1], "lnk")
+            else:
+                rc, out, secs = run_in_sandbox(app, e["args"][-1], "winpath")
             if looks_failed(rc, out, secs):
                 offer_alternatives(app, out)
             return 0
