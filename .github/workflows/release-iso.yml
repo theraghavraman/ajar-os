@@ -1,0 +1,120 @@
+---
+name: Publish an ISO as a release
+
+# Publishes the ISO from a tested "Build and test the live ISO" run as a GitHub
+# release, split into parts because GitHub release files must be under 2 GiB.
+# Run by hand only, after Raghav has said yes to publishing.
+on:
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: "Run ID of the tested ISO build"
+        required: true
+        type: string
+      tag:
+        description: "Release tag, e.g. phase1-20261226"
+        required: true
+        type: string
+      title:
+        description: "Release title"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as a preview (pre-release)"
+        required: true
+        type: boolean
+        default: true
+
+env:
+  ISO_NAME: "ajar-live-amd64.iso"
+
+permissions: {}
+
+jobs:
+  release:
+    name: Split and publish the ISO
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write   # create the release
+      actions: read     # download the ISO from the tested run
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Download the tested ISO
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ajar-live-iso
+          run-id: ${{ inputs.run-id }}
+          github-token: ${{ github.token }}
+          path: iso
+
+      - name: Check the ISO and split it into 3 parts
+        run: |
+          cd iso
+          sha256sum -c "$ISO_NAME-CHECKSUM"
+          split -n 3 --numeric-suffixes=1 --suffix-length=1 "$ISO_NAME" "$ISO_NAME.part"
+          rm -f "$ISO_NAME"
+          sha256sum "$ISO_NAME".part* > parts.sha256
+          ls -l
+
+      - name: Write the release notes
+        env:
+          RUN_ID: ${{ inputs.run-id }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          iso_sum=$(cut -d' ' -f1 "iso/$ISO_NAME-CHECKSUM")
+          cat > notes.md <<NOTES
+          This is a **phase 1 preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back.
+
+          It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
+
+          ## Download and join the 3 parts
+
+          GitHub only allows files under 2 GiB, so the 4.55 GiB ISO is split into 3 parts. Download all three into one folder, then join them:
+
+          **Windows** (Command Prompt, in that folder):
+
+              copy /b ajar-live-amd64.iso.part1 + ajar-live-amd64.iso.part2 + ajar-live-amd64.iso.part3 ajar-live-amd64.iso
+
+          **macOS or Linux** (Terminal, in that folder):
+
+              cat ajar-live-amd64.iso.part1 ajar-live-amd64.iso.part2 ajar-live-amd64.iso.part3 > ajar-live-amd64.iso
+
+          ## Check the file
+
+          The joined ISO's SHA-256 must be:
+
+              $iso_sum
+
+          - Windows: \`certutil -hashfile ajar-live-amd64.iso SHA256\`
+          - macOS: \`shasum -a 256 ajar-live-amd64.iso\`
+          - Linux: \`sha256sum ajar-live-amd64.iso\`
+
+          Then write it to a USB stick of 8 GB or more with Fedora Media Writer or balenaEtcher.
+
+          ## Please note
+
+          - This is a preview, not a finished release. Try it on a spare computer or in a virtual machine first.
+          - The installer asks which disk to use and confirms before erasing it. Back up anything important first.
+          - Images and updates are **not signed yet**.
+          - Ajar is based on Fedora but is not made by the Fedora Project.
+          NOTES
+          sed -i 's/^          //' notes.md
+          cat notes.md
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          flags=()
+          [ "$PRERELEASE" = "true" ] && flags+=(--prerelease)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$TITLE" --notes-file notes.md "${flags[@]}" \
+            iso/"$ISO_NAME".part1 iso/"$ISO_NAME".part2 iso/"$ISO_NAME".part3 \
+            iso/"$ISO_NAME-CHECKSUM" iso/parts.sha256
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size)")' | tee -a "$GITHUB_STEP_SUMMARY"
