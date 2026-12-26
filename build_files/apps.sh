@@ -41,8 +41,15 @@ chmod 755 "$umu_run"
 ln -sf "$umu_run" /usr/bin/umu-run
 rm -rf "$tmp"
 
-# 32-bit Windows programs need SELinux's selinuxuser_execmod switch.
-systemctl enable ajar-wine-selinux.service
+# 32-bit Windows programs: Wine's 32-bit Windows libraries must be patched
+# in memory after loading ("text relocations"). SELinux only allows that for
+# libraries labelled textrel_shlib_t, so label them that way (tested in the
+# phase 2 VM test: with the default lib_t label 32-bit programs hang).
+wow64=$(dirname "$(rpm -ql wine-core | grep -E '/i386-windows/ntdll\.dll$' | head -1)")
+test -n "$wow64"
+echo "${wow64}(/.*)?    system_u:object_r:textrel_shlib_t:s0" \
+    >> /etc/selinux/targeted/contexts/files/file_contexts.local
+cat /etc/selinux/targeted/contexts/files/file_contexts.local
 
 # Our file types, menu cache and default apps.
 update-mime-database /usr/share/mime
