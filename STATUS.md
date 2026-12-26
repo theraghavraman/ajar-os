@@ -45,7 +45,7 @@ Phase 1 is finished: every required check in the VM test passed in run
 51945154851 (ISO built in the same run, 4.55 GiB).
 
 ## What comes next
-1. Hosting for the ISO (over GitHub's 2 GiB release-file limit): Raghav's decision.
+1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: Windows apps, the Universal Installer and file types.
 
