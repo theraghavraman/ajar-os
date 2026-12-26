@@ -8,7 +8,7 @@ Last updated: 2026-12-26. Only things a test has shown are listed as working.
 |---|---|---|
 | Image builds from `ghcr.io/ublue-os/kinoite-main:45` (Fedora 45) | untested | first CI run pending |
 | Ajar name and logo in os-release, no Fedora logos | untested | build log prints os-release and the logos check |
-| Image signed with cosign and signature verified | untested | needs the repository to be public (publishing is skipped while private) |
+| Image signed with cosign and signature verified | waiting | Raghav creates the signing key on his Mac and adds it as the SIGNING_SECRET secret; publishing is skipped until then. `cosign.pub` will be replaced with his public key. |
 | Live ISO builds (Titanoboa) | untested | ISO workflow |
 | ISO size | unknown | measured by the ISO workflow; GitHub release files must be under 2 GiB |
 | ISO boots through its menu with Secure Boot on, reaches a desktop | untested | VM test check 1 |
@@ -34,7 +34,7 @@ Last updated: 2026-12-26. Only things a test has shown are listed as working.
   Raghav; nothing published without his yes).
 
 ## What comes next
-1. Repository made public by Raghav (see the steps sent to him).
+1. Signing key: Raghav generates it and adds the secret (GitHub doesn't let Claude's sessions write Actions secrets).
 2. Run both workflows, fix whatever fails, fill in the table above.
 3. Phase 2: Windows apps, the Universal Installer and file types.
 
