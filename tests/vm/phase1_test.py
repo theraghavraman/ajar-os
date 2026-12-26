@@ -363,8 +363,13 @@ def main() -> int:
         except TestFailure as e:
             install_ok, detail = False, f"{e} (the live system stopped during the install)"
         R.add("Installer (Anaconda) installs onto the chosen disk, automated", install_ok, detail)
-        if not install_ok and not vm.running():
-            raise TestFailure("live system stopped during the install")
+        if not install_ok:
+            for _ in range(10):  # the VM may still be shutting down
+                if not vm.running():
+                    break
+                time.sleep(2)
+            if not vm.running():
+                raise TestFailure("live system stopped during the install")
 
         if not install_ok:
             # Attempt 2 (fallback, so the rest of phase 1 can still be checked):
@@ -391,7 +396,8 @@ def main() -> int:
         except TestFailure:
             print("live system did not power off by itself; stopping the VM", flush=True)
     except TestFailure as e:
-        R.add("Installer (Anaconda) installs onto the chosen disk, automated", False, str(e))
+        if not any(i["name"].startswith("Installer (Anaconda)") for i in R.items):
+            R.add("Installer (Anaconda) installs onto the chosen disk, automated", False, str(e))
     finally:
         vm.kill()
         logs = out / "install-logs"

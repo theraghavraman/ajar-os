@@ -140,7 +140,10 @@ class Serial:
             self._pump()
 
     def send(self, text: str):
-        self.sock.sendall(text.encode())
+        try:
+            self.sock.sendall(text.encode())
+        except OSError as e:
+            raise TestFailure(f"serial console closed (VM stopped?): {e}")
 
     def run(self, command: str, timeout: float = 300) -> tuple[int, str]:
         """Run a shell command at a logged-in prompt and return (rc, output)."""
