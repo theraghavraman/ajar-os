@@ -270,6 +270,12 @@ def test_windows(t: Session, R: Results):
     t.vm.qmp.send_keys(["ret"])
     time.sleep(6)
     t.screenshot("02b-after-double-click.png")
+    # KDE asks "Would you like to launch this file?" with Cancel selected: choose Launch
+    t.vm.qmp.send_keys(["shift", "tab"])
+    time.sleep(1)
+    t.vm.qmp.send_keys(["ret"])
+    time.sleep(6)
+    t.screenshot("02c-after-launch.png")
     rc, out = t("for i in $(seq 90); do "
                 "ls ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt 2>/dev/null && break; sleep 4; done",
                 timeout=900)
@@ -369,8 +375,14 @@ def windows_diagnostics(t: Session, R: Results):
         "echo DISPLAY=$DISPLAY WAYLAND=$WAYLAND_DISPLAY XAUTH=$XAUTHORITY; ls -la /tmp/.X11-unix $XDG_RUNTIME_DIR | head -30",
         "getenforce; rpm -qa | grep -i -E '^wine' | sort | head -30; ls /usr/lib64/wine /usr/lib/wine 2>&1 | head",
         "ls -Z /usr/lib64/wine/i386-windows/ntdll.dll /usr/bin/wine 2>&1",
-        f"rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout 300 wine {W}/hello32.exe 2>&1 | grep -v MESA | tail -15; "
-        "cat ~/plainpfx/drive_c/ajar-test/hello32.txt; rpm -ql wine-core | grep -E 'i386-windows/ntdll|x86_64-windows/ntdll|wow64'",
+        "rpm -ql wine-core | grep -E 'windows/ntdll|wow64' | head; rpm -q --qf '%{ARCH}\\n' wine-core",
+        f"rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
+        "> ~/plain32.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; grep -v MESA ~/plain32.log | tail -12; "
+        "cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
+        "sudo journalctl -k --no-pager | grep -i -E 'avc|denied' | tail -15; sudo dmesg | grep -i avc | tail -5",
+        f"sudo setenforce 0; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
+        "> ~/plain32b.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; sudo setenforce 1; "
+        "grep -v MESA ~/plain32b.log | tail -8; echo PERMISSIVE-RESULT; cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
         "env | grep -E 'DISPLAY|XAUTH|WAYLAND'",
         "sudo ausearch -m avc -ts boot 2>/dev/null | tail -25 || sudo journalctl -k --no-pager | grep -i avc | tail -25",
         "bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /var/home --bind /tmp /tmp cat /proc/self/mountinfo | "
