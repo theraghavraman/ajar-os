@@ -13,7 +13,7 @@ Latest VM test results and screenshots: the `test-results` branch.
 | Image signed with cosign | left out for now | Raghav's choice on Dec 26 2026; see "Signing" below |
 | Live ISO builds (Titanoboa) | works | ISO workflow |
 | ISO size | 4.55 GiB | measured: 4,881,534,976 bytes; too big for one GitHub release file (2 GiB) |
-| ISO boots through its menu with Secure Boot on, reaches a desktop | works | VM test run 51942335716 |
+| ISO boots through its menu with Secure Boot on, reaches a desktop | works | VM test run 51945154851 |
 | Live KDE Plasma session starts, named Ajar | works | VM test, screenshot 02 |
 | Installer (Anaconda) installs onto the chosen disk | works (automated) | VM test: Anaconda with a kickstart and Ajar's own install steps reported "Installation complete" |
 | A disk that was not chosen is unchanged | works | VM test: sha256 of the whole second disk identical after install, updates and rollback |
@@ -22,7 +22,7 @@ Latest VM test results and screenshots: the `test-results` branch.
 | Background update service stages a new version | works | VM test: staged by `rpm-ostreed-automatic` from a test registry |
 | Update applied after restart; previous version kept in boot menu | works | VM test: marker file present, two boot entries |
 | Rollback with one command and a restart | works | VM test: `bootc rollback` then restart, marker gone |
-| Graphical login screen on the installed system | fixing | VM test showed a text login after the automated (text-mode) install; default target set to graphical, re-test pending |
+| Graphical login screen on the installed system | works | VM test run 51945154851: display manager active, screenshot 03 |
 
 ### Known gaps in phase 1
 - The graphical installer's clicks are not automated. Live-mode installs
@@ -41,9 +41,12 @@ Latest VM test results and screenshots: the `test-results` branch.
 - Hosting: if the ISO is over 2 GiB, a free host is needed (decision for
   Raghav; nothing published without his yes).
 
+Phase 1 is finished: every required check in the VM test passed in run
+51945154851 (ISO built in the same run, 4.55 GiB).
+
 ## What comes next
-1. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
-2. Run both workflows, fix whatever fails, fill in the table above.
+1. Hosting for the ISO (over GitHub's 2 GiB release-file limit): Raghav's decision.
+2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: Windows apps, the Universal Installer and file types.
 
 ## Decisions made
