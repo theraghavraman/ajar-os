@@ -317,8 +317,9 @@ def main() -> int:
             s.send("\n")
             s.expect(r"\$ ", timeout=60)
         rc, outp = s.run(". /etc/os-release; echo \"OSNAME=[$NAME] [$PRETTY_NAME]\"", timeout=30)
-        m = re.search(r"OSNAME=\[([^\]]*)\] \[([^\]]*)\]", outp)
-        R.add("Live system is named Ajar", bool(m) and m.group(1) == "Ajar", m.group(0) if m else outp[-200:])
+        found = re.findall(r"OSNAME=\[([^\]$]*)\] \[([^\]$]*)\]", outp)  # skip the echoed command
+        R.add("Live system is named Ajar", bool(found) and found[-1][0] == "Ajar",
+              f"NAME={found[-1][0]!r}, PRETTY_NAME={found[-1][1]!r}" if found else outp[-200:])
 
         rc, _ = s.run("timeout 900 bash -c 'until pgrep -x plasmashell >/dev/null; do sleep 5; done'", timeout=960)
         time.sleep(30)
@@ -327,7 +328,8 @@ def main() -> int:
 
         s.run("sudo mkdir -p /run/ajartest && sudo mount -o rw LABEL=AJARTEST /run/ajartest", timeout=60)
         s.send(
-            "sudo bash -c 'anaconda --liveinst --cmdline --kickstart /run/ajartest/ks.cfg "
+            "sudo env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus XDG_RUNTIME_DIR=/run/user/$(id -u) "
+            "bash -c 'anaconda --liveinst --cmdline --kickstart /run/ajartest/ks.cfg "
             "</dev/null >/run/ajartest/anaconda-console.log 2>&1; rc=$?; "
             "mkdir -p /run/ajartest/logs; cp -r /tmp/*.log /tmp/ajar-install-logs /run/ajartest/logs/ 2>/dev/null; "
             "sync; echo ANACONDA-EXIT=$rc'\n"
@@ -385,8 +387,9 @@ def main() -> int:
                        "| awk '{print ($NF==1) ? \"SecureBoot enabled\" : \"SecureBoot disabled\"}'")
         R.add("Secure Boot is on in the installed system", "SecureBoot enabled" in outp, outp)
         rc, outp = ssh(". /etc/os-release; echo \"OSNAME=[$NAME] [$PRETTY_NAME]\"")
-        m = re.search(r"OSNAME=\[([^\]]*)\] \[([^\]]*)\]", outp)
-        R.add("Installed system is named Ajar", bool(m) and m.group(1) == "Ajar", m.group(0) if m else outp[-200:])
+        found = re.findall(r"OSNAME=\[([^\]$]*)\] \[([^\]$]*)\]", outp)
+        R.add("Installed system is named Ajar", bool(found) and found[-1][0] == "Ajar",
+              f"NAME={found[-1][0]!r}, PRETTY_NAME={found[-1][1]!r}" if found else outp[-200:])
         rc, outp = ssh("systemctl is-active sddm; sleep 20")
         png = vm.qmp.screenshot(shots / "03-installed-login-screen.png")
         colours = unique_colors(png)
