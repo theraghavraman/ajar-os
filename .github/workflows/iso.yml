@@ -77,6 +77,9 @@ jobs:
           sudo rm -f iso/payload/ajar-os.oci.tar
           sudo df -h /mnt/podman-storage /
 
+      - name: Create the output folder
+        run: mkdir -p output
+
       - name: Make the ISO (Titanoboa)
         id: titanoboa
         uses: ublue-os/titanoboa@cb43b4bd9a015fa70dd12a92668fb8d928128416
