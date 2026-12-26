@@ -379,6 +379,10 @@ def windows_diagnostics(t: Session, R: Results):
         f"rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
         "> ~/plain32.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; grep -v MESA ~/plain32.log | tail -12; "
         "cat ~/plainpfx/drive_c/ajar-test/hello32.txt",
+        f"sudo semodule -DB; rm -rf ~/pfxd; (WINEPREFIX=$HOME/pfxd timeout -s KILL 150 wine {W}/hello32.exe > ~/plain32d.log 2>&1 &); "
+        "sleep 40; ps -eZ | grep -i -E 'wine|preloader' | head -8; sleep 115; WINEPREFIX=$HOME/pfxd wineserver -k; "
+        "sudo journalctl --no-pager -b --since '-4min' | grep -i 'avc:.*denied' | grep -v -E 'bootupd|tuned' | sort | uniq -c | sort -rn | head -12; "
+        "sudo semodule -B; ls -Z /usr/bin/wine* /usr/lib64/wine-wow64/wine/x86_64-unix/wine* 2>/dev/null | head",
         "sudo journalctl --no-pager -b | grep -i -E 'avc:.*denied' | tail -15; getsebool selinuxuser_execmod; "
         "ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')",
         f"old=$(getsebool selinuxuser_execmod | awk '{{print $3}}'); sudo setsebool selinuxuser_execmod 1; WINEPREFIX=$HOME/plainpfx3 WINEDEBUG=err+all timeout -s KILL 180 wine {W}/hello32.exe "
