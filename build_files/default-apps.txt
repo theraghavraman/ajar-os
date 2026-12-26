@@ -97,6 +97,10 @@ image/x-panasonic-rw2 org.kde.gwenview.desktop
 # --- Video and audio
 video/mp4 org.kde.haruna.desktop
 video/x-matroska org.kde.haruna.desktop
+video/matroska org.kde.haruna.desktop
+video/vnd.avi org.kde.haruna.desktop
+audio/matroska org.kde.elisa.desktop
+audio/x-matroska org.kde.elisa.desktop
 video/webm org.kde.haruna.desktop
 video/quicktime org.kde.haruna.desktop
 video/x-msvideo org.kde.haruna.desktop

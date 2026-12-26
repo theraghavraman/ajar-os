@@ -522,9 +522,22 @@ def test_file_types(t: Session, R: Results):
     by_group: dict[str, list] = {}
     for f in manifest["files"]:
         by_group.setdefault(f["group"], []).append(f)
+    # How launching works in this session (for fixing problems)
+    png = f"{S}/files/sample.png"
+    diag = []
+    for c in (f"which xdg-open kde-open kde-open6 kioclient kioclient6; XDG_UTILS_DEBUG_LEVEL=3 timeout 60 xdg-open {png}; echo rc=$?",
+              "sleep 8; pgrep -a gwenview; pgrep -a -u tester kded6 | head -2; pgrep -a -u tester kwin | head -2",
+              "journalctl --user -n 40 --no-pager 2>&1 | tail -40",
+              f"pkill gwenview; timeout 25 gwenview {png}; echo rc=$?",
+              "loginctl list-sessions; loginctl show-user tester | head -20"):
+        rc, o = t(c, timeout=200)
+        diag.append(f"$ {c}\n{o}")
+    (t.out / "file-launch-diagnostics.txt").write_text("\n\n".join(diag))
+    t("pkill gwenview || true", quiet=True)
     for group, files in by_group.items():
         if group == "unknown":
             continue
+        R.publish(f"running: files ({group})")
         problems, oks = [], 0
         t(f"mkdir -p ~/Samples/{group} && cp " + " ".join(f"{S}/files/{shlex.quote(f['file'])}" for f in files)
           + f" ~/Samples/{group}/", quiet=True)
@@ -652,6 +665,15 @@ def main():
                 desktop = True
                 break
             time.sleep(5)
+        # Keep the screen on and unlocked during the test
+        tester("source ~/ajar-env.sh; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; "
+               "kwriteconfig6 --file kscreenlockerrc --group Daemon --key LockOnResume false; "
+               "for g in AC Battery LowBattery; do "
+               "kwriteconfig6 --file powerdevilrc --group $g --group Display --key TurnOffDisplayWhenIdle false; "
+               "kwriteconfig6 --file powerdevilrc --group $g --group Display --key DimDisplayWhenIdle false; "
+               "kwriteconfig6 --file powerdevilrc --group $g --group SuspendAndShutdown --key AutoSuspendAction 0; done; "
+               "qdbus6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement reparseConfiguration 2>/dev/null; "
+               "(setsid nohup kde-inhibit --power --screenSaver sleep 100000 >/dev/null 2>&1 &); true")
         time.sleep(20)
         shot = t.screenshot("01-desktop.png")
         R.add("Test user logged in to KDE Plasma", desktop and shot is not None and unique_colors(shot) > 1500,
