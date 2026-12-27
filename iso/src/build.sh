@@ -172,4 +172,13 @@ for f in /usr/share/icons/hicolor/scalable/apps/org.fedoraproject.AnacondaInstal
 done
 gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
 
+# Phase 3: the install icon (taskbar, Welcome Center, menu) opens Ajar's own
+# installer: pick a disk (shown with its name, size and contents, nothing
+# picked in advance), choose erase / beside / manual, confirm. Fedora's
+# installer still does the work; "manual" opens it directly.
+sed -i -e 's/^Exec=.*/Exec=ajar-installer/' -e 's/^Name=.*/Name=Install Ajar/' \
+    -e 's/^TryExec=.*/TryExec=ajar-installer/' /usr/share/applications/liveinst.desktop
+sed -i '/^Name\[/d' /usr/share/applications/liveinst.desktop
+grep -E '^(Name|Exec)=' /usr/share/applications/liveinst.desktop
+
 dnf5 clean all
