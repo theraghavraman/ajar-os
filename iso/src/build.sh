@@ -65,6 +65,29 @@ bootloader --append "rootflags=compress=zstd:1"
 %pre
 mkdir -p /tmp/ajar-install-logs
 %end
+
+# Installing unpacks the whole image (about 6 GB) through /var/tmp, which on
+# the live USB lives in memory and ran out of room in a 6 GB VM. Borrow room
+# on the disk being installed to: a btrfs subvolume counts as a separate
+# filesystem, so bootc still sees an empty disk. Removed again after install.
+%pre-install --log=/tmp/ajar-install-logs/install-tmp.log
+set -x
+if [ "\$(stat -f -c %T /mnt/sysroot)" = btrfs ]; then
+    btrfs subvolume create /mnt/sysroot/.ajar-install-tmp &&
+        mount --bind /mnt/sysroot/.ajar-install-tmp /var/tmp &&
+        touch /tmp/ajar-install-tmp-in-use
+fi
+df -h /var/tmp
+%end
+
+%post --nochroot --log=/tmp/ajar-install-logs/install-tmp-cleanup.log
+set -x
+if [ -e /tmp/ajar-install-tmp-in-use ]; then
+    umount /var/tmp || umount -l /var/tmp
+    btrfs subvolume delete /mnt/sysroot/.ajar-install-tmp || true
+    rm -f /tmp/ajar-install-tmp-in-use
+fi
+%end
 ${SIGNED_UPDATES_POST}
 
 # Must run last because set-kargs writes a new bootversion.
