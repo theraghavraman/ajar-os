@@ -1,0 +1,134 @@
+---
+name: Phase 2 test (Windows apps, installer, file types)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Test sections to run (windows,windiag,installer,terminal,files)"
+        required: false
+        default: "windows,windiag,installer,terminal,files"
+  push:
+    branches:
+      - phase2
+      - main
+    paths:
+      - 'Containerfile'
+      - 'build_files/**'
+      - 'system_files/**'
+      - 'tests/**'
+      - '.github/workflows/phase2.yml'
+
+env:
+  IMAGE_REF: "ghcr.io/theraghavraman/ajar-os:latest"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  test:
+    name: Build the image and run the phase 2 VM test
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: write   # only to publish results to the test-results-phase2 branch
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+
+      - name: Put container storage on a compressed btrfs file
+        run: |
+          set -x
+          sudo truncate -s 150G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o compress-force=zstd:1,discard=async,noatime "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/tmp /mnt/podman-storage/work
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build the Ajar image
+        run: |
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer \
+            --build-arg IMAGE_REF="${IMAGE_REF%:*}" --build-arg IMAGE_TAG="${IMAGE_REF##*:}" \
+            -t "$IMAGE_REF" .
+          sudo podman run --rm "$IMAGE_REF" sh -c 'cat /usr/share/ajar/phase2-packages.txt; grep -c ^OK /usr/share/ajar/default-apps-report.txt; grep ^MISSING /usr/share/ajar/default-apps-report.txt || true; ls /usr/share/applications | grep -i -E "thunder|aegis|kfont|f3d|sqlite|firefox|ktorrent|okular|gwenview|haruna|elisa|libreoffice|ark|kate"'
+          sudo podman images
+
+      - name: Install tools for the test files and the VM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            qemu-system-x86 qemu-utils ovmf python3-pil openssh-client jq attr \
+            mingw-w64 wixl icoutils imagemagick dpkg-dev rpm squashfs-tools ffmpeg \
+            libheif-examples libheif-plugin-x265 libjxl-tools fonts-urw-base35 djvulibre-bin p7zip-full xorriso dosfstools mtools \
+            fonts-dejavu-core fontconfig python3-pip python3-numpy \
+            libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui
+          python3 -m pip install --break-system-packages -q odfpy python-docx openpyxl python-pptx pidng
+
+      - name: Make the test files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tests/samples/make_samples.sh "$PWD/samples"
+          du -sh samples/*
+          jq '.skipped' samples/files/manifest.json
+
+      - name: Run the phase 2 VM test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ONLY: ${{ inputs.only || 'windows,windiag,installer,terminal,files' }}
+        run: |
+          python3 tests/vm/phase2_test.py --image "$IMAGE_REF" --samples "$PWD/samples" \
+            --workdir /mnt/podman-storage/work --out "$PWD/vm-results" --only "$ONLY"
+
+      - name: Test summary
+        if: always()
+        run: |
+          [ -f vm-results/results.md ] && { echo "## Phase 2 VM test"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p vm-results/logs
+          for f in serial.log qemu-command.txt qemu-stderr.log; do
+            sudo cp "/mnt/podman-storage/work/phase2/phase2/$f" vm-results/logs/ 2>/dev/null || true
+          done
+          cp samples/files/manifest.json vm-results/ 2>/dev/null || true
+          sudo chown -R "$(id -u):$(id -g)" vm-results || true
+
+      - name: Publish results to the test-results-phase2 branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -d vm-results ] || exit 0
+          cd vm-results
+          { echo "# Phase 2 VM test results"; echo; echo "- Commit: ${GITHUB_SHA::7} (${GITHUB_REF_NAME})";
+            echo "- Run: $RUN_URL"; echo; cat results.md 2>/dev/null || echo "No results file."; } > README.md
+          git init -q -b test-results-phase2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Phase 2 VM test results for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-phase2
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase2-vm-results
+          path: vm-results/
+          retention-days: 30

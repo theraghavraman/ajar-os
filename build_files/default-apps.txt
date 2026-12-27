@@ -1,0 +1,221 @@
+# MIME type, then the desktop files to use in order of preference.
+# build.sh turns this into /usr/share/applications/mimeapps.list using the
+# first desktop file that exists in the image, and prints any type left
+# without an app.
+# --- Windows programs, installers, unknown files, disk images
+application/x-ms-dos-executable ajar-windows.desktop
+application/x-msdownload ajar-windows.desktop
+application/x-dosexec ajar-windows.desktop
+application/vnd.microsoft.portable-executable ajar-windows.desktop
+application/x-msi ajar-windows.desktop
+application/x-ms-shortcut ajar-windows.desktop
+application/x-bat ajar-windows.desktop
+application/vnd.debian.binary-package ajar-install.desktop
+application/x-rpm ajar-install.desktop
+application/x-arch-package ajar-install.desktop
+application/x-xbps-package ajar-install.desktop
+application/x-alpine-package ajar-install.desktop
+application/vnd.android.package-archive ajar-install.desktop
+application/vnd.appimage ajar-install.desktop
+application/x-iso9660-appimage ajar-install.desktop
+application/vnd.flatpak ajar-install.desktop
+application/vnd.flatpak.ref ajar-install.desktop
+application/vnd.snap ajar-install.desktop
+application/x-run-installer ajar-install.desktop
+application/x-shellscript ajar-install.desktop
+application/x-compressed-tar ajar-install.desktop
+application/x-bzip-compressed-tar ajar-install.desktop
+application/x-xz-compressed-tar ajar-install.desktop
+application/x-zstd-compressed-tar ajar-install.desktop
+application/x-lzma-compressed-tar ajar-install.desktop
+application/x-tar ajar-install.desktop
+application/octet-stream ajar-whatis.desktop
+application/vnd.efi.iso ajar-disk-image.desktop
+application/x-cd-image ajar-disk-image.desktop
+application/vnd.efi.img ajar-disk-image.desktop
+application/x-raw-disk-image ajar-disk-image.desktop
+application/x-qemu-disk ajar-disk-image.desktop
+application/x-vhd-disk ajar-disk-image.desktop
+application/x-vhdx-disk ajar-disk-image.desktop
+application/x-vmdk-disk ajar-disk-image.desktop
+application/x-virtualbox-vdi ajar-disk-image.desktop
+# --- Documents: OpenDocument, Microsoft Office, Apple iWork, other
+application/vnd.oasis.opendocument.text libreoffice-writer.desktop
+application/vnd.oasis.opendocument.spreadsheet libreoffice-calc.desktop
+application/vnd.oasis.opendocument.presentation libreoffice-impress.desktop
+application/vnd.oasis.opendocument.graphics libreoffice-draw.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation libreoffice-impress.desktop
+application/msword libreoffice-writer.desktop
+application/vnd.ms-excel libreoffice-calc.desktop
+application/vnd.ms-powerpoint libreoffice-impress.desktop
+application/rtf libreoffice-writer.desktop
+text/csv libreoffice-calc.desktop
+application/vnd.apple.pages libreoffice-writer.desktop
+application/vnd.apple.numbers libreoffice-calc.desktop
+application/vnd.apple.keynote libreoffice-impress.desktop
+application/vnd.visio libreoffice-draw.desktop
+application/x-mspublisher libreoffice-draw.desktop
+application/pdf org.kde.okular.desktop
+application/postscript org.kde.okular.desktop
+application/oxps org.kde.okular.desktop
+application/vnd.ms-xpsdocument org.kde.okular.desktop
+# --- E-books and comics
+application/epub+zip org.kde.okular.desktop
+application/x-mobipocket-ebook org.kde.okular.desktop
+application/x-fictionbook+xml org.kde.okular.desktop
+image/vnd.djvu org.kde.okular.desktop
+image/vnd.djvu+multipage org.kde.okular.desktop
+application/vnd.comicbook+zip org.kde.okular.desktop
+application/vnd.comicbook-rar org.kde.okular.desktop
+application/x-cbz org.kde.okular.desktop
+application/x-cbr org.kde.okular.desktop
+# --- Images
+image/png org.kde.gwenview.desktop
+image/jpeg org.kde.gwenview.desktop
+image/gif org.kde.gwenview.desktop
+image/webp org.kde.gwenview.desktop
+image/tiff org.kde.gwenview.desktop
+image/bmp org.kde.gwenview.desktop
+image/svg+xml org.kde.gwenview.desktop
+image/svg+xml-compressed org.kde.gwenview.desktop
+image/heif org.kde.gwenview.desktop
+image/avif org.kde.gwenview.desktop
+image/jxl org.kde.gwenview.desktop
+image/vnd.adobe.photoshop org.kde.gwenview.desktop
+image/x-xcf org.kde.gwenview.desktop
+image/vnd.microsoft.icon org.kde.gwenview.desktop
+image/x-adobe-dng org.kde.gwenview.desktop
+image/x-canon-cr2 org.kde.gwenview.desktop
+image/x-canon-cr3 org.kde.gwenview.desktop
+image/x-nikon-nef org.kde.gwenview.desktop
+image/x-sony-arw org.kde.gwenview.desktop
+image/x-fuji-raf org.kde.gwenview.desktop
+image/x-olympus-orf org.kde.gwenview.desktop
+image/x-panasonic-rw2 org.kde.gwenview.desktop
+# --- Video and audio
+video/mp4 org.kde.haruna.desktop
+video/x-matroska org.kde.haruna.desktop
+video/matroska org.kde.haruna.desktop
+video/vnd.avi org.kde.haruna.desktop
+audio/matroska org.kde.elisa.desktop
+audio/x-matroska org.kde.elisa.desktop
+video/webm org.kde.haruna.desktop
+video/quicktime org.kde.haruna.desktop
+video/x-msvideo org.kde.haruna.desktop
+video/mpeg org.kde.haruna.desktop
+video/x-ms-wmv org.kde.haruna.desktop
+video/x-flv org.kde.haruna.desktop
+video/ogg org.kde.haruna.desktop
+video/3gpp org.kde.haruna.desktop
+video/mp2t org.kde.haruna.desktop
+audio/mpeg org.kde.elisa.desktop
+audio/flac org.kde.elisa.desktop
+audio/ogg org.kde.elisa.desktop
+audio/x-vorbis+ogg org.kde.elisa.desktop
+audio/x-opus+ogg org.kde.elisa.desktop
+audio/x-wav org.kde.elisa.desktop
+audio/vnd.wave org.kde.elisa.desktop
+audio/mp4 org.kde.elisa.desktop
+audio/aac org.kde.elisa.desktop
+audio/x-m4a org.kde.elisa.desktop
+audio/x-ms-wma org.kde.elisa.desktop
+audio/x-aiff org.kde.elisa.desktop
+# --- Archives other than tar (tar goes through the installer, which hands
+#     ordinary archives to Ark)
+application/zip org.kde.ark.desktop
+application/x-7z-compressed org.kde.ark.desktop
+application/vnd.rar org.kde.ark.desktop
+application/x-rar org.kde.ark.desktop
+application/gzip org.kde.ark.desktop
+application/x-bzip2 org.kde.ark.desktop
+application/x-xz org.kde.ark.desktop
+application/zstd org.kde.ark.desktop
+application/x-cpio org.kde.ark.desktop
+application/x-lha org.kde.ark.desktop
+application/x-arj org.kde.ark.desktop
+# --- 3D and CAD
+model/stl f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/obj f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/gltf+json f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/gltf-binary f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/3mf f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/x.stl-ascii f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/x.stl-binary f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+application/x-ply f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/vnd.collada+xml f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/step f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+model/iges f3d.desktop io.github.f3d_app.f3d.desktop org.f3d.f3d.desktop
+image/vnd.dxf libreoffice-draw.desktop
+image/vnd.dwg libreoffice-draw.desktop
+# --- Fonts
+font/ttf org.kde.kfontview.desktop
+font/otf org.kde.kfontview.desktop
+font/woff org.kde.kfontview.desktop
+font/woff2 org.kde.kfontview.desktop
+font/collection org.kde.kfontview.desktop
+application/x-font-type1 org.kde.kfontview.desktop
+# --- Code and text
+text/plain org.kde.kate.desktop
+text/markdown org.kde.kate.desktop
+text/x-python org.kde.kate.desktop
+text/x-python3 org.kde.kate.desktop
+text/x-csrc org.kde.kate.desktop
+text/x-c++src org.kde.kate.desktop
+text/x-chdr org.kde.kate.desktop
+text/x-java org.kde.kate.desktop
+text/x-rust org.kde.kate.desktop
+text/rust org.kde.kate.desktop
+text/x-shellscript org.kde.kate.desktop
+text/css org.kde.kate.desktop
+text/x-cmake org.kde.kate.desktop
+text/x-makefile org.kde.kate.desktop
+text/x-kotlin org.kde.kate.desktop
+text/x-typescript org.kde.kate.desktop
+application/x-typescript org.kde.kate.desktop
+application/x-perl org.kde.kate.desktop
+application/x-ruby org.kde.kate.desktop
+text/x-lua org.kde.kate.desktop
+text/x-csharp org.kde.kate.desktop
+text/x-log org.kde.kate.desktop
+text/x-patch org.kde.kate.desktop
+text/x-diff org.kde.kate.desktop
+application/x-desktop org.kde.kate.desktop
+text/x-ini org.kde.kate.desktop
+text/x-dart org.kde.kate.desktop
+text/x-swift org.kde.kate.desktop
+text/x-scala org.kde.kate.desktop
+text/x-haskell org.kde.kate.desktop
+text/x-go org.kde.kate.desktop
+text/javascript org.kde.kate.desktop
+application/javascript org.kde.kate.desktop
+application/json org.kde.kate.desktop
+application/x-yaml org.kde.kate.desktop
+application/yaml org.kde.kate.desktop
+application/toml org.kde.kate.desktop
+application/xml org.kde.kate.desktop
+text/x-csharp org.kde.kate.desktop
+application/x-php org.kde.kate.desktop
+text/x-sql org.kde.kate.desktop
+application/sql org.kde.kate.desktop
+text/html org.mozilla.firefox.desktop firefox.desktop
+application/xhtml+xml org.mozilla.firefox.desktop firefox.desktop
+x-scheme-handler/http org.mozilla.firefox.desktop firefox.desktop
+x-scheme-handler/https org.mozilla.firefox.desktop firefox.desktop
+# --- Databases
+application/vnd.sqlite3 sqlitebrowser.desktop org.sqlitebrowser.sqlitebrowser.desktop
+application/x-sqlite3 sqlitebrowser.desktop org.sqlitebrowser.sqlitebrowser.desktop
+application/x-msaccess libreoffice-base.desktop
+application/vnd.oasis.opendocument.database libreoffice-base.desktop
+# --- Email
+message/rfc822 net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+application/mbox net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+x-scheme-handler/mailto net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+# --- Subtitles
+application/x-subrip org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/x-ssa org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/vtt org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+# --- Torrents
+application/x-bittorrent org.kde.ktorrent.desktop
+x-scheme-handler/magnet org.kde.ktorrent.desktop

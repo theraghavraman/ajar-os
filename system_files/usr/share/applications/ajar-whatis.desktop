@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=What Is This File?
+Comment=Find out what a file is from its content and open it with the right app
+Exec=ajar-whatis %f
+Icon=dialog-question
+NoDisplay=true
+Terminal=false
+MimeType=application/octet-stream;
+Categories=Utility;

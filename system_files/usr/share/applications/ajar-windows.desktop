@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Windows App Runner
+GenericName=Run Windows programs
+Comment=Run and install Windows programs with Wine, each in its own private space
+Exec=ajar-windows %f
+Icon=wine
+NoDisplay=true
+Terminal=false
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-dosexec;application/vnd.microsoft.portable-executable;application/x-msi;application/x-ms-shortcut;application/x-bat;application/x-ms-ne-executable;
+Categories=System;Emulator;
