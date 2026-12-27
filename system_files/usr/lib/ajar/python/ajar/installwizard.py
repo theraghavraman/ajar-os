@@ -19,7 +19,7 @@ from . import ui
 
 WORK = "/run/ajar-installer"
 DEFAULTS_KS = "/usr/share/anaconda/interactive-defaults.ks"
-NOREBOOT_BIN = "/usr/lib/ajar/installer-bin"
+RUN_ANACONDA = "/usr/lib/ajar/installer-bin/ajar-run-anaconda"
 
 
 def sudo(args, **kw):
@@ -49,12 +49,10 @@ def run_anaconda(disk, mode, encrypt, passphrase, on_line=None):
     unmount_disk(disk)
     out = []
     try:
-        # Started from a running live system, Anaconda would restart the
-        # computer by itself the moment it finishes. NOREBOOT_BIN holds a
-        # systemctl that passes every call on except restart and power-off,
-        # so the person sees "finished" and restarts with the button.
-        cmd = ["env", f"PATH={NOREBOOT_BIN}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin",
-               "anaconda", "--cmdline", "--kickstart", path]
+        # ajar-run-anaconda runs Anaconda with a systemctl that won't restart
+        # the computer (the person restarts with the button), deletes the
+        # kickstart and unmounts the new system, all in one root process.
+        cmd = [RUN_ANACONDA, path]
         if os.geteuid() != 0:
             cmd = ["sudo", "-n", *cmd]
         proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -66,7 +64,8 @@ def run_anaconda(disk, mode, encrypt, passphrase, on_line=None):
                 on_line(line)
         rc = proc.wait()
     finally:
-        sudo(["rm", "-f", path])     # the kickstart may hold the encryption passphrase
+        # ajar-run-anaconda has already deleted it; this covers a failed start.
+        sudo(["rm", "-f", path], capture_output=True)
     text = "\n".join(out)
     # Anaconda can restart the computer itself at the very end; "Installation
     # complete" in its output is the success message either way.
@@ -349,7 +348,7 @@ def gui():
             lay.addWidget(self.bar)
             lay.addWidget(self.log, 1)
             self.restart = QtWidgets.QPushButton("Restart now")
-            self.restart.clicked.connect(lambda: sudo(["systemctl", "reboot"]))
+            self.restart.clicked.connect(lambda: subprocess.run(["systemctl", "reboot"]))
             self.restart.hide()
             lay.addWidget(self.restart)
             self.line.connect(self._line)

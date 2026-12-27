@@ -1,0 +1,18 @@
+#!/bin/bash
+# Run by Ajar's install app as root (through sudo). $1 is the kickstart file,
+# which may hold the disk-encryption passphrase: it is deleted however the
+# install ends. Everything happens inside this one root process, because
+# Anaconda changes the live system enough that a second sudo can stop working.
+set -u
+ks="$1"
+trap 'rm -f -- "$ks"' EXIT
+# Keep Anaconda from restarting the computer by itself (see systemctl here).
+export PATH=/usr/lib/ajar/installer-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+anaconda --cmdline --kickstart "$ks"
+rc=$?
+rm -f -- "$ks"
+# Anaconda leaves the new system mounted when it doesn't restart; let go of it.
+if mountpoint -q /mnt/sysimage; then
+    umount -R /mnt/sysimage 2>/dev/null || umount -R -l /mnt/sysimage
+fi
+exit $rc
