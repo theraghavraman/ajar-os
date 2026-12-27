@@ -103,7 +103,7 @@ Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
-3. Phase 2: finished Dec 27 2026 (VM test run 52055801733).
+3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
 4. Phase 3: the installer's own first-start setup and a disk-choice screen that shows each disk's name, size and contents.
 
 ## Decisions made
