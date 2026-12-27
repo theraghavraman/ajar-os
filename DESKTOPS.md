@@ -10,7 +10,7 @@ GNOME-style settings are put aside and brought back by
 needs no download; the startup menu also lists it.
 
 The list lives in [`build_files/desktops.json`](build_files/desktops.json).
-Test results below are from the phase 4 VM test (commit dc095bd, Dec 27 2026):
+Test results below are from the phase 4 VM test (run 52157130904, commit d7bef3d, Dec 27 2026):
 each image was installed onto a virtual disk, started, and a test user was
 logged in through that desktop's own login screen.
 

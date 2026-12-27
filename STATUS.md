@@ -146,7 +146,7 @@ changes.
 
 | What | State | Shown by |
 |---|---|---|
-| 14 desktop images from one recipe (KDE Plasma, GNOME, COSMIC, Cinnamon, Xfce, MATE, Budgie, LXQt, LXDE, Enlightenment, Sway, i3, niri, Miracle WM) | all build | phase 4 VM test run 52151632474 (`tests/vm/phase4_test.py`, commit dc095bd) |
+| 14 desktop images from one recipe (KDE Plasma, GNOME, COSMIC, Cinnamon, Xfce, MATE, Budgie, LXQt, LXDE, Enlightenment, Sway, i3, niri, Miracle WM) | all build | phase 4 VM test run 52157130904 (`tests/vm/phase4_test.py`, commit d7bef3d) |
 | Each image starts and logs a user in through its own login screen | 14 of 14 | same run: a local graphical login session for the test user and the desktop's main program running |
 | The screen shows the desktop | 13 of 14 | screenshots; niri showed a black screen in the test machine (marked experimental) |
 | Desktops app lists every desktop with a preview and marks the current one | works | same run, on every image; previews are the test's own screenshots |
