@@ -76,7 +76,7 @@ def settle(loop):
 
 def fill(dev, text, mnt):
     sh(f"sudo mount {dev} {mnt} && echo {shlex.quote(text)} | sudo tee {mnt}/hello.txt >/dev/null && "
-       f"sync && sudo umount {mnt}")
+       f"sudo chown -R 1000:1000 {mnt} && sync && sudo umount {mnt}")
 
 
 def make_fs_disk(path: Path, work: Path) -> dict:
@@ -101,7 +101,7 @@ def make_fs_disk(path: Path, work: Path) -> dict:
                 continue
             if label != "aj-apfs":   # nothing on the host can write APFS
                 r = sh(f"sudo mount {dev} {mnt} && echo 'Ajar {label}' | sudo tee {mnt}/hello.txt >/dev/null && "
-                       f"sync; sudo umount {mnt}", check=False)
+                       f"(sudo chown -R 1000:1000 {mnt} 2>/dev/null; true) && sync; sudo umount {mnt}", check=False)
                 if r.returncode != 0:
                     # e.g. the test machine's kernel lacks that driver; the
                     # filesystem is still tested, just without a file in it
@@ -164,12 +164,18 @@ def mount_check(t: Session, R: Results, name: str, dev: str, expect: str | None,
     """Mount like Dolphin does (udisks, as the user), read, write, unmount."""
     rc, out = t(f"udisksctl mount --no-user-interaction -b {dev} 2>&1", timeout=120)
     mp = out.split(" at ", 1)[1].strip().rstrip(".") if " at " in out else ""
-    if not mp:
-        R.add(f"{name}: mounts", False, out[-400:])
+    if not mp or "rror" in out:
+        rc, diag = t(f"sudo dmesg | tail -8; sudo blkid {dev}; for d in ntfs3 ntfs ntfs-3g; do "
+                     f"sudo mkdir -p /mnt/diag; sudo mount -t $d -o ro {dev} /mnt/diag 2>&1 && echo $d=ok && sudo umount /mnt/diag; "
+                     "done", timeout=120)
+        R.add(f"{name}: mounts", False, out[-300:] + " | " + diag[-500:])
         return
     q = shlex.quote(mp)
-    rc, listing = t(f"ls -la {q} | head; cat {q}/hello.txt 2>&1", timeout=60)
-    read_ok = (expect in listing) if expect else rc == 0
+    rc, listing = t(f"ls -la {q} | head -8", timeout=60)
+    if expect:
+        rc, content = t(f"cat {q}/hello.txt 2>&1", timeout=60)
+        listing += "\n" + content
+    read_ok = (expect in listing) if expect else (rc == 0 and "total" in listing)
     detail = f"mounted at {mp}; " + listing.replace("\n", " ")[-200:]
     if writable:
         rc2, back = t(f"echo written-by-ajar > {q}/ajar-write-test.txt && sync && cat {q}/ajar-write-test.txt", timeout=60)
