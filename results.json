@@ -1,0 +1,68 @@
+[
+  {
+    "name": "KDE Plasma is running before the switch",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Desktop Switcher: GNOME is downloaded and waits for a restart",
+    "ok": true,
+    "detail": "rc=0, 192 s; {\n \"current\": \"kde\",\n \"staged\": \"gnome\",\n \"previous\": null,\n \"deployments\": [\n  {\n   \"ref\": \"ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os-gnome:latest\",\n   \"image\": \"ajar-os-gnome\",\n   \"booted\": false,\n   \"staged\": true,\n   \"pinned\": false\n  },\n  {\n   \"ref\": \"ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os:latest\",\n   \"image\": \"ajar-os\",\n   \"booted\": true,\n   \"staged\": false,\n   \"pinned\": false\n  }\n ]\n} |",
+    "required": true
+  },
+  {
+    "name": "One restart starts the new system",
+    "ok": true,
+    "detail": "t   60 Dec 27 20:11 .private\n-rw-r--r--.  1 root root  664 Dec 27 20:14 staged-deployment\n\u25cf ostree-finalize-staged.service - OSTree Finalize Staged Deployment\n     Loaded: loaded (/usr/lib/systemd/system/ostree-finalize-staged.service; static)\n    Drop-In: /usr/lib/systemd/system/service.d\n             \u2514\u250010-timeout-abort.conf\n     Active: active (exited) since Sun 2026-12-27 20:14:35 UTC; 28s ago\n Invocation: d3d99b06659740be92cc5136a2a93152\n       Docs: man:ostree(1)\n\nostree-1.conf | after: apiVersion: org.containers.bootc/v1\nkind: BootcHost\nmetadata:\n  name: host\nspec:\n  image:\n    image: ghcr.io/theraghavraman/ajar-os-gnome:latest\n    transport: registry\n  bootOrder: default\nstatus:\n  staged: null\n  booted:\n    image:\n      image:\n        image: ghcr.io/theraghavraman/ajar-os-gnome:latest\n        transport: registry\n      version: latest.20261227-63663f8\n      timestamp: 2026-12-27T19:38:49Z\n      imageDigest: sha256:9f0b657ee96726f44c762673330d7d3c4fec0096efd946c8be8580667fe324f5\n      architecture: amd64\n    cachedUpdate: null\n    incompatible: false\n    pinned: false\n    softRebootCapable: true\n    downloadOnly: false\n    store: ostreeContainer\n    ostree:\n      stateroot: default\n      checksum: 214cf1db5ec7008f8453ae261842114b5fc03876a9a5203a78fffe9f8ed0d53e\n      deploySerial: 0\nostree-1.conf\nostree-2.conf\nFinished ostree-finalize-staged.service - OSTree Finalize Staged Deployment.\nStopping ostree-finalize-staged.service - OSTree Finalize Staged Deployment...\nFinalizing staged deployment\nCopying /etc changes: 21 modified, 0 removed, 26 added\nCopying /etc changes: 21 modified, 0 removed, 26 added\nRefreshing SELinux policy\nRefreshed SELinux policy in 1197 ms\nFinalized deployment\nStarting syncfs for system repo\nCompleted syncfs() for system repo in 22 ms\nStarting freeze/thaw cycle for boot\nCompleted freeze/thaw cycle for boot in 24 ms\nStarting freeze/thaw cycle for boot\nCompleted freeze/thaw cycle for boot in 20 ms\nBootloader updated; bootconfig swap: yes; bootversion: boot.0.1, deployment count change: 1\nBootloader updated; bootconfig swap: yes; bootversion: boot.0.1, deployment count change: 1\nFinished writing deployment\nStarting syncfs for system repo\nCompleted syncfs() for system repo in 11 ms\nCleanup complete\nostree-finalize-staged.service: Deactivated successfully.\nStopped ostree-finalize-staged.service - OSTree Finalize Staged Deployment.\nostree-finalize-staged.service: Consumed 2.312s CPU time over 33.160s wall clock time, 331.4M memory peak.",
+    "required": true
+  },
+  {
+    "name": "After the switch: GNOME is running and the test user is logged in",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "After the switch: personal files are still there",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "After the switch: KDE's look settings are kept aside, not used by GNOME",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "The Desktop Switcher offers to go back to KDE Plasma",
+    "ok": true,
+    "detail": "d\": null,\n \"previous\": \"kde\",\n \"deployments\": [\n  {\n   \"ref\": \"ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os-gnome:latest\",\n   \"image\": \"ajar-os-gnome\",\n   \"booted\": true,\n   \"staged\": false,\n   \"pinned\": false\n  },\n  {\n   \"ref\": \"ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os:latest\",\n   \"image\": \"ajar-os\",\n   \"booted\": false,\n   \"staged\": false,\n   \"pinned\": false\n  }\n ]\n}",
+    "required": true
+  },
+  {
+    "name": "Go back: ready after one restart",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "After going back: KDE Plasma is running again",
+    "ok": true,
+    "detail": "ID=kde\nNAME=KDE Plasma\nSESSION=plasma\nSESSION_FILE=/usr/share/wayland-sessions/plasma.desktop\nDM=plasmalogin\nPROCESS=plasmashell\nmy own file\n---\n[Appearance]\nstyle=AjarTestKDELook\n---\n[Appearance]\nstyle=AjarTestGNOMELook",
+    "required": true
+  },
+  {
+    "name": "After going back: files are there and KDE's own look settings are back, GNOME's kept for later",
+    "ok": true,
+    "detail": "ID=kde\nNAME=KDE Plasma\nSESSION=plasma\nSESSION_FILE=/usr/share/wayland-sessions/plasma.desktop\nDM=plasmalogin\nPROCESS=plasmashell\nmy own file\n---\n[Appearance]\nstyle=AjarTestKDELook\n---\n[Appearance]\nstyle=AjarTestGNOMELook",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
