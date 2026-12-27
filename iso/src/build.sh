@@ -68,23 +68,28 @@ mkdir -p /tmp/ajar-install-logs
 
 # Installing unpacks the whole image (about 6 GB) through /var/tmp, which on
 # the live USB lives in memory and ran out of room in a 6 GB VM. Borrow room
-# on the disk being installed to: a btrfs subvolume counts as a separate
-# filesystem, so bootc still sees an empty disk. Removed again after install.
+# on the disk being installed to, inside its separate /home (or /var) volume:
+# bootc and Anaconda leave the contents of those alone, so the disk still
+# counts as empty for the install. Removed again right after.
 %pre-install --log=/tmp/ajar-install-logs/install-tmp.log
 set -x
-if [ "\$(stat -f -c %T /mnt/sysroot)" = btrfs ]; then
-    btrfs subvolume create /mnt/sysroot/.ajar-install-tmp &&
-        mount --bind /mnt/sysroot/.ajar-install-tmp /var/tmp &&
-        touch /tmp/ajar-install-tmp-in-use
-fi
+for vol in /mnt/sysimage/home /mnt/sysimage/var; do
+    if mountpoint -q "\$vol"; then
+        mkdir -p "\$vol/.ajar-install-tmp" &&
+            mount --bind "\$vol/.ajar-install-tmp" /var/tmp &&
+            echo "\$vol/.ajar-install-tmp" > /tmp/ajar-install-tmp-in-use
+        break
+    fi
+done
 df -h /var/tmp
 %end
 
 %post --nochroot --log=/tmp/ajar-install-logs/install-tmp-cleanup.log
 set -x
-if [ -e /tmp/ajar-install-tmp-in-use ]; then
+if [ -s /tmp/ajar-install-tmp-in-use ]; then
+    dir=\$(cat /tmp/ajar-install-tmp-in-use)
     umount /var/tmp || umount -l /var/tmp
-    btrfs subvolume delete /mnt/sysroot/.ajar-install-tmp || true
+    rm -rf "\$dir"
     rm -f /tmp/ajar-install-tmp-in-use
 fi
 %end
