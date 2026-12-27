@@ -304,6 +304,16 @@ def run_game(app, target):
         "PRESSURE_VESSEL_HOME": os.path.join(d, "home"),
         "UMU_LOG": "1",
     })
+    # Without the real home folder, the game's container only sees what is
+    # listed here: Proton, the runtime, this app's own folder and the
+    # folder the game is in.
+    shared = [os.path.join(common.HOME, ".local/share/umu"),
+              os.path.join(common.HOME, ".local/share/Steam/compatibilitytools.d"),
+              d, os.path.dirname(os.path.abspath(target))]
+    if not app.get("allow_files"):
+        listed = ":".join(p for p in shared if os.path.isdir(p))
+        env["STEAM_COMPAT_MOUNTS"] = listed
+        env["PRESSURE_VESSEL_FILESYSTEMS_RW"] = listed
     os.makedirs(os.path.join(d, "home"), exist_ok=True)
     start = time.time()
     proc = subprocess.run([UMU, target], env=env, stdout=subprocess.PIPE,
