@@ -250,6 +250,18 @@ touch /etc/ajar/test-mode
 # Skip KDE's first-start setup (it creates the first account; the test makes its own)
 touch /etc/plasma-setup-done
 loginctl enable-linger tester
+# The test drives the desktop over SSH, which polkit counts as a remote login.
+# Let the test user set up disk images the way the person at the computer can
+# (udisks allows that to the active local session without a password).
+cat > /etc/polkit-1/rules.d/49-ajar-test.rules <<'RULES'
+polkit.addRule(function(action, subject) {{
+  if (subject.user == "tester" &&
+      (action.id == "org.freedesktop.udisks2.loop-setup" ||
+       action.id == "org.freedesktop.udisks2.filesystem-mount")) {{
+    return polkit.Result.YES;
+  }}
+}});
+RULES
 """
     rc, out = root(f"bash -c {shlex.quote(script)}")
     if rc != 0:
@@ -657,8 +669,14 @@ def test_file_types(t: Session, R: Results):
     for group, files in by_group.items():
         if group in ("unknown", "code"):
             continue
-        t(f"pkill -u tester dolphin; (dolphin --new-window ~/Samples/{group} >/dev/null 2>&1 &); sleep 25", timeout=60,
-          quiet=True)
+        wait = 90 if group == "3d" else 25  # 3D previews are drawn without a graphics card here
+        t(f"pkill -u tester dolphin; (dolphin --new-window ~/Samples/{group} >/dev/null 2>&1 &); sleep {wait}",
+          timeout=wait + 40, quiet=True)
+        if group == "3d":
+            rc, diag = t("for f in ~/Samples/3d/*; do echo \"$f: $(xdg-mime query filetype \"$f\")\"; done; "
+                         "grep -H MimeType /usr/share/thumbnailers/*.thumbnailer 2>/dev/null; "
+                         "ls /usr/lib64/qt6/plugins/kf6/thumbcreator/ 2>/dev/null", quiet=True)
+            (t.out / "thumbnail-diagnostics.txt").write_text(diag)
         if group == "images":
             t.screenshot("08-thumbnails-images.png")
         for f in files:

@@ -13,7 +13,10 @@ VM_DISKS = (".qcow2", ".qcow", ".vhd", ".vhdx", ".vmdk", ".vdi")
 def udisks(*args):
     # Allowed without a password for the person at the computer (udisks'
     # rules); otherwise the desktop asks for it.
-    return subprocess.run(["udisksctl", *args], capture_output=True, text=True, timeout=120)
+    try:
+        return subprocess.run(["udisksctl", *args], capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as e:
+        return subprocess.CompletedProcess(args, 1, "", str(e))
 
 
 def mount_image(path):

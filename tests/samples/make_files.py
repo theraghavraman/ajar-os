@@ -7,6 +7,7 @@ whose tool is missing is listed as skipped instead of failing the build.
 """
 import json
 import os
+import random
 import shutil
 import sqlite3
 import struct
@@ -371,7 +372,9 @@ add("sample.qcow2", "application/x-qemu-disk", "disk-images")
 
 # --- Files that need identifying by content -------------------------------------------------
 with open(p("mystery.xyzq"), "wb") as f:
-    f.write(bytes(range(256)) * 16)  # bytes that match no known file type
+    # Fixed bytes that `file` can't match to any type (checked with file 5.46)
+    rnd = random.Random(20261227)
+    f.write(b"\x00AJR\x7f\xfe\x81\x00" + bytes(rnd.getrandbits(8) for _ in range(4088)))
 add("mystery.xyzq", "application/octet-stream", "unknown")
 shutil.copy(p("sample.png"), p("photo-without-ending"))
 add("photo-without-ending", "image/png", "unknown")
