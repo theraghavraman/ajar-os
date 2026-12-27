@@ -75,6 +75,8 @@ Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
 | Thumbnails | pictures, videos, PDFs, Word/PowerPoint, fonts and 3D models | test: 27 of 27 in those groups; other kinds show an icon |
 | Unknown file identified by its content; plain explanation and choices | works | test: a PNG with no name ending opens in Gwenview; random data gets "Ajar couldn't tell what this is" with Open as text / Search the web |
 | Disk images: look inside (.iso), write to USB, start VM disks with GNOME Boxes | works for looking inside | test mounted sample.iso and read a file from it |
+| Live ISO with phase 2 boots, installs, updates and rolls back | works | ISO VM test run 52076854983: every check passed; ISO 6,455,396,352 bytes (6.01 GiB) |
+| Installing the 6 GB image from the live USB | works | the installer unpacks it through a temporary folder on the target disk's /home volume and removes it afterwards (the live system's memory ran out in run 52070803131) |
 
 ### Known gaps in phase 2
 - KDE asks "Would you like to launch this file?" before any Windows program
@@ -89,6 +91,12 @@ Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
   automatic test yet.
 - Thumbnails for office files other than Word/PowerPoint, e-books, audio,
   archives, subtitles, e-mail and disk images show plain icons.
+- The ISO is now 6.01 GiB, so a GitHub release needs 4 parts instead of 3
+  (each part must be under 2 GiB). The release workflow now picks the
+  number of parts by itself.
+- If the target disk has no separate /home or /var volume (custom
+  partitioning), the installer falls back to the live system's memory,
+  which needs about 16 GB of RAM for the 6 GB image. Not tested.
 - Windows VM: Ajar points to GNOME Boxes and Microsoft's own download page;
   it never downloads Windows.
 
