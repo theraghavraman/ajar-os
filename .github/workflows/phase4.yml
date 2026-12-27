@@ -1,0 +1,214 @@
+---
+name: Phase 4 test (desktops and the Desktop Switcher)
+
+on:
+  workflow_dispatch:
+    inputs:
+      desktops:
+        description: "Desktop ids to boot-test (space-separated), or 'all'"
+        required: false
+        default: "all"
+      switch:
+        description: "Also run the switch test (KDE to GNOME and back)"
+        required: false
+        type: boolean
+        default: true
+  push:
+    branches:
+      - phase4
+    paths:
+      - 'Containerfile'
+      - 'build_files/**'
+      - 'system_files/**'
+      - 'tests/vm/phase4_test.py'
+      - 'tests/vm/qemu_vm.py'
+      - '.github/workflows/phase4.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  desktops:
+    name: List the desktops
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Read build_files/desktops.json
+        id: list
+        env:
+          WANT: ${{ inputs.desktops || 'all' }}
+        run: |
+          echo "matrix=$(jq -c --arg want "$WANT" '[.desktops[] | select($want == "all" or ($want | split(" ") | index(.id))) | {id, image, base, name}]' build_files/desktops.json)" >> "$GITHUB_OUTPUT"
+
+  boot:
+    name: Boot ${{ matrix.desktop.name }}
+    needs: desktops
+    if: needs.desktops.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        desktop: ${{ fromJSON(needs.desktops.outputs.matrix) }}
+    permissions:
+      contents: write   # only to publish results to test-results-phase4-* branches
+    env:
+      IMAGE: localhost/${{ matrix.desktop.image }}:test
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+      - name: Put container storage on a compressed btrfs file
+        run: |
+          set -x
+          sudo truncate -s 150G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o compress-force=zstd:1,discard=async,noatime "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/tmp /mnt/podman-storage/work
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+          df -h
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build the ${{ matrix.desktop.name }} image
+        run: |
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer \
+            --build-arg DESKTOP=${{ matrix.desktop.id }} --build-arg BASE_IMAGE=${{ matrix.desktop.base }} \
+            --build-arg IMAGE_REF=ghcr.io/theraghavraman/${{ matrix.desktop.image }} \
+            -t "$IMAGE" .
+          sudo podman run --rm "$IMAGE" cat /usr/share/ajar/desktop.conf /usr/share/ajar/build-info
+          sudo podman images
+      - name: Install the VM tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client
+      - name: Run the boot test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 tests/vm/phase4_test.py --mode boot --desktop ${{ matrix.desktop.id }} --image "$IMAGE" \
+            --workdir /mnt/podman-storage/work --out "$PWD/vm-results"
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p vm-results/logs
+          for d in /mnt/podman-storage/work/phase4/p4-*; do
+            for f in serial.log qemu-command.txt qemu-stderr.log; do
+              sudo cp "$d/$f" "vm-results/logs/$(basename "$d")-$f" 2>/dev/null || true
+            done
+          done
+          sudo chown -R "$(id -u):$(id -g)" vm-results || true
+          [ -f vm-results/results.md ] && { echo "## ${{ matrix.desktop.name }}"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: test-results-phase4-${{ matrix.desktop.id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -d vm-results ] || exit 0
+          cd vm-results
+          { echo "# Phase 4 boot test: ${{ matrix.desktop.name }}"; echo; echo "- Commit: ${GITHUB_SHA::7} (${GITHUB_REF_NAME})";
+            echo "- Run: $RUN_URL"; echo; cat results.md 2>/dev/null || echo "No results file."; } > README.md
+          git init -q -b "$BRANCH"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Phase 4 results for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+
+  switch:
+    name: Switch KDE to GNOME and back
+    if: github.event_name == 'push' || inputs.switch
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: write   # only to publish results to the test-results-phase4-switch branch
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+      - name: Put container storage on a compressed btrfs file
+        run: |
+          set -x
+          sudo truncate -s 150G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o compress-force=zstd:1,discard=async,noatime "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/tmp /mnt/podman-storage/work /mnt/podman-storage/registry
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+          df -h
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build the KDE Plasma and GNOME images
+        run: |
+          for d in kde gnome; do
+            base=$(jq -r --arg d "$d" '.desktops[] | select(.id == $d) | .base' build_files/desktops.json)
+            img=$(jq -r --arg d "$d" '.desktops[] | select(.id == $d) | .image' build_files/desktops.json)
+            sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer \
+              --build-arg DESKTOP=$d --build-arg BASE_IMAGE=$base --build-arg IMAGE_REF=ghcr.io/theraghavraman/$img \
+              -t "localhost/$img:test" .
+          done
+          sudo podman images
+      - name: Put the GNOME image in a registry the VM can reach
+        run: |
+          sudo podman run -d --name registry -p 5000:5000 -v /mnt/podman-storage/registry:/var/lib/registry docker.io/library/registry:2
+          sleep 5
+          sudo podman push --tls-verify=false localhost/ajar-os-gnome:test localhost:5000/ajar-os-gnome:latest
+          curl -s http://localhost:5000/v2/_catalog
+      - name: Install the VM tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client
+      - name: Run the switch test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 tests/vm/phase4_test.py --mode switch --image localhost/ajar-os:test \
+            --workdir /mnt/podman-storage/work --out "$PWD/vm-results"
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p vm-results/logs
+          for f in serial.log qemu-command.txt qemu-stderr.log; do
+            sudo cp "/mnt/podman-storage/work/phase4/p4-switch/$f" "vm-results/logs/$f" 2>/dev/null || true
+          done
+          sudo chown -R "$(id -u):$(id -g)" vm-results || true
+          [ -f vm-results/results.md ] && { echo "## Switch test"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: test-results-phase4-switch
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -d vm-results ] || exit 0
+          cd vm-results
+          { echo "# Phase 4 switch test"; echo; echo "- Commit: ${GITHUB_SHA::7} (${GITHUB_REF_NAME})";
+            echo "- Run: $RUN_URL"; echo; cat results.md 2>/dev/null || echo "No results file."; } > README.md
+          git init -q -b "$BRANCH"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Phase 4 switch results for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
