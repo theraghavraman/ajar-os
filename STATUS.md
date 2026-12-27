@@ -152,6 +152,8 @@ changes.
 | Desktops app lists every desktop with a preview and marks the current one | works | same run, on every image; previews are the test's own screenshots |
 | Switch KDE Plasma to GNOME with one restart; files kept; KDE's look settings put aside; go back to KDE with one restart and get them back | works | switch test in the same run, 11 of 11 checks |
 | Partition manager, USB writer and the settings keeper on every image | works | same run |
+| Switching with the published images from ghcr.io, as an installed PC does | works | switch test run 52163246276 (KDE Plasma from ghcr.io to GNOME from ghcr.io and back): 11 of 11 |
+| Live ISO with phase 4 boots, installs, updates and rolls back | works | ISO test run 52160824058: every check passed |
 
 See [DESKTOPS.md](DESKTOPS.md) for the status table of every desktop and the
 ones not offered (Pantheon, Deepin and Hyprland aren't in Fedora 45's own
@@ -161,8 +163,6 @@ packages).
 - niri: the session starts but showed a black screen in the test machine,
   which has no 3D graphics. Marked experimental in the Desktops app.
 - COSMIC, i3 and Enlightenment show their own first-login setup questions.
-- The switch test used a registry on the test machine. Switching from the
-  published images on ghcr.io is checked once main has published them.
 - Windows apps, the Universal Installer and file types (phase 2) are tested on
   KDE Plasma only; the other desktops have the same apps but no own test yet.
 - The install USB is KDE Plasma; other desktops are reached with the Desktops
