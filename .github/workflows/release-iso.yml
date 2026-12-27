@@ -82,6 +82,8 @@ jobs:
           cat > notes.md <<NOTES
           This is a **phase $PHASE preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back.
 
+          $([ "$PHASE" -ge 2 ] && echo "Phase 2 adds Windows apps (Wine, and Proton for games), the Universal Installer for packages from other Linux distributions, and a good default app for almost every kind of file.")
+
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
           ## Download and join the $PARTS parts
