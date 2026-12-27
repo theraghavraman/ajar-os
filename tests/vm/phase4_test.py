@@ -27,6 +27,7 @@ from qemu_vm import VM, TestFailure, unique_colors  # noqa: E402
 from phase2_test import SSH, SSH_PORT, Results as _Results, sh  # noqa: E402
 
 HOME = "/var/home/tester"
+TEST_PASSWORD = "ajartest2026"
 CATALOG = Path(__file__).resolve().parents[2] / "build_files" / "desktops.json"
 
 
@@ -125,7 +126,7 @@ def setup_user(root: SSH, d, extra=""):
     script = f"""
 set -e
 id tester >/dev/null 2>&1 || useradd -m -G wheel -c 'Ajar Tester' tester
-echo 'tester:ajar-test-password' | chpasswd
+echo 'tester:{TEST_PASSWORD}' | chpasswd
 echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
 install -d -o tester -g tester -m 700 {HOME}/.ssh
 install -o tester -g tester -m 600 /root/.ssh/authorized_keys {HOME}/.ssh/authorized_keys 2>/dev/null || \\
@@ -142,24 +143,54 @@ loginctl enable-linger tester
     return out
 
 
-def wait_process(ssh: SSH, proc: str, timeout=420):
+def proc_pattern(proc):
+    """A pgrep -f pattern that can't match the shell running pgrep itself."""
+    return f"[{proc[0]}]{proc[1:]}"
+
+
+def desktop_up(ssh: SSH, proc: str):
+    """The test user has a local graphical login session and the desktop's
+    main program runs as that user."""
+    rc, out = ssh("for s in $(loginctl list-sessions --no-legend | awk '$3==\"tester\"{print $1}'); do "
+                  "loginctl show-session $s -p Class -p Type -p Remote | tr '\\n' ' '; echo; done; "
+                  f"pgrep -u tester -x {shlex.quote(proc)} >/dev/null || pgrep -u tester -f {shlex.quote(proc_pattern(proc))} >/dev/null "
+                  "&& echo PROC-RUNNING", quiet=True)
+    graphical = any("Class=user" in ln and "Remote=no" in ln and ("Type=wayland" in ln or "Type=x11" in ln)
+                    for ln in out.splitlines())
+    return graphical and "PROC-RUNNING" in out, out
+
+
+def wait_process(ssh: SSH, proc: str, timeout=420, vm: VM | None = None, password: str | None = None):
+    """Wait for the desktop. If the login screen is still waiting after a
+    while and a password is given, type it at the login screen, as a person would."""
     end = time.time() + timeout
+    typed = False
     while time.time() < end:
-        q = shlex.quote(proc)
-        if ssh(f"pgrep -u tester -x {q} >/dev/null || pgrep -u tester -f {q} >/dev/null", quiet=True)[0] == 0:
+        ok, _ = desktop_up(ssh, proc)
+        if ok:
             return True
+        if vm and password and not typed and time.time() > end - timeout / 2:
+            typed = True
+            for ch in password:
+                key = {"-": "minus"}.get(ch, ch)
+                vm.qmp.send_keys(["shift", key.lower()] if ch.isupper() else [key])
+                time.sleep(0.1)
+            vm.qmp.send_keys(["ret"])
         time.sleep(8)
     return False
 
 
 def session_env(proc):
-    """Commands that load the display settings of the running desktop."""
-    return (f"pid=$(pgrep -u tester -x {proc} | head -1); [ -n \"$pid\" ] || pid=$(pgrep -u tester -f {proc} | head -1); "
-            "export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus; "
-            "if [ -n \"$pid\" ]; then while IFS= read -r -d '' kv; do case \"$kv\" in "
+    """Commands that load the display settings of the running desktop: from
+    any of the test user's processes that has them (the desktop's own main
+    process doesn't always), preferring Wayland."""
+    return ("export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus; "
+            "best=; for pid in $(pgrep -u tester); do e=$(tr '\\0' '\\n' < /proc/$pid/environ 2>/dev/null); "
+            "if echo \"$e\" | grep -q '^WAYLAND_DISPLAY='; then best=$pid; break; fi; "
+            "[ -z \"$best\" ] && echo \"$e\" | grep -q '^DISPLAY=' && best=$pid; done; "
+            "if [ -n \"$best\" ]; then while IFS= read -r -d '' kv; do case \"$kv\" in "
             "WAYLAND_DISPLAY=*|DISPLAY=*|XAUTHORITY=*|XDG_SESSION_TYPE=*|XDG_CURRENT_DESKTOP=*|SWAYSOCK=*|NIRI_SOCKET=*|I3SOCK=*) "
-            "export \"$kv\";; esac; done < /proc/$pid/environ; fi; "
-            "[ -n \"$WAYLAND_DISPLAY\" ] || [ -n \"$DISPLAY\" ] || export WAYLAND_DISPLAY=wayland-0; ")
+            "export \"$kv\";; esac; done < /proc/$best/environ; fi; echo \"display: $WAYLAND_DISPLAY $DISPLAY\"; ")
 
 
 def reboot(root: SSH, vm: VM):
@@ -183,23 +214,30 @@ def boot_test(a, R: Results, work: Path, key: Path):
                         "systemctl is-enabled display-manager.service; readlink -f /etc/systemd/system/display-manager.service")
         R.add(f"{d['name']}: the image is the {d['name']} image, with its own login screen",
               f"ID={d['id']}\n" in conf + "\n" and d["name"] in conf, conf)
-        setup_user(root, d)
+        setup_out = setup_user(root, d)
+        R.add(f"{d['name']}: automatic login set up for the test", True, setup_out[-800:], required=False)
         tester = SSH(key, "tester")
         root("systemctl restart display-manager", timeout=120)
-        up = wait_process(tester, d["process"])
+        up = wait_process(tester, d["process"], vm=vm, password=TEST_PASSWORD)
         time.sleep(25)
         shot = vm.qmp.screenshot(R.out / f"01-{d['id']}-desktop.png")
         colors = unique_colors(shot)
         rc, sess = root("loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk '$3==\"tester\"{print $1}'); "
                         "do loginctl show-session $s -p Type -p Desktop -p State -p Remote; done")
+        ok, detail = desktop_up(tester, d["process"])
         R.add(f"{d['name']}: the test user is logged in through the login screen and the desktop is running",
-              up and "Remote=no" in sess, f"{d['process']} running: {up}; {colors} colours; " + sess.replace("\n", "; "))
+              up and ok, f"{colors} colours; " + detail.replace("\n", "; ") + " | " + sess.replace("\n", "; "))
         R.add(f"{d['name']}: the screen shows a graphical desktop", colors > 40,
               f"{colors} colours, see 01-{d['id']}-desktop.png", required=False)
+        # A clean picture for the Desktop Switcher's preview: close first-start welcome windows.
+        tester("for p in plasma-welcome gnome-tour i3-config-wizard clipit mintwelcome budgie-welcome "
+               "xfce4-tips cosmic-initial-setup; do pkill -u tester -f \"[${p:0:1}]${p:1}\"; done; true", quiet=True)
+        time.sleep(5)
+        vm.qmp.screenshot(R.out / f"03-{d['id']}-preview.png")
         rc, lst = tester("ajar-desktops --list")
         R.add(f"{d['name']}: the Desktop Switcher lists every desktop and marks this one",
               f"* {d['id']} " in lst and lst.count("ghcr.io/theraghavraman/") == len(catalog()), lst)
-        tester(session_env(d["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 20; cat /tmp/ajar-desktops.log")
+        tester(session_env(d["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 25; cat /tmp/ajar-desktops.log")
         vm.qmp.screenshot(R.out / f"02-{d['id']}-switcher.png")
         rc, info = root("systemctl is-active ajar-desktop-settings.service; rpm -q kde-partitionmanager mediawriter; "
                         "ls /usr/share/applications/ajar-desktops.desktop")
@@ -207,7 +245,13 @@ def boot_test(a, R: Results, work: Path, key: Path):
               info.startswith("active") and "not installed" not in info, info, required=False)
     finally:
         try:
-            root("journalctl -b --no-pager -u display-manager -u ajar-desktop-settings | tail -80 > /tmp/dm.log; true", quiet=True)
+            root("{ dm=$(basename $(readlink -f /etc/systemd/system/display-manager.service) .service); echo \"DM unit: $dm\"; "
+                 "journalctl -b --no-pager -u $dm -u ajar-desktop-settings | tail -120; echo ===; "
+                 "journalctl -b --no-pager -p warning | tail -150; echo ===; "
+                 "cat /var/log/Xorg.0.log 2>/dev/null | grep -E 'EE|WW' | tail -30; "
+                 "cat /var/home/tester/.local/share/xorg/Xorg.0.log 2>/dev/null | grep -E 'EE' | tail -20; "
+                 "cat /var/home/tester/.xsession-errors 2>/dev/null | tail -40; rpm -q xorg-x11-server-Xorg; } > /tmp/dm.log 2>&1; true",
+                 quiet=True)
             subprocess.run(f"scp -P {SSH_PORT} {' '.join(map(shlex.quote, root.base()))} root@127.0.0.1:/tmp/dm.log "
                            f"{shlex.quote(str(R.out / ('dm-' + d['id'] + '.log')))}", shell=True, timeout=60)
         except Exception:  # noqa: BLE001
@@ -216,8 +260,12 @@ def boot_test(a, R: Results, work: Path, key: Path):
 
 
 # ------------------------------------------------------------- switch mode
-KDE_LOOK = "[Settings]\ngtk-theme-name=AjarTestKDELook\n"
-GNOME_LOOK = "[Settings]\ngtk-theme-name=AjarTestGNOMELook\n"
+# qt6ct's settings file stands for the shared look files: no desktop rewrites it
+# by itself at login (KDE rewrites the GTK files every time it starts).
+LOOK_FILE = "~/.config/qt6ct/qt6ct.conf"
+KDE_LOOK = "[Appearance]\nstyle=AjarTestKDELook\n"
+GNOME_LOOK = "[Appearance]\nstyle=AjarTestGNOMELook\n"
+SAVED = "~/.local/share/ajar/desktops/{}/.config/qt6ct/qt6ct.conf"
 
 
 def switch_test(a, R: Results, work: Path, key: Path):
@@ -233,15 +281,17 @@ def switch_test(a, R: Results, work: Path, key: Path):
                  "printf '[[registry]]\\nlocation = \"10.0.2.2:5000\"\\ninsecure = true\\n' "
                  "> /etc/containers/registries.conf.d/50-ajar-test.conf\n"
                  "printf '{\"registry\": \"10.0.2.2:5000\"}' > /etc/ajar/desktops-override.json\n"
+                 "jq '.transports.docker[\"10.0.2.2:5000\"]=[{\"type\":\"insecureAcceptAnything\"}]' /etc/containers/policy.json "
+                 "> /tmp/policy.json && cp /tmp/policy.json /etc/containers/policy.json\n"
                  + autologin_script(gnome))
         setup_user(root, kde, extra)
         tester = SSH(key, "tester")
         # A restart, so the settings keeper notes that the test user's desktop is KDE.
         if not reboot(root, vm):
             raise TestFailure("no SSH after the first restart")
-        up = wait_process(tester, kde["process"])
-        tester("mkdir -p ~/Documents ~/.config/gtk-3.0; echo 'my own file' > ~/Documents/keep.txt; "
-               f"printf {shlex.quote(KDE_LOOK)} > ~/.config/gtk-3.0/settings.ini; cat ~/.local/share/ajar/desktops/last-desktop")
+        up = wait_process(tester, kde["process"], vm=vm, password=TEST_PASSWORD)
+        tester("mkdir -p ~/Documents ~/.config/qt6ct; echo 'my own file' > ~/Documents/keep.txt; "
+               f"printf {shlex.quote(KDE_LOOK)} > {LOOK_FILE}; cat ~/.local/share/ajar/desktops/last-desktop")
         vm.qmp.screenshot(R.out / "10-kde-before.png")
         tester(session_env(kde["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 20")
         vm.qmp.screenshot(R.out / "11-desktop-switcher.png")
@@ -256,32 +306,36 @@ def switch_test(a, R: Results, work: Path, key: Path):
               f"rc={rc}, {int(time.time() - t0)} s; " + st[-600:] + " | " + out[-600:])
         if not staged:
             raise TestFailure("switch failed")
+        rc, before = root("ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
+                          "ls /boot/loader/entries/")
         up = reboot(root, vm)
-        R.add("One restart starts the new system", up)
-        on_gnome = wait_process(tester, gnome["process"])
+        rc, after = root("bootc status 2>&1 | head -30; ls /boot/loader/entries/; "
+                         "journalctl -b -1 --no-pager -o cat -u ostree-finalize-staged.service -u ostree-finalize-staged.path | tail -40")
+        rc, idconf = root("cat /usr/share/ajar/desktop.conf")
+        R.add("One restart starts the new system", up and "ID=gnome" in idconf,
+              ("before: " + before + " | after: " + after)[-2500:])
+        on_gnome = wait_process(tester, gnome["process"], vm=vm, password=TEST_PASSWORD)
         time.sleep(20)
         vm.qmp.screenshot(R.out / "12-gnome-after-switch.png")
         rc, conf = tester("cat /usr/share/ajar/desktop.conf; cat ~/Documents/keep.txt; "
-                          "echo ---; cat ~/.config/gtk-3.0/settings.ini 2>/dev/null; echo ---; "
-                          "cat ~/.local/share/ajar/desktops/kde/.config/gtk-3.0/settings.ini")
+                          f"echo ---; cat {LOOK_FILE} 2>/dev/null; echo ---; cat {SAVED.format('kde')}")
         R.add("After the switch: GNOME is running and the test user is logged in", on_gnome and "ID=gnome" in conf, conf)
         R.add("After the switch: personal files are still there", "my own file" in conf, conf)
         parts = conf.split("---")
         R.add("After the switch: KDE's look settings are kept aside, not used by GNOME",
               len(parts) >= 3 and "AjarTestKDELook" not in parts[1] and "AjarTestKDELook" in parts[2], conf)
-        tester(f"printf {shlex.quote(GNOME_LOOK)} > ~/.config/gtk-3.0/settings.ini")
+        tester(f"mkdir -p ~/.config/qt6ct; printf {shlex.quote(GNOME_LOOK)} > {LOOK_FILE}")
         rc, st = tester("ajar-desktops --status --json")
         R.add("The Desktop Switcher offers to go back to KDE Plasma", '"previous": "kde"' in st, st[-400:])
 
         rc, out = tester("sudo ajar-desktops --back --yes", timeout=900)
         R.add("Go back: ready after one restart", rc == 0, out[-600:])
         up = reboot(root, vm)
-        on_kde = wait_process(tester, kde["process"])
+        on_kde = wait_process(tester, kde["process"], vm=vm, password=TEST_PASSWORD)
         time.sleep(20)
         vm.qmp.screenshot(R.out / "13-kde-after-going-back.png")
         rc, conf = tester("cat /usr/share/ajar/desktop.conf; cat ~/Documents/keep.txt; echo ---; "
-                          "cat ~/.config/gtk-3.0/settings.ini; echo ---; "
-                          "cat ~/.local/share/ajar/desktops/gnome/.config/gtk-3.0/settings.ini")
+                          f"cat {LOOK_FILE}; echo ---; cat {SAVED.format('gnome')}")
         parts = conf.split("---")
         R.add("After going back: KDE Plasma is running again", up and on_kde and "ID=kde" in conf, conf)
         R.add("After going back: files are there and KDE's own look settings are back, GNOME's kept for later",

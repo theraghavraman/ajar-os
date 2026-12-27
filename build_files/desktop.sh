@@ -28,7 +28,7 @@ specs+=(kde-partitionmanager mediawriter)
 if [ ${#specs[@]} -gt 0 ]; then
     # initial-setup is Anaconda's first-boot tool; Ajar's desktops other than
     # KDE are reached from an existing install, which already has an account.
-    dnf5 -y install --exclude=initial-setup,initial-setup-gui "${specs[@]}"
+    dnf5 -y install --exclude='initial-setup*' "${specs[@]}"
 fi
 
 # The login screen: one display manager per image.
@@ -48,6 +48,16 @@ for d in /usr/share/wayland-sessions /usr/share/xsessions; do
 done
 test -n "$session_file" || { echo "no session file $SESSION.desktop" >&2; ls /usr/share/wayland-sessions /usr/share/xsessions >&2 || true; exit 1; }
 
+# SDDM needs something to draw its own login screen with: an X server for
+# X11 desktops, or a small Wayland compositor (seen in the first phase 4 test:
+# LXQt and niri showed a black screen without one).
+if [ "$DM" = sddm ]; then
+    case "$session_file" in
+        /usr/share/xsessions/*) dnf5 -y install xorg-x11-server-Xorg xorg-x11-xinit sddm-x11 ;;
+        *) rpm -qa 'sddm-wayland-*' | grep -q . || dnf5 -y install sddm-wayland-generic ;;
+    esac
+    rpm -qa 'sddm*' 'xorg-x11-server-Xorg' | sort
+fi
 if [ "$DM" = lightdm ]; then
     mkdir -p /usr/share/lightdm/lightdm.conf.d
     {
