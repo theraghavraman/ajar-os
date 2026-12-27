@@ -387,7 +387,11 @@ def test_windows(t: Session, R: Results):
                      "proton-download": {"answer": True}})
     rc, gout = t(f"ajar-windows {W}/game.exe", timeout=2400)
     rc, out = t("cat ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/game.txt")
-    glog = t("tail -n 30 ~/.local/share/ajar/windows/game*/last-run.log; ls ~/.local/share/umu "
+    t("cp ~/.local/share/ajar/windows/game*/last-run.log /tmp/game-last-run.log 2>/dev/null; true", quiet=True)
+    full = t("cat /tmp/game-last-run.log", quiet=True)[1]
+    (t.out / "game-mode-log.txt").write_text(full[-60000:])
+    glog = t("grep -E ' E: |rror|not found|No such' /tmp/game-last-run.log | tail -n 15; "
+             "tail -n 10 ~/.local/share/ajar/windows/game*/last-run.log; ls ~/.local/share/umu "
              "~/.local/share/Steam/compatibilitytools.d 2>&1 | head", quiet=True)[1]
     R.add("Game mode runs a Windows program with Proton (umu-launcher)", "arch=x64" in out,
           out if "arch=x64" in out else gout[-800:] + "\n" + glog[-2500:], required=False)
