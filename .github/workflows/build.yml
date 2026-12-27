@@ -11,6 +11,12 @@ on:
       - main
     paths-ignore:
       - '**/README.md'
+      - '**.md'
+      - 'tests/**'
+      - '.github/workflows/phase*.yml'
+      - '.github/workflows/release-iso.yml'
+      - '.github/workflows/inspect.yml'
+      - '.github/workflows/vm-test.yml'
   workflow_dispatch:
 
 env:
