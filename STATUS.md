@@ -96,7 +96,7 @@ Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
   number of parts by itself.
 - If the target disk has no separate /home or /var volume (custom
   partitioning), the installer falls back to the live system's memory,
-  which needs about 16 GB of RAM for the 6 GB image. Not tested.
+  which ran out in a 6 GB VM. Not tested on bigger machines.
 - Windows VM: Ajar points to GNOME Boxes and Microsoft's own download page;
   it never downloads Windows.
 
