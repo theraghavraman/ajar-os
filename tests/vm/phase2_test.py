@@ -190,24 +190,16 @@ class Session:
             print("screenshot failed:", e)
             return None
 
-    def windows(self):
-        """Captions of the open windows, read with a small KWin script."""
-        js = ("const ws = workspace.windowList ? workspace.windowList() : workspace.clientList();"
-              "let out = []; for (const w of ws) { if (w.normalWindow) out.push(w.caption + ' |' + w.resourceClass); }"
-              "print('AJARWIN ' + JSON.stringify(out));")
-        self.ssh(f"cat > ~/ajarwin.js <<'EOF'\n{js}\nEOF", quiet=True)
-        rc, out = self("q=$(command -v qdbus6 || command -v qdbus-qt6 || echo qdbus); "
-                       "$q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ajarwin >/dev/null 2>&1; "
-                       "id=$($q org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript $HOME/ajarwin.js ajarwin); "
-                       "$q org.kde.KWin /Scripting/Script$id org.kde.kwin.Script.run >/dev/null 2>&1 || "
-                       "$q org.kde.KWin /$id org.kde.kwin.Script.run >/dev/null 2>&1; sleep 1; "
-                       "$q org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ajarwin >/dev/null 2>&1; "
-                       "journalctl --user --since '-20s' --no-pager -o cat | grep AJARWIN | tail -1", quiet=True)
-        line = out.strip().splitlines()[-1] if out.strip() else ""
+    def windows(self, term):
+        """Titles of open windows that match `term`, from KWin's window
+        search (the one KRunner uses); None if KWin can't be asked."""
+        rc, out = self("busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s "
+                       + shlex.quote(term), quiet=True)
         try:
-            return json.loads(line.split("AJARWIN ", 1)[1])
-        except (IndexError, ValueError):
+            data = json.loads(out.strip().splitlines()[-1])["data"][0]
+        except (IndexError, ValueError, KeyError, TypeError):
             return None
+        return [str(m[1]) for m in data if isinstance(m, list) and len(m) > 1]
 
     def launch_entry(self, desktop, timeout=60):
         """Start a menu entry the way the menu does."""
@@ -646,22 +638,20 @@ def test_file_types(t: Session, R: Results):
                 time.sleep(2)
                 if t(f"pgrep -u tester -f {shlex.quote(pattern)}", quiet=True)[0] != 0:
                     continue
-                wins = t.windows()
-                if wins is None:  # window list not available: fall back to the process
-                    seen = True
-                    break
                 stem = f["file"].rsplit(".", 1)[0]
-                match = [w for w in wins if stem in w or (app_name and app_name.split()[0].lower() in w.lower())]
+                match = (t.windows(f["file"]) or t.windows(stem)
+                         or (t.windows(app_name.split()[0]) if app_name else None) or [])
                 if match:
                     seen, win = True, match[0]
                     break
             if seen:
                 oks += 1
                 if f["file"] in ("sample.docx", "sample.pdf", "sample.heic", "sample.stl"):
-                    time.sleep(10)
+                    time.sleep(6)
                     t.screenshot(f"07-open-{f['file'].replace('.', '-')}.png")
             else:
-                problems.append(f"{f['file']}: {mime} -> {app}, no {pattern} window appeared")
+                problems.append(f"{f['file']}: {mime} -> {app}, no {pattern} window appeared "
+                                f"(window search: {json.dumps(t.windows(f['file']))[:200]})")
             t(f"pkill -u tester -f {shlex.quote(pattern)} || true", quiet=True)
         R.add(f"File types: {group} ({oks}/{len(files)} open with a good default app)", not problems,
               "; ".join(problems) or ", ".join(f["file"] for f in files))
@@ -784,11 +774,24 @@ def main():
               f"colours: {unique_colors(shot) if shot else 0}")
         rc, out = t("wine --version; umu-run --help 2>&1 | head -2; cat /usr/share/ajar/phase2-packages.txt")
         R.add("Wine, umu-launcher and the phase 2 apps are installed", "wine-" in out, out[:600])
-        rc, out = t("ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')")
-        rc2, out2 = t("sudo semodule -l | grep ajar; matchpathcon $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$'); "
-                      "sesearch -A -s unconfined_t -t lib_t -c file -p execmod 2>&1 | head -3")
-        R.add("Wine's 32-bit Windows libraries carry the SELinux label that lets them load", "textrel_shlib_t" in out,
-              out + " | " + out2, required=False)
+        rc, out = t("sudo semodule -l | grep ajar_wine32")
+        R.add("SELinux rule that lets 32-bit Windows programs load is installed", "ajar_wine32" in out, out,
+              required=False)
+        # Apps that KDE starts (double-click, xdg-open) get their display
+        # settings from the user's service manager, not from this shell.
+        rc, before = t("systemctl --user show-environment | grep -E '^(WAYLAND_DISPLAY|DISPLAY)='", quiet=True)
+        rc, now = t("echo WAYLAND_DISPLAY=$WAYLAND_DISPLAY; echo DISPLAY=$DISPLAY", quiet=True)
+        same = sorted(before.split()) == sorted(now.split())
+        R.add("Apps started by KDE get the desktop's display settings", same,
+              f"service manager: {before.split()} desktop: {now.split()}", required=False)
+        if not same:
+            t("systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XAUTHORITY; "
+              "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY", quiet=True)
+        t("(dolphin --new-window ~ >/dev/null 2>&1 &); sleep 12", timeout=60, quiet=True)
+        wins = t.windows("Dolphin")
+        R.add("The test can see which windows are open", bool(wins),
+              json.dumps(wins)[:300])
+        t("pkill -u tester dolphin || true", quiet=True)
         sections = a.only.split(",")
         for name, fn in (("windiag", windows_diagnostics), ("windows", test_windows), ("installer", test_installer),
                          ("terminal", test_terminal_and_center), ("files", test_file_types)):
