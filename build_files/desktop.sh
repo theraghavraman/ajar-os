@@ -53,7 +53,7 @@ test -n "$session_file" || { echo "no session file $SESSION.desktop" >&2; ls /us
 # LXQt and niri showed a black screen without one).
 if [ "$DM" = sddm ]; then
     case "$session_file" in
-        /usr/share/xsessions/*) dnf5 -y install xorg-x11-server-Xorg xorg-x11-xinit sddm-x11 ;;
+        /usr/share/xsessions/*) dnf5 -y install --allowerasing xorg-x11-server-Xorg xorg-x11-xinit sddm-x11 ;;
         *) rpm -qa 'sddm-wayland-*' | grep -q . || dnf5 -y install sddm-wayland-generic ;;
     esac
     rpm -qa 'sddm*' 'xorg-x11-server-Xorg' | sort
@@ -67,6 +67,26 @@ if [ "$DM" = lightdm ]; then
     } > /usr/share/lightdm/lightdm.conf.d/90-ajar.conf
     # Fedora's LightDM lets members of "autologin" log in automatically.
     getent group autologin >/dev/null || groupadd -r autologin
+fi
+
+# niri starts with an empty black screen and no panel unless its settings say
+# otherwise (seen in the phase 4 test). Give it a system-wide starting point:
+# Fedora's default settings plus a panel and the same wallpaper as the others.
+if [ "$DESKTOP" = niri ]; then
+    dnf5 -y install swaybg
+    def=$(rpm -ql niri | grep -E 'default-config\.kdl$' | head -1 || true)
+    wall=$(ls /usr/share/backgrounds/default.{jxl,png,jpg,webp} 2>/dev/null | head -1 || true)
+    [ -n "$wall" ] || wall=$(find /usr/share/backgrounds -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jxl' \) | head -1)
+    # Only with Fedora's full default settings as the start: a file with just
+    # these lines would replace niri's keyboard shortcuts.
+    if [ -n "$def" ]; then
+        mkdir -p /etc/niri
+        cp "$def" /etc/niri/config.kdl
+        grep -q '^spawn-at-startup "waybar"' /etc/niri/config.kdl || echo 'spawn-at-startup "waybar"' >> /etc/niri/config.kdl
+        [ -n "$wall" ] && echo "spawn-at-startup \"swaybg\" \"-m\" \"fill\" \"-i\" \"$wall\"" >> /etc/niri/config.kdl
+        tail -5 /etc/niri/config.kdl
+    fi
+    echo "niri settings from: ${def:-none}, wallpaper: ${wall:-none}"
 fi
 
 cat > /usr/share/ajar/desktop.conf <<CONF
