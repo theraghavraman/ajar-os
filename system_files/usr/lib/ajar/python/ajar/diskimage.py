@@ -79,7 +79,7 @@ def main(argv=None):
                        details=err, level="error")
             return 1
         if not ui.test_mode():
-            subprocess.Popen(["dolphin", mounts[0]], start_new_session=True)
+            subprocess.Popen(["xdg-open", mounts[0]], start_new_session=True)
     elif choice == "write":
         if not ui.test_mode():
             subprocess.Popen(["mediawriter"], start_new_session=True)

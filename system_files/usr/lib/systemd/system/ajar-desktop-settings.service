@@ -1,0 +1,14 @@
+[Unit]
+Description=Ajar: keep each desktop's own look settings after a desktop switch
+Documentation=https://github.com/theraghavraman/ajar-os/blob/main/STATUS.md
+DefaultDependencies=no
+After=local-fs.target systemd-tmpfiles-setup.service
+Before=display-manager.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/ajar/desktop-settings
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,49 @@
+---
+name: Phase 4 desktop survey (developer tool)
+
+# Lists which desktops Fedora 45 packages (with build dates) and which
+# ready-made Atomic desktop images exist, so the desktop table is based on
+# facts, not memory.
+on:
+  push:
+    branches: [phase4]
+    paths: ['.github/workflows/phase4-survey.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Ready-made images
+        run: |
+          for img in ghcr.io/ublue-os/base-main ghcr.io/ublue-os/silverblue-main ghcr.io/ublue-os/kinoite-main \
+                     ghcr.io/ublue-os/sericea-main ghcr.io/ublue-os/onyx-main ghcr.io/ublue-os/cosmic-atomic-main \
+                     ghcr.io/ublue-os/cosmic-main ghcr.io/ublue-os/lazurite-main ghcr.io/ublue-os/vauxite-main \
+                     quay.io/fedora/fedora-bootc quay.io/fedora/fedora-silverblue quay.io/fedora/fedora-kinoite \
+                     quay.io/fedora/fedora-cosmic-atomic quay.io/fedora/fedora-sway-atomic quay.io/fedora/fedora-budgie-atomic \
+                     quay.io/fedora-ostree-desktops/silverblue quay.io/fedora-ostree-desktops/cosmic-atomic \
+                     quay.io/fedora-ostree-desktops/xfce-atomic quay.io/fedora-ostree-desktops/lxqt-atomic \
+                     quay.io/fedora-ostree-desktops/sway-atomic quay.io/fedora-ostree-desktops/budgie-atomic \
+                     quay.io/fedora-ostree-desktops/base-atomic; do
+            out=$(skopeo inspect --no-tags "docker://$img:45" 2>&1) && \
+              echo "IMAGE-OK $img:45 $(echo "$out" | jq -r '.Created') $(echo "$out" | jq -r '.Labels["org.opencontainers.image.version"] // ""')" || \
+              echo "IMAGE-MISSING $img:45 $(echo "$out" | tail -1 | cut -c1-120)"
+          done
+      - name: Fedora 45 desktop packages and groups
+        run: |
+          sudo podman run --rm quay.io/fedora/fedora:45 bash -c '
+            dnf5 -q makecache >/dev/null 2>&1
+            echo "## environment groups"; dnf5 -q environment list 2>/dev/null
+            echo "## desktop groups"; dnf5 -q group list --hidden 2>/dev/null | grep -iE "desktop|window|xfce|lxqt|lxde|mate|cinnamon|budgie|cosmic|sway|i3|deepin|pantheon|enlight|hypr|niri|gnome|kde"
+            for p in gnome-shell gdm cosmic-session cosmic-greeter cinnamon cinnamon-session xfce4-session lightdm lightdm-gtk slick-greeter \
+                     mate-session-manager budgie-desktop lxqt-session lxsession lxde-common enlightenment deepin-desktop deepin-session-shell \
+                     pantheon-session-settings elementary-session-settings gala wingpanel sway i3 hyprland niri wayfire labwc river miracle-wm \
+                     phosh openbox icewm fluxbox awesome xmonad qtile herbstluftwm bspwm gnome-flashback gnome-classic-session \
+                     cage sddm plasma-login-manager greetd regreet tuigreet gnome-kiosk; do
+              r=$(dnf5 -q repoquery --latest-limit=1 --qf "%{name} %{evr} built %{buildtime}\n" "$p" 2>/dev/null | head -1)
+              [ -n "$r" ] && echo "PKG $r" || echo "NOPKG $p"
+            done'

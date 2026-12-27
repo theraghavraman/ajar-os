@@ -99,6 +99,10 @@ build $target_image=image_name $tag=default_tag:
     set -euox pipefail
 
     BUILD_ARGS=()
+    # Phase 4: one image per desktop (see build_files/desktops.json and build.yml).
+    if [[ -n "${DESKTOP:-}" ]]; then BUILD_ARGS+=("--build-arg" "DESKTOP=${DESKTOP}"); fi
+    if [[ -n "${BASE_IMAGE:-}" ]]; then BUILD_ARGS+=("--build-arg" "BASE_IMAGE=${BASE_IMAGE}"); fi
+    if [[ -n "${IMAGE_REF:-}" ]]; then BUILD_ARGS+=("--build-arg" "IMAGE_REF=${IMAGE_REF}"); fi
     LABELS=()
     if [[ -z "$(git status -s)" ]]; then
         GIT_SHA=$(git rev-parse --short HEAD)

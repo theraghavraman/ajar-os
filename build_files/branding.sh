@@ -6,6 +6,8 @@ set -xeuo pipefail
 
 source /usr/lib/os-release
 FEDORA_VERSION_ID="${VERSION_ID}"
+DESKTOP_NAME=$(sed -n 's/^NAME=//p' /usr/share/ajar/desktop.conf 2>/dev/null || true)
+DESKTOP_NAME=${DESKTOP_NAME:-KDE Plasma}
 
 # --- Logos -----------------------------------------------------------------
 # Universal Blue main images already replace fedora-logos; make sure of it.
@@ -26,7 +28,7 @@ install -Dm0644 /ctx/branding/ajar-logo.svg /usr/share/icons/hicolor/scalable/ap
 sed -i \
     -e "s|^NAME=.*|NAME=\"Ajar\"|" \
     -e "s|^ID=.*|ID=ajar|" \
-    -e "s|^PRETTY_NAME=.*|PRETTY_NAME=\"Ajar ${FEDORA_VERSION_ID} (KDE Plasma, based on Fedora)\"|" \
+    -e "s|^PRETTY_NAME=.*|PRETTY_NAME=\"Ajar ${FEDORA_VERSION_ID} (${DESKTOP_NAME}, based on Fedora)\"|" \
     -e "s|^LOGO=.*|LOGO=ajar-logo-icon|" \
     -e "s|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME=\"ajar\"|" \
     -e "s|^HOME_URL=.*|HOME_URL=\"https://github.com/theraghavraman/ajar-os\"|" \

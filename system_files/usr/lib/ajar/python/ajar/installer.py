@@ -483,9 +483,7 @@ def handle_script(path, kind):
             common.mark_trusted(path)
         os.chmod(path, os.stat(path).st_mode | 0o100)
         d = os.path.dirname(os.path.realpath(path))
-        cmd = ["konsole", "--hold", "--workdir", d, "-e", "sh" if kind == "sh" else path]
-        if kind == "sh":
-            cmd.append(path)
+        cmd = common.terminal_command(d, ["sh", path] if kind == "sh" else [path])
         if ui.test_mode():
             p = subprocess.run(["sh", path] if kind == "sh" else [path], cwd=d,
                                capture_output=True, text=True)
