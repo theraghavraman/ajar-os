@@ -642,11 +642,15 @@ def test_file_types(t: Session, R: Results):
               timeout=150, quiet=True)
             seen, win = False, None
             app_name = t(f"grep -m1 '^Name=' /usr/share/applications/{app} | cut -d= -f2", quiet=True)[1].strip()
-            for _ in range(25):
+            for i in range(30):
                 time.sleep(2)
                 stem = f["file"].rsplit(".", 1)[0]
-                match = (t.windows(f["file"]) or t.windows(stem)
-                         or (t.windows(app_name.split()[0]) if app_name else None) or [])
+                # A window named after the file proves the file loaded; the
+                # app's own name only counts once the app had time to load it.
+                match = t.windows(f["file"]) or t.windows(stem) or []
+                if not match and i >= 12 and app_name:
+                    match = [w + " (app window, file name not in title)" for w in
+                             (t.windows(app_name.split()[0]) or [])]
                 match = [w for w in match if "Recovery" not in w]
                 if match:
                     seen, win = True, match[0]
