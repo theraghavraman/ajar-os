@@ -86,8 +86,8 @@ def make_fs_disk(path: Path, work: Path) -> dict:
     parts = [(label, "300M") for label, _, _ in FILESYSTEMS]
     parts += [("aj-luks", "300M"), ("aj-bitlk", "200M"), ("aj-lvm", "400M"), ("aj-raid-a", "300M"),
               ("aj-raid-b", "300M")]
-    args = " ".join(f"-n{i}:0:+{size} -c{i}:{label}" for i, (label, size) in enumerate(parts, 1))
-    sh(f"sgdisk -q -o {args} {path}")
+    script = "label: gpt\\n" + "".join(f"size={size}, type=L, name={label}\\n" for label, size in parts)
+    sh(f"printf '{script}' | sfdisk --quiet {path}")
     loop = sh(f"sudo losetup -Pf --show {path}", capture_output=True).stdout.strip()
     mnt = work / "fs-mnt"
     mnt.mkdir(exist_ok=True)
