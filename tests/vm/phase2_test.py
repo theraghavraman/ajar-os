@@ -635,7 +635,10 @@ def test_file_types(t: Session, R: Results):
             safe = shlex.quote(f"[{pattern[0]}]{pattern[1:]}")
             # xdg-open hands the file to KDE the way a double-click in Dolphin
             # does, and returns once the app is started.
-            t(f"pkill -u tester -f {safe}; sleep 1; timeout 90 xdg-open {shlex.quote(path)}; true",
+            # The test closes apps by force; LibreOffice would then offer to
+            # recover the last document instead of opening the next one.
+            fresh = "; rm -rf ~/.config/libreoffice" if pattern == "soffice" else ""
+            t(f"pkill -u tester -f {safe}; sleep 2{fresh}; timeout 90 xdg-open {shlex.quote(path)}; true",
               timeout=150, quiet=True)
             seen, win = False, None
             app_name = t(f"grep -m1 '^Name=' /usr/share/applications/{app} | cut -d= -f2", quiet=True)[1].strip()
@@ -644,6 +647,7 @@ def test_file_types(t: Session, R: Results):
                 stem = f["file"].rsplit(".", 1)[0]
                 match = (t.windows(f["file"]) or t.windows(stem)
                          or (t.windows(app_name.split()[0]) if app_name else None) or [])
+                match = [w for w in match if "Recovery" not in w]
                 if match:
                     seen, win = True, match[0]
                     break
