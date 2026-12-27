@@ -16,7 +16,9 @@ on:
       - 'Containerfile'
       - 'build_files/**'
       - 'system_files/**'
-      - 'tests/**'
+      - 'tests/vm/phase2_test.py'
+      - 'tests/vm/qemu_vm.py'
+      - 'tests/samples/**'
       - '.github/workflows/phase2.yml'
 
 env:
