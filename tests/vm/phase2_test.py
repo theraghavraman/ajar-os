@@ -607,7 +607,7 @@ def test_file_types(t: Session, R: Results):
         if group == "unknown":
             continue
         R.publish(f"running: files ({group})")
-        problems, oks = [], 0
+        problems, oks, opened = [], 0, []
         t(f"mkdir -p ~/Samples/{group} && cp " + " ".join(f"{S}/files/{shlex.quote(f['file'])}" for f in files)
           + f" ~/Samples/{group}/", quiet=True)
         for f in files:
@@ -630,14 +630,17 @@ def test_file_types(t: Session, R: Results):
             prog = execline.split("Exec=", 1)[-1].split()[0] if "Exec=" in execline else app
             prog = Path(prog).name
             pattern = PROCESS.get(prog, prog)
-            t(f"pkill -u tester -f {shlex.quote(pattern)} || true; sleep 1; "
-              f"(xdg-open {shlex.quote(path)} >/dev/null 2>&1 &)", quiet=True)
+            # "[s]office" matches soffice but not this command's own shell
+            # (pkill -f on the plain name would end the shell running it).
+            safe = shlex.quote(f"[{pattern[0]}]{pattern[1:]}")
+            # xdg-open hands the file to KDE the way a double-click in Dolphin
+            # does, and returns once the app is started.
+            t(f"pkill -u tester -f {safe}; sleep 1; timeout 90 xdg-open {shlex.quote(path)}; true",
+              timeout=150, quiet=True)
             seen, win = False, None
             app_name = t(f"grep -m1 '^Name=' /usr/share/applications/{app} | cut -d= -f2", quiet=True)[1].strip()
             for _ in range(25):
                 time.sleep(2)
-                if t(f"pgrep -u tester -f {shlex.quote(pattern)}", quiet=True)[0] != 0:
-                    continue
                 stem = f["file"].rsplit(".", 1)[0]
                 match = (t.windows(f["file"]) or t.windows(stem)
                          or (t.windows(app_name.split()[0]) if app_name else None) or [])
@@ -646,15 +649,16 @@ def test_file_types(t: Session, R: Results):
                     break
             if seen:
                 oks += 1
+                opened.append(f"{f['file']} [{win[:40]}]")
                 if f["file"] in ("sample.docx", "sample.pdf", "sample.heic", "sample.stl"):
                     time.sleep(6)
                     t.screenshot(f"07-open-{f['file'].replace('.', '-')}.png")
             else:
                 problems.append(f"{f['file']}: {mime} -> {app}, no {pattern} window appeared "
                                 f"(window search: {json.dumps(t.windows(f['file']))[:200]})")
-            t(f"pkill -u tester -f {shlex.quote(pattern)} || true", quiet=True)
+            t(f"pkill -u tester -f {safe}; true", quiet=True)
         R.add(f"File types: {group} ({oks}/{len(files)} open with a good default app)", not problems,
-              "; ".join(problems) or ", ".join(f["file"] for f in files))
+              "; ".join(problems) or ", ".join(opened) or ", ".join(f["file"] for f in files))
     # Thumbnails: open each folder in Dolphin with previews on
     t("mkdir -p ~/.local/share/dolphin/view_properties/global && "
       "printf '[Dolphin]\\nPreviewsShown=true\\nViewMode=0\\n' > ~/.local/share/dolphin/view_properties/global/.directory",
