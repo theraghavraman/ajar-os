@@ -33,7 +33,8 @@ SESSION_ENV = (
 def make_windows_like(path: Path):
     """GPT disk with an EFI partition, an NTFS 'Windows' partition and free space."""
     sh(f"truncate -s 30G {path}")
-    sh(f"sgdisk -q -n1:0:+260M -t1:ef00 -c1:EFI -n2:0:+16G -t2:0700 -c2:'Basic data partition' {path}")
+    sh(f"printf 'label: gpt\\nsize=260M, type=U, name=EFI\\nsize=16G, type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7, "
+       f"name=\"Basic data partition\"\\n' | sfdisk --quiet {path}")
     loop = sh(f"sudo losetup -Pf --show {path}", capture_output=True).stdout.strip()
     try:
         sh(f"sudo partprobe {loop} || true; sudo udevadm settle; "
