@@ -1,7 +1,7 @@
 # STATUS
 
-Last updated: 2026-12-26. Only things a test has shown are listed as working.
-Latest VM test results and screenshots: the `test-results` branch.
+Last updated: 2026-12-27. Only things a test has shown are listed as working.
+Latest VM test results and screenshots: the `test-results` branch (phase 1) and the `test-results-phase2` branch (phase 2).
 
 ## Phase 1: a basic KDE Plasma ISO that boots, installs, updates and rolls back
 
@@ -44,10 +44,59 @@ Latest VM test results and screenshots: the `test-results` branch.
 Phase 1 is finished: every required check in the VM test passed in run
 51945154851 (ISO built in the same run, 4.55 GiB).
 
+## Phase 2: Windows apps, the Universal Installer and file types
+
+Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
+`test-results-phase2` branch. All 68 checks passed, with no warnings. Phase 2 is finished.
+
+| Item | State | Evidence |
+|---|---|---|
+| Windows programs (.exe, .msi, .bat, .lnk) open with Ajar's Windows App Runner | works | test: default app for `application/vnd.microsoft.portable-executable` and friends |
+| Warning before a downloaded Windows program runs the first time; no second warning | works | test: dialog text "This file came from …" shown once |
+| 64-bit .exe runs on double-click in Dolphin | works | test: KDE asks "Launch / Cancel" first (KDE's own safety prompt), then the program runs |
+| 32-bit .exe runs | works | test; needs Ajar's SELinux rule `ajar_wine32` (Fedora's Wine marks the 32-bit libraries in a way composefs blocks) |
+| .msi installs, adds a menu entry, and the installed app starts from the menu | works | test |
+| .bat runs | works | test |
+| Each Windows app gets its own Wine prefix and can't see personal files unless allowed | works | test: home and Documents hidden by default, Documents visible after "allow" |
+| Menu entry with the program's own icon | works | test |
+| When Wine can't run a program: Linux version, web version or Windows VM offered | works | test |
+| Game mode: Proton (umu-launcher, DXVK, VKD3D-Proton) after the user agrees to the download | works | test: game.exe ran in Proton 11 with personal files hidden |
+| Universal Installer: .deb, .rpm, Arch package into Ubuntu, Fedora and Arch boxes, added to the menu, start from the menu | works | test, including each package's dependency (jq) |
+| Source, signature and contents shown before installing, with the internet warning | works | test |
+| AppImage (menu entry with icon), .flatpakref (Flathub), app in a .tar.gz | works | test |
+| .sh installer script: shown first, then runs without administrator rights | works | test |
+| .snap | explained, not installed | Snap needs system folders that are read-only on Ajar; Ajar offers to search Flathub and the boxes instead |
+| .apk (Alpine) and .xbps (Void) | written, not tested yet | boxes defined; no automatic test yet |
+| Android .apk | phase 6 (Waydroid) | Ajar tells the user it's coming |
+| .run, other .tar.* | handled (run after a warning, or opened in Ark) | .tar.gz tested; .run not tested |
+| apt, dnf, pacman (and zypper, apk, xbps) in a terminal go to the matching box | works for dnf and apt | test installed cowsay (Fedora box) and figlet (Ubuntu box) |
+| Ajar Apps: one list of apps from every source, search Flathub and the boxes, remove, update everything | works (list, search, remove) | test; "Update everything" not tested yet |
+| File types open on double-click in a good app | works for 76 of 76 samples; for 5 only the app opened, not the file (see gaps) | test: a window of the right app must appear for each of 76 sample files |
+| Thumbnails | pictures, videos, PDFs, Word/PowerPoint, fonts and 3D models | test: 27 of 27 in those groups; other kinds show an icon |
+| Unknown file identified by its content; plain explanation and choices | works | test: a PNG with no name ending opens in Gwenview; random data gets "Ajar couldn't tell what this is" with Open as text / Search the web |
+| Disk images: look inside (.iso), write to USB, start VM disks with GNOME Boxes | works for looking inside | test mounted sample.iso and read a file from it |
+
+### Known gaps in phase 2
+- KDE asks "Would you like to launch this file?" before any Windows program
+  runs from Dolphin. Ajar then shows its own first-run dialog. Two questions
+  are one too many; phase 4 (desktop polish) should merge them.
+- For 5 sample files the right app opened but the file itself didn't load:
+  Keynote (.key) in LibreOffice, WebVTT (.vtt) and .ass subtitles in
+  Aegisub, a mailbox (.mbox) in Thunderbird and a .torrent in KTorrent (it
+  opens the app; the "add torrent" step wasn't checked). Everything else
+  showed a window named after the file.
+- Alpine and Void packages, .run files and "Update everything" have no
+  automatic test yet.
+- Thumbnails for office files other than Word/PowerPoint, e-books, audio,
+  archives, subtitles, e-mail and disk images show plain icons.
+- Windows VM: Ajar points to GNOME Boxes and Microsoft's own download page;
+  it never downloads Windows.
+
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
-3. Phase 2: Windows apps, the Universal Installer and file types.
+3. Phase 2: finished Dec 27 2026 (VM test run 52055801733).
+4. Phase 3: the installer's own first-start setup and a disk-choice screen that shows each disk's name, size and contents.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
