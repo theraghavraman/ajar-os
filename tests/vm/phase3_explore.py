@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qemu_vm import VM, TestFailure, unique_colors  # noqa: E402
+from qemu_vm import VM, unique_colors  # noqa: E402
 from phase1_test import (Results, cdrom, disk, extract_live_boot, find_ovmf,  # noqa: E402
                          make_bystander, pflash, sh)
 
