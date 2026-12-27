@@ -102,8 +102,10 @@ class Live:
     def run(self, cmd, timeout=300):
         rc, out = self.s.run(cmd, timeout=timeout)
         # drop the echoed command (and the shell's 3008 marks around it) and terminal escape codes
+        # (the shell's OSC 3008 marks sit at the start of the first output line)
+        out = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", out)
         out = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out)
-        lines = [ln for ln in out.splitlines() if "3008;" not in ln and "-RC=$?-END" not in ln]
+        lines = [ln for ln in out.splitlines() if "-RC=$?-END" not in ln]
         return rc, "\n".join(lines)
 
     def events(self, kind):
