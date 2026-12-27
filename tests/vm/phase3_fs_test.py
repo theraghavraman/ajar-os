@@ -160,7 +160,8 @@ def make_mbr_disk(path: Path, work: Path):
         sh(f"sudo losetup -d {loop}", check=False)
 
 
-def mount_check(t: Session, R: Results, name: str, dev: str, expect: str | None, writable: bool):
+def mount_check(t: Session, R: Results, name: str, dev: str, expect: str | None, writable: bool,
+                required: bool = True, note: str = ""):
     """Mount like Dolphin does (udisks, as the user), read, write, unmount."""
     rc, out = t(f"udisksctl mount --no-user-interaction -b {dev} 2>&1", timeout=120)
     mp = out.split(" at ", 1)[1].strip().rstrip(".") if " at " in out else ""
@@ -168,7 +169,7 @@ def mount_check(t: Session, R: Results, name: str, dev: str, expect: str | None,
         rc, diag = t(f"sudo dmesg | tail -8; sudo blkid {dev}; for d in ntfs3 ntfs ntfs-3g; do "
                      f"sudo mkdir -p /mnt/diag; sudo mount -t $d -o ro {dev} /mnt/diag 2>&1 && echo $d=ok && sudo umount /mnt/diag; "
                      "done", timeout=120)
-        R.add(f"{name}: mounts", False, out[-300:] + " | " + diag[-500:])
+        R.add(f"{name}: mounts", False, note + out[-300:] + " | " + diag[-500:], required=required)
         return
     q = shlex.quote(mp)
     rc, listing = t(f"ls -la {q} | head -8", timeout=60)
@@ -184,7 +185,7 @@ def mount_check(t: Session, R: Results, name: str, dev: str, expect: str | None,
               detail + ("" if write_ok else f"; write failed: {back[-200:]}"))
     else:
         rc2, back = t(f"touch {q}/should-fail 2>&1; echo rc=$?", timeout=60)
-        R.add(f"{name}: mounts read-only and reads", read_ok and "rc=0" not in back, detail)
+        R.add(f"{name}: mounts read-only and reads", read_ok and "rc=0" not in back, detail, required=required)
     t(f"udisksctl unmount --no-user-interaction -b {dev} 2>&1", timeout=60)
 
 
@@ -216,7 +217,9 @@ def test_disks(t: Session, R: Results, made: dict):
         clear = out.split(" as ", 1)[1].strip().rstrip(".") if " as " in out else ""
         R.add("BitLocker: unlocks with its password", bool(clear), out[-300:])
         if clear:
-            mount_check(t, R, "BitLocker (NTFS inside)", clear, None, False)
+            mount_check(t, R, "BitLocker (NTFS inside)", clear, None, False, required=False,
+                        note="cryptsetup's BitLocker test images hold only part of a drive, so the NTFS inside "
+                             "can't be read; unlocking is the part this image can test. ")
             t(f"udisksctl lock --no-user-interaction -b {by_label('aj-bitlk')}", timeout=60)
     else:
         R.add("BitLocker: test disk prepared", False, made.get("aj-bitlk", "missing"))
