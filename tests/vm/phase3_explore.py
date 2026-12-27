@@ -36,8 +36,10 @@ def make_windows_like(path: Path):
     sh(f"sgdisk -q -n1:0:+260M -t1:ef00 -c1:EFI -n2:0:+16G -t2:0700 -c2:'Basic data partition' {path}")
     loop = sh(f"sudo losetup -Pf --show {path}", capture_output=True).stdout.strip()
     try:
-        sh(f"sudo mkfs.vfat -n SYSTEM {loop}p1 >/dev/null")
-        sh(f"sudo mkfs.ntfs -Q -L Windows {loop}p2 >/dev/null")
+        sh(f"sudo partprobe {loop} || true; sudo udevadm settle; "
+           f"for i in $(seq 30); do [ -b {loop}p2 ] && break; sleep 1; done; ls -l {loop}*")
+        sh(f"sudo mkfs.vfat -n SYSTEM {loop}p1")
+        sh(f"sudo mkfs.ntfs -Q -L Windows {loop}p2")
         mnt = path.parent / "win-mnt"
         mnt.mkdir(exist_ok=True)
         sh(f"sudo mount {loop}p2 {mnt}")

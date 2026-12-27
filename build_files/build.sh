@@ -32,6 +32,9 @@ systemctl set-default graphical.target
 # 5. Phase 2: Windows apps, the Universal Installer and file types.
 /ctx/apps.sh
 
+# 5b. Phase 3: disks and partitions.
+/ctx/disks.sh
+
 # 6. Record what this image was built from, for STATUS.md and bug reports.
 mkdir -p /usr/share/ajar
 cat >/usr/share/ajar/build-info <<INFO
