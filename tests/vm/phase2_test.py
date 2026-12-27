@@ -649,7 +649,7 @@ def test_file_types(t: Session, R: Results):
                 # app's own name only counts once the app had time to load it.
                 match = t.windows(f["file"]) or t.windows(stem) or []
                 if not match and i >= 12 and app_name:
-                    match = [w + " (app window, file name not in title)" for w in
+                    match = ["app window only: " + w for w in
                              (t.windows(app_name.split()[0]) or [])]
                 match = [w for w in match if "Recovery" not in w]
                 if match:
@@ -657,7 +657,7 @@ def test_file_types(t: Session, R: Results):
                     break
             if seen:
                 oks += 1
-                opened.append(f"{f['file']} [{win[:40]}]")
+                opened.append(f"{f['file']} [{win[:60]}]")
                 if f["file"] in ("sample.docx", "sample.pdf", "sample.heic", "sample.stl"):
                     time.sleep(6)
                     t.screenshot(f"07-open-{f['file'].replace('.', '-')}.png")
