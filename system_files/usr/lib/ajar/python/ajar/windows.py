@@ -311,10 +311,10 @@ def run_game(app, target):
     shared = [os.path.join(common.HOME, ".local/share/umu"),
               os.path.join(common.HOME, ".local/share/Steam/compatibilitytools.d"),
               d, os.path.dirname(os.path.abspath(target))]
+    # (Proton and the runtime may not be downloaded yet; umu fetches them
+    # after this, so list the folders whether or not they exist now.)
     if not app.get("allow_files"):
-        listed = ":".join(p for p in shared if os.path.isdir(p))
-        env["STEAM_COMPAT_MOUNTS"] = listed
-        env["PRESSURE_VESSEL_FILESYSTEMS_RW"] = listed
+        env["PRESSURE_VESSEL_FILESYSTEMS_RW"] = ":".join(shared)
     os.makedirs(os.path.join(d, "home"), exist_ok=True)
     start = time.time()
     proc = subprocess.run([UMU, target], env=env, stdout=subprocess.PIPE,
