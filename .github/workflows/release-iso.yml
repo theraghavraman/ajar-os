@@ -84,6 +84,8 @@ jobs:
 
           $([ "$PHASE" -ge 2 ] && echo "Phase 2 adds Windows apps (Wine, and Proton for games), the Universal Installer for packages from other Linux distributions, and a good default app for almost every kind of file.")
 
+          $([ "$PHASE" -ge 3 ] && echo "Phase 3 adds the Install Ajar app (pick the disk yourself; erase it, install beside Windows or another Linux, or partition it yourself; optional encryption; nothing is erased until you confirm) and reading and writing of most disk formats, plus APFS read-only, LUKS, BitLocker, LVM and RAID.")
+
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
           ## Download and join the $PARTS parts
