@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Desktops
+GenericName=Desktop Switcher
+Comment=Switch to another desktop, such as GNOME, COSMIC, Cinnamon or Xfce; your files stay
+Exec=ajar-desktops
+Icon=preferences-desktop
+Terminal=false
+Categories=System;Settings;DesktopSettings;
+Keywords=desktop;switch;gnome;kde;plasma;cosmic;cinnamon;xfce;mate;budgie;lxqt;sway;i3;niri;

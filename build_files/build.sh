@@ -3,9 +3,14 @@
 set -xeuo pipefail
 
 : "${IMAGE_REF:?}" "${IMAGE_TAG:?}" "${BASE_IMAGE:?}"
+DESKTOP="${DESKTOP:-kde}"
+export DESKTOP
 
 # 1. Our own files (signing policy, update policy, branding assets).
 cp -avf /ctx/system_files/. /
+
+# 1b. Phase 4: the desktop this image is for (installs it unless the base has it).
+/ctx/desktop.sh
 
 # 2. Branding
 /ctx/branding.sh
@@ -41,5 +46,6 @@ cat >/usr/share/ajar/build-info <<INFO
 IMAGE_REF=${IMAGE_REF}
 IMAGE_TAG=${IMAGE_TAG}
 BASE_IMAGE=${BASE_IMAGE}
+DESKTOP=${DESKTOP}
 BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 INFO

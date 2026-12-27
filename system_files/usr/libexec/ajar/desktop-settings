@@ -1,0 +1,122 @@
+#!/usr/bin/python3
+"""Keep each desktop's own look settings (phase 4).
+
+Every Ajar desktop is its own system image, and the Desktop Switcher (or the
+startup menu) moves between them. Files, apps and accounts are shared. A few
+settings files are read by several desktops and would fight each other (the
+GNOME-style settings database, GTK and Qt theme files), so before the login
+screen starts, this moves the previous desktop's copies aside and brings back
+the ones this desktop had the last time it ran. Nothing is deleted.
+"""
+import os
+import pwd
+import shutil
+import sys
+
+SHARED = [
+    ".config/dconf/user",
+    ".config/gtk-3.0/settings.ini",
+    ".config/gtk-3.0/gtk.css",
+    ".config/gtk-4.0/settings.ini",
+    ".config/gtk-4.0/gtk.css",
+    ".gtkrc-2.0",
+    ".config/kdeglobals",
+    ".config/Trolltech.conf",
+    ".config/qt5ct",
+    ".config/qt6ct",
+    ".config/xsettingsd",
+]
+STATE = ".local/share/ajar/desktops"
+
+
+def current_desktop():
+    try:
+        with open("/usr/share/ajar/desktop.conf") as f:
+            for line in f:
+                if line.startswith("ID="):
+                    return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return "kde"
+
+
+def chown_tree(path, uid, gid):
+    os.lchown(path, uid, gid)
+    for root, dirs, files in os.walk(path):
+        for n in dirs + files:
+            os.lchown(os.path.join(root, n), uid, gid)
+
+
+def makedirs(path, uid, gid, home):
+    parts = []
+    p = path
+    while not os.path.exists(p) and p.startswith(home):
+        parts.append(p)
+        p = os.path.dirname(p)
+    for d in reversed(parts):
+        os.mkdir(d, 0o700)
+        os.lchown(d, uid, gid)
+
+
+def move(src, dst, uid, gid, home):
+    if not os.path.lexists(src):
+        return False
+    makedirs(os.path.dirname(dst), uid, gid, home)
+    if os.path.lexists(dst):
+        if os.path.isdir(dst) and not os.path.islink(dst):
+            shutil.rmtree(dst)
+        else:
+            os.remove(dst)
+    os.rename(src, dst)
+    return True
+
+
+def handle(user, desktop, log):
+    home = user.pw_dir
+    if not os.path.isdir(home) or os.path.islink(home):
+        return
+    real_home = os.path.realpath(home)
+    state = os.path.join(real_home, STATE)
+    last_file = os.path.join(state, "last-desktop")
+    try:
+        with open(last_file) as f:
+            last = f.read().strip()
+    except OSError:
+        last = ""
+    if last == desktop:
+        return
+    uid, gid = user.pw_uid, user.pw_gid
+    for rel in SHARED:
+        live = os.path.join(real_home, rel)
+        # never follow a link out of the home folder
+        if os.path.islink(os.path.dirname(live)) or not os.path.realpath(live).startswith(real_home + "/"):
+            continue
+        if last:
+            if move(live, os.path.join(state, last, rel), uid, gid, real_home):
+                log(f"{user.pw_name}: kept {rel} for {last}")
+        saved = os.path.join(state, desktop, rel)
+        if move(saved, live, uid, gid, real_home):
+            log(f"{user.pw_name}: brought back {rel} for {desktop}")
+    makedirs(state, uid, gid, real_home)
+    with open(last_file, "w") as f:
+        f.write(desktop + "\n")
+    os.lchown(last_file, uid, gid)
+    chown_tree(state, uid, gid)
+
+
+def main():
+    desktop = current_desktop()
+    def log(msg):
+        print(msg, flush=True)
+    for user in pwd.getpwall():
+        if user.pw_uid < 1000 or user.pw_uid >= 60000 or user.pw_shell.endswith(("nologin", "false")):
+            continue
+        try:
+            handle(user, desktop, log)
+        except OSError as e:
+            print(f"{user.pw_name}: {e}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

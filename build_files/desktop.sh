@@ -1,0 +1,75 @@
+#!/usr/bin/bash
+# Phase 4: turn the shared Ajar layer into one desktop's image.
+# DESKTOP is an id from desktops.json. KDE Plasma and GNOME come with their
+# Universal Blue base images; every other desktop is installed here from
+# Fedora's own packages onto Universal Blue's desktop-free base.
+set -xeuo pipefail
+
+: "${DESKTOP:?}"
+json=/ctx/desktops.json
+mkdir -p /usr/share/ajar
+install -Dm0644 "$json" /usr/share/ajar/desktops.json
+
+get() { python3 -c "import json,sys; d=[x for x in json.load(open('$json'))['desktops'] if x['id']=='$DESKTOP'][0]; v=d.get('$1',''); print(' '.join(v) if isinstance(v,list) else v)"; }
+NAME=$(get name)
+DM=$(get dm)
+GREETER=$(get greeter)
+SESSION=$(get session)
+PROCESS=$(get process)
+GROUPS_=$(get groups)
+PKGS=$(get packages)
+test -n "$NAME"
+
+specs=()
+for g in $GROUPS_; do specs+=("@$g"); done
+for p in $PKGS; do specs+=("$p"); done
+# A graphical partition manager and the USB writer on every desktop (phase 3).
+specs+=(kde-partitionmanager mediawriter)
+if [ ${#specs[@]} -gt 0 ]; then
+    # initial-setup is Anaconda's first-boot tool; Ajar's desktops other than
+    # KDE are reached from an existing install, which already has an account.
+    dnf5 -y install --exclude=initial-setup,initial-setup-gui "${specs[@]}"
+fi
+
+# The login screen: one display manager per image.
+case "$DM" in
+    plasmalogin|gdm) ;;   # already set up by the base image
+    *)
+        systemctl enable "$DM.service"
+        rm -f /etc/systemd/system/display-manager.service
+        ln -sf "/usr/lib/systemd/system/$DM.service" /etc/systemd/system/display-manager.service
+        ;;
+esac
+
+# Find the session file the login screen starts.
+session_file=""
+for d in /usr/share/wayland-sessions /usr/share/xsessions; do
+    if [ -f "$d/$SESSION.desktop" ]; then session_file="$d/$SESSION.desktop"; break; fi
+done
+test -n "$session_file" || { echo "no session file $SESSION.desktop" >&2; ls /usr/share/wayland-sessions /usr/share/xsessions >&2 || true; exit 1; }
+
+if [ "$DM" = lightdm ]; then
+    mkdir -p /usr/share/lightdm/lightdm.conf.d
+    {
+        echo "[Seat:*]"
+        [ -n "$GREETER" ] && echo "greeter-session=$GREETER"
+        echo "user-session=$SESSION"
+    } > /usr/share/lightdm/lightdm.conf.d/90-ajar.conf
+    # Fedora's LightDM lets members of "autologin" log in automatically.
+    getent group autologin >/dev/null || groupadd -r autologin
+fi
+
+cat > /usr/share/ajar/desktop.conf <<CONF
+ID=$DESKTOP
+NAME=$NAME
+SESSION=$SESSION
+SESSION_FILE=$session_file
+DM=$DM
+PROCESS=$PROCESS
+CONF
+cat /usr/share/ajar/desktop.conf
+
+# Each desktop keeps its own look settings (see ajar-desktop-settings).
+systemctl enable ajar-desktop-settings.service
+
+rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /usr/share/ajar/phase4-packages.txt

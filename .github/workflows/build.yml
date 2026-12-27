@@ -29,9 +29,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  desktops:
+    name: List the desktops
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Read build_files/desktops.json
+        id: list
+        run: |
+          echo "matrix=$(jq -c '[.desktops[] | {id, image, base}]' build_files/desktops.json)" >> "$GITHUB_OUTPUT"
+
   build_push:
-    name: Build and push image
+    name: Build and push ${{ matrix.desktop.image }}
+    needs: desktops
     runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        desktop: ${{ fromJSON(needs.desktops.outputs.matrix) }}
+    env:
+      DESKTOP: ${{ matrix.desktop.id }}
+      BASE_IMAGE: ${{ matrix.desktop.base }}
+      IMAGE_REF: ghcr.io/${{ github.repository_owner }}/${{ matrix.desktop.image }}
 
     permissions:
       contents: read
@@ -57,7 +81,7 @@ jobs:
       - name: Image Name
         id: image-name
         run: |
-          IMAGE_NAME=$(just image_name)
+          IMAGE_NAME=${{ matrix.desktop.image }}
 
           echo "IMAGE_NAME=${IMAGE_NAME}" >> $GITHUB_ENV
 

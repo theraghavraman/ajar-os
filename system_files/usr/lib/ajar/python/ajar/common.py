@@ -269,3 +269,25 @@ def unique_id(prefix, name):
     while f"{base}-{n}" in taken:
         n += 1
     return f"{base}-{n}"
+
+
+def terminal_command(workdir, argv):
+    """A command that runs argv in a terminal window on whichever desktop is
+    in use (phase 4: not every desktop has Konsole), keeping the window open
+    afterwards so the output can be read."""
+    import shlex
+    import shutil
+    held = ["sh", "-c", 'cd "$1" && shift && "$@"; echo; printf "Press Enter to close. "; read _', "sh", workdir, *argv]
+    for exe, prefix in (("konsole", ["--hold", "--workdir", workdir, "-e"]),
+                        ("ptyxis", ["--"]), ("gnome-terminal", ["--"]), ("kgx", ["--"]),
+                        ("cosmic-term", ["-e"]), ("xfce4-terminal", ["-x"]), ("mate-terminal", ["-x"]),
+                        ("tilix", ["-e"]), ("qterminal", ["-e"]), ("lxterminal", ["-e"]),
+                        ("terminology", ["-e"]), ("alacritty", ["-e"]), ("foot", []),
+                        ("xterm", ["-e"])):
+        if shutil.which(exe):
+            if exe == "konsole":
+                return [exe, *prefix, *argv]
+            if exe in ("lxterminal", "terminology", "qterminal"):
+                return [exe, *prefix, " ".join(shlex.quote(a) for a in held)]
+            return [exe, *prefix, *held]
+    return held
