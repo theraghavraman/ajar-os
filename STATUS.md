@@ -154,6 +154,7 @@ changes.
 | Partition manager, USB writer and the settings keeper on every image | works | same run |
 | Switching with the published images from ghcr.io, as an installed PC does | works | switch test run 52163246276 (KDE Plasma from ghcr.io to GNOME from ghcr.io and back): 11 of 11 |
 | Live ISO with phase 4 boots, installs, updates and rolls back | works | ISO test run 52160824058: every check passed |
+| Phase 2 features still work on the KDE image after the phase 4 changes | works | phase 2 test run 52160824014: 68 of 68 |
 
 See [DESKTOPS.md](DESKTOPS.md) for the status table of every desktop and the
 ones not offered (Pantheon, Deepin and Hyprland aren't in Fedora 45's own
