@@ -50,12 +50,15 @@ jobs:
         env:
           WANT: ${{ inputs.desktops || 'all' }}
         run: |
-          echo "matrix=$(jq -c --arg want "$WANT" '[.desktops[] | select($want == "all" or ($want | split(" ") | index(.id))) | {id, image, base, name}]' build_files/desktops.json)" >> "$GITHUB_OUTPUT"
+          m=$(jq -c --arg want "$WANT" '[.desktops[] | select($want == "all" or ($want | split(" ") | index(.id))) | {id, image, base, name}]' build_files/desktops.json)
+          # GitHub refuses an empty matrix; a placeholder entry is skipped by the boot job below.
+          [ "$m" = "[]" ] && m='[{"id":"none","image":"none","base":"none","name":"none"}]'
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
 
   boot:
     name: Boot ${{ matrix.desktop.name }}
     needs: desktops
-    if: needs.desktops.outputs.matrix != '[]'
+    if: ${{ !contains(needs.desktops.outputs.matrix, '"id":"none"') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
