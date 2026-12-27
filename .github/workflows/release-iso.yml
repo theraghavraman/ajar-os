@@ -19,6 +19,11 @@ on:
         description: "Release title"
         required: true
         type: string
+      phase:
+        description: "Which phase this preview is, e.g. 2"
+        required: true
+        type: string
+        default: "1"
       prerelease:
         description: "Mark as a preview (pre-release)"
         required: true
@@ -50,11 +55,17 @@ jobs:
           github-token: ${{ github.token }}
           path: iso
 
-      - name: Check the ISO and split it into 3 parts
+      - name: Check the ISO and split it into parts under 2 GiB
         run: |
           cd iso
           sha256sum -c "$ISO_NAME-CHECKSUM"
-          split -n 3 --numeric-suffixes=1 --suffix-length=1 "$ISO_NAME" "$ISO_NAME.part"
+          size=$(stat -c %s "$ISO_NAME")
+          # At least 3 parts (Raghav's choice), more if a part would reach 2 GiB.
+          parts=$(( (size + 2040109465 - 1) / 2040109465 ))
+          [ "$parts" -lt 3 ] && parts=3
+          echo "PARTS=$parts" >> "$GITHUB_ENV"
+          echo "ISO_GIB=$(awk -v s="$size" 'BEGIN{printf "%.2f", s/1073741824}')" >> "$GITHUB_ENV"
+          split -n "$parts" --numeric-suffixes=1 --suffix-length=1 "$ISO_NAME" "$ISO_NAME.part"
           rm -f "$ISO_NAME"
           sha256sum "$ISO_NAME".part* > parts.sha256
           ls -l
@@ -63,24 +74,27 @@ jobs:
         env:
           RUN_ID: ${{ inputs.run-id }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          PHASE: ${{ inputs.phase }}
         run: |
           iso_sum=$(cut -d' ' -f1 "iso/$ISO_NAME-CHECKSUM")
+          names=$(for i in $(seq 1 "$PARTS"); do printf '%s.part%s ' "$ISO_NAME" "$i"; done)
+          win=$(for i in $(seq 1 "$PARTS"); do printf '%s.part%s' "$ISO_NAME" "$i"; [ "$i" -lt "$PARTS" ] && printf " + "; true; done)
           cat > notes.md <<NOTES
-          This is a **phase 1 preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back.
+          This is a **phase $PHASE preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back.
 
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
-          ## Download and join the 3 parts
+          ## Download and join the $PARTS parts
 
-          GitHub only allows files under 2 GiB, so the 4.55 GiB ISO is split into 3 parts. Download all three into one folder, then join them:
+          GitHub only allows files under 2 GiB, so the $ISO_GIB GiB ISO is split into $PARTS parts. Download all of them into one folder, then join them:
 
           **Windows** (Command Prompt, in that folder):
 
-              copy /b ajar-live-amd64.iso.part1 + ajar-live-amd64.iso.part2 + ajar-live-amd64.iso.part3 ajar-live-amd64.iso
+              copy /b $win ajar-live-amd64.iso
 
           **macOS or Linux** (Terminal, in that folder):
 
-              cat ajar-live-amd64.iso.part1 ajar-live-amd64.iso.part2 ajar-live-amd64.iso.part3 > ajar-live-amd64.iso
+              cat $names> ajar-live-amd64.iso
 
           ## Check the file
 
@@ -115,6 +129,5 @@ jobs:
           [ "$PRERELEASE" = "true" ] && flags+=(--prerelease)
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$TITLE" --notes-file notes.md "${flags[@]}" \
-            iso/"$ISO_NAME".part1 iso/"$ISO_NAME".part2 iso/"$ISO_NAME".part3 \
-            iso/"$ISO_NAME-CHECKSUM" iso/parts.sha256
+            iso/"$ISO_NAME".part* iso/"$ISO_NAME-CHECKSUM" iso/parts.sha256
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size)")' | tee -a "$GITHUB_STEP_SUMMARY"
