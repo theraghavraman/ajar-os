@@ -19,6 +19,7 @@ from . import ui
 
 WORK = "/run/ajar-installer"
 DEFAULTS_KS = "/usr/share/anaconda/interactive-defaults.ks"
+NOREBOOT_BIN = "/usr/lib/ajar/installer-bin"
 
 
 def sudo(args, **kw):
@@ -48,7 +49,12 @@ def run_anaconda(disk, mode, encrypt, passphrase, on_line=None):
     unmount_disk(disk)
     out = []
     try:
-        cmd = ["anaconda", "--cmdline", "--kickstart", path]
+        # Started from a running live system, Anaconda would restart the
+        # computer by itself the moment it finishes. NOREBOOT_BIN holds a
+        # systemctl that passes every call on except restart and power-off,
+        # so the person sees "finished" and restarts with the button.
+        cmd = ["env", f"PATH={NOREBOOT_BIN}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin",
+               "anaconda", "--cmdline", "--kickstart", path]
         if os.geteuid() != 0:
             cmd = ["sudo", "-n", *cmd]
         proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,

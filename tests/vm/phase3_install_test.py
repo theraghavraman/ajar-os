@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import time
@@ -100,8 +101,9 @@ class Live:
 
     def run(self, cmd, timeout=300):
         rc, out = self.s.run(cmd, timeout=timeout)
-        # drop the echoed command and terminal escape codes
-        lines = [ln for ln in out.splitlines()[1:] if "3008;" not in ln]
+        # drop the echoed command (and the shell's 3008 marks around it) and terminal escape codes
+        out = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out)
+        lines = [ln for ln in out.splitlines() if "3008;" not in ln and "-RC=$?-END" not in ln]
         return rc, "\n".join(lines)
 
     def events(self, kind):
@@ -189,7 +191,7 @@ def main() -> int:
         (out / "installer-list.txt").write_text(listing)
         rc, js = live.run("ajar-installer --list --json", timeout=300)
         try:
-            found = json.loads(js[js.find("["):])
+            found = json.loads(js[js.find("\n[") + 1 if js.find("\n[") >= 0 else js.find("["):])
         except ValueError:
             found = []
         serials = {d.get("serial"): d for d in found}

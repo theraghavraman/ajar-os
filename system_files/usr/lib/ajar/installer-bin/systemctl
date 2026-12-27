@@ -1,0 +1,14 @@
+#!/bin/sh
+# Used only while Ajar's install app runs Anaconda (see installwizard.py).
+# Anaconda would restart or power off the computer the moment it finishes;
+# the install app lets the person do that with its Restart button instead.
+# Every other systemctl call is passed on unchanged.
+for arg in "$@"; do
+    case "$arg" in
+        --root|--root=*) break ;;
+        reboot|poweroff|halt|kexec)
+            echo "Ajar installer: finished; not running 'systemctl $arg' (the install app's Restart button does that)." >&2
+            exit 0 ;;
+    esac
+done
+exec /usr/bin/systemctl "$@"

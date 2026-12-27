@@ -196,7 +196,7 @@ def kickstart(disk: dict, mode: str, encrypt: bool, passphrase: str = "") -> str
             raise ValueError("encryption needs a passphrase")
         q = passphrase.replace("\\", "\\\\").replace('"', '\\"')
         auto += f' --encrypted --luks-version=luks2 --passphrase="{q}"'
-    lines += [auto, "rootpw --lock", "firstboot --disable", "%include /usr/share/anaconda/ajar-payload.ks", ""]
+    lines += [auto, "xconfig --startxonboot", "rootpw --lock", "firstboot --disable", "%include /usr/share/anaconda/ajar-payload.ks", ""]
     return "\n".join(lines)
 
 
