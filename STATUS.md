@@ -100,11 +100,53 @@ Tested in a VM: run 52055801733 (commit b84581e), results and screenshots on the
 - Windows VM: Ajar points to GNOME Boxes and Microsoft's own download page;
   it never downloads Windows.
 
+## Phase 3: disks and the full installer
+
+| What | State | Shown by |
+|---|---|---|
+| ext2, ext3, ext4, Btrfs, XFS, F2FS, FAT, exFAT, NTFS, HFS+: mount, read and write | works | disk test run 52127304010 (`tests/vm/phase3_fs_test.py`): each mounted through the desktop's disk service as an ordinary user, a test file read, a new file written and read back |
+| APFS: read | works, read-only | same test: an APFS volume made with apfsprogs mounts read-only through apfs-fuse and lists its contents |
+| LUKS2 encrypted partition | works | unlocked with its passphrase, the ext4 inside mounts, reads and writes |
+| BitLocker | unlocks | cryptsetup opens cryptsetup's own BitLocker test image with its password; that image holds only part of a drive, so the NTFS inside can't be read (shown as a warning, not a failure) |
+| LVM, RAID 1, GPT, MBR | works | an LVM volume and a RAID 1 array are found and mount; GPT and MBR disks are read |
+| KDE Partition Manager and Fedora Media Writer (USB writer) | open | their windows appear in the test |
+| ZFS, bcachefs | not included | see below |
+| Install app "Install Ajar": lists each disk with name, size and contents; nothing picked until the person picks | works | installer test run 52129999668 (`tests/vm/phase3_install_test.py`): 18 of 18 checks pass; screenshot 11 |
+| The live USB is never offered; disks under 40 GB are shown greyed out with the reason | works | same test |
+| No disk picked: stops and installs nothing | works | same test |
+| Install beside Windows (only offered with 40 GB unused) | works | Windows' NTFS partition is byte-for-byte unchanged and Windows' boot file is still there; Ajar's partitions sit in the unused space; the new system starts its desktop |
+| Erase a disk, with encryption | works | the confirmation names the disk and says it will be erased; the disk is LUKS-encrypted; the passphrase file is deleted afterwards; the system starts after typing the passphrase (Secure Boot on) |
+| Partition it myself | opens | Fedora's installer opens, offered only the picked disk; its defaults are put back afterwards |
+| Disks that weren't picked | untouched | a third disk's SHA-256 is the same before and after all installs |
+| Live ISO with phase 3 boots, installs, updates and rolls back | works | ISO test run 52127302989: every check passed; ISO 6,456,535,566 bytes in its zip (about 6.0 GiB) |
+| KDE's first-start setup on the installed system | starts | screenshots of "Welcome to Plasma Desktop / Begin Setup" on both installed systems; finishing the setup (making the account) is not automated yet |
+
+### Why ZFS and bcachefs are not included
+Neither can be supported reliably yet. Fedora has no ZFS package, and
+bcachefs left the main Linux kernel. Both would need a kernel module built
+outside Fedora for every kernel update, and with Secure Boot on such a module
+only loads after the person enrols a key at startup. If a build lags behind a
+kernel update, the disks stop opening. Ajar can offer them once one of these
+changes.
+
+### Known gaps in phase 3
+- Finishing KDE's first-start setup (creating the account) isn't tested
+  automatically yet; the test shows the setup starts on both installed systems.
+- "Partition it myself" uses Fedora's own installer screens (a web page in
+  Firefox); it is checked to open with only the picked disk, but the test
+  doesn't click through it.
+- Installing beside another Linux uses the same path as beside Windows (it
+  needs 40 GB unused); only the Windows case is tested.
+- BitLocker drives: unlocking is tested; reading the files inside needs a
+  whole BitLocker drive, which the test can't make.
+- Disk tools that change a disk (resizing a Windows partition to make room)
+  are KDE Partition Manager's; Ajar points to it and doesn't resize by itself.
+
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
-4. Phase 3: the installer's own first-start setup and a disk-choice screen that shows each disk's name, size and contents.
+4. Phase 3: finished Dec 27 2026 (see above). Next is phase 4.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).

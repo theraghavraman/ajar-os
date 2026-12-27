@@ -20,7 +20,7 @@ the user agrees:
 | `iso/src/build.sh` | Apache-2.0 | adapted from [ublue-os/titanoboa](https://github.com/ublue-os/titanoboa) examples and [ublue-os/bazzite](https://github.com/ublue-os/bazzite) `installer/` |
 | `iso/src/system_files/usr/share/anaconda/post-scripts/set-vconsole-keymap.ks` | Apache-2.0 | copied from [ublue-os/bazzite](https://github.com/ublue-os/bazzite) `installer/` |
 | `branding/ajar-logo.svg` | CC-BY-SA-4.0 | original artwork made for Ajar |
-| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers) | Apache-2.0 | written for Ajar |
+| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app) | Apache-2.0 | written for Ajar |
 | `tests/samples/` | Apache-2.0 | test files are generated at test time; Apple iWork samples are fetched from LibreOffice's own tests (MPL-2.0) and not shipped |
 
 ## In the built image and ISO
@@ -40,6 +40,7 @@ the user agrees:
 | DB Browser for SQLite | MPL-2.0 / GPL-3.0+ | Fedora package |
 | Aegisub | BSD-3-Clause and others | Fedora package |
 | Fedora Media Writer | GPL-2.0+ | Fedora package |
+| apfs-fuse (read-only APFS), gdisk, udisks2-lvm2, udisks2-btrfs | GPL-2.0, GPL-2.0+, LGPL-2.0+, LGPL-2.0+ | Fedora packages (phase 3); apfs-fuse is an independent reader, no Apple code |
 | python3-pefile, PyQt6, icoutils, dpkg, squashfs-tools | MIT, GPL-3.0, GPL-3.0+, GPL-2.0+, GPL-2.0+ | Fedora packages |
 
 A full per-package list can be produced from the image with
