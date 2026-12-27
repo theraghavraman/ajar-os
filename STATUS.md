@@ -146,7 +146,7 @@ changes.
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
-4. Phase 3: finished Dec 27 2026 (see above). Next is phase 4.
+4. Phase 3: finished Dec 27 2026 (see above). Preview published as pre-release `phase3-20261227` in 4 parts of 1,614,133,760 bytes (Raghav's pick), from tested ISO run 52127302989. Next is phase 4.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
