@@ -303,6 +303,7 @@ def run_game(app, target):
         "PRESSURE_VESSEL_SHARE_HOME": "1" if app.get("allow_files") else "0",
         "PRESSURE_VESSEL_HOME": os.path.join(d, "home"),
         "UMU_LOG": "1",
+        "PRESSURE_VESSEL_VERBOSE": "1",
     })
     # Without the real home folder, the game's container only sees what is
     # listed here: Proton, the runtime, this app's own folder and the
