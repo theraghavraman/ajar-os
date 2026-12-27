@@ -112,8 +112,11 @@ def switch(desktop, cat=None, assume_yes=False):
     if desktop == current_id():
         ui.message("desktop-current", "Desktops", f"{d['name']} is the desktop you're using now.")
         return False
+    warn = ""
+    if d.get("status") == "experimental":
+        warn = f"{d['name']} is experimental: {d.get('note', '')}\n\n"
     if not assume_yes:
-        ok, _ = ui.ask("desktop-switch-confirm", f"Switch to {d['name']}?",
+        ok, _ = ui.ask("desktop-switch-confirm", f"Switch to {d['name']}?", warn +
                        f"Ajar will download the {d['name']} version of the system (usually 2 to 4 GB) "
                        f"and start it after a restart.\n\n"
                        "Your files, apps and accounts stay as they are. Each desktop keeps its own "
@@ -252,7 +255,8 @@ def window():
         about = qw.QLabel(d.get("about", ""))
         about.setWordWrap(True)
         lay.addWidget(about, 1)
-        badge = qw.QLabel("")
+        badge = qw.QLabel(("⚠ Experimental: " if d.get("status") == "experimental" else "") + d.get("note", ""))
+        badge.setWordWrap(True)
         lay.addWidget(badge)
         btn = qw.QPushButton("Switch")
         btn.clicked.connect(lambda _=False, did=d["id"]: (switch(did, cat) and offer_restart(), refresh()))

@@ -142,11 +142,40 @@ changes.
 - Disk tools that change a disk (resizing a Windows partition to make room)
   are KDE Partition Manager's; Ajar points to it and doesn't resize by itself.
 
+## Phase 4: the Desktop Switcher and more desktops
+
+| What | State | Shown by |
+|---|---|---|
+| 14 desktop images from one recipe (KDE Plasma, GNOME, COSMIC, Cinnamon, Xfce, MATE, Budgie, LXQt, LXDE, Enlightenment, Sway, i3, niri, Miracle WM) | all build | phase 4 VM test run 52151632474 (`tests/vm/phase4_test.py`, commit dc095bd) |
+| Each image starts and logs a user in through its own login screen | 14 of 14 | same run: a local graphical login session for the test user and the desktop's main program running |
+| The screen shows the desktop | 13 of 14 | screenshots; niri showed a black screen in the test machine (marked experimental) |
+| Desktops app lists every desktop with a preview and marks the current one | works | same run, on every image; previews are the test's own screenshots |
+| Switch KDE Plasma to GNOME with one restart; files kept; KDE's look settings put aside; go back to KDE with one restart and get them back | works | switch test in the same run, 11 of 11 checks |
+| Partition manager, USB writer and the settings keeper on every image | works | same run |
+
+See [DESKTOPS.md](DESKTOPS.md) for the status table of every desktop and the
+ones not offered (Pantheon, Deepin and Hyprland aren't in Fedora 45's own
+packages).
+
+### Known gaps in phase 4
+- niri: the session starts but showed a black screen in the test machine,
+  which has no 3D graphics. Marked experimental in the Desktops app.
+- COSMIC, i3 and Enlightenment show their own first-login setup questions.
+- The switch test used a registry on the test machine. Switching from the
+  published images on ghcr.io is checked once main has published them.
+- Windows apps, the Universal Installer and file types (phase 2) are tested on
+  KDE Plasma only; the other desktops have the same apps but no own test yet.
+- The install USB is KDE Plasma; other desktops are reached with the Desktops
+  app after installing.
+- Each desktop download is a few GB; the first switch takes a while on a slow
+  connection (about 3 to 5 minutes in the test, from a registry on the same machine).
+
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
-4. Phase 3: finished Dec 27 2026 (see above). Preview published as pre-release `phase3-20261227` in 4 parts of 1,614,133,760 bytes (Raghav's pick), from tested ISO run 52127302989. Next is phase 4.
+4. Phase 3: finished Dec 27 2026 (see above). Preview published as pre-release `phase3-20261227` in 4 parts of 1,614,133,760 bytes (Raghav's pick), from tested ISO run 52127302989.
+5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026 (see above). Next is phase 5: the Theme Center and welcome app.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).

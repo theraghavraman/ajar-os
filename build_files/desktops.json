@@ -2,69 +2,298 @@
   "_about": "Every desktop Ajar builds. Each one is its own image made from the same Ajar layer (build_files/build.sh) on top of a Universal Blue base. build.yml builds one image per entry; the Desktop Switcher shows them. 'wave' 1 is the first group the phase 4 plan names, 2 the rest.",
   "registry": "ghcr.io/theraghavraman",
   "desktops": [
-    {"id": "kde", "name": "KDE Plasma", "wave": 0, "image": "ajar-os",
-     "base": "ghcr.io/ublue-os/kinoite-main:45", "groups": [], "packages": [],
-     "dm": "plasmalogin", "session": "plasma", "process": "plasmashell",
-     "about": "Ajar's default desktop: a taskbar at the bottom, a start menu and lots of settings."},
-    {"id": "gnome", "name": "GNOME", "wave": 1, "image": "ajar-os-gnome",
-     "base": "ghcr.io/ublue-os/silverblue-main:45", "groups": [], "packages": [],
-     "dm": "gdm", "session": "gnome", "process": "gnome-shell",
-     "about": "A clean, simple desktop with one Activities overview for apps and windows."},
-    {"id": "cosmic", "name": "COSMIC", "wave": 1, "image": "ajar-os-cosmic",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["cosmic-desktop"], "packages": ["cosmic-greeter"],
-     "dm": "cosmic-greeter", "session": "cosmic", "process": "cosmic-comp",
-     "about": "System76's new desktop, written in Rust, with optional window tiling."},
-    {"id": "cinnamon", "name": "Cinnamon", "wave": 1, "image": "ajar-os-cinnamon",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["cinnamon-desktop"], "packages": ["lightdm", "slick-greeter"],
-     "dm": "lightdm", "greeter": "slick-greeter", "session": "cinnamon", "process": "cinnamon",
-     "about": "A traditional desktop with a start menu and taskbar, familiar to Windows users."},
-    {"id": "xfce", "name": "Xfce", "wave": 1, "image": "ajar-os-xfce",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["xfce-desktop"], "packages": ["lightdm", "lightdm-gtk"],
-     "dm": "lightdm", "greeter": "lightdm-gtk-greeter", "session": "xfce", "process": "xfce4-session",
-     "about": "A light, fast desktop that works well on older computers."},
-    {"id": "mate", "name": "MATE", "wave": 2, "image": "ajar-os-mate",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["mate-desktop"], "packages": ["lightdm", "lightdm-gtk"],
-     "dm": "lightdm", "greeter": "lightdm-gtk-greeter", "session": "mate", "process": "mate-session",
-     "about": "The classic GNOME 2 layout with two panels, kept up to date."},
-    {"id": "budgie", "name": "Budgie", "wave": 2, "image": "ajar-os-budgie",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["budgie-desktop"], "packages": ["lightdm", "slick-greeter"],
-     "dm": "lightdm", "greeter": "slick-greeter", "session": "budgie-desktop", "process": "budgie-panel",
-     "about": "A modern, tidy desktop with a side panel for notifications."},
-    {"id": "lxqt", "name": "LXQt", "wave": 2, "image": "ajar-os-lxqt",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["lxqt-desktop"], "packages": ["sddm"],
-     "dm": "sddm", "session": "lxqt", "process": "lxqt-session",
-     "about": "A lightweight Qt desktop with a classic taskbar."},
-    {"id": "lxde", "name": "LXDE", "wave": 2, "image": "ajar-os-lxde",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["lxde-desktop"], "packages": ["lightdm", "lightdm-gtk"],
-     "dm": "lightdm", "greeter": "lightdm-gtk-greeter", "session": "LXDE", "process": "lxsession",
-     "about": "A very light desktop for old or slow computers. Its development has mostly moved to LXQt."},
-    {"id": "enlightenment", "name": "Enlightenment", "wave": 2, "image": "ajar-os-enlightenment",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["enlightenment-desktop"], "packages": ["lightdm", "lightdm-gtk"],
-     "dm": "lightdm", "greeter": "lightdm-gtk-greeter", "session": "enlightenment", "process": "enlightenment",
-     "about": "A fast, eye-catching desktop with its own way of doing things."},
-    {"id": "sway", "name": "Sway", "wave": 2, "image": "ajar-os-sway",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["sway-desktop-environment"], "packages": ["sddm"],
-     "dm": "sddm", "session": "sway", "process": "sway",
-     "about": "A keyboard-driven tiling desktop: windows arrange themselves side by side."},
-    {"id": "i3", "name": "i3", "wave": 2, "image": "ajar-os-i3",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["i3-desktop-environment"], "packages": ["lightdm", "lightdm-gtk"],
-     "dm": "lightdm", "greeter": "lightdm-gtk-greeter", "session": "i3", "process": "i3",
-     "about": "A keyboard-driven tiling desktop for X11; Sway is its newer Wayland twin."},
-    {"id": "niri", "name": "niri", "wave": 2, "image": "ajar-os-niri",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": [], "packages": ["niri", "sddm", "alacritty", "fuzzel", "waybar", "mako", "swaylock", "xwayland-satellite"],
-     "dm": "sddm", "session": "niri", "process": "niri",
-     "about": "Windows sit side by side on a strip that scrolls sideways."},
-    {"id": "miracle", "name": "Miracle WM", "wave": 2, "image": "ajar-os-miracle",
-     "base": "ghcr.io/ublue-os/base-main:45", "groups": ["miraclewm-desktop-environment"], "packages": ["sddm"],
-     "dm": "sddm", "session": "miracle-wm", "process": "miracle-wm",
-     "about": "A tiling desktop built on Mir, with smooth animations."}
+    {
+      "id": "kde",
+      "name": "KDE Plasma",
+      "wave": 0,
+      "image": "ajar-os",
+      "base": "ghcr.io/ublue-os/kinoite-main:45",
+      "groups": [],
+      "packages": [],
+      "dm": "plasmalogin",
+      "session": "plasma",
+      "process": "plasmashell",
+      "about": "Ajar's default desktop: a taskbar at the bottom, a start menu and lots of settings.",
+      "status": "tested"
+    },
+    {
+      "id": "gnome",
+      "name": "GNOME",
+      "wave": 1,
+      "image": "ajar-os-gnome",
+      "base": "ghcr.io/ublue-os/silverblue-main:45",
+      "groups": [],
+      "packages": [],
+      "dm": "gdm",
+      "session": "gnome",
+      "process": "gnome-shell",
+      "about": "A clean, simple desktop with one Activities overview for apps and windows.",
+      "status": "tested"
+    },
+    {
+      "id": "cosmic",
+      "name": "COSMIC",
+      "wave": 1,
+      "image": "ajar-os-cosmic",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "cosmic-desktop"
+      ],
+      "packages": [
+        "cosmic-greeter"
+      ],
+      "dm": "cosmic-greeter",
+      "session": "cosmic",
+      "process": "cosmic-comp",
+      "about": "System76's new desktop, written in Rust, with optional window tiling.",
+      "status": "tested",
+      "note": "Shows its own short setup (accessibility, layout) the first time you log in."
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "wave": 1,
+      "image": "ajar-os-cinnamon",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "cinnamon-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "slick-greeter"
+      ],
+      "dm": "lightdm",
+      "greeter": "slick-greeter",
+      "session": "cinnamon",
+      "process": "cinnamon",
+      "about": "A traditional desktop with a start menu and taskbar, familiar to Windows users.",
+      "status": "tested"
+    },
+    {
+      "id": "xfce",
+      "name": "Xfce",
+      "wave": 1,
+      "image": "ajar-os-xfce",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "xfce-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "lightdm-gtk"
+      ],
+      "dm": "lightdm",
+      "greeter": "lightdm-gtk-greeter",
+      "session": "xfce",
+      "process": "xfce4-session",
+      "about": "A light, fast desktop that works well on older computers.",
+      "status": "tested"
+    },
+    {
+      "id": "mate",
+      "name": "MATE",
+      "wave": 2,
+      "image": "ajar-os-mate",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "mate-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "lightdm-gtk"
+      ],
+      "dm": "lightdm",
+      "greeter": "lightdm-gtk-greeter",
+      "session": "mate",
+      "process": "mate-session",
+      "about": "The classic GNOME 2 layout with two panels, kept up to date.",
+      "status": "tested"
+    },
+    {
+      "id": "budgie",
+      "name": "Budgie",
+      "wave": 2,
+      "image": "ajar-os-budgie",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "budgie-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "slick-greeter"
+      ],
+      "dm": "lightdm",
+      "greeter": "slick-greeter",
+      "session": "budgie-desktop",
+      "process": "budgie-panel",
+      "about": "A modern, tidy desktop with a side panel for notifications.",
+      "status": "tested"
+    },
+    {
+      "id": "lxqt",
+      "name": "LXQt",
+      "wave": 2,
+      "image": "ajar-os-lxqt",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "lxqt-desktop"
+      ],
+      "packages": [
+        "sddm"
+      ],
+      "dm": "sddm",
+      "session": "lxqt",
+      "process": "lxqt-session",
+      "about": "A lightweight Qt desktop with a classic taskbar.",
+      "status": "tested"
+    },
+    {
+      "id": "lxde",
+      "name": "LXDE",
+      "wave": 2,
+      "image": "ajar-os-lxde",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "lxde-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "lightdm-gtk"
+      ],
+      "dm": "lightdm",
+      "greeter": "lightdm-gtk-greeter",
+      "session": "LXDE",
+      "process": "lxsession",
+      "about": "A very light desktop for old or slow computers. Its development has mostly moved to LXQt.",
+      "status": "tested"
+    },
+    {
+      "id": "enlightenment",
+      "name": "Enlightenment",
+      "wave": 2,
+      "image": "ajar-os-enlightenment",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "enlightenment-desktop"
+      ],
+      "packages": [
+        "lightdm",
+        "lightdm-gtk"
+      ],
+      "dm": "lightdm",
+      "greeter": "lightdm-gtk-greeter",
+      "session": "enlightenment",
+      "process": "enlightenment",
+      "about": "A fast, eye-catching desktop with its own way of doing things.",
+      "status": "tested",
+      "note": "Asks a few setup questions the first time you log in."
+    },
+    {
+      "id": "sway",
+      "name": "Sway",
+      "wave": 2,
+      "image": "ajar-os-sway",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "sway-desktop-environment"
+      ],
+      "packages": [
+        "sddm"
+      ],
+      "dm": "sddm",
+      "session": "sway",
+      "process": "sway",
+      "about": "A keyboard-driven tiling desktop: windows arrange themselves side by side.",
+      "status": "tested"
+    },
+    {
+      "id": "i3",
+      "name": "i3",
+      "wave": 2,
+      "image": "ajar-os-i3",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "i3-desktop-environment"
+      ],
+      "packages": [
+        "lightdm",
+        "lightdm-gtk"
+      ],
+      "dm": "lightdm",
+      "greeter": "lightdm-gtk-greeter",
+      "session": "i3",
+      "process": "i3",
+      "about": "A keyboard-driven tiling desktop for X11; Sway is its newer Wayland twin.",
+      "status": "tested",
+      "note": "Asks a few setup questions the first time you log in."
+    },
+    {
+      "id": "niri",
+      "name": "niri",
+      "wave": 2,
+      "image": "ajar-os-niri",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [],
+      "packages": [
+        "niri",
+        "sddm",
+        "alacritty",
+        "fuzzel",
+        "waybar",
+        "mako",
+        "swaylock",
+        "xwayland-satellite"
+      ],
+      "dm": "sddm",
+      "session": "niri",
+      "process": "niri",
+      "about": "Windows sit side by side on a strip that scrolls sideways.",
+      "status": "experimental",
+      "note": "Starts, but showed a black screen in Ajar's test machine (no 3D graphics there). Not checked on a real PC yet."
+    },
+    {
+      "id": "miracle",
+      "name": "Miracle WM",
+      "wave": 2,
+      "image": "ajar-os-miracle",
+      "base": "ghcr.io/ublue-os/base-main:45",
+      "groups": [
+        "miraclewm-desktop-environment"
+      ],
+      "packages": [
+        "sddm"
+      ],
+      "dm": "sddm",
+      "session": "miracle-wm",
+      "process": "miracle-wm",
+      "about": "A tiling desktop built on Mir, with smooth animations.",
+      "status": "tested"
+    }
   ],
   "not_offered": [
-    {"name": "Pantheon", "reason": "Not packaged for Fedora 45 (checked Dec 27 2026)."},
-    {"name": "Deepin", "reason": "Removed from Fedora; not packaged for Fedora 45 (checked Dec 27 2026)."},
-    {"name": "Hyprland", "reason": "Not in Fedora 45's own packages; only in unofficial add-on repositories, so updates could break it."},
-    {"name": "Phosh", "reason": "Packaged, but made for phones and tablets, not PCs."},
-    {"name": "Sugar", "reason": "Packaged, but made for young children's laptops (One Laptop per Child)."},
-    {"name": "Wayfire, labwc, river, Openbox, IceWM, Fluxbox, awesome, xmonad, Qtile, herbstluftwm, bspwm", "reason": "Packaged window managers rather than full desktops: no panel, settings or menu set up out of the box. They can be added later."}
+    {
+      "name": "Pantheon",
+      "reason": "Not packaged for Fedora 45 (checked Dec 27 2026)."
+    },
+    {
+      "name": "Deepin",
+      "reason": "Removed from Fedora; not packaged for Fedora 45 (checked Dec 27 2026)."
+    },
+    {
+      "name": "Hyprland",
+      "reason": "Not in Fedora 45's own packages; only in unofficial add-on repositories, so updates could break it."
+    },
+    {
+      "name": "Phosh",
+      "reason": "Packaged, but made for phones and tablets, not PCs."
+    },
+    {
+      "name": "Sugar",
+      "reason": "Packaged, but made for young children's laptops (One Laptop per Child)."
+    },
+    {
+      "name": "Wayfire, labwc, river, Openbox, IceWM, Fluxbox, awesome, xmonad, Qtile, herbstluftwm, bspwm",
+      "reason": "Packaged window managers rather than full desktops: no panel, settings or menu set up out of the box. They can be added later."
+    }
   ]
 }
