@@ -271,13 +271,17 @@ SAVED = "~/.local/share/ajar/desktops/{}/.config/qt6ct/qt6ct.conf"
 def switch_test(a, R: Results, work: Path, key: Path):
     cat = catalog()
     kde, gnome = cat["kde"], cat["gnome"]
-    disk = make_disk(a.image, "10.0.2.2:5000/ajar-os:latest", work, key)
+    target = "ghcr.io/theraghavraman/ajar-os:latest" if a.source == "ghcr" else "10.0.2.2:5000/ajar-os:latest"
+    disk = make_disk(a.image, target, work, key)
     vm = start_vm("p4-switch", work, disk, memory_gb=10)
     try:
         root = SSH(key, "root")
         if not root.wait_up(900):
             raise TestFailure("no SSH")
-        extra = ("mkdir -p /etc/containers/registries.conf.d; "
+        if a.source == "ghcr":
+            extra = autologin_script(gnome)       # the published images on ghcr.io, as a person gets them
+        else:
+            extra = ("mkdir -p /etc/containers/registries.conf.d; "
                  "printf '[[registry]]\\nlocation = \"10.0.2.2:5000\"\\ninsecure = true\\n' "
                  "> /etc/containers/registries.conf.d/50-ajar-test.conf\n"
                  "printf '{\"registry\": \"10.0.2.2:5000\"}' > /etc/ajar/desktops-override.json\n"
@@ -349,6 +353,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["boot", "switch"], required=True)
     ap.add_argument("--desktop", default="kde")
+    ap.add_argument("--source", choices=["local", "ghcr"], default="local",
+                    help="switch test: images from a registry on the test machine, or the published ones")
     ap.add_argument("--image", required=True)
     ap.add_argument("--workdir", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
@@ -357,7 +363,7 @@ def main():
     work = a.workdir / "phase4"
     work.mkdir(parents=True, exist_ok=True)
     R = Results(a.out)
-    R.branch = f"test-results-phase4-{a.desktop if a.mode == 'boot' else 'switch'}"
+    R.branch = f"test-results-phase4-{a.desktop if a.mode == 'boot' else 'switch' + ('-ghcr' if a.source == 'ghcr' else '')}"
     key = work / "id_test"
     if not key.exists():
         sh(f"ssh-keygen -q -t ed25519 -N '' -f {key}")

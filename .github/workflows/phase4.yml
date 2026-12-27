@@ -13,6 +13,10 @@ on:
         required: false
         type: boolean
         default: true
+      source:
+        description: "Switch test: 'local' (images built here) or 'ghcr' (the published images)"
+        required: false
+        default: "local"
   push:
     branches:
       - phase4
@@ -159,6 +163,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build the KDE Plasma and GNOME images
+        if: inputs.source != 'ghcr'
         run: |
           for d in kde gnome; do
             base=$(jq -r --arg d "$d" '.desktops[] | select(.id == $d) | .base' build_files/desktops.json)
@@ -168,7 +173,11 @@ jobs:
               -t "localhost/$img:test" .
           done
           sudo podman images
+      - name: Get the published KDE Plasma image
+        if: inputs.source == 'ghcr'
+        run: sudo podman pull ghcr.io/theraghavraman/ajar-os:latest
       - name: Put the GNOME image in a registry the VM can reach
+        if: inputs.source != 'ghcr'
         run: |
           sudo podman run -d --name registry -p 5000:5000 -v /mnt/podman-storage/registry:/var/lib/registry docker.io/library/registry:2
           sleep 5
@@ -186,7 +195,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python3 tests/vm/phase4_test.py --mode switch --image localhost/ajar-os:test \
+          if [ "${{ inputs.source }}" = ghcr ]; then img=ghcr.io/theraghavraman/ajar-os:latest; src=ghcr; else img=localhost/ajar-os:test; src=local; fi
+          python3 tests/vm/phase4_test.py --mode switch --source "$src" --image "$img" \
             --workdir /mnt/podman-storage/work --out "$PWD/vm-results"
       - name: Collect logs
         if: always()
@@ -201,7 +211,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: test-results-phase4-switch
+          BRANCH: test-results-phase4-switch${{ inputs.source == 'ghcr' && '-ghcr' || '' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -d vm-results ] || exit 0
