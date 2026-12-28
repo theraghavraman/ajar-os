@@ -8,7 +8,9 @@ on:
   push:
     branches:
       - main
+      - phase6
     paths:
+      - 'tests/vm/phase1_test.py'
       - 'Containerfile'
       - 'build_files/**'
       - 'system_files/**'
@@ -138,7 +140,8 @@ jobs:
             --iso "output/$ISO_NAME" \
             --payload-image "$IMAGE_REF" \
             --workdir /mnt/podman-storage/work \
-            --out "${{ github.workspace }}/vm-results"
+            --out "${{ github.workspace }}/vm-results" \
+            --rescue
 
       - name: Test summary
         if: always()
@@ -156,7 +159,7 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" vm-results
 
       - name: Publish test results to the test-results branch
-        if: always() && github.ref == 'refs/heads/main'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -173,12 +176,14 @@ jobs:
             echo
             cat results.md 2>/dev/null || echo "No results file."
           } > README.md
-          git init -q -b test-results
+          BRANCH=test-results
+          [ "$GITHUB_REF_NAME" = main ] || BRANCH="test-results-iso-$GITHUB_REF_NAME"
+          git init -q -b "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "VM test results for ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
 
       - name: Upload VM test results and screenshots
         if: always()
