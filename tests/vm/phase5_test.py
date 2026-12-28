@@ -52,9 +52,9 @@ def start(name, work, disk, extra_disks):
 
 
 def dump(tester, proc):
-    rc, out = tester(p4.session_env(proc) + "ajar-themes --dump", timeout=120)
+    rc, out = tester(p4.session_env(proc) + "ajar-themes --dump 2>/dev/null", timeout=120)
     try:
-        return json.loads(out[out.index("{"):])
+        return json.JSONDecoder().raw_decode(out[out.index("{"):])[0]
     except ValueError:
         return {"error": out[-500:]}
 
@@ -301,7 +301,7 @@ def welcome_checks(R, tester, root, vm, d):
     tester("mkdir -p ~/Documents/'From Windows (Alex)' && echo 'my newer letter' > ~/Documents/'From Windows (Alex)'/letter.txt")
     rc, scan = tester(p4.session_env(proc) + "ajar-welcome --scan", timeout=300)
     try:
-        data = json.loads(scan[scan.index("["):])
+        data = json.JSONDecoder().raw_decode(scan[scan.index("\n[") + 1:])[0]
     except ValueError:
         data = []
     users = {(a["user"], a["kind"]) for x in data for a in x.get("accounts", [])}
