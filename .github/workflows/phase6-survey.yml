@@ -52,6 +52,16 @@ jobs:
           done
           echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
           curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: Universal Blue's NVIDIA install script
+        if: always()
+        run: |
+          skopeo inspect docker://ghcr.io/ublue-os/kinoite-main:45 | jq -r '.Labels | to_entries[] | "\(.key)=\(.value)"' | grep -iE "linux|kernel|version"
+          mkdir -p /tmp/ak2 && cd /tmp/ak2
+          sudo podman create --name ak2 ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.10-300.fc45 true >/dev/null
+          sudo podman export ak2 | tar -x rpms/ublue-os/nvidia-install.sh rpms/kmods/nvidia-vars
+          cat rpms/kmods/nvidia-vars; echo; cat rpms/ublue-os/nvidia-install.sh
+          sudo podman export ak2 | tar -t | grep -iE "\.der|cert|pki" | head
+          echo "== ublue-os-nvidia-addons"; sudo podman export ak2 | tar -x rpms/ublue-os/ublue-os-nvidia-addons-0.15-2.fc45.noarch.rpm && rpm -qlp rpms/ublue-os/*.rpm 2>/dev/null | head -40 || (sudo apt-get install -y rpm >/dev/null && rpm -qlp rpms/ublue-os/*.rpm | head -40)
       - name: How Universal Blue adds NVIDIA drivers now
         if: always()
         env:
