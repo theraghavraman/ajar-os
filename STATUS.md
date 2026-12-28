@@ -201,7 +201,7 @@ packages).
 
 **Welcome to Ajar** (`ajar-welcome`) opens at a user's first login, instead of KDE's Welcome Center or GNOME's tour: language, keyboard, desktop (opens the Desktops app), look (opens the Theme Center), and "Bring your files": it finds Windows and Mac drives (NTFS, exFAT, FAT, HFS+, APFS), opens them read-only, copies Desktop, Documents, Downloads, Music, Pictures and Videos into "From Windows (name)" folders without overwriting anything, and saves Chrome, Edge, Brave, Firefox and Safari bookmarks as files any browser can import.
 
-Tests (VM, GitHub Actions): see the `test-results-phase5-kde` and `test-results-phase5-gnome` branches.
+Tests (VM, GitHub Actions, run 52311260092): 62 of 62 checks pass: KDE 32, GNOME 16, and 14 for "switch theme and desktop, then undo both" (KDE with Catppuccin to GNOME and back, then Undo puts back the exact look from before). See the `test-results-phase5-kde`, `test-results-phase5-gnome` and `test-results-phase5-switch` branches.
 
 ### Known gaps in phase 5
 - The boot screen is not themed: it is built into the start-up files of the image, so changing it per user is not possible. It stays Fedora's default.
@@ -217,7 +217,8 @@ Tests (VM, GitHub Actions): see the `test-results-phase5-kde` and `test-results-
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
 4. Phase 3: finished Dec 27 2026 (see above). Preview published as pre-release `phase3-20261227` in 4 parts of 1,614,133,760 bytes (Raghav's pick), from tested ISO run 52127302989.
-5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026; fixes, benchmarks and the desktop switch fix Dec 28 (see above). Preview published as pre-release `phase4-20261228` in 4 parts of 1,614,784,000 bytes (Raghav's pick), from tested ISO run 52272459164 (18 of 18; phase 2 test run 52272459208, 68 of 68). Next is phase 5: the Theme Center and welcome app.
+5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026; fixes, benchmarks and the desktop switch fix Dec 28 (see above). Preview published as pre-release `phase4-20261228` in 4 parts of 1,614,784,000 bytes (Raghav's pick), from tested ISO run 52272459164 (18 of 18; phase 2 test run 52272459208, 68 of 68). 
+6. Phase 5: the Theme Center and the welcome app, tested Dec 28 2026 (62 of 62: phase 5 run 52311260092). Preview published as pre-release `phase5-20261228` in 4 parts of 1,631,248,896 bytes (Raghav's pick), from tested ISO run 52317036904 (18 of 18; phase 2 test run 52317036979, 68 of 68). Next is phase 6: Mac apps, Android apps and the remaining extras.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
