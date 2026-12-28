@@ -60,3 +60,17 @@ jobs:
             echo "## extensions"; ls /usr/share/gnome-shell/extensions/
             echo "## icons"; ls /usr/share/icons/; echo "## themes"; ls /usr/share/themes/
             for t in gnome-extensions gsettings gnome-tweaks; do command -v $t >/dev/null && echo "HAVE $t" || echo "NO $t"; done'
+      - name: Upstream theme projects (licence, archived, last change)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in catppuccin/gtk catppuccin/kde catppuccin/kvantum catppuccin/cursors catppuccin/papirus-folders catppuccin/sddm \
+                   dracula/gtk dracula/kde dracula/gtk-theme EliverLara/Nordic nordtheme/nord alvatip/Nordzy-icon \
+                   Fausto-Korpsvart/Gruvbox-GTK-Theme Fausto-Korpsvart/Tokyonight-GTK-Theme Fausto-Korpsvart/Rose-Pine-GTK-Theme \
+                   Fausto-Korpsvart/Everforest-GTK-Theme Fausto-Korpsvart/Catppuccin-GTK-Theme Fausto-Korpsvart/Kanagawa-GKT-Theme \
+                   rose-pine/gtk rose-pine/kde vinceliuice/Colloid-gtk-theme vinceliuice/Colloid-icon-theme vinceliuice/Colloid-kde \
+                   PapirusDevelopmentTeam/papirus-icon-theme ful1e5/Bibata_Cursor tsujan/Kvantum sainnhe/everforest \
+                   folke/tokyonight.nvim morhetz/gruvbox lassekongo83/adw-gtk3 GabePoel/KvLibadwaita; do
+            gh api "repos/$r" --jq '"REPO \(.full_name) | \(.license.spdx_id // "none") | archived=\(.archived) | pushed \(.pushed_at[:10]) | stars \(.stargazers_count)"' 2>&1 | head -1 || echo "REPO-MISSING $r"
+            gh api "repos/$r/releases/latest" --jq '"  release \(.tag_name) \(.published_at[:10]) assets: \([.assets[].name] | join(", ") | .[0:400])"' 2>/dev/null || true
+          done
