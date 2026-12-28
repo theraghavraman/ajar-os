@@ -184,14 +184,21 @@ def rw_sysroot(system_id):
 
 
 def copy_startup_files(sysroot, deployment, system_id):
-    updates = os.path.join(deployment, "usr/lib/bootupd/updates/EFI")
+    # Where the system keeps its copy of the startup files: older bootupd uses
+    # /usr/lib/bootupd/updates/EFI, newer one /usr/lib/efi/<package>/<version>/EFI.
+    sources = [d for d in [os.path.join(deployment, "usr/lib/bootupd/updates/EFI")] +
+               sorted(glob.glob(os.path.join(deployment, "usr/lib/efi/*/*/EFI"))) if os.path.isdir(d)]
     efi = os.path.join(sysroot, "boot/efi/EFI")
-    if not os.path.isdir(updates):
-        raise SystemExit("Putting the startup files back failed: this system has no copy of them.")
+    if not sources:
+        seen = sh(["sh", "-c", f"ls -d {deployment}/usr/lib/bootupd/* {deployment}/usr/lib/efi/*/* 2>&1 | head -20"]).stdout
+        raise SystemExit("Putting the startup files back failed: this system has no copy of them.\n" + seen)
     os.makedirs(efi, exist_ok=True)
-    r = sh(["cp", "-a", "--remove-destination", updates + "/.", efi + "/"])
-    if r.returncode != 0:
-        raise SystemExit("Putting the startup files back failed: " + (r.stderr or "")[-300:])
+    for src in sources:
+        print("Copying startup files from", os.path.relpath(src, deployment), flush=True)
+        r = sh(["cp", "-a", "--remove-destination", src + "/.", efi + "/"])
+        if r.returncode != 0:
+            raise SystemExit("Putting the startup files back failed: " + (r.stderr or "")[-300:])
+    vendors = sorted({v for src in sources for v in os.listdir(src)})
     # GRUB on the EFI partition only needs to know which filesystem holds /boot.
     boot_dir = os.path.realpath(os.path.join(sysroot, "boot"))
     boot_dev = system_id
@@ -202,10 +209,11 @@ def copy_startup_files(sysroot, deployment, system_id):
                 boot_dev = dev
     uuid = next((d.get("uuid") for d in lsblk() if d.get("path") == boot_dev), None)
     print(f"/boot is on {boot_dev} (UUID {uuid})", flush=True)
-    statics = sorted(glob.glob(os.path.join(deployment, "usr/lib/bootupd/grub2-static/*efi*.cfg")))
+    statics = sorted(glob.glob(os.path.join(deployment, "usr/lib/bootupd/grub2-static/*efi*.cfg")) +
+                     glob.glob(os.path.join(deployment, "usr/lib/bootupd/**/grub-static-efi.cfg"), recursive=True))
     static = statics[0] if statics else ""
     print("GRUB config from:", static or "none found", flush=True)
-    for vendor in sorted(os.listdir(updates)):
+    for vendor in vendors:
         vdir = os.path.join(efi, vendor)
         if vendor.upper() == "BOOT" or not os.path.isdir(vdir):
             continue
