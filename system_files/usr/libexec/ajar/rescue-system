@@ -183,6 +183,38 @@ def rw_sysroot(system_id):
     return sysroot, esp, disk
 
 
+def copy_startup_files(sysroot, deployment, system_id):
+    updates = os.path.join(deployment, "usr/lib/bootupd/updates/EFI")
+    efi = os.path.join(sysroot, "boot/efi/EFI")
+    if not os.path.isdir(updates):
+        raise SystemExit("Putting the startup files back failed: this system has no copy of them.")
+    os.makedirs(efi, exist_ok=True)
+    r = sh(["cp", "-a", "--remove-destination", updates + "/.", efi + "/"])
+    if r.returncode != 0:
+        raise SystemExit("Putting the startup files back failed: " + (r.stderr or "")[-300:])
+    # GRUB on the EFI partition only needs to know which filesystem holds /boot.
+    boot_dir = os.path.realpath(os.path.join(sysroot, "boot"))
+    boot_dev = system_id
+    with open("/proc/self/mounts") as f:
+        for line in f:
+            dev, mnt = line.split()[:2]
+            if mnt.replace("\\040", " ") == boot_dir:
+                boot_dev = dev
+    uuid = next((d.get("uuid") for d in lsblk() if d.get("path") == boot_dev), None)
+    print(f"/boot is on {boot_dev} (UUID {uuid})", flush=True)
+    static = os.path.join(deployment, "usr/lib/bootupd/grub2-static/grub-static-efi.cfg")
+    for vendor in sorted(os.listdir(updates)):
+        vdir = os.path.join(efi, vendor)
+        if vendor.upper() == "BOOT" or not os.path.isdir(vdir):
+            continue
+        if os.path.exists(static):
+            sh(["cp", static, os.path.join(vdir, "grub.cfg")], check=True)
+        if uuid:
+            with open(os.path.join(vdir, "bootuuid.cfg"), "w") as f:
+                f.write(f'set BOOT_UUID="{uuid}"\n')
+    sh(["sync"])
+
+
 def repair_boot(system_id):
     sysroot, esp, disk = rw_sysroot(system_id)
     if not esp or not disk:
@@ -206,9 +238,13 @@ def repair_boot(system_id):
     r = sh(cmd, timeout=900)
     print(r.stdout + r.stderr)
     if r.returncode != 0:
+        # bootupd can't always work from a rescue system. Do what it does by
+        # hand: copy the system's own startup files onto the EFI partition and
+        # write GRUB's small config that points at the system's /boot.
         if os.path.exists(kept) and not os.path.exists(state):
             os.replace(kept, state)
-        raise SystemExit("Putting the startup files back failed.")
+        print("bootupd couldn't do it; copying the startup files directly.", flush=True)
+        copy_startup_files(sysroot, src, system_id)
     # Write the boot menu entries again from the system's own list of versions.
     r2 = sh(["ostree", "admin", "set-default", f"--sysroot={sysroot}", "0"])
     print(r2.stdout + r2.stderr)
