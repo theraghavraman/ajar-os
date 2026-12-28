@@ -50,7 +50,7 @@ jobs:
         env:
           WANT: ${{ inputs.desktops || 'all' }}
         run: |
-          m=$(jq -c --arg want "$WANT" '[.desktops[] | select($want == "all" or ($want | split(" ") | index(.id))) | {id, image, base, name}]' build_files/desktops.json)
+          m=$(jq -c --arg want "$WANT" '[.desktops[] | select($want == "all" or ($want | split(" ") | index(.id))) | {id, image, base, name, gl: (.test_gl // false)}]' build_files/desktops.json)
           # GitHub refuses an empty matrix; a placeholder entry is skipped by the boot job below.
           [ "$m" = "[]" ] && m='[{"id":"none","image":"none","base":"none","name":"none"}]'
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
@@ -103,13 +103,16 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client \
+            qemu-system-modules-opengl qemu-system-gui xvfb libegl-mesa0 libgl1-mesa-dri libgbm1 gcc-mingw-w64-x86-64
+          x86_64-w64-mingw32-gcc -O2 -DNAME='"hello64"' -o hello64.exe tests/samples/src/hello.c
       - name: Run the boot test
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python3 tests/vm/phase4_test.py --mode boot --desktop ${{ matrix.desktop.id }} --image "$IMAGE" \
+            ${{ matrix.desktop.gl && '--gl' || '' }} --exe "$PWD/hello64.exe" \
             --workdir /mnt/podman-storage/work --out "$PWD/vm-results"
       - name: Collect logs
         if: always()

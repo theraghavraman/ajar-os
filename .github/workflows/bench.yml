@@ -1,0 +1,122 @@
+---
+name: Benchmarks (Ajar vs Ubuntu, plus Windows and Mac reference)
+
+on:
+  workflow_dispatch:
+    inputs:
+      boots:
+        description: "Timed starts per system"
+        required: false
+        default: "3"
+  push:
+    branches: [phase4]
+    paths: ['tests/bench/**', '.github/workflows/bench.yml']
+
+permissions: {}
+
+jobs:
+  vm:
+    name: Ajar and Ubuntu in identical virtual PCs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write   # only to publish results to the bench-results-vm branch
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+      - name: Put container storage and VM disks on a compressed btrfs file
+        run: |
+          set -x
+          sudo truncate -s 150G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o noatime,discard=async "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/work
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+          nproc; free -g; df -h
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install the VM tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client \
+            cloud-image-utils 7zip
+      - name: Download Ubuntu 26.04 (official cloud image)
+        run: |
+          base=https://cloud-images.ubuntu.com/releases/26.04/release
+          curl -fsSL -o /mnt/podman-storage/work/ubuntu.img "$base/ubuntu-26.04-server-cloudimg-amd64.img"
+          curl -fsSL "$base/SHA256SUMS" | grep ' \*\?ubuntu-26.04-server-cloudimg-amd64.img$' | awk '{print $1"  /mnt/podman-storage/work/ubuntu.img"}' | sha256sum -c -
+      - name: Run the benchmarks
+        run: |
+          python3 tests/bench/vm_bench.py --work /mnt/podman-storage/work/bench --out "$PWD/bench-out" \
+            --ubuntu-img /mnt/podman-storage/work/ubuntu.img --boots "${{ inputs.boots || '3' }}"
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p bench-out && cd bench-out
+          echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} commit ${GITHUB_SHA::7}" > README.md
+          git init -q -b bench-results-vm
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "VM benchmark results"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bench-results-vm
+
+  reference:
+    name: Reference on GitHub's ${{ matrix.os }} machine
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write   # only to publish results to bench-results-* branches
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Same Python for all three
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 7-Zip
+        shell: bash
+        run: |
+          case "${{ runner.os }}" in
+            macOS) brew install sevenzip >/dev/null; Z=7zz ;;
+            Windows) Z="/c/Program Files/7-Zip/7z.exe" ;;
+            *) sudo apt-get install -y -q 7zip >/dev/null; Z=7zz; command -v 7zz || Z=7z ;;
+          esac
+          "$Z" b 2>&1 | tail -4 | tee zip.txt
+      - name: Benchmark
+        shell: bash
+        run: |
+          python tests/bench/pybench.py | tee py.json
+          python - <<'PY'
+          import json, os, platform, re
+          z = open("zip.txt").read()
+          m = re.search(r"Tot:\s+\d+\s+\d+\s+(\d+)", z)
+          py = json.load(open("py.json"))
+          res = {"runner": os.environ.get("RUNNER_OS"), "machine": platform.machine(), "cpus": os.cpu_count(),
+                 "platform": platform.platform(), "zip_mips": int(m.group(1)) if m else None, **py}
+          json.dump(res, open("ref.json", "w"), indent=1)
+          print(res)
+          PY
+      - name: Publish results
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cp ref.json zip.txt out/ && cd out
+          b="bench-results-$(echo '${{ runner.os }}' | tr 'A-Z' 'a-z')"
+          git init -q -b "$b"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "reference benchmark"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b"

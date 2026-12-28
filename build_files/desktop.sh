@@ -89,6 +89,13 @@ if [ "$DESKTOP" = niri ]; then
     echo "niri settings from: ${def:-none}, wallpaper: ${wall:-none}"
 fi
 
+# i3 asks a raw configuration question at every first login (its config
+# wizard). Start with i3's own default settings instead, like the other desktops.
+if [ "$DESKTOP" = i3 ] && [ -f /etc/i3/config ]; then
+    sed -i '/i3-config-wizard/d' /etc/i3/config
+    grep -c i3-config-wizard /etc/i3/config || true
+fi
+
 cat > /usr/share/ajar/desktop.conf <<CONF
 ID=$DESKTOP
 NAME=$NAME

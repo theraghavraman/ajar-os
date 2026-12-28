@@ -20,8 +20,9 @@ the user agrees:
 | `iso/src/build.sh` | Apache-2.0 | adapted from [ublue-os/titanoboa](https://github.com/ublue-os/titanoboa) examples and [ublue-os/bazzite](https://github.com/ublue-os/bazzite) `installer/` |
 | `iso/src/system_files/usr/share/anaconda/post-scripts/set-vconsole-keymap.ks` | Apache-2.0 | copied from [ublue-os/bazzite](https://github.com/ublue-os/bazzite) `installer/` |
 | `branding/ajar-logo.svg` | CC-BY-SA-4.0 | original artwork made for Ajar |
+| 7-Zip (`7zip`), Kate and Ark (added to every image Dec 28 2026) | 7-Zip: LGPL-2.1+ with the unRAR restriction and BSD-3-Clause parts; Kate and Ark: LGPL-2.0+/GPL-2.0+ | Fedora packages |
 | `system_files/usr/share/ajar/desktop-previews/` | screenshots of each desktop taken by Ajar's own VM test; they show the desktops' own artwork (Fedora and GNOME wallpapers, CC-BY-SA; KDE, COSMIC, Cinnamon and others' icons under their free licences) | made for Ajar |
-| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app) | Apache-2.0 | written for Ajar |
+| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app, the Desktops app, the Mailbox Viewer) | Apache-2.0 | written for Ajar |
 | `tests/samples/` | Apache-2.0 | test files are generated at test time; Apple iWork samples are fetched from LibreOffice's own tests (MPL-2.0) and not shipped |
 
 ## In the built image and ISO

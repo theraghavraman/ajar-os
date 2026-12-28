@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mailbox Viewer
+Comment=Read the messages in an .mbox mail file
+Exec=ajar-mail-viewer %f
+Icon=mail-mark-unread
+Terminal=false
+NoDisplay=true
+MimeType=application/mbox;
+Categories=Office;Email;

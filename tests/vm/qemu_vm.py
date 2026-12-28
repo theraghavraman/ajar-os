@@ -59,7 +59,16 @@ class QMP:
 
     def screenshot(self, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.cmd("screendump", filename=str(path), format="png")
+        # With the 3D card, the screen has no picture ("no surface") until the
+        # guest's graphics driver sets a mode, and briefly when it changes.
+        for attempt in range(5):
+            try:
+                self.cmd("screendump", filename=str(path), format="png")
+                break
+            except TestFailure as e:
+                if "no surface" not in str(e) or attempt == 4:
+                    raise
+                time.sleep(2)
         # QEMU writes the file asynchronously on some versions
         for _ in range(20):
             if path.exists() and path.stat().st_size > 0:
@@ -196,7 +205,7 @@ class Serial:
 
 class VM:
     def __init__(self, name: str, workdir: Path, args: list[str], memory_gb: int = 6, cpus: int = 4,
-                 no_reboot: bool = True):
+                 no_reboot: bool = True, gl: bool = False):
         self.name = name
         self.dir = workdir / name
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -213,15 +222,28 @@ class VM:
             "-cpu", "host",
             "-smp", str(cpus),
             "-m", f"{memory_gb}G",
-            "-display", "none",
-            "-vga", "virtio",
+            # gl: a virtual graphics card with 3D (rendered in software on the
+            # test machine), for desktops that need it, like niri.
+            # The test machine has no GPU render node, so the 3D card is shown
+            # on a virtual X screen (Xvfb) with Mesa's software OpenGL.
+            *(["-display", "sdl,gl=on", "-vga", "none", "-device", "virtio-vga-gl"] if gl
+              else ["-display", "none", "-vga", "virtio"]),
             "-qmp", f"unix:{self.qmp_path},server=on,wait=off",
             "-chardev", f"socket,id=ser0,path={self.serial_path},server=on,wait=off",
             "-serial", "chardev:ser0",
         ] + (["-no-reboot"] if no_reboot else []) + args
         (self.dir / "qemu-command.txt").write_text(" ".join(cmd) + "\n")
         self.stderr = open(self.dir / "qemu-stderr.log", "w")
-        self.proc = subprocess.Popen(cmd, stdout=self.stderr, stderr=subprocess.STDOUT)
+        env = None
+        self.xvfb = None
+        if gl:
+            import os
+            disp = f":{90 + (abs(hash(name)) % 9)}"
+            self.xvfb = subprocess.Popen(["Xvfb", disp, "-screen", "0", "1920x1200x24", "+extension", "GLX"],
+                                         stdout=self.stderr, stderr=subprocess.STDOUT)
+            time.sleep(3)
+            env = dict(os.environ, DISPLAY=disp, SDL_VIDEODRIVER="x11", LIBGL_ALWAYS_SOFTWARE="1")
+        self.proc = subprocess.Popen(cmd, stdout=self.stderr, stderr=subprocess.STDOUT, env=env)
         self.qmp = QMP(self.qmp_path)
         self.serial = Serial(self.serial_path, self.dir / "serial.log")
 

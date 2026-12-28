@@ -25,6 +25,10 @@ packages=(
     gwenview haruna elisa-player
     # 3D models, databases, email, subtitles, torrents, USB writer, web
     f3d sqlitebrowser thunderbird aegisub ktorrent mediawriter firefox
+    # text editor and archive manager (the KDE image has them; the others need them)
+    kate ark
+    # 7-Zip (archives; also used by the benchmark)
+    7zip
 )
 dnf5 -y install --setopt=install_weak_deps=False "${packages[@]}"
 
