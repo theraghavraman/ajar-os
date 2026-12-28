@@ -1,0 +1,10 @@
+{
+ "runner": "macOS",
+ "machine": "x86_64",
+ "cpus": 4,
+ "platform": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+ "zip_mips": 5153,
+ "python": "3.13.17",
+ "nbody_s": 4.749,
+ "fannkuch_s": 1.878
+}
