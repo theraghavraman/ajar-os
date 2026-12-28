@@ -188,6 +188,30 @@ packages).
 - Each desktop download is a few GB; the first switch takes a while on a slow
   connection (about 3 to 5 minutes in the test, from a registry on the same machine).
 
+## Phase 5: the Theme Center and the welcome app
+
+**Theme Center** (`ajar-themes`, in the menu as "Theme Center"):
+- 8 themes: Ajar, Catppuccin, Nord, Dracula (dark only), Gruvbox, Tokyo Night, Rosé Pine, Everforest, each in light and dark. None of these are packaged in Fedora 45 and several of their own GTK projects are archived, so Ajar builds its own versions from each project's official colour palette (MIT, or Apache-2.0 for Tokyo Night). The wallpapers are original artwork (an open door with light coming through), one per theme and mode.
+- One click changes app colours (KDE and GTK 3/4 apps), icons (Papirus), cursor (Breeze), fonts (Noto, IBM Plex or Adwaita), wallpaper and the Plasma style together.
+- Modes: light, dark, or automatic (light 07:00 to 19:00, a timer checks every 15 minutes).
+- KDE only: layouts "Keep my panels", "Windows-like" (one bottom taskbar) and "Mac-like" (top bar with the app menu, bottom dock). Pinned apps carry over. No Microsoft or Apple artwork is used: the menu button is the Ajar logo.
+- KDE only: the login screen can use the theme's wallpaper (asks for the password once).
+- Undo goes back one step at a time, as far back as the look before the Theme Center was first used.
+- "Get themes" buttons open the KDE Store and GNOME-Look; "Install a theme file…" installs a downloaded archive. If the archive contains scripts or programs, a warning comes first, and saying no installs nothing. Undo removes an installed theme.
+
+**Welcome to Ajar** (`ajar-welcome`) opens at a user's first login, instead of KDE's Welcome Center or GNOME's tour: language, keyboard, desktop (opens the Desktops app), look (opens the Theme Center), and "Bring your files": it finds Windows and Mac drives (NTFS, exFAT, FAT, HFS+, APFS), opens them read-only, copies Desktop, Documents, Downloads, Music, Pictures and Videos into "From Windows (name)" folders without overwriting anything, and saves Chrome, Edge, Brave, Firefox and Safari bookmarks as files any browser can import.
+
+Tests (VM, GitHub Actions): see the `test-results-phase5-kde` and `test-results-phase5-gnome` branches.
+
+### Known gaps in phase 5
+- The boot screen is not themed: it is built into the start-up files of the image, so changing it per user is not possible. It stays Fedora's default.
+- GNOME's login screen is not themed.
+- GNOME has no Windows-like or Mac-like layout: the extensions needed (Dash to Panel, Dash to Dock) are not packaged in Fedora 45.
+- On GNOME, Qt apps follow only light and dark, not the theme's colours.
+- On the other desktops (Cinnamon, MATE, Budgie, Xfce and the rest) the Theme Center sets GTK colours, icons, cursor, fonts and wallpaper; this is not tested in a VM.
+- Firefox bookmarks are saved as a file to import (Firefox: Bookmarks, Manage bookmarks, Import and Backup); they are not added to Firefox automatically.
+- The welcome app is tested on KDE only; on GNOME the test checks that it opens.
+
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.

@@ -311,6 +311,18 @@ GNOME_LOOK = "[Appearance]\nstyle=AjarTestGNOMELook\n"
 SAVED = "~/.local/share/ajar/desktops/{}/.config/qt6ct/qt6ct.conf"
 
 
+THEME_KEYS = ["scheme", "icons", "cursor", "plasma", "font", "wallpaper", "panels"]
+
+
+def theme_dump(tester, proc):
+    """The Theme Center's view of the current look (phase 5)."""
+    rc, out = tester(session_env(proc) + "ajar-themes --dump 2>/dev/null", timeout=120, quiet=True)
+    try:
+        return json.JSONDecoder().raw_decode(out[out.index("{"):])[0]
+    except ValueError:
+        return {"error": out[-400:]}
+
+
 def switch_test(a, R: Results, work: Path, key: Path):
     cat = catalog()
     kde, gnome = cat["kde"], cat["gnome"]
@@ -339,6 +351,15 @@ def switch_test(a, R: Results, work: Path, key: Path):
         up = wait_process(tester, kde["process"], vm=vm, password=TEST_PASSWORD)
         tester("mkdir -p ~/Documents ~/.config/qt6ct; echo 'my own file' > ~/Documents/keep.txt; "
                f"printf {shlex.quote(KDE_LOOK)} > {LOOK_FILE}; cat ~/.local/share/ajar/desktops/last-desktop")
+        theme_before = None
+        if getattr(a, "with_theme", False):
+            theme_before = theme_dump(tester, kde["process"])
+            rc, o = tester(session_env(kde["process"]) + "ajar-themes --apply catppuccin --mode dark --layout windows",
+                           timeout=300)
+            theme_on = theme_dump(tester, kde["process"])
+            R.add("Theme: Catppuccin dark with the Windows-like layout is applied on KDE Plasma",
+                  rc == 0 and theme_on.get("scheme") == "AjarCatppuccinDark"
+                  and (theme_on.get("panels") or "").count(":") == 1, json.dumps(theme_on)[:500])
         vm.qmp.screenshot(R.out / "10-kde-before.png")
         tester(session_env(kde["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 20")
         vm.qmp.screenshot(R.out / "11-desktop-switcher.png")
@@ -391,6 +412,17 @@ def switch_test(a, R: Results, work: Path, key: Path):
         R.add("After going back: files are there and KDE's own look settings are back, GNOME's kept for later",
               "my own file" in conf and len(parts) >= 3 and "AjarTestKDELook" in parts[1] and "AjarTestGNOMELook" in parts[2],
               conf)
+        if theme_before is not None:
+            back = theme_dump(tester, kde["process"])
+            R.add("Theme: after going back to KDE Plasma the Catppuccin theme is still there",
+                  back.get("scheme") == "AjarCatppuccinDark", json.dumps(back)[:500])
+            rc, o = tester(session_env(kde["process"]) + "ajar-themes --undo", timeout=300)
+            time.sleep(10)
+            after = theme_dump(tester, kde["process"])
+            diff = {k: (theme_before.get(k), after.get(k)) for k in THEME_KEYS if theme_before.get(k) != after.get(k)}
+            R.add("Theme: Undo puts back exactly the look from before (desktop and theme both undone)",
+                  rc == 0 and not diff, json.dumps(diff)[:800] + " | " + o[-300:])
+            vm.qmp.screenshot(R.out / "14-kde-after-both-undone.png")
     finally:
         vm.kill()
 
@@ -403,6 +435,8 @@ def main():
     ap.add_argument("--exe", default="", help="a 64-bit Windows test program to run on the desktop")
     ap.add_argument("--source", choices=["local", "ghcr"], default="local",
                     help="switch test: images from a registry on the test machine, or the published ones")
+    ap.add_argument("--with-theme", action="store_true",
+                    help="phase 5: also apply a theme before the switch and undo it after going back")
     ap.add_argument("--image", required=True)
     ap.add_argument("--workdir", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
