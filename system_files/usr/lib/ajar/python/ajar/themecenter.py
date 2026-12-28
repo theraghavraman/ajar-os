@@ -231,7 +231,7 @@ LAYOUT_JS = {
 var bar = new Panel; bar.location = "bottom"; bar.height = Math.round(gridUnit * 2.6); bar.floating = false;
 var k = bar.addWidget("org.kde.plasma.kickoff"); k.currentConfigGroup = ["General"]; k.writeConfig("icon", "ajar-logo-icon");
 var t = bar.addWidget("org.kde.plasma.icontasks"); t.currentConfigGroup = ["General"];
-t.writeConfig("launchers", "preferred://filemanager,preferred://browser");
+t.writeConfig("launchers", LAUNCHERS);
 bar.addWidget("org.kde.plasma.marginsseparator");
 bar.addWidget("org.kde.plasma.systemtray");
 bar.addWidget("org.kde.plasma.digitalclock");
@@ -247,9 +247,22 @@ top.addWidget("org.kde.plasma.digitalclock");
 var dock = new Panel; dock.location = "bottom"; dock.height = Math.round(gridUnit * 3.2);
 dock.alignment = "center"; dock.lengthMode = "fit"; dock.hiding = "dodgewindows"; dock.floating = true;
 var t = dock.addWidget("org.kde.plasma.icontasks"); t.currentConfigGroup = ["General"];
-t.writeConfig("launchers", "preferred://filemanager,preferred://browser,applications:org.kde.konsole.desktop,applications:ajar-themes.desktop");
+t.writeConfig("launchers", LAUNCHERS);
 """,
 }
+# Pinned apps on the old task bar carry over to the new one.
+KEEP_LAUNCHERS_JS = """
+var LAUNCHERS = [];
+panels().forEach(function (p) { p.widgets().forEach(function (w) {
+    if (w.type != "org.kde.plasma.icontasks" && w.type != "org.kde.plasma.taskmanager") return;
+    w.currentConfigGroup = ["General"];
+    var l = w.readConfig("launchers", []);
+    if (typeof l === "string") l = l.length ? l.split(",") : [];
+    for (var i = 0; i < l.length; i++) if (LAUNCHERS.indexOf(l[i]) < 0) LAUNCHERS.push(l[i]);
+}); });
+if (LAUNCHERS.length == 0) LAUNCHERS = ["preferred://filemanager", "preferred://browser",
+    "applications:org.kde.discover.desktop", "applications:systemsettings.desktop"];
+"""
 BREEZE_LAYOUT = "/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"
 
 
@@ -262,7 +275,7 @@ def kde_layout(name):
             body = LAYOUT_JS["windows"]
     else:
         body = LAYOUT_JS[name]
-    js = "panels().forEach(function (p) { p.remove(); });\n" + body + \
+    js = KEEP_LAUNCHERS_JS + "panels().forEach(function (p) { p.remove(); });\n" + body + \
          '\nprint(panels().map(function (p) { return p.location + ":" + p.widgets().map(function (w) { return w.type; }).join(","); }).join(";"));'
     return plasma_script(js)
 
@@ -271,6 +284,18 @@ def kde_panels():
     try:
         return plasma_script('print(panels().map(function (p) { return p.location + ":" + '
                              'p.widgets().map(function (w) { return w.type; }).join(","); }).join(";"));').strip()
+    except RuntimeError as e:
+        return f"error: {e}"
+
+
+def kde_pinned():
+    """The apps pinned on the task bars, for the test and --dump."""
+    try:
+        return plasma_script(
+            'var n = []; panels().forEach(function (p) { p.widgets().forEach(function (w) {'
+            ' if (w.type != "org.kde.plasma.icontasks") return; w.currentConfigGroup = ["General"];'
+            ' var l = w.readConfig("launchers", []); if (typeof l === "string") l = l.split(",");'
+            ' n = n.concat(l); }); }); print(n.join(","));').strip()
     except RuntimeError as e:
         return f"error: {e}"
 
@@ -842,6 +867,7 @@ def main(argv=None):
         if fam == "kde":
             out.update(kde_read())
             out["panels"] = kde_panels()
+            out["pinned"] = kde_pinned()
         elif fam in GSETTINGS:
             out.update(gs_read(fam))
         out["login"] = login_read()

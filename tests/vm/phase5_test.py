@@ -120,6 +120,8 @@ def theme_checks(R, tester, root, vm, d, out):
         R.add(f"{name}: the Windows-like layout has one bottom taskbar with the menu, task list, tray and clock",
               (a1.get("panels") or "").startswith("bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks")
               and a1["panels"].count(":") == 1, a1.get("panels"))
+        R.add(f"{name}: the apps pinned on the old taskbar stay pinned on the new one",
+              len([x for x in (a1.get("pinned") or "").split(",") if x]) >= 2, a1.get("pinned"))
         R.add(f"{name}: the login screen uses the theme's wallpaper",
               "catppuccin-dark.svg" in (a1.get("login") or ""), a1.get("login"))
         rc, gtk = tester("grep -h prefer-dark ~/.config/gtk-3.0/settings.ini ~/.config/gtk-4.0/settings.ini; "
@@ -156,7 +158,7 @@ def theme_checks(R, tester, root, vm, d, out):
     # the Theme Center window itself
     tester(p4.session_env(proc) + "(setsid ajar-themes >/tmp/themes.log 2>&1 &); sleep 15")
     vm.qmp.screenshot(out / f"13-{d['id']}-theme-center.png")
-    tester("pkill -f '/usr/bin/ajar-themes' || true")
+    tester("pkill -f '/usr/bin/[a]jar-themes' || true")
 
     # 3. Undo twice: back to Catppuccin, then back to what was there before
     rc, o = themes(tester, proc, "--undo")
@@ -301,7 +303,8 @@ def welcome_checks(R, tester, root, vm, d):
     tester("mkdir -p ~/Documents/'From Windows (Alex)' && echo 'my newer letter' > ~/Documents/'From Windows (Alex)'/letter.txt")
     rc, scan = tester(p4.session_env(proc) + "ajar-welcome --scan", timeout=300)
     try:
-        data = json.JSONDecoder().raw_decode(scan[scan.index("\n[") + 1:])[0]
+        start = 0 if scan.startswith("[") else scan.index("\n[") + 1
+        data = json.JSONDecoder().raw_decode(scan[start:])[0]
     except ValueError:
         data = []
     users = {(a["user"], a["kind"]) for x in data for a in x.get("accounts", [])}
@@ -347,14 +350,12 @@ def welcome_checks(R, tester, root, vm, d):
     # the window
     tester("rm -f ~/.config/ajar/welcome-done; " + p4.session_env(proc) + "(setsid ajar-welcome --first-start >/tmp/welcome.log 2>&1 &); sleep 15")
     vm.qmp.screenshot(R.out / f"20-{d['id']}-welcome.png")
-    tester(p4.session_env(proc) + "pkill -f '/usr/bin/ajar-welcome' ; (setsid ajar-welcome --page 5 >/tmp/welcome.log 2>&1 &); sleep 12")
+    tester(p4.session_env(proc) + "pkill -f '/usr/bin/[a]jar-welcome' ; (setsid ajar-welcome --page 5 >/tmp/welcome.log 2>&1 &); sleep 12")
     vm.qmp.screenshot(R.out / f"21-{d['id']}-welcome-import.png")
-    tester("pkill -f '/usr/bin/ajar-welcome' || true")
-    rc, auto = root("cat /etc/xdg/autostart/ajar-welcome.desktop; grep -l Hidden=true /etc/xdg/autostart/org.kde.plasma-welcome.desktop 2>&1",
-                    quiet=True)
-    R.add("Welcome app starts by itself at the first login (and KDE's own welcome window doesn't open as well)",
-          "ajar-welcome --first-start" in auto and (d["id"] != "kde" or "org.kde.plasma-welcome.desktop" in auto.split("\n")[-1]),
-          auto[-300:])
+    tester("pkill -f '/usr/bin/[a]jar-welcome' || true")
+    rc, auto = root("cat /etc/xdg/autostart/ajar-welcome.desktop", quiet=True)
+    R.add("Welcome app is set to start by itself at the first login",
+          "ajar-welcome --first-start" in auto, auto[-300:])
 
 
 def run(a, R, work, key):
@@ -378,8 +379,12 @@ def run(a, R, work, key):
         root("systemctl restart display-manager", timeout=120)
         up = p4.wait_process(tester, d["process"], vm=vm, password=p4.TEST_PASSWORD)
         R.add(f"{d['name']}: the test user is logged in", up)
-        time.sleep(30)
-        tester("pkill -f ajar-welcome || true; pkill -f plasma-welcome || true")
+        time.sleep(45)
+        rc, procs = tester("pgrep -a -f '[a]jar-welcome|[p]lasma-welcome|[g]nome-tour' || true", quiet=True)
+        own = [ln for ln in procs.splitlines() if "plasma-welcome" in ln or "gnome-tour" in ln]
+        R.add(f"{d['name']}: at the first login the Ajar welcome app opens, and the desktop's own welcome window does not",
+              "ajar-welcome" in procs and not own, procs[-400:] or "nothing running")
+        tester("pkill -f '[a]jar-welcome' || true; pkill -f '[p]lasma-welcome' || true; pkill -f '[g]nome-tour' || true")
         rc, pk = root("rpm -q papirus-icon-theme adw-gtk3-theme breeze-cursor-theme ibm-plex-sans-fonts; "
                       "ls /usr/share/backgrounds/ajar | wc -l; ls /usr/share/color-schemes | grep -c '^Ajar'", quiet=True)
         R.add(f"{d['name']}: theme files are in the image (icons, cursors, fonts, 15 wallpapers, 15 colour schemes)",

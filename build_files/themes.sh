@@ -19,17 +19,29 @@ wc -l /usr/share/ajar/theme-files.txt
 # Light/dark switching in automatic mode, for every user.
 systemctl --global enable ajar-theme-auto.timer
 
-# The welcome app starts once, at a user's first login. KDE's own welcome
-# window would open at the same time, so it is hidden; it stays installed.
-for f in /etc/xdg/autostart/org.kde.plasma-welcome.desktop /usr/share/autostart/org.kde.plasma-welcome.desktop; do
-    if [ -f "$f" ]; then
-        mkdir -p /etc/xdg/autostart
-        tmp=$(mktemp)
-        { grep -v '^Hidden=' "$f"; echo "Hidden=true"; } > "$tmp"
-        install -m0644 "$tmp" /etc/xdg/autostart/org.kde.plasma-welcome.desktop
-        rm -f "$tmp"
-    fi
-done
+# The welcome app starts once, at a user's first login. The desktops' own
+# welcome windows would open at the same time, so they are turned off; they
+# stay installed and can still be opened from the menu.
+# KDE starts its Welcome Center from a kded module (kded_plasma_welcome).
+if [ -f /usr/lib64/qt6/plugins/kf6/kded/kded_plasma_welcome.so ]; then
+    mkdir -p /etc/xdg
+    cat >> /etc/xdg/kded6rc <<'KDED'
+
+[Module-kded_plasma_welcome]
+autoload=false
+
+[Module-plasma_welcome]
+autoload=false
+KDED
+fi
+# GNOME Shell shows its tour when this version is older than its own.
+if [ -f /usr/share/glib-2.0/schemas/org.gnome.shell.gschema.xml ]; then
+    cat > /usr/share/glib-2.0/schemas/zz2-ajar-welcome.gschema.override <<'GS'
+[org.gnome.shell]
+welcome-dialog-last-shown-version='99999'
+GS
+    glib-compile-schemas /usr/share/glib-2.0/schemas
+fi
 
 rpm -q papirus-icon-theme breeze-cursor-theme adw-gtk3-theme ibm-plex-sans-fonts adwaita-sans-fonts \
     > /usr/share/ajar/phase5-packages.txt
