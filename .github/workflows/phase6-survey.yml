@@ -35,6 +35,29 @@ jobs:
           for f in src/build-instructions.md src/installing-software.md src/what-to-try.md src/known-issues.md src/SUMMARY.md; do
             echo "== $f"; gh api "repos/darlinghq/darling-docs/contents/$f" --jq .content 2>/dev/null | base64 -d | head -150
           done
+      - name: Darling details (app database, CPU emulation, daily builds)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "## appdb tree"
+          gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '.tree[] | "\(.type) \(.path) \(.size // "")"' | head -40
+          gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '.tree | length'
+          gh api "repos/darlinghq/darling-appdb-database" --jq '"license=\(.license.spdx_id) desc=\(.description)"'
+          for f in README.md; do echo "== appdb $f"; gh api "repos/darlinghq/darling-appdb-database/contents/$f" --jq .content | base64 -d | head -80; done
+          first=$(gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '[.tree[] | select(.type=="blob") | .path | select(test("\\.(json|ya?ml|toml)$"))] | .[0:3] | .[]')
+          for f in $first; do echo "== appdb sample $f"; gh api "repos/darlinghq/darling-appdb-database/contents/$f" --jq .content | base64 -d | head -60; done
+          for f in src/cpu-emulation/README.md src/cpu-emulation/powerpc.md src/known-working-software.md src/using-darling.md src/darling-prefix.md src/launchers-and-scripts.md src/common-issues.md src/uninstall.md; do
+            echo "== $f"; gh api "repos/darlinghq/darling-docs/contents/$f" --jq .content 2>/dev/null | base64 -d | head -120
+          done
+          echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
+          curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: Flathub apps for gaming
+        if: always()
+        run: |
+          for a in com.valvesoftware.Steam com.heroicgameslauncher.hgl net.lutris.Lutris com.github.Matoking.protontricks io.github.benjamimgois.goverlay org.freedesktop.Platform.VulkanLayer.MangoHud; do
+            echo "== $a"; curl -fsSL "https://flathub.org/api/v2/appstream/$a" | jq -r '"\(.name) | license=\(.project_license) | verified=\(.metadata["flathub::verification::verified"] // "no") \(.metadata["flathub::verification::website"] // "")"' 2>/dev/null || echo none
+          done
       - name: Fedora 45 and RPM Fusion packages
         if: always()
         run: |
@@ -50,7 +73,9 @@ jobs:
                      bluez NetworkManager-wifi linux-firmware b43-firmware broadcom-wl akmod-wl akmod-nvidia xorg-x11-drv-nvidia \
                      mesa-va-drivers-freeworld intel-media-driver mokutil shim-x64 sbsigntools kbackup deja-dup borgbackup restic \
                      rsnapshot pika-backup btrbk snapper dracut-config-rescue ddrescue testdisk efibootmgr grub2-efi-x64 memtest86+ \
-                     dmg2img darling hfsplus-tools p7zip p7zip-plugins 7zip xar cpio bsdtar; do
+                     dmg2img darling hfsplus-tools p7zip p7zip-plugins 7zip xar cpio bsdtar plasma-print-manager kde-print-manager \
+                     libglvnd-gles mesa-libGLU ocl-icd vulkan-loader libxkbfile llvm21-libs fuse-libs giflib libtiff fluid-soundfont-gm \
+                     sane-backends-libs libXtst kaccessible plasma-accessibility accessibility-inspector libva-intel-media-driver; do
               r=$(dnf5 -q repoquery --latest-limit=1 --qf "%{name} %{evr} %{reponame} %{license}\n" "$p" 2>/dev/null | head -1)
               [ -n "$r" ] && echo "PKG $r" || echo "NOPKG $p"
             done'
