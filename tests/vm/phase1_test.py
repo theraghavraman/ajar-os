@@ -594,14 +594,17 @@ def main() -> int:
 
 
 def _json_from(out: str):
-    """The JSON object a command printed on the serial console (after the echoed command)."""
-    lines = out.splitlines()
-    for i, line in enumerate(lines):
-        if line.startswith("{"):
-            try:
-                return json.JSONDecoder().raw_decode("\n".join(lines[i:]))[0]
-            except ValueError:
-                continue
+    """The JSON object a command printed on the serial console (after the echoed
+    command). The shell's terminal escape codes can sit on the same line."""
+    import re
+    clean = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", out)
+    clean = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", clean).replace("\r", "")
+    i = clean.find("{")
+    while i >= 0:
+        try:
+            return json.JSONDecoder().raw_decode(clean[i:])[0]
+        except ValueError:
+            i = clean.find("{", i + 1)
     return None
 
 
