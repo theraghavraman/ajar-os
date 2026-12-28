@@ -66,6 +66,7 @@ def window(path, messages):
     win = qw.QWidget()
     name = path.rsplit("/", 1)[-1]
     win.setWindowTitle(f"{name} - Mailbox Viewer")
+    ui.log_event("window", "mailview", file=path, messages=len(messages))
     win.resize(1000, 650)
     lay = qw.QVBoxLayout(win)
     info = qw.QLabel(f"{len(messages)} messages in {name}. This viewer only reads the file; "
