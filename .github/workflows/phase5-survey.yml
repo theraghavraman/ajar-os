@@ -108,4 +108,7 @@ jobs:
             rpm -ql plasma-welcome | grep -vE "locale|/icons/|\.mo$|qml|/doc/" | head -40
             grep -rl "plasma-welcome" /etc/xdg /usr/share/autostart /usr/lib64/qt6/plugins/kf6/kded /usr/lib64/qt6/plugins/plasma /usr/lib/systemd /usr/libexec /usr/share/kservices6 /usr/lib64/qt6/plugins/kf6/kded 2>/dev/null | head
             for f in $(grep -rl "plasma-welcome" /etc/xdg/autostart /usr/share/autostart /usr/libexec 2>/dev/null); do echo "== $f"; head -40 "$f"; done
-            rpm -ql plasma-setup 2>/dev/null | head -30'
+            rpm -ql plasma-setup 2>/dev/null | head -30
+            echo "== kcfg"; cat /usr/share/config.kcfg/plasma-welcome.kcfg
+            echo "== kded json"; strings /usr/lib64/qt6/plugins/kf6/kded/kded_plasma_welcome.so | grep -iE "\"Id\"|kded|autoload|plasma-welcomerc|LastSeen|ShowUpdate|Skip|live" | head -40
+            echo "== strings in plasma-welcome"; strings /usr/bin/plasma-welcome | grep -iE "plasma-welcomerc|LastSeen|--after|--post|first" | head -20'
