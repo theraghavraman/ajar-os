@@ -6,6 +6,12 @@ DESKTOP="${DESKTOP:-kde}"
 export AKMODNV_PATH=/tmp/akmods-rpms
 # Universal Blue's script picks extra packages by image name.
 export IMAGE_NAME="$DESKTOP"
+# The script adds 32-bit Mesa (for Steam and older games). It must be the same
+# version as the 64-bit Mesa already in the image, so bring the 64-bit Mesa
+# up to the newest version in Fedora's repositories first.
+rpm -qa 'mesa-*' --qf '%{NAME}.%{ARCH} %{VERSION}-%{RELEASE}\n' | sort
+dnf5 -y upgrade --refresh 'mesa-*'
+rpm -qa 'mesa-*' --qf '%{NAME}.%{ARCH} %{VERSION}-%{RELEASE}\n' | sort
 bash "${AKMODNV_PATH}/ublue-os/nvidia-install.sh"
 
 # Kernel arguments for every installed system: use NVIDIA's driver for the
