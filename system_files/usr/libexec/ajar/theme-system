@@ -1,0 +1,35 @@
+#!/usr/bin/python3 -sP
+"""Ajar Theme Center's administrator part: the KDE Plasma login screen
+wallpaper. Run through pkexec. Only wallpapers that Ajar ships are accepted."""
+import os
+import sys
+
+CONF = "/etc/plasmalogin.conf.d/90-ajar-theme.conf"
+ALLOWED = ("/usr/share/backgrounds/ajar/", "/usr/share/wallpapers/", "/usr/share/backgrounds/")
+
+
+def main():
+    if os.geteuid() != 0:
+        print("Needs administrator rights.", file=sys.stderr)
+        return 1
+    args = sys.argv[1:]
+    if args == ["--login-reset"]:
+        if os.path.exists(CONF):
+            os.remove(CONF)
+        return 0
+    if len(args) == 2 and args[0] == "--login-wallpaper":
+        path = os.path.realpath(args[1])
+        if not path.startswith(ALLOWED) or not os.path.exists(path):
+            print("Only wallpapers that come with the system can be used here.", file=sys.stderr)
+            return 2
+        os.makedirs(os.path.dirname(CONF), exist_ok=True)
+        with open(CONF, "w") as f:
+            f.write("# Written by Ajar's Theme Center. Delete this file to go back to the default.\n"
+                    "[Greeter][Wallpaper][org.kde.image][General]\n"
+                    f"Image=file://{path}\nPreviewImage=file://{path}\n")
+        return 0
+    print("Usage: theme-system --login-wallpaper FILE | --login-reset", file=sys.stderr)
+    return 2
+
+
+sys.exit(main())

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Ajar
+Exec=ajar-welcome --first-start
+Icon=ajar-logo-icon
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Delay=5

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Ajar
+Comment=Language, keyboard, desktop, look, and files and bookmarks from Windows or Mac
+Exec=ajar-welcome
+Icon=ajar-logo-icon
+Terminal=false
+Categories=System;Settings;
+Keywords=welcome;setup;import;windows;mac;bookmarks;language;keyboard;

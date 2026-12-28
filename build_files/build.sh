@@ -40,6 +40,9 @@ systemctl set-default graphical.target
 # 5b. Phase 3: disks and partitions.
 /ctx/disks.sh
 
+# 5c. Phase 5: the Theme Center and the welcome app.
+/ctx/themes.sh
+
 # 6. Record what this image was built from, for STATUS.md and bug reports.
 mkdir -p /usr/share/ajar
 cat >/usr/share/ajar/build-info <<INFO
