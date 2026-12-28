@@ -597,14 +597,10 @@ def install_tar(path, assume_yes=False):
     return 0
 
 
-def handle_android(path):
-    if shutil.which("waydroid"):
-        subprocess.Popen(["waydroid", "app", "install", path], start_new_session=True)
-        return 0
-    ui.message("android-later", "This is an Android app",
-               "This is an Android app (.apk). Ajar will run Android apps with Waydroid in a "
-               "later version. It isn't set up on this computer yet.")
-    return 1
+def handle_android(path, assume_yes=False):
+    """Phase 6: Android apps are installed in Waydroid by the Android Apps helper."""
+    from . import android
+    return android.install_apk(path, assume_yes)
 
 
 def main(argv=None):
@@ -632,6 +628,6 @@ def main(argv=None):
     if kind == "tar":
         return install_tar(path, assume_yes)
     if kind == "android":
-        return handle_android(path)
+        return handle_android(path, assume_yes)
     subprocess.Popen(["ajar-whatis", path], start_new_session=True)
     return 1

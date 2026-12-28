@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Android Apps
+GenericName=Install and run Android apps
+Comment=Run Android apps (.apk) with Waydroid
+Exec=ajar-android %f
+Icon=android
+Categories=System;Emulator;
+MimeType=application/vnd.android.package-archive;
+Keywords=android;apk;waydroid;phone;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mac Apps (experimental)
+GenericName=Install and run Mac apps
+Comment=Open Mac apps (.dmg, .pkg, .app) with Darling
+Exec=ajar-mac %f
+Icon=application-x-apple-diskimage
+Categories=System;Emulator;
+MimeType=application/x-apple-diskimage;application/vnd.apple.installer+xml;application/x-newton-compatible-pkg;application/x-xar;
+Keywords=mac;macos;dmg;pkg;darling;apple;
