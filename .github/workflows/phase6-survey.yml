@@ -52,6 +52,18 @@ jobs:
           done
           echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
           curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: Darling nightly listing from the bucket
+        if: always()
+        run: |
+          B='https://objectstorage.eu-frankfurt-1.oraclecloud.com/n/frkl6trjljgg/b/darlinghq/o'
+          curl -fsSL "$B?prefix=nightly/&delimiter=/&fields=name,size,timeCreated" | jq -c '{prefixes: (.prefixes|.[-5:]), objects: (.objects|length), next: .nextStartWith}'
+          last=$(curl -fsSL "$B?prefix=nightly/&delimiter=/" | jq -r '.prefixes | sort | .[-1]')
+          echo "latest: $last"
+          curl -fsSL "$B?prefix=$last&fields=name,size" | jq -r '.objects[] | "\(.name) \(.size)"'
+          sums=$(curl -fsSL "$B?prefix=$last" | jq -r '.objects[].name | select(endswith("SHA256SUMS"))')
+          echo "== $sums"; curl -fsSL "$B/$(jq -rn --arg s "$sums" '$s|@uri')" | head
+          curl -fsSL "$B/$(jq -rn --arg s "$sums" '$s|@uri')" | head -3
+          echo "== try plain path"; curl -fsSIL "$B/$sums" | head -3
       - name: How downloads.darlinghq.org lists nightly builds
         if: always()
         run: |

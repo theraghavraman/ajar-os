@@ -43,6 +43,10 @@ systemctl set-default graphical.target
 # 5c. Phase 5: the Theme Center and the welcome app.
 /ctx/themes.sh
 
+# 5d. Phase 6: Android apps, gaming, Mac app libraries, typing methods,
+#     accessibility, printing, backup, rescue tools, no tracking.
+/ctx/extras.sh
+
 # 6. Record what this image was built from, for STATUS.md and bug reports.
 mkdir -p /usr/share/ajar
 cat >/usr/share/ajar/build-info <<INFO
