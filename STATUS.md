@@ -235,8 +235,8 @@ Tests (VM, GitHub Actions, run 52311260092): 62 of 62 checks pass: KDE 32, GNOME
 
 **No ads, no tracking, no account**: Fedora's anonymous system count (countme) is switched off; Firefox's telemetry, studies and sponsored items are switched off by policy; no Ajar feature needs an account.
 
-Tests (VM, GitHub Actions run 52362086553): 71 of 71 checks pass.
-- Extras on KDE: 18 of 18. Extras on GNOME: 18 of 18 (packages, no tracking, the six new apps in the menu, backup to a USB stick and restore of the older backup and of one file, automatic backup, screen reader, magnifier, large text, typing methods, Games and its overlay, Steam's question, Drivers).
+Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
+- Extras on KDE: 19 of 19. Extras on GNOME: 19 of 19 (packages, no tracking, the six new apps in the menu, backup to a USB stick and restore of the older backup and of one file, automatic backup, screen reader, magnifier, large text, typing methods, Games and its overlay, Steam's question, Drivers and its window).
 - Android: 8 of 8: Android downloaded from Waydroid's server, F-Droid installed from its .apk, appears in the app menu and opens in a window.
 - NVIDIA images: KDE 8 of 8, GNOME 8 of 8: NVIDIA's driver 620.85.02 matches the kernel and is signed, the NVIDIA kernel settings are used, the driver is in the start-up files, and the desktop starts on a computer without an NVIDIA card. The driver itself can't load in the test machine (no NVIDIA card).
 - Mac apps: 11 of 11 checks; 14 real apps from their official sites, results in [MAC-APPS.md](MAC-APPS.md), failures included.
