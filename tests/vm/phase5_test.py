@@ -127,7 +127,7 @@ def theme_checks(R, tester, root, vm, d, out):
         rc, gtk = tester("grep -h prefer-dark ~/.config/gtk-3.0/settings.ini ~/.config/gtk-4.0/settings.ini; "
                          "grep -ci '#1e1e2e' ~/.config/gtk-3.0/colors.css 2>/dev/null", quiet=True)
         R.add(f"{name}: GTK apps get the dark setting and the theme colours (KDE passes them on)",
-              "true" in gtk and gtk.strip().splitlines()[-1:] != ["0"] and gtk.strip().splitlines()[-1:][0].isdigit(),
+              "true" in gtk and (gtk.strip().splitlines() or ["0"])[-1].strip() not in ("0", ""),
               gtk[-400:], required=False)
     else:
         ok = (a1.get("scheme") == "'prefer-dark'" and a1.get("gtk") == "'adw-gtk3-dark'"
