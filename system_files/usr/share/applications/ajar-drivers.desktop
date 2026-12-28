@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers
+GenericName=Graphics, Wi-Fi, Secure Boot and printer drivers
+Comment=See what hardware this computer has and what it still needs
+Exec=ajar-drivers
+Icon=preferences-system
+Categories=System;Settings;HardwareSettings;
+Keywords=nvidia;amd;intel;graphics;driver;wifi;broadcom;secure boot;printer;scanner;bluetooth;firmware;

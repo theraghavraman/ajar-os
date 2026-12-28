@@ -297,5 +297,18 @@
       "name": "Wayfire, labwc, river, Openbox, IceWM, Fluxbox, awesome, xmonad, Qtile, herbstluftwm, bspwm",
       "reason": "Packaged window managers rather than full desktops: no panel, settings or menu set up out of the box. They can be added later."
     }
-  ]
+  ],
+  "nvidia_images": [
+    {
+      "desktop": "kde",
+      "image": "ajar-os-nvidia",
+      "base": "ghcr.io/ublue-os/kinoite-main:45"
+    },
+    {
+      "desktop": "gnome",
+      "image": "ajar-os-gnome-nvidia",
+      "base": "ghcr.io/ublue-os/silverblue-main:45"
+    }
+  ],
+  "_about_nvidia": "NVIDIA versions: the same image plus NVIDIA's driver (Containerfile.nvidia). The Drivers app offers them when it finds an NVIDIA graphics card; the Desktop Switcher keeps NVIDIA when switching between these desktops."
 }

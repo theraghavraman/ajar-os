@@ -1,0 +1,39 @@
+# Ajar with NVIDIA's driver (phase 6).
+#
+# The same image as Containerfile, plus NVIDIA's driver from Universal Blue's
+# akmods-nvidia-open packages (the open kernel modules NVIDIA recommends for
+# GeForce 16 series / RTX 20 series and newer), built for exactly this
+# image's kernel and signed with Universal Blue's Secure Boot key. This is
+# the method Universal Blue's Bluefin and Aurora use.
+# The Justfile sets AKMODS_IMAGE from the base image's kernel version.
+ARG BASE_IMAGE=ghcr.io/ublue-os/kinoite-main:45
+ARG DESKTOP=kde
+ARG AKMODS_IMAGE=ghcr.io/ublue-os/akmods-nvidia-open:main-45
+
+FROM scratch AS ctx
+COPY build_files /
+COPY system_files /system_files
+COPY branding /branding
+
+FROM ${AKMODS_IMAGE} AS akmods
+
+FROM ${BASE_IMAGE}
+ARG BASE_IMAGE
+ARG DESKTOP
+ARG IMAGE_REF=ghcr.io/theraghavraman/ajar-os-nvidia
+ARG IMAGE_TAG=latest
+
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    BASE_IMAGE="${BASE_IMAGE}" DESKTOP="${DESKTOP}" IMAGE_REF="${IMAGE_REF}" IMAGE_TAG="${IMAGE_TAG}" \
+    /ctx/build.sh
+
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=bind,from=akmods,source=/rpms,target=/tmp/akmods-rpms \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    DESKTOP="${DESKTOP}" /ctx/nvidia.sh
+
+RUN bootc container lint

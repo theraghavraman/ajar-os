@@ -34,9 +34,21 @@ def load_catalog():
         tag = ov.get("tag", tag)
     except (OSError, ValueError):
         pass
+    nv = {n["desktop"]: n["image"] for n in cat.get("nvidia_images", [])}
     for d in cat["desktops"]:
         d["ref"] = f"{registry}/{d['image']}:{tag}"
+        if d["id"] in nv:
+            d["nvidia_image"] = nv[d["id"]]
+            d["nvidia_ref"] = f"{registry}/{nv[d['id']]}:{tag}"
     return cat
+
+
+NVIDIA_MARK = "/usr/share/ajar/nvidia"
+
+
+def on_nvidia_image():
+    """True when this system is one of the NVIDIA versions (phase 6)."""
+    return os.path.exists(NVIDIA_MARK)
 
 
 def current_id():
@@ -75,7 +87,9 @@ def deployments():
 
 
 def by_image(cat):
-    return {d["image"]: d for d in cat["desktops"]}
+    m = {d["image"]: d for d in cat["desktops"]}
+    m.update({d["nvidia_image"]: d for d in cat["desktops"] if d.get("nvidia_image")})
+    return m
 
 
 def state(cat=None):
@@ -115,6 +129,13 @@ def switch(desktop, cat=None, assume_yes=False):
     warn = ""
     if d.get("status") == "experimental":
         warn = f"{d['name']} is experimental: {d.get('note', '')}\n\n"
+    ref = d["ref"]
+    if on_nvidia_image():
+        if d.get("nvidia_ref"):
+            ref = d["nvidia_ref"]
+        else:
+            warn += (f"{d['name']} has no NVIDIA version yet, so it will use the basic open driver for "
+                     "your NVIDIA graphics card, which is slower and can't run most games well.\n\n")
     if not assume_yes:
         ok, _ = ui.ask("desktop-switch-confirm", f"Switch to {d['name']}?", warn +
                        f"Ajar will download the {d['name']} version of the system (usually 2 to 4 GB) "
@@ -129,8 +150,8 @@ def switch(desktop, cat=None, assume_yes=False):
             return False
     rc, out = ui.run_with_progress("desktop-switch-progress", f"Getting {d['name']}",
                                    f"Downloading {d['name']}. You can keep working; this can take a while.",
-                                   _root(["bootc", "switch", d["ref"]]))
-    ui.log_event("desktop-switch", "desktop-switch-done", desktop=desktop, ref=d["ref"], rc=rc, output=out[-3000:])
+                                   _root(["bootc", "switch", ref]))
+    ui.log_event("desktop-switch", "desktop-switch-done", desktop=desktop, ref=ref, rc=rc, output=out[-3000:])
     if rc != 0:
         ui.message("desktop-switch-failed", "Desktops",
                    f"Ajar couldn't get {d['name']}. Check the internet connection and try again.",

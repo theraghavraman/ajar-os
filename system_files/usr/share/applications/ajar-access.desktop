@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Accessibility and typing
+Comment=Screen reader, magnifier, large text and typing methods
+Exec=ajar-welcome --page 1
+Icon=preferences-desktop-accessibility
+Categories=Settings;Accessibility;
+Keywords=screen reader;orca;magnifier;zoom;large text;input method;ibus;pinyin;hindi;

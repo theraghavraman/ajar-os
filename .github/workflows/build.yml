@@ -42,7 +42,7 @@ jobs:
       - name: Read build_files/desktops.json
         id: list
         run: |
-          echo "matrix=$(jq -c '[.desktops[] | {id, image, base}]' build_files/desktops.json)" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -c '[.desktops[] | {id, image, base, nvidia: false}] + [.nvidia_images[] | {id: .desktop, image, base, nvidia: true}]' build_files/desktops.json)" >> "$GITHUB_OUTPUT"
 
   build_push:
     name: Build and push ${{ matrix.desktop.image }}
@@ -56,6 +56,7 @@ jobs:
       DESKTOP: ${{ matrix.desktop.id }}
       BASE_IMAGE: ${{ matrix.desktop.base }}
       IMAGE_REF: ghcr.io/${{ github.repository_owner }}/${{ matrix.desktop.image }}
+      NVIDIA: ${{ matrix.desktop.nvidia }}
 
     permissions:
       contents: read
