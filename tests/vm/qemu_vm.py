@@ -59,7 +59,16 @@ class QMP:
 
     def screenshot(self, path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.cmd("screendump", filename=str(path), format="png")
+        # With the 3D card, the screen has no picture ("no surface") until the
+        # guest's graphics driver sets a mode, and briefly when it changes.
+        for attempt in range(5):
+            try:
+                self.cmd("screendump", filename=str(path), format="png")
+                break
+            except TestFailure as e:
+                if "no surface" not in str(e) or attempt == 4:
+                    raise
+                time.sleep(2)
         # QEMU writes the file asynchronously on some versions
         for _ in range(20):
             if path.exists() and path.stat().st_size > 0:

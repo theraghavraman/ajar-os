@@ -193,6 +193,21 @@ def session_env(proc):
             "export \"$kv\";; esac; done < /proc/$best/environ; fi; echo \"display: $WAYLAND_DISPLAY $DISPLAY\"; ")
 
 
+def screenshot(vm: VM, path: Path, tester=None, proc=None):
+    """QEMU's own screenshot; with the 3D card QEMU may have no picture of the
+    screen ("no surface"), so then ask the desktop itself for one (niri)."""
+    try:
+        return vm.qmp.screenshot(path)
+    except Exception as e:  # noqa: BLE001
+        if tester is None or "no surface" not in str(e):
+            raise
+    tester(session_env(proc) + "rm -rf ~/Pictures/Screenshots; niri msg action screenshot-screen; sleep 3; "
+           "cp \"$(ls -t ~/Pictures/Screenshots/*.png | head -1)\" /tmp/shot.png")
+    sh(f"scp -P {SSH_PORT} {' '.join(map(shlex.quote, tester.base()))} "
+       f"tester@127.0.0.1:/tmp/shot.png {shlex.quote(str(path))}")
+    return path
+
+
 def reboot(root: SSH, vm: VM):
     root("systemctl reboot", timeout=30, quiet=True)
     time.sleep(30)
@@ -220,7 +235,7 @@ def boot_test(a, R: Results, work: Path, key: Path):
         root("systemctl restart display-manager", timeout=120)
         up = wait_process(tester, d["process"], vm=vm, password=TEST_PASSWORD)
         time.sleep(25)
-        shot = vm.qmp.screenshot(R.out / f"01-{d['id']}-desktop.png")
+        shot = screenshot(vm, R.out / f"01-{d['id']}-desktop.png", tester, d["process"])
         colors = unique_colors(shot)
         rc, sess = root("loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk '$3==\"tester\"{print $1}'); "
                         "do loginctl show-session $s -p Type -p Desktop -p State -p Remote; done")
@@ -233,12 +248,12 @@ def boot_test(a, R: Results, work: Path, key: Path):
         tester("for p in plasma-welcome gnome-tour i3-config-wizard clipit mintwelcome budgie-welcome "
                "xfce4-tips cosmic-initial-setup; do pkill -u tester -f \"[${p:0:1}]${p:1}\"; done; true", quiet=True)
         time.sleep(5)
-        vm.qmp.screenshot(R.out / f"03-{d['id']}-preview.png")
+        screenshot(vm, R.out / f"03-{d['id']}-preview.png", tester, d["process"])
         rc, lst = tester("ajar-desktops --list")
         R.add(f"{d['name']}: the Desktop Switcher lists every desktop and marks this one",
               f"* {d['id']} " in lst and lst.count("ghcr.io/theraghavraman/") == len(catalog()), lst)
         tester(session_env(d["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 25; cat /tmp/ajar-desktops.log")
-        vm.qmp.screenshot(R.out / f"02-{d['id']}-switcher.png")
+        screenshot(vm, R.out / f"02-{d['id']}-switcher.png", tester, d["process"])
         # Files and Windows programs open on this desktop too (phase 2 features, any desktop).
         here = Path(__file__).resolve().parent
         tester.put(here / "files_check.py", "/tmp/files_check.py")
