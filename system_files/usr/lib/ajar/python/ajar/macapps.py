@@ -515,18 +515,39 @@ def install_app(app, source_kind, source_path):
     return dest
 
 
+def _apps_in(folder):
+    """.app bundles in Applications and one folder down (installers such as
+    Python's put their apps in a folder of their own)."""
+    found = set()
+    for e in os.listdir(folder):
+        p = os.path.join(folder, e)
+        if e.endswith(".app"):
+            found.add(p)
+        elif os.path.isdir(p) and not os.path.islink(p):
+            found.update(os.path.join(p, e2) for e2 in os.listdir(p) if e2.endswith(".app"))
+    return found
+
+
+PKG_DONE_RE = re.compile(r"installer: (Installation complete|The install was successful)", re.I)
+
+
 def install_pkg(pkg):
     """Install a .pkg with Darling's own `installer` (it may run the package's scripts)."""
     ensure_prefix()
     guest = "/Volumes/SystemRoot" + os.path.realpath(pkg)
-    before = set(os.listdir(os.path.join(PREFIX, "Applications")))
+    apps = os.path.join(PREFIX, "Applications")
+    before = _apps_in(apps)
     r = run([DARLING_BIN, "shell", "installer", "-pkg", guest, "-target", "/"], timeout=3600)
-    after = set(os.listdir(os.path.join(PREFIX, "Applications")))
-    new = [os.path.join(PREFIX, "Applications", a) for a in sorted(after - before) if a.endswith(".app")]
+    out = r.stdout + r.stderr
+    new = sorted(_apps_in(apps) - before)
     for a in new:
         add_menu_entry(bundle_info(a), a)
-    ui.log_event("mac-pkg-installed", "mac-pkg-installed", rc=r.returncode, apps=[os.path.basename(a) for a in new])
-    return r.returncode, (r.stdout + r.stderr)[-3000:], new
+    # A package's own after-install script may fail in Darling even though its
+    # files were installed; the installer's own last line says which it was.
+    rc = 0 if (r.returncode == 0 or PKG_DONE_RE.search(out)) else r.returncode
+    ui.log_event("mac-pkg-installed", "mac-pkg-installed", rc=rc, installer_rc=r.returncode,
+                 apps=[os.path.basename(a) for a in new])
+    return rc, out[-3000:], new
 
 
 # -------------------------------------------------------------------- running
@@ -638,10 +659,16 @@ def open_file(path):
             return 1
         if is_pkg or (pkgs and not apps):
             rc, out, new = install_pkg(path if is_pkg else pkgs[0])
-            if rc != 0 or not new:
+            if rc != 0:
                 offer_alternatives(app, out)
                 return 3
-            dest = new[0]
+            if not new:
+                ui.message("install-done", f"{app['name']} is installed",
+                           f"{app['name']} is installed in Darling. It has no app to open from the menu: "
+                           "its programs run in Darling's macOS terminal (open a terminal and type "
+                           "\"darling shell\").", details=out[-2000:])
+                return 0
+            dest = next((a for a in new if "launcher" not in a.lower()), new[0])
         else:
             dest = install_app(app, "file", path)
         res = launch(dest)

@@ -308,8 +308,13 @@ def mac(a, R, work, key):
                     entry["result"] = "still running after 25 seconds, but no window appeared"
             elif run:
                 entry["result"] = f"didn't start (Darling stopped it after {run.get('seconds')} s); Linux alternatives offered"
+            elif "rc=0" in out:
+                entry["result"] = "installed; it has no app window to open"
             else:
-                entry["result"] = "not installed: " + (out[-200:].replace("\n", " "))
+                pkg = next((e for e in ev if e.get("kind") == "mac-pkg-installed"), None)
+                entry["result"] = "not installed (" + (f"Darling's installer stopped with code {pkg.get('installer_rc')}"
+                                                       if pkg else "Ajar's helper reported an error") + ")"
+                entry["detail"] = out[-300:]
             if failed:
                 entry["darling_output"] = (failed.get("details") or "")[-1500:]
             entry.update(seconds=round(time.time() - t1), screenshot=shot, colours=unique_colors(png),
