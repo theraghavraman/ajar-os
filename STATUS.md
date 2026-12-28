@@ -235,14 +235,14 @@ Tests (VM, GitHub Actions, run 52311260092): 62 of 62 checks pass: KDE 32, GNOME
 
 **No ads, no tracking, no account**: Fedora's anonymous system count (countme) is switched off; Firefox's telemetry, studies and sponsored items are switched off by policy; no Ajar feature needs an account.
 
-Tests (VM, GitHub Actions run 52350005767):
-- Extras on GNOME: 18 of 18. Extras on KDE: 17 of 18 (the one failure was the check for installed typing methods when IBus isn't running; fixed, re-run pending).
-- Android: 8 of 8: Android downloaded in 41 seconds, F-Droid installed from its .apk, appears in the app menu and opens in a window.
-- NVIDIA images: KDE and GNOME pass every check: NVIDIA's driver 620.85.02 matches the kernel and is signed, the NVIDIA kernel settings are used, and the desktop starts on a computer without an NVIDIA card. The driver itself can't load in the test machine (no NVIDIA card).
-- Mac apps: 14 real apps from their official sites; see [MAC-APPS.md](MAC-APPS.md) and the `test-results-phase6-mac` branch, failures included.
+Tests (VM, GitHub Actions run 52362086553): 71 of 71 checks pass.
+- Extras on KDE: 18 of 18. Extras on GNOME: 18 of 18 (packages, no tracking, the six new apps in the menu, backup to a USB stick and restore of the older backup and of one file, automatic backup, screen reader, magnifier, large text, typing methods, Games and its overlay, Steam's question, Drivers).
+- Android: 8 of 8: Android downloaded from Waydroid's server, F-Droid installed from its .apk, appears in the app menu and opens in a window.
+- NVIDIA images: KDE 8 of 8, GNOME 8 of 8: NVIDIA's driver 620.85.02 matches the kernel and is signed, the NVIDIA kernel settings are used, the driver is in the start-up files, and the desktop starts on a computer without an NVIDIA card. The driver itself can't load in the test machine (no NVIDIA card).
+- Mac apps: 11 of 11 checks; 14 real apps from their official sites, results in [MAC-APPS.md](MAC-APPS.md), failures included.
 
 ### Known gaps in phase 6
-- Mac apps are experimental: in the test, 6 of 12 Intel-capable apps opened (VLC, KeePassXC, Transmission, HandBrake, Rectangle, and Audacity as far as its start screen); Firefox ran without a window; Maccy, AltTab, iTerm2 and Stats stop because Darling lacks parts of newer macOS (SwiftData, newer WebKit and CoreServices functions).
+- Mac apps are experimental: in the test, 6 of 12 Intel-capable apps opened a window (VLC, KeePassXC, Transmission, HandBrake, Rectangle, and Audacity as far as its start screen); Firefox ran without a window; Maccy, AltTab, iTerm2 and Stats stop because Darling lacks parts of newer macOS (SwiftData, newer WebKit and CoreServices functions); Python's installer package installs, but IDLE stops because the package's after-install step needs a command Darling lacks.
 - Darling on Fedora 45: sound and video decoding inside Mac apps need FFmpeg 8 and libjpeg8, which Fedora 45 doesn't have.
 - Darling's builds are kept for 7 days on its server; if its server changes, Mac Apps can't be set up until Ajar is updated.
 - Android runs in software drawing in the test machine; with a real Intel or AMD graphics card it uses the card. NVIDIA cards need software drawing (a Waydroid limit).
