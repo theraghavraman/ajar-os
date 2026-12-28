@@ -177,7 +177,7 @@ packages).
 - The desktop switch was lost at restart in 3 of 8 test runs: Fedora's
   step that finishes an update at shutdown (`ostree-finalize-staged`) failed
   with "Remounting /boot read-write: Invalid argument", so the PC came back
-  on the old desktop. Nothing breaks and switching again works; the cause is
+  on the old desktop, which still works normally (the test checked). The cause is
   not found yet. In the latest failure, something tried to unmount /boot
   in the middle of the download (it was busy, so it stayed), and at shutdown
   /boot was gone before the finishing step ran. The switch test now records
