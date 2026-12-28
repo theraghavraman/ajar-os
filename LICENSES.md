@@ -10,6 +10,12 @@ the user agrees:
 | Linux boxes (Debian, Ubuntu, Fedora, Arch, openSUSE, Alpine, Void container images) | each distribution's licences | the first time the user installs a package for that distribution and agrees |
 | GNOME Boxes (Flathub) | GPL-2.0+ | only if the user asks for a Windows virtual machine or opens a virtual disk |
 | Windows itself | proprietary (user's own licence) | never downloaded by Ajar; Ajar only opens Microsoft's official page |
+| Darling (newest nightly build, from Darling's own download server) | GPL-3.0 for Darling; it also contains Apple's open-source code (APSL-2.0 and others), which is why Ajar doesn't ship it | only when the user opens a Mac app and agrees (Mac Apps, experimental) |
+| Darling's app database (darlinghq/darling-appdb-database) | no licence stated, so it is read online and never copied into Ajar | when a Mac app is checked |
+| Android (LineageOS-based system and vendor images from Waydroid's own server) | Apache-2.0 and GPL-2.0 (Linux kernel parts), plus the licences of the included Android apps | only when the user sets up Android Apps and agrees |
+| F-Droid (from f-droid.org) | GPL-3.0+ | only when the user asks for it in Android Apps |
+| Steam (Flathub, packaged by the Flathub community) | proprietary (Valve) | only when the user asks for it in Games and agrees |
+| Heroic Games Launcher (Flathub, verified) | GPL-3.0 | only when the user asks for it in Games and agrees |
 
 ## This repository
 
@@ -25,6 +31,9 @@ the user agrees:
 | Papirus icons, Breeze cursors, adw-gtk3, Noto, IBM Plex and Adwaita fonts, glibc language packs, rsync (phase 5) | Papirus GPL-3.0; Breeze cursors GPL-2.0+; adw-gtk3 LGPL-2.1; fonts OFL-1.1; glibc LGPL-2.1+; rsync GPL-3.0+ | Fedora packages |
 | `system_files/usr/share/ajar/desktop-previews/` | screenshots of each desktop taken by Ajar's own VM test; they show the desktops' own artwork (Fedora and GNOME wallpapers, CC-BY-SA; KDE, COSMIC, Cinnamon and others' icons under their free licences) | made for Ajar |
 | `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app, the Desktops app, the Mailbox Viewer, the Theme Center, Welcome to Ajar) | Apache-2.0 | written for Ajar |
+| Phase 6 packages: Waydroid (GPL-3.0), LXC (LGPL-2.1+), Lutris (GPL-3.0+), MangoHud (MIT), GOverlay (GPL-3.0), gamescope (BSD-2-Clause), GameMode (BSD-3-Clause), steam-devices (MIT), restic (BSD-2-Clause), TestDisk/PhotoRec (GPL-2.0+), ddrescue (GPL-3.0+), dmg2img (GPL-2.0), xar (BSD-3-Clause), IBus engines libpinyin, Anthy, Hangul, m17n, Typing Booster (GPL/LGPL), Noto fonts for many scripts (OFL-1.1), Orca and speech-dispatcher (LGPL), KMag, KMouseTool, Kontrast, Skanpage, print manager (GPL-2.0+), simple-scan (GPL-3.0+), Darling's runtime libraries such as LLVM 21 (Apache-2.0 with LLVM exception) | as listed | Fedora packages |
+| NVIDIA images: NVIDIA's open kernel modules (dual MIT/GPL-2.0) and NVIDIA's user-space driver (NVIDIA's licence, which allows redistribution), as packaged and signed by Universal Blue (ublue-os/akmods); install script from Universal Blue (Apache-2.0) | as listed | `ghcr.io/ublue-os/akmods-nvidia-open`, the same packages Bluefin and Aurora use |
+| Mac Apps, Android Apps, Backup, Games, Drivers, Accessibility and Rescue apps, their root helpers and polkit files (phase 6) | Apache-2.0 | written for Ajar |
 | `tests/samples/` | Apache-2.0 | test files are generated at test time; Apple iWork samples are fetched from LibreOffice's own tests (MPL-2.0) and not shipped |
 
 ## In the built image and ISO
