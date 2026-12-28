@@ -215,7 +215,9 @@ class VM:
             "-m", f"{memory_gb}G",
             # gl: a virtual graphics card with 3D (rendered in software on the
             # test machine), for desktops that need it, like niri.
-            *(["-display", "egl-headless", "-vga", "none", "-device", "virtio-vga-gl"] if gl
+            # The test machine has no GPU render node, so the 3D card is shown
+            # on a virtual X screen (Xvfb) with Mesa's software OpenGL.
+            *(["-display", "sdl,gl=on", "-vga", "none", "-device", "virtio-vga-gl"] if gl
               else ["-display", "none", "-vga", "virtio"]),
             "-qmp", f"unix:{self.qmp_path},server=on,wait=off",
             "-chardev", f"socket,id=ser0,path={self.serial_path},server=on,wait=off",
@@ -223,7 +225,16 @@ class VM:
         ] + (["-no-reboot"] if no_reboot else []) + args
         (self.dir / "qemu-command.txt").write_text(" ".join(cmd) + "\n")
         self.stderr = open(self.dir / "qemu-stderr.log", "w")
-        self.proc = subprocess.Popen(cmd, stdout=self.stderr, stderr=subprocess.STDOUT)
+        env = None
+        self.xvfb = None
+        if gl:
+            import os
+            disp = f":{90 + (abs(hash(name)) % 9)}"
+            self.xvfb = subprocess.Popen(["Xvfb", disp, "-screen", "0", "1920x1200x24", "+extension", "GLX"],
+                                         stdout=self.stderr, stderr=subprocess.STDOUT)
+            time.sleep(3)
+            env = dict(os.environ, DISPLAY=disp, SDL_VIDEODRIVER="x11", LIBGL_ALWAYS_SOFTWARE="1")
+        self.proc = subprocess.Popen(cmd, stdout=self.stderr, stderr=subprocess.STDOUT, env=env)
         self.qmp = QMP(self.qmp_path)
         self.serial = Serial(self.serial_path, self.dir / "serial.log")
 

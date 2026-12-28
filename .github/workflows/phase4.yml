@@ -104,7 +104,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client \
-            qemu-system-modules-opengl libegl-mesa0 libgl1-mesa-dri libgbm1 gcc-mingw-w64-x86-64
+            qemu-system-modules-opengl qemu-system-gui xvfb libegl-mesa0 libgl1-mesa-dri libgbm1 gcc-mingw-w64-x86-64
           x86_64-w64-mingw32-gcc -O2 -DNAME='"hello64"' -o hello64.exe tests/samples/src/hello.c
       - name: Run the boot test
         env:

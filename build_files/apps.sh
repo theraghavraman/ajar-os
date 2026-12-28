@@ -25,11 +25,10 @@ packages=(
     gwenview haruna elisa-player
     # 3D models, databases, email, subtitles, torrents, USB writer, web
     f3d sqlitebrowser thunderbird aegisub ktorrent mediawriter firefox
+    # 7-Zip (archives; also used by the benchmark)
+    7zip
 )
 dnf5 -y install --setopt=install_weak_deps=False "${packages[@]}"
-# Gaupol opens WebVTT and ASS/SSA subtitles; Aegisub opened them empty in the
-# phase 2 test (only .srt loaded). Optional: skipped if Fedora drops it.
-dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable gaupol
 
 # umu-launcher (runs games with Proton). Not packaged by Fedora 45.
 tmp=$(mktemp -d)

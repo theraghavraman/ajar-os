@@ -139,7 +139,8 @@
         "lxqt-desktop"
       ],
       "packages": [
-        "sddm"
+        "sddm",
+        "qtxdg-tools"
       ],
       "dm": "sddm",
       "session": "lxqt",

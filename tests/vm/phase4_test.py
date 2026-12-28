@@ -243,10 +243,14 @@ def boot_test(a, R: Results, work: Path, key: Path):
         here = Path(__file__).resolve().parent
         tester.put(here / "files_check.py", "/tmp/files_check.py")
         rc, out = tester(session_env(d["process"]) + "python3 /tmp/files_check.py", timeout=600)
-        try:
-            files = json.loads(out[out.rfind("\n[") + 1 if "\n[" in out else out.find("["):])
-        except ValueError:
-            files = []
+        files = []
+        for line in out.splitlines():
+            if line.startswith('[{"file"'):
+                try:
+                    files = json.loads(line)
+                except ValueError:
+                    pass
+        (R.out / f"files-{d['id']}.json").write_text(json.dumps(files, indent=1) or out)
         good = [f["file"] for f in files if f["ok"]]
         R.add(f"{d['name']}: sample files open with a good app on double-click ({len(good)} of {len(files) or 9})",
               len(files) > 0 and len(good) == len(files),
