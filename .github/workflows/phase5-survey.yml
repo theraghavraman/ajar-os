@@ -1,0 +1,114 @@
+---
+name: Phase 5 theme survey (developer tool)
+
+# Lists which themes, icon sets, cursors, fonts, Plasma and GNOME tools
+# Fedora 45 packages, with licences, so the Theme Center is based on facts.
+on:
+  push:
+    branches: [phase5]
+    paths: ['.github/workflows/phase5-survey.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fedora 45 theme packages
+        run: |
+          sudo podman run --rm quay.io/fedora/fedora:45 bash -c '
+            dnf5 -q makecache >/dev/null 2>&1
+            echo "## search"
+            dnf5 -q repoquery --latest-limit=1 --qf "%{name}|%{evr}|%{license}|%{summary}\n" \
+              "*catppuccin*" "*dracula*" "*nord*" "*gruvbox*" "*tokyo*" "*rose-pine*" "*rosepine*" "*everforest*" \
+              "*kvantum*" "*papirus*" "*colloid*" "*orchis*" "*tela*" "*bibata*" "*breeze*cursor*" "*adw-gtk*" "*adwaita*" \
+              "*materia*" "*arc-theme*" "*arc-icon*" "*numix*" "*qogir*" "*vimix*" "*graphite*" "*fluent*" "*layan*" \
+              "plymouth-theme*" "plymouth-plugin*" "gnome-shell-extension*" "*qt5ct*" "*qt6ct*" "*kde-gtk-config*" \
+              "*plasma-workspace-wallpapers*" "*desktop-backgrounds*" "*xsettingsd*" "*gnome-tweaks*" "*dconf-editor*" \
+              "*darkman*" "*sddm*theme*" "*lightdm*greeter*" "*cosmic-settings*" "*ocs-url*" "*knewstuff*" \
+              "*google-noto-sans-fonts*" "*inter-fonts*" "*rsms-inter*" "*fira-code*" "*jetbrains-mono*" "*cantarell*" \
+              "*ibm-plex*" "*source-sans*" "*liberation-sans*" "*dejavu-sans-fonts*" "*open-sans*" "*roboto*" "*ubuntu-font*" \
+              "*mozilla-fira-sans*" "*adobe-source-sans*" "*lato*" 2>/dev/null | sort -u
+            echo "## welcome app tools"
+            for p in localectl langpacks-core glibc-all-langpacks ibus fcitx5 orca kmag kmousetool gnome-initial-setup \
+                     plasma-welcome kde-inotify-survey malcontent firefox ntfs-3g apfs-fuse hfsplus-tools rsync python3-pyqt6 \
+                     python3-pyqt6-base plymouth-theme-spinner plymouth-theme-bgrt plymouth-plugin-script; do
+              r=$(dnf5 -q repoquery --latest-limit=1 --qf "%{name} %{evr} %{license}\n" "$p" 2>/dev/null | head -1)
+              [ -n "$r" ] && echo "PKG $r" || echo "NOPKG $p"
+            done'
+      - name: What the KDE image already has
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            echo "## look and feel"; ls /usr/share/plasma/look-and-feel/
+            echo "## plasma themes"; ls /usr/share/plasma/desktoptheme/
+            echo "## color schemes"; ls /usr/share/color-schemes/
+            echo "## icons"; ls /usr/share/icons/
+            echo "## gtk themes"; ls /usr/share/themes/
+            echo "## plymouth"; ls /usr/share/plymouth/themes/; cat /etc/plymouth/plymouthd.conf 2>/dev/null | grep -v "^#"
+            echo "## plasma login"; ls /usr/share/plasma-login* /usr/share/plasmalogin* 2>/dev/null; ls /etc/plasmalogin* /usr/lib/plasmalogin* 2>/dev/null
+            echo "## kvantum"; ls /usr/share/Kvantum 2>/dev/null
+            echo "## wallpapers"; ls /usr/share/wallpapers/ | head -40; ls /usr/share/backgrounds/ | head
+            echo "## tools"; for t in plasma-apply-lookandfeel plasma-apply-colorscheme plasma-apply-desktoptheme plasma-apply-cursortheme plasma-apply-wallpaperimage lookandfeeltool kwriteconfig6 qdbus qdbus6 plasmashell kpackagetool6 knewstuff-dialog6 kvantummanager gsettings plymouth-set-default-theme; do command -v $t >/dev/null && echo "HAVE $t" || echo "NO $t"; done
+            echo "## panels layout templates"; ls /usr/share/plasma/layout-templates/ 2>/dev/null
+            echo "## fonts"; fc-list : family | sort -u | head -60'
+      - name: What the GNOME image already has
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os-gnome:latest bash -c '
+            echo "## extensions"; ls /usr/share/gnome-shell/extensions/
+            echo "## icons"; ls /usr/share/icons/; echo "## themes"; ls /usr/share/themes/
+            for t in gnome-extensions gsettings gnome-tweaks; do command -v $t >/dev/null && echo "HAVE $t" || echo "NO $t"; done'
+      - name: Upstream theme projects (licence, archived, last change)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in catppuccin/gtk catppuccin/kde catppuccin/kvantum catppuccin/cursors catppuccin/papirus-folders catppuccin/sddm \
+                   dracula/gtk dracula/kde dracula/gtk-theme EliverLara/Nordic nordtheme/nord alvatip/Nordzy-icon \
+                   Fausto-Korpsvart/Gruvbox-GTK-Theme Fausto-Korpsvart/Tokyonight-GTK-Theme Fausto-Korpsvart/Rose-Pine-GTK-Theme \
+                   Fausto-Korpsvart/Everforest-GTK-Theme Fausto-Korpsvart/Catppuccin-GTK-Theme Fausto-Korpsvart/Kanagawa-GKT-Theme \
+                   rose-pine/gtk rose-pine/kde vinceliuice/Colloid-gtk-theme vinceliuice/Colloid-icon-theme vinceliuice/Colloid-kde \
+                   PapirusDevelopmentTeam/papirus-icon-theme ful1e5/Bibata_Cursor tsujan/Kvantum sainnhe/everforest \
+                   folke/tokyonight.nvim morhetz/gruvbox lassekongo83/adw-gtk3 GabePoel/KvLibadwaita; do
+            gh api "repos/$r" --jq '"REPO \(.full_name) | \(.license.spdx_id // "none") | archived=\(.archived) | pushed \(.pushed_at[:10]) | stars \(.stargazers_count)"' 2>&1 | head -1 || echo "REPO-MISSING $r"
+            gh api "repos/$r/releases/latest" --jq '"  release \(.tag_name) \(.published_at[:10]) assets: \([.assets[].name] | join(", ") | .[0:400])"' 2>/dev/null || true
+          done
+      - name: KDE details for the Theme Center
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            echo "## plasmalogin defaults"; cat /usr/lib/plasmalogin/defaults.conf; ls -R /usr/lib/plasmalogin/plasmalogin.conf.d /usr/share/plasmalogin | head -40
+            echo "## plasmalogin greeter files"; rpm -ql plasma-login-manager 2>/dev/null | grep -vE "locale|\.mo$" | head -80
+            echo "## libexec plasma"; ls /usr/libexec | grep -iE "plasma|kde|change" | head -40
+            echo "## knsrc"; ls /usr/share/knsrcfiles/ | head -60
+            echo "## dbus tools"; for t in gdbus busctl dbus-send qdbus-qt6 qdbus6 kquitapp6 kstart; do command -v $t && true; done
+            echo "## plymouth conf"; cat /usr/share/plymouth/plymouthd.defaults; rpm -qa | grep -i plymouth
+            echo "## dracut plymouth"; ls /usr/lib/dracut/modules.d | grep -i plym
+            echo "## lookandfeel breeze contents"; find /usr/share/plasma/look-and-feel/org.kde.breeze.desktop -maxdepth 3 | head -30
+            echo "## layout js"; ls /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/layouts/ 2>/dev/null; cat /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/defaults
+            echo "## plasma applets"; ls /usr/share/plasma/plasmoids/ | head -80
+            echo "## kwin"; ls /usr/share/kwin/ 2>/dev/null; ls /usr/share/aurorae/themes 2>/dev/null
+            echo "## sddm themes"; ls /usr/share/sddm/themes 2>/dev/null'
+      - name: GNOME details for the Theme Center
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os-gnome:latest bash -c '
+            gsettings range org.gnome.desktop.interface accent-color 2>&1; gsettings list-keys org.gnome.desktop.interface | sort | tr "\n" " "; echo
+            gsettings list-keys org.gnome.desktop.background | tr "\n" " "; echo
+            ls /usr/share/gnome-shell/theme 2>/dev/null; rpm -q gdm gnome-shell adw-gtk3-theme papirus-icon-theme 2>&1
+            echo "## gdm dconf"; ls /etc/dconf/db/ /etc/dconf/profile 2>/dev/null; cat /etc/dconf/profile/gdm 2>/dev/null'
+      - name: Other desktops' settings tools
+        run: |
+          for d in cinnamon xfce mate budgie; do
+            sudo podman run --rm ghcr.io/theraghavraman/ajar-os-$d:latest bash -c "echo '## $d'; for t in gsettings xfconf-query dconf; do command -v \$t >/dev/null && echo HAVE \$t || echo NO \$t; done; gsettings list-schemas 2>/dev/null | grep -iE 'cinnamon.desktop.interface|mate.interface|org.gnome.desktop.interface|budgie' | head"
+          done
+      - name: Who starts KDE's Welcome Center
+        if: always()
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            rpm -ql plasma-welcome | grep -vE "locale|/icons/|\.mo$|qml|/doc/" | head -40
+            grep -rl "plasma-welcome" /etc/xdg /usr/share/autostart /usr/lib64/qt6/plugins/kf6/kded /usr/lib64/qt6/plugins/plasma /usr/lib/systemd /usr/libexec /usr/share/kservices6 /usr/lib64/qt6/plugins/kf6/kded 2>/dev/null | head
+            for f in $(grep -rl "plasma-welcome" /etc/xdg/autostart /usr/share/autostart /usr/libexec 2>/dev/null); do echo "== $f"; head -40 "$f"; done
+            rpm -ql plasma-setup 2>/dev/null | head -30
+            echo "== kcfg"; cat /usr/share/config.kcfg/plasma-welcome.kcfg
+            echo "== kded json"; strings /usr/lib64/qt6/plugins/kf6/kded/kded_plasma_welcome.so | grep -iE "\"Id\"|kded|autoload|plasma-welcomerc|LastSeen|ShowUpdate|Skip|live" | head -40
+            echo "== strings in plasma-welcome"; strings /usr/bin/plasma-welcome | grep -iE "plasma-welcomerc|LastSeen|--after|--post|first" | head -20'

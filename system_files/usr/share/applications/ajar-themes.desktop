@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Theme Center
+GenericName=Change the look
+Comment=Change colours, icons, cursor, fonts, wallpaper and layout together, light or dark, with undo
+Exec=ajar-themes
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=System;Settings;DesktopSettings;
+Keywords=theme;dark;light;colour;color;wallpaper;icons;cursor;font;catppuccin;nord;dracula;gruvbox;tokyo;rose;pine;everforest;layout;windows;mac;

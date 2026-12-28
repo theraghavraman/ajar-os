@@ -1,0 +1,7 @@
+[Unit]
+Description=Ajar Theme Center: switch light and dark in automatic mode
+ConditionPathExists=%h/.config/ajar/theme.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ajar-themes --auto-tick
