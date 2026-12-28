@@ -230,8 +230,18 @@ def extras(a, R, work, key):
         st = jget(out) or {}
         R.add(f"{d['name']}: Drivers lists the graphics, Secure Boot and Bluetooth state, and finds nothing missing here",
               bool(st.get("graphics")) and "secure_boot" in st and st.get("needs") == [], json.dumps(st)[:600])
-        tester(env + "(setsid ajar-drivers >/tmp/drivers.log 2>&1 &); sleep 10")
+        answers(tester, {})
+        tester(env + "(setsid ajar-drivers >/tmp/drivers.log 2>&1 &)")
+        opened = False
+        for _ in range(30):
+            if any(e.get("kind") == "window" and e.get("id") == "drivers" for e in events(tester)):
+                opened = True
+                break
+            time.sleep(2)
+        time.sleep(4)
         vm.qmp.screenshot(R.out / f"32-{d['id']}-drivers.png")
+        R.add(f"{d['name']}: the Drivers window opens", opened,
+              tester("cat /tmp/drivers.log", quiet=True)[1][-400:] or f"see 32-{d['id']}-drivers.png")
         tester("pkill -f '[a]jar-drivers' || true")
     finally:
         vm.kill()
