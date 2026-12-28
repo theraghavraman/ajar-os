@@ -7,6 +7,7 @@ KDE Plasma (kwriteconfig6) and on GTK desktops (gsettings).
 import argparse
 import glob
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -159,12 +160,18 @@ def engine_installed(engine):
         _, lang, name = engine.split(":", 2)
         return os.path.exists(f"/usr/share/m17n/{lang}-{name}.mim")
     for comp in glob.glob("/usr/share/ibus/component/*.xml"):
+        # A component lists its engines by name, or names a program that lists
+        # them when IBus starts (then the file is usually named after it).
+        if os.path.basename(comp)[:-4] == engine:
+            return True
         try:
             with open(comp, errors="replace") as f:
-                if f"<name>{engine}</name>" in f.read():
-                    return True
+                text = f.read()
         except OSError:
-            pass
+            continue
+        if re.search(r"<name>\s*" + re.escape(engine) + r"\s*</name>", text) or \
+                re.search(r"ibus-engine-" + re.escape(engine) + r"\b", text):
+            return True
     return False
 
 
