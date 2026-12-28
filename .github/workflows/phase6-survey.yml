@@ -18,6 +18,15 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Where the image keeps its startup files (for Rescue)
+        if: always()
+        run: |
+          podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            ls -la /usr/lib/bootupd /usr/lib/bootupd/* 2>&1 | head -40
+            echo "## /usr/lib/efi"; find /usr/lib/efi -maxdepth 4 2>&1 | head -40
+            echo "## static configs"; find /usr/lib/bootupd -name "*.cfg" 2>&1
+            echo "## bootupd"; rpm -q bootupd; bootupctl --version
+            echo "## grub static"; cat /usr/lib/bootupd/grub2-static/grub-static-efi.cfg 2>/dev/null | head -30'
       - name: Darling upstream (releases, docs, app list)
         if: always()
         env:
