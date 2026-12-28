@@ -74,3 +74,30 @@ jobs:
             gh api "repos/$r" --jq '"REPO \(.full_name) | \(.license.spdx_id // "none") | archived=\(.archived) | pushed \(.pushed_at[:10]) | stars \(.stargazers_count)"' 2>&1 | head -1 || echo "REPO-MISSING $r"
             gh api "repos/$r/releases/latest" --jq '"  release \(.tag_name) \(.published_at[:10]) assets: \([.assets[].name] | join(", ") | .[0:400])"' 2>/dev/null || true
           done
+      - name: KDE details for the Theme Center
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            echo "## plasmalogin defaults"; cat /usr/lib/plasmalogin/defaults.conf; ls -R /usr/lib/plasmalogin/plasmalogin.conf.d /usr/share/plasmalogin | head -40
+            echo "## plasmalogin greeter files"; rpm -ql plasma-login-manager 2>/dev/null | grep -vE "locale|\.mo$" | head -80
+            echo "## libexec plasma"; ls /usr/libexec | grep -iE "plasma|kde|change" | head -40
+            echo "## knsrc"; ls /usr/share/knsrcfiles/ | head -60
+            echo "## dbus tools"; for t in gdbus busctl dbus-send qdbus-qt6 qdbus6 kquitapp6 kstart; do command -v $t && true; done
+            echo "## plymouth conf"; cat /usr/share/plymouth/plymouthd.defaults; rpm -qa | grep -i plymouth
+            echo "## dracut plymouth"; ls /usr/lib/dracut/modules.d | grep -i plym
+            echo "## lookandfeel breeze contents"; find /usr/share/plasma/look-and-feel/org.kde.breeze.desktop -maxdepth 3 | head -30
+            echo "## layout js"; ls /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/layouts/ 2>/dev/null; cat /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/defaults
+            echo "## plasma applets"; ls /usr/share/plasma/plasmoids/ | head -80
+            echo "## kwin"; ls /usr/share/kwin/ 2>/dev/null; ls /usr/share/aurorae/themes 2>/dev/null
+            echo "## sddm themes"; ls /usr/share/sddm/themes 2>/dev/null'
+      - name: GNOME details for the Theme Center
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os-gnome:latest bash -c '
+            gsettings range org.gnome.desktop.interface accent-color 2>&1; gsettings list-keys org.gnome.desktop.interface | sort | tr "\n" " "; echo
+            gsettings list-keys org.gnome.desktop.background | tr "\n" " "; echo
+            ls /usr/share/gnome-shell/theme 2>/dev/null; rpm -q gdm gnome-shell adw-gtk3-theme papirus-icon-theme 2>&1
+            echo "## gdm dconf"; ls /etc/dconf/db/ /etc/dconf/profile 2>/dev/null; cat /etc/dconf/profile/gdm 2>/dev/null'
+      - name: Other desktops' settings tools
+        run: |
+          for d in cinnamon xfce mate budgie; do
+            sudo podman run --rm ghcr.io/theraghavraman/ajar-os-$d:latest bash -c "echo '## $d'; for t in gsettings xfconf-query dconf; do command -v \$t >/dev/null && echo HAVE \$t || echo NO \$t; done; gsettings list-schemas 2>/dev/null | grep -iE 'cinnamon.desktop.interface|mate.interface|org.gnome.desktop.interface|budgie' | head"
+          done
