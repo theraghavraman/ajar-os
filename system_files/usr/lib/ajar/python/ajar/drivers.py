@@ -92,6 +92,9 @@ def printers():
 
 
 def bluetooth():
+    # Without an adapter bluetoothctl waits for one, so look first.
+    if not os.path.isdir("/sys/class/bluetooth") or not os.listdir("/sys/class/bluetooth"):
+        return {"present": False}
     r = run(["bluetoothctl", "show"], timeout=10)
     if "Controller" not in r.stdout:
         return {"present": False}
