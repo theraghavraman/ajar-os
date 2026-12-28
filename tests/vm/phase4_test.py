@@ -353,12 +353,14 @@ def switch_test(a, R: Results, work: Path, key: Path):
               f"rc={rc}, {int(time.time() - t0)} s; " + st[-600:] + " | " + out[-600:])
         if not staged:
             raise TestFailure("switch failed")
-        rc, before = root("findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS /boot /sysroot /boot/efi; ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
+        rc, before = root("for m in /boot /sysroot /boot/efi; do findmnt -n -o TARGET,SOURCE,FSTYPE,OPTIONS $m; done; systemctl show -p ActiveState,SubState,BindsTo boot.mount; ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
                           "ls /boot/loader/entries/")
         up = reboot(root, vm)
         rc, after = root("bootc status 2>&1 | head -30; ls /boot/loader/entries/; "
                          "journalctl -b -1 --no-pager -o cat -u ostree-finalize-staged.service -u ostree-finalize-staged.path | tail -40; "
-                         "echo ===; journalctl -b -1 --no-pager -o short-monotonic | grep -E 'boot.mount|boot-efi|/boot|finalize|sysroot' | tail -40")
+                         "echo ===; journalctl -b -1 --no-pager -o short-monotonic | grep -E 'boot.mount|boot-efi|/boot|finalize|sysroot' | tail -40; "
+                         "echo === what came before an early /boot unmount; journalctl -b -1 --no-pager -o short-monotonic "
+                         "| grep -B60 -m1 'Unmounting boot.mount\\|Failed unmounting boot.mount' | head -70")
         rc, idconf = root("cat /usr/share/ajar/desktop.conf")
         R.add("One restart starts the new system", up and "ID=gnome" in idconf,
               ("before: " + before + " | after: " + after)[-2500:])

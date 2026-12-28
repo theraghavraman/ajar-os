@@ -160,12 +160,36 @@ See [DESKTOPS.md](DESKTOPS.md) for the status table of every desktop and the
 ones not offered (Pantheon, Deepin and Hyprland aren't in Fedora 45's own
 packages).
 
+### Fixes and benchmarks (Dec 28 2026)
+| What | State | Shown by |
+|---|---|---|
+| Every desktop logs in and shows its desktop, niri included (it needs 3D graphics; the test now gives it a 3D card) | 14 of 14 | phase 4 run 52235799205, commit 35a5218 |
+| 9 sample files open with a good app the way a double-click does | 9 of 9 on 13 desktops, 8 of 9 on Sway | same run (`tests/vm/files_check.py`) |
+| A downloaded Windows program runs on double-click | 12 of 14 desktops | same run; KDE and LXDE ask a "launch this file?" question of their own first, which the test doesn't answer (KDE's is covered by the phase 2 test) |
+| Mailbox files (.mbox) open in Ajar's own Mailbox Viewer | works | same run |
+| .vtt and .ass subtitles open in the text editor (Gaupol isn't in Fedora 45; Aegisub opened them empty) | works | same run |
+| Xfce, Budgie and the other non-KDE desktops have a text editor (Kate) and archive app (Ark) | works | same run |
+| i3 starts with its ready-made settings, no setup questions | works | same run, screenshot |
+| The settings keeper no longer holds up the login screen (it waited about 5 s) | works | same run: it finishes in under a second |
+| Benchmarks against Ubuntu 26.04 in identical virtual PCs, plus Windows and Mac references | done | [BENCHMARKS.md](BENCHMARKS.md) |
+
 ### Known gaps in phase 4
-- niri: the session starts but showed a black screen in the test machine,
-  which has no 3D graphics. Marked experimental in the Desktops app.
-- COSMIC, i3 and Enlightenment show their own first-login setup questions.
-- Windows apps, the Universal Installer and file types (phase 2) are tested on
-  KDE Plasma only; the other desktops have the same apps but no own test yet.
+- The desktop switch was lost at restart in 3 of 8 test runs: Fedora's
+  step that finishes an update at shutdown (`ostree-finalize-staged`) failed
+  with "Remounting /boot read-write: Invalid argument", so the PC came back
+  on the old desktop. Nothing breaks and switching again works; the cause is
+  not found yet. In the latest failure, something tried to unmount /boot
+  in the middle of the download (it was busy, so it stayed), and at shutdown
+  /boot was gone before the finishing step ran. The switch test now records
+  what happened just before that early unmount.
+- Ubuntu 26.04 reaches the desktop 4 to 10 s sooner and uses about half the
+  disk space; Fedora's own builds of Python and 7-Zip are about 20% slower
+  than Ubuntu's on the same machine. See BENCHMARKS.md.
+- COSMIC and Enlightenment show their own first-login setup questions.
+- KDE and LXDE ask their own "launch this file?" question before Ajar's
+  first-run warning for a Windows program.
+- On Sway, the subtitle editor (Aegisub) didn't open the .srt sample within
+  30 s in the test.
 - The install USB is KDE Plasma; other desktops are reached with the Desktops
   app after installing.
 - Each desktop download is a few GB; the first switch takes a while on a slow
