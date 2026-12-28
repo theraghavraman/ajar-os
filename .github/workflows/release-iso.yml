@@ -88,6 +88,8 @@ jobs:
 
           $([ "$PHASE" -ge 4 ] && echo "Phase 4 adds 13 more desktops, each its own system image (GNOME, COSMIC, Cinnamon, Xfce, MATE, Budgie, LXQt, LXDE, Enlightenment, Sway, i3, niri, Miracle WM), and the Desktops app, which switches between them with one restart and keeps your files and each desktop's own look. The USB stick starts KDE Plasma; pick another desktop in the Desktops app after installing. See [DESKTOPS.md]($REPO_URL/blob/main/DESKTOPS.md) and [BENCHMARKS.md]($REPO_URL/blob/main/BENCHMARKS.md).")
 
+          $([ "$PHASE" -ge 5 ] && echo "Phase 5 adds the Theme Center (8 themes in light and dark: Ajar, Catppuccin, Nord, Dracula, Gruvbox, Tokyo Night, Rosé Pine, Everforest; light, dark or automatic; Windows-like and Mac-like layouts on KDE; Undo; a warning before installing a downloaded theme that contains scripts) and Welcome to Ajar, which opens at first login to set language and keyboard and copy files and bookmarks from a Windows or Mac drive without changing it.")
+
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
           ## Download and join the $PARTS parts
