@@ -13,7 +13,7 @@ pkgs=(
     # Gaming: launcher, performance overlay, game mode, compositor, controllers
     lutris mangohud gamescope gamemode goverlay steam-devices
     # Libraries Darling uses at run time (from Darling's Fedora 45 list)
-    libglvnd-egl libglvnd-glx libglvnd-opengl libglvnd-gles mesa-libGLU ocl-icd vulkan-loader
+    libglvnd-egl libglvnd-glx libglvnd-opengl libglvnd-gles mesa-libGLU vulkan-loader
     mesa-libgbm libX11 libXcursor libXext libXi libXrandr libxkbfile libxkbcommon
     libwayland-client libwayland-cursor libwayland-egl cairo fontconfig freetype libpng giflib
     libtiff dbus-libs pulseaudio-libs fuse-libs llvm21-libs fluid-soundfont-gm sane-backends-libs libXtst
