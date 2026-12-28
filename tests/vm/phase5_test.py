@@ -351,7 +351,7 @@ def welcome_checks(R, tester, root, vm, d):
     # the window
     tester("rm -f ~/.config/ajar/welcome-done; " + p4.session_env(proc) + "(setsid ajar-welcome --first-start >/tmp/welcome.log 2>&1 &); sleep 15")
     vm.qmp.screenshot(R.out / f"20-{d['id']}-welcome.png")
-    tester(p4.session_env(proc) + "pkill -f '/usr/bin/[a]jar-welcome' ; (setsid ajar-welcome --page 5 >/tmp/welcome.log 2>&1 &); sleep 12")
+    tester(p4.session_env(proc) + "pkill -f '/usr/bin/[a]jar-welcome' ; (setsid ajar-welcome --page 6 >/tmp/welcome.log 2>&1 &); sleep 12")
     vm.qmp.screenshot(R.out / f"21-{d['id']}-welcome-import.png")
     tester("pkill -f '/usr/bin/[a]jar-welcome' || true")
     rc, auto = root("cat /etc/xdg/autostart/ajar-welcome.desktop", quiet=True)

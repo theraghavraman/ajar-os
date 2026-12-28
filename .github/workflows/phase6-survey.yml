@@ -52,6 +52,21 @@ jobs:
           done
           echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
           curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: How Universal Blue adds NVIDIA drivers now
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/ublue-os/main/git/trees/main?recursive=1" --jq '.tree[].path' | grep -iE "nvidia|akmods|Containerfile|install" | head -30
+          for f in $(gh api "repos/ublue-os/main/git/trees/main?recursive=1" --jq '.tree[].path' | grep -iE "nvidia.*\.sh$|Containerfile.nvidia" | head -4); do
+            echo "== $f"; gh api "repos/ublue-os/main/contents/$f" --jq .content | base64 -d | head -120; done
+          gh api "repos/ublue-os/main/contents/.github/workflows" --jq '.[].name' 2>/dev/null | head
+          echo "== akmods-nvidia-open image"
+          skopeo inspect --no-tags docker://ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.10-300.fc45 | jq -r '.Created, (.Labels|tostring)' | head -5
+          mkdir -p /tmp/ak && cd /tmp/ak && sudo podman create --name ak ghcr.io/ublue-os/akmods-nvidia-open:main-45-7.3.10-300.fc45 true >/dev/null 2>&1 \
+            && sudo podman export ak | tar -t | head -40
+          echo "== kernel in our image"; sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest rpm -q kernel-core
+          echo "== ublue nvidia images"; for i in kinoite-nvidia silverblue-nvidia bazzite-nvidia; do skopeo list-tags docker://ghcr.io/ublue-os/$i 2>/dev/null | jq -r '.Tags[]' | grep -E "^45|^latest|^stable" | tail -3 | sed "s/^/$i: /"; done
       - name: Darling nightly listing from the bucket
         if: always()
         run: |

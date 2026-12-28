@@ -388,7 +388,7 @@ def window(start_page=0):
         print("No display: use --help for the command-line options.")
         return 1
     from PyQt6 import QtCore, QtGui
-    from . import themecenter, themedata, desktops as dsk
+    from . import themecenter, themedata, desktops as dsk, access
     win = qw.QWidget()
     win.setWindowTitle("Welcome to Ajar")
     win.setWindowIcon(QtGui.QIcon.fromTheme(ui.APP_ICON))
@@ -427,10 +427,30 @@ def window(start_page=0):
     # 1. hello
     lay = page("Welcome", "Ajar is ready to use. These few pages set your language and keyboard, let you pick "
                           "a desktop and a look, and bring over files and bookmarks from a Windows or Mac drive. "
-                          "Skip any page; you can open this again from the menu (Welcome to Ajar).")
+                          "Skip any page; you can open this again from the menu (Welcome to Ajar).\n\n"
+                          "Need the screen read aloud? Press Meta+Alt+S (Meta is the Windows key) to "
+                          "turn on the screen reader at any time.")
     logo = qw.QLabel()
     logo.setPixmap(QtGui.QIcon.fromTheme(ui.APP_ICON).pixmap(160, 160))
     lay.addWidget(logo, alignment=QtCore.Qt.AlignmentFlag.AlignCenter)
+    lay.addStretch(1)
+
+    # 1b. accessibility (phase 6)
+    lay = page("Accessibility", "Ways to make the computer easier to see, hear and use. "
+                                "You can change these again here or in System Settings.")
+    acc = access.status()
+    sr = qw.QCheckBox("Screen reader: read out what is on the screen (Orca)")
+    sr.setChecked(bool(acc.get("screen_reader")))
+    mg = qw.QCheckBox("Magnifier: zoom in with Meta and + , zoom out with Meta and -")
+    mg.setChecked(bool(acc.get("magnifier")))
+    lt = qw.QCheckBox("Large text everywhere")
+    lt.setChecked(bool(acc.get("large_text")))
+    for cb in (sr, mg, lt):
+        lay.addWidget(cb)
+    sr.toggled.connect(lambda v: (access.screen_reader(v), ui.log_event("access", "welcome-access", screen_reader=v)))
+    mg.toggled.connect(lambda v: (access.magnifier(v), ui.log_event("access", "welcome-access", magnifier=v)))
+    lt.toggled.connect(lambda v: (access.large_text(v), ui.log_event("access", "welcome-access", large_text=v),
+                                  status.setText("Larger text is used by apps you open from now on.")))
     lay.addStretch(1)
 
     # 2. language
@@ -466,6 +486,22 @@ def window(start_page=0):
     lay.addWidget(b)
     lay.addStretch(1)
     b.clicked.connect(lambda: status.setText("; ".join(set_keyboard(kb.currentText())) or "Done."))
+    lay.insertWidget(lay.count() - 1, qw.QLabel("Typing method, for languages a keyboard layout alone can't type "
+                                                "(switch with Meta+Space):"))
+    tm = qw.QListWidget()
+    tm.setSelectionMode(qw.QAbstractItemView.SelectionMode.MultiSelection)
+    for key, (_eng, label) in access.ENGINES.items():
+        it = qw.QListWidgetItem(label)
+        it.setData(QtCore.Qt.ItemDataRole.UserRole, key)
+        tm.addItem(it)
+    tm.setMaximumHeight(160)
+    lay.insertWidget(lay.count() - 1, tm)
+    tb = qw.QPushButton("Use these typing methods")
+    lay.insertWidget(lay.count() - 1, tb)
+    tb.clicked.connect(lambda: status.setText(
+        "Typing methods on: " + (", ".join(access.ENGINES[i.data(QtCore.Qt.ItemDataRole.UserRole)][1]
+                                           for i in tm.selectedItems()) or "none") if access.typing(
+            [i.data(QtCore.Qt.ItemDataRole.UserRole) for i in tm.selectedItems()]) is not None else ""))
 
     # 4. desktop
     lay = page("Desktop", "Ajar has several desktops. You can switch at any time with the Desktops app; "
