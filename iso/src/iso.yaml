@@ -9,3 +9,6 @@ grub2:
     - name: "Try or install Ajar (basic graphics)"
       linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Ajar-Live enforcing=0 rd.live.image nomodeset"
       initrd: "/images/pxeboot/initrd.img"
+    - name: "Rescue Ajar (repair startup, recover files)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Ajar-Live enforcing=0 rd.live.image ajar.rescue=1"
+      initrd: "/images/pxeboot/initrd.img"

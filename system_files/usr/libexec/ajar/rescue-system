@@ -1,0 +1,293 @@
+#!/usr/bin/python3 -sP
+"""Root helper for Rescue Ajar (runs on the USB stick).
+
+  --find                       list installed Ajar (Fedora Atomic) systems, as JSON
+  --unlock DEVICE              open an encrypted partition (passphrase on stdin)
+  --repair-boot SYSTEM         put the startup files (shim, GRUB) back on the EFI partition
+  --previous SYSTEM            start the previous version by default
+  --files SYSTEM               open the personal files read-only; prints the folder
+  --check DEVICE               check a filesystem without changing it
+  --unmount                    unmount everything this helper mounted
+
+SYSTEM is the "id" that --find prints (the partition holding the system).
+Nothing is written to a disk except by --repair-boot and --previous, and
+only to the system the person picked.
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+BASE = "/run/ajar-rescue"
+
+
+def sh(cmd, check=False, input_text=None, timeout=600):
+    r = subprocess.run(cmd, capture_output=True, text=True, input=input_text, timeout=timeout)
+    if check and r.returncode != 0:
+        raise SystemExit(f"{' '.join(cmd)} failed: {(r.stderr or r.stdout).strip()[-400:]}")
+    return r
+
+
+def lsblk():
+    r = sh(["lsblk", "-J", "-b", "-o", "NAME,PATH,FSTYPE,UUID,LABEL,PARTLABEL,PARTTYPE,SIZE,MOUNTPOINT,TYPE,PKNAME,RO,RM"])
+    out = []
+
+    def walk(devs):
+        for d in devs:
+            out.append(d)
+            walk(d.get("children") or [])
+    walk(json.loads(r.stdout)["blockdevices"])
+    return out
+
+
+def live_devices():
+    """The USB stick we booted from: never touched."""
+    keep = set()
+    for d in lsblk():
+        if (d.get("label") or "").startswith("Ajar-Live") or d.get("mountpoint") in ("/run/initramfs/live",):
+            keep.add(d["path"])
+            if d.get("pkname"):
+                keep.add("/dev/" + d["pkname"])
+    return keep
+
+
+def mountpoint_for(dev, sub=""):
+    name = re.sub(r"[^A-Za-z0-9_.-]", "_", dev.strip("/")) + (("-" + sub) if sub else "")
+    return os.path.join(BASE, name)
+
+
+def mount(dev, rw=False, opts=None):
+    mp = mountpoint_for(dev, "rw" if rw else "ro")
+    if os.path.ismount(mp):
+        return mp
+    os.makedirs(mp, exist_ok=True)
+    o = ["rw" if rw else "ro"] + (opts or [])
+    fstype = sh(["blkid", "-o", "value", "-s", "TYPE", dev]).stdout.strip()
+    if fstype == "btrfs":
+        o.append("subvolid=5")
+    if fstype == "xfs" and not rw:
+        o.append("norecovery")
+    if fstype in ("ext4", "ext3") and not rw:
+        o.append("noload")
+    r = sh(["mount", "-o", ",".join(o), dev, mp])
+    if r.returncode != 0:
+        os.rmdir(mp)
+        return None
+    return mp
+
+
+def find_sysroots(top):
+    """ostree sysroots under a mounted filesystem (directly or in a btrfs subvolume)."""
+    found = []
+    for cand in [top] + sorted(glob.glob(os.path.join(top, "*"))):
+        if os.path.isdir(os.path.join(cand, "ostree/deploy")):
+            found.append(cand)
+    return found
+
+
+def deployments(sysroot):
+    out = []
+    for stateroot in sorted(glob.glob(os.path.join(sysroot, "ostree/deploy/*"))):
+        for dep in sorted(glob.glob(os.path.join(stateroot, "deploy/*.[0-9]"))):
+            osr = {}
+            for f in ("usr/lib/os-release", "etc/os-release"):
+                p = os.path.join(dep, f)
+                if os.path.exists(p):
+                    for line in open(p, errors="replace"):
+                        if "=" in line:
+                            k, v = line.rstrip("\n").split("=", 1)
+                            osr[k] = v.strip('"')
+                    break
+            out.append({"path": dep, "stateroot": os.path.basename(stateroot),
+                        "name": osr.get("PRETTY_NAME") or osr.get("NAME", "?"),
+                        "version": osr.get("VERSION", osr.get("OSTREE_VERSION", ""))})
+    return out
+
+
+def esp_for(dev_path):
+    """The EFI system partition on the same disk as dev_path."""
+    disk = None
+    for d in lsblk():
+        if d["path"] == dev_path:
+            disk = d.get("pkname")
+    cands = [d for d in lsblk() if d.get("fstype") == "vfat" and
+             (d.get("parttype") or "").lower() == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"]
+    same = [d for d in cands if d.get("pkname") == disk]
+    return (same or cands or [None])[0], ("/dev/" + disk if disk else None)
+
+
+def boot_part_for(dev_path):
+    """A separate /boot partition (ext4 with loader/entries) on the same disk, if any."""
+    disk = next((d.get("pkname") for d in lsblk() if d["path"] == dev_path), None)
+    for d in lsblk():
+        if d.get("pkname") == disk and d.get("fstype") in ("ext4", "xfs") and d["path"] != dev_path:
+            mp = mount(d["path"])
+            if mp and os.path.isdir(os.path.join(mp, "loader")):
+                return d
+    return None
+
+
+def find():
+    skip = live_devices()
+    systems = []
+    for d in lsblk():
+        if d["path"] in skip or d.get("type") not in ("part", "crypt", "lvm", "disk") or \
+                d.get("fstype") not in ("btrfs", "xfs", "ext4"):
+            continue
+        mp = mount(d["path"])
+        if not mp:
+            continue
+        for sysroot in find_sysroots(mp):
+            deps = deployments(sysroot)
+            if deps:
+                esp, disk = esp_for(d["path"])
+                systems.append({"id": d["path"], "disk": disk, "sysroot_ro": sysroot, "deployments": deps,
+                                "esp": esp["path"] if esp else None, "fstype": d["fstype"],
+                                "size": int(d.get("size") or 0)})
+    encrypted = [d["path"] for d in lsblk() if d.get("fstype") == "crypto_LUKS" and d["path"] not in skip
+                 and not any(c for c in lsblk() if c.get("pkname") == os.path.basename(d["path"]))]
+    return {"systems": systems, "locked": encrypted}
+
+
+def unlock(dev):
+    pw = sys.stdin.read().rstrip("\n")
+    name = "ajar-rescue-" + os.path.basename(dev)
+    r = sh(["cryptsetup", "open", dev, name, "--key-file", "-"], input_text=pw)
+    if r.returncode != 0:
+        raise SystemExit("Wrong passphrase, or the partition couldn't be opened.")
+    print(f"/dev/mapper/{name}")
+
+
+def rw_sysroot(system_id):
+    """Mount the system read-write, with its /boot and /boot/efi."""
+    sh(["umount", "-R", mountpoint_for(system_id, "rw")])
+    sh(["umount", "-R", mountpoint_for(system_id, "ro")])
+    top = mount(system_id, rw=True)
+    if not top:
+        raise SystemExit("The system's partition couldn't be opened for writing.")
+    roots = find_sysroots(top)
+    if not roots:
+        raise SystemExit("No Ajar system was found on that partition.")
+    sysroot = roots[0]
+    bp = boot_part_for(system_id)
+    if bp:
+        sh(["umount", mountpoint_for(bp["path"], "ro")])
+        sh(["mount", bp["path"], os.path.join(sysroot, "boot")], check=True)
+    esp, disk = esp_for(system_id)
+    if esp:
+        os.makedirs(os.path.join(sysroot, "boot/efi"), exist_ok=True)
+        sh(["umount", mountpoint_for(esp["path"], "ro")])
+        sh(["mount", esp["path"], os.path.join(sysroot, "boot/efi")], check=True)
+    return sysroot, esp, disk
+
+
+def repair_boot(system_id):
+    sysroot, esp, disk = rw_sysroot(system_id)
+    if not esp or not disk:
+        raise SystemExit("No EFI system partition was found on that disk, so the startup files can't be put back.")
+    deps = deployments(sysroot)
+    src = deps[0]["path"]
+    help_text = sh(["bootupctl", "backend", "install", "--help"]).stdout
+    cmd = ["bootupctl", "backend", "install", "--src-root", src, "--device", disk]
+    if "--update-firmware" in help_text:
+        cmd.append("--update-firmware")
+    if "--auto" in help_text:
+        cmd.append("--auto")
+    cmd.append(sysroot)
+    r = sh(cmd, timeout=900)
+    print(r.stdout + r.stderr)
+    if r.returncode != 0:
+        raise SystemExit("Putting the startup files back failed.")
+    # Write the boot menu entries again from the system's own list of versions.
+    r2 = sh(["ostree", "admin", "set-default", f"--sysroot={sysroot}", "0"])
+    print(r2.stdout + r2.stderr)
+    sh(["sync"])
+    have = sorted(os.path.relpath(p, os.path.join(sysroot, "boot/efi"))
+                  for p in glob.glob(os.path.join(sysroot, "boot/efi/EFI/*/*")))
+    print(json.dumps({"repaired": True, "esp": esp["path"], "files": have[:20]}))
+
+
+def previous(system_id):
+    sysroot, _esp, _disk = rw_sysroot(system_id)
+    before = sh(["ostree", "admin", "status", f"--sysroot={sysroot}"]).stdout
+    r = sh(["ostree", "admin", "set-default", f"--sysroot={sysroot}", "1"])
+    after = sh(["ostree", "admin", "status", f"--sysroot={sysroot}"]).stdout
+    sh(["sync"])
+    print(json.dumps({"ok": r.returncode == 0, "message": (r.stderr or r.stdout).strip(),
+                      "before": before, "after": after}))
+    if r.returncode != 0:
+        raise SystemExit(1)
+
+
+def files(system_id):
+    top = mount(system_id)
+    homes = []
+    for sysroot in find_sysroots(top or ""):
+        homes += glob.glob(os.path.join(sysroot, "ostree/deploy/*/var/home"))
+    for cand in ("home", "var/home", "@home"):
+        if os.path.isdir(os.path.join(top or "", cand)):
+            homes.append(os.path.join(top, cand))
+    # a separate /home partition on the same disk
+    disk = next((d.get("pkname") for d in lsblk() if d["path"] == system_id), None)
+    for d in lsblk():
+        if d.get("pkname") == disk and d["path"] != system_id and d.get("fstype") in ("btrfs", "xfs", "ext4"):
+            mp = mount(d["path"])
+            if mp and not os.path.isdir(os.path.join(mp, "loader")):
+                homes += [os.path.join(mp, x) for x in ("", "home") if os.path.isdir(os.path.join(mp, x))
+                          and any(os.path.isdir(os.path.join(mp, x, u, ".config")) for u in os.listdir(os.path.join(mp, x)))]
+    homes = [h for h in dict.fromkeys(homes) if os.path.isdir(h)]
+    print(json.dumps({"homes": homes, "users": {h: sorted(os.listdir(h)) for h in homes}}))
+
+
+def check(dev):
+    fstype = sh(["blkid", "-o", "value", "-s", "TYPE", dev]).stdout.strip()
+    sh(["umount", mountpoint_for(dev, "ro")])
+    sh(["umount", mountpoint_for(dev, "rw")])
+    cmd = {"btrfs": ["btrfs", "check", "--readonly", dev], "ext4": ["e2fsck", "-n", "-f", dev],
+           "xfs": ["xfs_repair", "-n", dev], "vfat": ["fsck.vfat", "-n", dev]}.get(fstype)
+    if not cmd:
+        raise SystemExit(f"Ajar can't check {fstype or 'this kind of'} filesystem.")
+    r = sh(cmd, timeout=3600)
+    print(json.dumps({"device": dev, "fstype": fstype, "rc": r.returncode, "clean": r.returncode == 0,
+                      "output": (r.stdout + r.stderr)[-3000:]}))
+
+
+def unmount_all():
+    for mp in sorted(glob.glob(os.path.join(BASE, "*")), reverse=True):
+        sh(["umount", "-R", mp])
+        try:
+            os.rmdir(mp)
+        except OSError:
+            pass
+
+
+def main():
+    if os.geteuid() != 0:
+        raise SystemExit("This helper must run as root.")
+    a = sys.argv[1:]
+    if not a:
+        raise SystemExit(__doc__)
+    os.makedirs(BASE, exist_ok=True)
+    cmd, arg = a[0], (a[1] if len(a) > 1 else None)
+    if cmd == "--find":
+        print(json.dumps(find(), indent=1))
+    elif cmd == "--unlock" and arg:
+        unlock(arg)
+    elif cmd == "--repair-boot" and arg:
+        repair_boot(arg)
+    elif cmd == "--previous" and arg:
+        previous(arg)
+    elif cmd == "--files" and arg:
+        files(arg)
+    elif cmd == "--check" and arg:
+        check(arg)
+    elif cmd == "--unmount":
+        unmount_all()
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main()
