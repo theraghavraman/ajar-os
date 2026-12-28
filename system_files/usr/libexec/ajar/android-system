@@ -7,10 +7,14 @@
              graphics Waydroid can't share)
 """
 import configparser
+import os
 import subprocess
 import sys
 
 CFG = "/var/lib/waydroid/waydroid.cfg"
+# Waydroid's own download server (the addresses given in Waydroid's docs).
+SYSTEM_OTA = "https://ota.waydro.id/system"
+VENDOR_OTA = "https://ota.waydro.id/vendor"
 
 
 def sh(cmd, check=True):
@@ -36,14 +40,19 @@ def software():
 
 
 def main():
-    import os
     if os.geteuid() != 0:
         raise SystemExit("This helper must run as root (through pkexec).")
     args = sys.argv[1:]
     if not args or any(a not in ("--init", "--software") for a in args):
         raise SystemExit("usage: android-system [--init] [--software]")
     if "--init" in args:
-        sh(["waydroid", "init"])
+        sh(["waydroid", "init", "-c", SYSTEM_OTA, "-v", VENDOR_OTA])
+        images = configparser.ConfigParser()
+        images.read(CFG)
+        path = images.get("waydroid", "images_path", fallback="/var/lib/waydroid/images")
+        missing = [n for n in ("system.img", "vendor.img") if not os.path.exists(os.path.join(path, n))]
+        if missing:
+            raise SystemExit("Android wasn't downloaded: " + ", ".join(missing) + " missing in " + path)
         sh(["systemctl", "enable", "waydroid-container.service"], check=False)
     if "--software" in args:
         software()
