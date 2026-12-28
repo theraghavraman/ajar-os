@@ -258,6 +258,14 @@ def mac(a, R, work, key):
               f"real_mac={st.get('real_mac')}")
         apps = json.loads((Path(a.apps) / "apps.json").read_text())
         tester("mkdir -p ~/Downloads/mac")
+        # Keep the screen on for the whole test (each app takes about a minute).
+        tester(env + "for g in AC Battery LowBattery; do "
+               "kwriteconfig6 --file powerdevilrc --group $g --group Display --key TurnOffDisplayWhenIdle false; "
+               "kwriteconfig6 --file powerdevilrc --group $g --group Display --key DimDisplayWhenIdle false; done; "
+               "kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; "
+               "systemctl --user restart plasma-powerdevil.service; "
+               "(setsid systemd-inhibit --what=idle --who=ajar-test --why=test sleep 20000 >/dev/null 2>&1 &); true",
+               timeout=60)
         for app in apps:
             f = Path(a.apps) / app["file"]
             entry = {"name": app["name"], "file": app["file"], "source": app["url"], "kind": app.get("kind", "")}
@@ -272,6 +280,10 @@ def mac(a, R, work, key):
                          why=chk.get("why"), appdb=chk.get("appdb_status"), appdb_listed=chk.get("appdb_listed"),
                          min_macos=chk.get("min_macos"))
             answers(tester, {"mac-confirm": {"answer": True}, "downloaded-warning": {"answer": True}})
+            vm.qmp.send_keys(["shift"])
+            time.sleep(2)
+            before = R.out / "before.png"
+            vm.qmp.screenshot(before)
             t1 = time.time()
             rc, out = tester(env + f"ajar-mac {shlex.quote(HOME + '/Downloads/mac/' + app['file'])}; echo rc=$?",
                              timeout=1800)
@@ -279,26 +291,37 @@ def mac(a, R, work, key):
             run = next((e for e in ev if e.get("kind") == "mac-run"), None)
             failed = next((e for e in ev if e.get("id") in ("mac-failed", "mac-cannot-run")), None)
             time.sleep(8)
+            vm.qmp.send_keys(["shift"])
+            time.sleep(2)
             shot = f"40-mac-{p4_slug(app['name'])}.png"
             png = vm.qmp.screenshot(R.out / shot)
+            changed = screen_change(before, png)
             if chk.get("can_run") is False:
                 entry["result"] = "can't run on a PC (refused before installing, with alternatives offered)" \
                     if failed and failed.get("id") == "mac-cannot-run" else "can't run on a PC"
             elif run and run.get("failed") is False:
-                entry["result"] = "starts (still running after 25 seconds)" if run.get("rc") is None else "ran and finished"
+                if run.get("rc") is not None:
+                    entry["result"] = "ran and finished without a window"
+                elif changed >= 0.02:
+                    entry["result"] = "starts and shows a window"
+                else:
+                    entry["result"] = "still running after 25 seconds, but no window appeared"
             elif run:
                 entry["result"] = f"didn't start (Darling stopped it after {run.get('seconds')} s); Linux alternatives offered"
             else:
                 entry["result"] = "not installed: " + (out[-200:].replace("\n", " "))
-            entry.update(seconds=round(time.time() - t1), screenshot=shot, colours=unique_colors(png))
+            if failed:
+                entry["darling_output"] = (failed.get("details") or "")[-1500:]
+            entry.update(seconds=round(time.time() - t1), screenshot=shot, colours=unique_colors(png),
+                         screen_changed=round(changed, 3))
             results.append(entry)
             tester("pkill -f 'darling' ; /opt/darling/bin/darling shutdown; true", timeout=120)
-        ok_runs = [r for r in results if str(r.get("result", "")).startswith("starts")]
+        ok_runs = [r for r in results if r.get("result") == "starts and shows a window"]
         refused = [r for r in results if "can't run on a PC" in str(r.get("result", ""))]
         R.add(f"Mac Apps: {len(results)} real Mac apps tried, results published (failures included)",
-              len(results) >= 6, f"{len(ok_runs)} started, {len(refused)} refused as Apple-silicon only, "
-              f"{len(results) - len(ok_runs) - len(refused)} didn't start; see MAC-APPS.md")
-        R.add("Mac Apps: at least one real Mac app starts", len(ok_runs) >= 1,
+              len(results) >= 6, f"{len(ok_runs)} showed a window, {len(refused)} refused as Apple-silicon only, "
+              f"{len(results) - len(ok_runs) - len(refused)} didn't (see MAC-APPS.md)")
+        R.add("Mac Apps: at least one real Mac app starts and shows its window", len(ok_runs) >= 1,
               ", ".join(r["name"] for r in ok_runs) or "none", required=False)
         R.add("Mac Apps: an app made only for Apple silicon is refused before installing, with an explanation",
               any("refused before installing" in str(r.get("result")) for r in refused) or not any(
@@ -307,11 +330,14 @@ def mac(a, R, work, key):
         R.add("Mac Apps: every app's processor type is detected before installing", has_ppc_note,
               json.dumps([[r["name"], r.get("archs")] for r in results])[:500])
     finally:
+        (R.out / "before.png").unlink(missing_ok=True)
         (R.out / "mac-apps.json").write_text(json.dumps(results, indent=1))
         lines = ["# Mac apps tried on Ajar (phase 6 test)", "",
                  "Each app was downloaded from its official site, checked by Ajar's Mac Apps helper, installed "
-                 "and started with Darling (experimental) in a virtual PC. Started means still running after "
-                 "25 seconds; the screenshot shows what was on screen.", "",
+                 "and started with Darling (experimental) in a virtual PC. \"Shows a window\" means the app was "
+                 "still running after 25 seconds and its window changed the screen; the screenshot shows what "
+                 "was on screen. Apps marked \"can't run on a PC\" are made only for Apple silicon and are "
+                 "refused before anything is installed.", "",
                  "| App | File | Made for | Darling's app database | Result | Screenshot |", "|---|---|---|---|---|---|"]
         for r in results:
             lines.append(f"| {r['name']} {r.get('version') or ''} | {r['file']} | {', '.join(r.get('archs') or []) or '?'} | "
@@ -319,6 +345,16 @@ def mac(a, R, work, key):
                          f"{r.get('result', '?')} | {r.get('screenshot', '')} |")
         (R.out / "MAC-APPS.md").write_text("\n".join(lines) + "\n")
         vm.kill()
+
+
+def screen_change(a, b):
+    """Share of the screen that changed between two screenshots."""
+    from PIL import Image, ImageChops
+    with Image.open(a) as x, Image.open(b) as y:
+        x = x.convert("L").resize((320, 200))
+        y = y.convert("L").resize((320, 200))
+        diff = ImageChops.difference(x, y)
+        return sum(1 for v in diff.getdata() if v > 24) / (320 * 200)
 
 
 def p4_slug(name):

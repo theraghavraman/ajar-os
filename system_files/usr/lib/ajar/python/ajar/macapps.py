@@ -170,6 +170,49 @@ def seven_zip():
     return None
 
 
+def unzip(path, dest):
+    """Unpack a .zip, keeping the links inside app bundles (Frameworks use
+    them) and the programs' execute permission. Nothing may land outside dest."""
+    import stat
+    import zipfile
+    base = os.path.realpath(dest)
+
+    def inside(p):
+        return os.path.realpath(p) == base or os.path.realpath(p).startswith(base + os.sep)
+    try:
+        with zipfile.ZipFile(path) as z:
+            links = []
+            for info in z.infolist():
+                name = info.filename
+                if name.startswith("__MACOSX/") or not name.strip("/"):
+                    continue
+                target = os.path.join(base, name)
+                if not inside(os.path.dirname(target.rstrip("/")) or base):
+                    continue
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode):
+                    links.append((target, z.read(info).decode("utf-8", "replace")))
+                    continue
+                if name.endswith("/"):
+                    os.makedirs(target, exist_ok=True)
+                    continue
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with z.open(info) as src, open(target, "wb") as out:
+                    shutil.copyfileobj(src, out)
+                if mode & 0o111:
+                    os.chmod(target, 0o755)
+            for target, link in links:
+                # only relative links that stay inside the bundle
+                if os.path.isabs(link) or not inside(os.path.join(os.path.dirname(target), link)):
+                    continue
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                if not os.path.lexists(target):
+                    os.symlink(link, target)
+        return True
+    except (OSError, zipfile.BadZipFile, ValueError):
+        return False
+
+
 def extract(path, dest):
     """Unpack a .dmg, .pkg, .zip or .xip into dest without running anything."""
     os.makedirs(dest, exist_ok=True)
@@ -178,8 +221,7 @@ def extract(path, dest):
     if os.path.isdir(path):
         return True
     if low.endswith(".zip"):
-        r = run(["bsdtar", "-xf", path, "-C", dest]) if shutil.which("bsdtar") else run([sz, "x", "-y", "-o" + dest, path])
-        return r.returncode == 0
+        return unzip(path, dest)
     if low.endswith((".pkg", ".mpkg")):
         r = run([sz, "x", "-y", "-o" + dest, path]) if sz else run(["xar", "-xf", path, "-C", dest])
         for root, _dirs, files in os.walk(dest):
