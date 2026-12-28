@@ -196,9 +196,18 @@ def repair_boot(system_id):
     if "--auto" in help_text:
         cmd.append("--auto")
     cmd.append(sysroot)
+    # bootupd refuses to install over its own record of an earlier install, and
+    # that record is exactly what no longer matches the damaged EFI partition.
+    # Keep it aside, and put it back if the install fails.
+    state = os.path.join(sysroot, "boot", "bootupd-state.json")
+    kept = state + ".before-rescue"
+    if os.path.exists(state):
+        os.replace(state, kept)
     r = sh(cmd, timeout=900)
     print(r.stdout + r.stderr)
     if r.returncode != 0:
+        if os.path.exists(kept) and not os.path.exists(state):
+            os.replace(kept, state)
         raise SystemExit("Putting the startup files back failed.")
     # Write the boot menu entries again from the system's own list of versions.
     r2 = sh(["ostree", "admin", "set-default", f"--sysroot={sysroot}", "0"])
