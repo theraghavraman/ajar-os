@@ -1,0 +1,10 @@
+{
+ "runner": "Windows",
+ "machine": "AMD64",
+ "cpus": 4,
+ "platform": "Windows-2025Server-10.0.26100-SP0",
+ "zip_mips": 22227,
+ "python": "3.13.17",
+ "nbody_s": 1.114,
+ "fannkuch_s": 0.433
+}
