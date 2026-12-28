@@ -210,12 +210,12 @@ application/x-msaccess libreoffice-base.desktop
 application/vnd.oasis.opendocument.database libreoffice-base.desktop
 # --- Email
 message/rfc822 net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
-application/mbox net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
+application/mbox ajar-mail-viewer.desktop net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
 x-scheme-handler/mailto net.thunderbird.Thunderbird.desktop mozilla-thunderbird.desktop thunderbird.desktop org.mozilla.Thunderbird.desktop
 # --- Subtitles
 application/x-subrip org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
-text/x-ssa org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
-text/vtt org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/x-ssa io.otsaloma.gaupol.desktop gaupol.desktop org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
+text/vtt io.otsaloma.gaupol.desktop gaupol.desktop org.aegisub.Aegisub.desktop org.aegisub.aegisub.desktop aegisub.desktop
 # --- Torrents
 application/x-bittorrent org.kde.ktorrent.desktop
 x-scheme-handler/magnet org.kde.ktorrent.desktop

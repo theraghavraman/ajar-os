@@ -196,7 +196,7 @@ class Serial:
 
 class VM:
     def __init__(self, name: str, workdir: Path, args: list[str], memory_gb: int = 6, cpus: int = 4,
-                 no_reboot: bool = True):
+                 no_reboot: bool = True, gl: bool = False):
         self.name = name
         self.dir = workdir / name
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -213,8 +213,10 @@ class VM:
             "-cpu", "host",
             "-smp", str(cpus),
             "-m", f"{memory_gb}G",
-            "-display", "none",
-            "-vga", "virtio",
+            # gl: a virtual graphics card with 3D (rendered in software on the
+            # test machine), for desktops that need it, like niri.
+            *(["-display", "egl-headless", "-vga", "none", "-device", "virtio-vga-gl"] if gl
+              else ["-display", "none", "-vga", "virtio"]),
             "-qmp", f"unix:{self.qmp_path},server=on,wait=off",
             "-chardev", f"socket,id=ser0,path={self.serial_path},server=on,wait=off",
             "-serial", "chardev:ser0",

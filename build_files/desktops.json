@@ -249,7 +249,8 @@
       "process": "niri",
       "about": "Windows sit side by side on a strip that scrolls sideways.",
       "status": "experimental",
-      "note": "Starts, but showed a black screen in Ajar's test machine (no 3D graphics there). Not checked on a real PC yet."
+      "note": "Starts, but showed a black screen in Ajar's test machine (no 3D graphics there). Not checked on a real PC yet.",
+      "test_gl": true
     },
     {
       "id": "miracle",

@@ -77,7 +77,7 @@ def make_disk(image: str, target_ref: str, work: Path, key: Path) -> Path:
     return disk
 
 
-def start_vm(name, work, disk, memory_gb=8):
+def start_vm(name, work, disk, memory_gb=8, gl=False):
     vars_copy = work / f"OVMF_VARS-{name}.fd"
     if not vars_copy.exists():
         sh(f"cp /usr/share/OVMF/OVMF_VARS_4M.fd {vars_copy}")
@@ -89,7 +89,7 @@ def start_vm(name, work, disk, memory_gb=8):
         "-netdev", f"user,id=n0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22",
         "-device", "virtio-net-pci,netdev=n0",
         "-device", "virtio-tablet-pci",
-    ], memory_gb=memory_gb, cpus=4, no_reboot=False)
+    ], memory_gb=memory_gb, cpus=4, no_reboot=False, gl=gl)
 
 
 def autologin_script(d):
@@ -203,7 +203,7 @@ def reboot(root: SSH, vm: VM):
 def boot_test(a, R: Results, work: Path, key: Path):
     d = catalog()[a.desktop]
     disk = make_disk(a.image, f"ghcr.io/theraghavraman/{d['image']}:latest", work, key)
-    vm = start_vm(f"p4-{d['id']}", work, disk)
+    vm = start_vm(f"p4-{d['id']}", work, disk, gl=a.gl)
     try:
         root = SSH(key, "root")
         up = root.wait_up(900)
@@ -239,6 +239,29 @@ def boot_test(a, R: Results, work: Path, key: Path):
               f"* {d['id']} " in lst and lst.count("ghcr.io/theraghavraman/") == len(catalog()), lst)
         tester(session_env(d["process"]) + "(setsid ajar-desktops >/tmp/ajar-desktops.log 2>&1 &); sleep 25; cat /tmp/ajar-desktops.log")
         vm.qmp.screenshot(R.out / f"02-{d['id']}-switcher.png")
+        # Files and Windows programs open on this desktop too (phase 2 features, any desktop).
+        here = Path(__file__).resolve().parent
+        tester.put(here / "files_check.py", "/tmp/files_check.py")
+        rc, out = tester(session_env(d["process"]) + "python3 /tmp/files_check.py", timeout=600)
+        try:
+            files = json.loads(out[out.rfind("\n[") + 1 if "\n[" in out else out.find("["):])
+        except ValueError:
+            files = []
+        good = [f["file"] for f in files if f["ok"]]
+        R.add(f"{d['name']}: sample files open with a good app on double-click ({len(good)} of {len(files) or 9})",
+              len(files) > 0 and len(good) == len(files),
+              "; ".join(f"{f['file']}: {f['default'] or 'no app'}{'' if f['ok'] else ' (did not start)'}" for f in files)
+              or out[-600:], required=False)
+        if a.exe and Path(a.exe).exists():
+            tester("mkdir -p ~/Downloads ~/.local/share/ajar/test; "
+                   "echo '{\"windows-first-run\": {\"answer\": true, \"checkboxes\": {\"add_menu\": false}}}' "
+                   "> ~/.local/share/ajar/test/answers.json")
+            tester.put(Path(a.exe), "/var/home/tester/Downloads/hello64.exe")
+            rc, out = tester(session_env(d["process"]) + "(xdg-open ~/Downloads/hello64.exe >/dev/null 2>&1 &); "
+                             "for i in $(seq 75); do ls ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt "
+                             "2>/dev/null && break; sleep 4; done; cat ~/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt",
+                             timeout=420)
+            R.add(f"{d['name']}: a Windows program runs on double-click", "x64" in out, out[-300:], required=False)
         rc, info = root("systemctl is-active ajar-desktop-settings.service; rpm -q kde-partitionmanager mediawriter; "
                         "ls /usr/share/applications/ajar-desktops.desktop")
         R.add(f"{d['name']}: the settings keeper ran, and the partition manager and USB writer are installed",
@@ -250,7 +273,8 @@ def boot_test(a, R: Results, work: Path, key: Path):
                  "journalctl -b --no-pager -p warning | tail -150; echo ===; "
                  "cat /var/log/Xorg.0.log 2>/dev/null | grep -E 'EE|WW' | tail -30; "
                  "cat /var/home/tester/.local/share/xorg/Xorg.0.log 2>/dev/null | grep -E 'EE' | tail -20; "
-                 "cat /var/home/tester/.xsession-errors 2>/dev/null | tail -40; rpm -q xorg-x11-server-Xorg; } > /tmp/dm.log 2>&1; true",
+                 "cat /var/home/tester/.xsession-errors 2>/dev/null | tail -40; rpm -q xorg-x11-server-Xorg; echo ===; "
+                 "journalctl -b --no-pager _UID=1000 | tail -120; ls -la /dev/dri; } > /tmp/dm.log 2>&1; true",
                  quiet=True)
             subprocess.run(f"scp -P {SSH_PORT} {' '.join(map(shlex.quote, root.base()))} root@127.0.0.1:/tmp/dm.log "
                            f"{shlex.quote(str(R.out / ('dm-' + d['id'] + '.log')))}", shell=True, timeout=60)
@@ -353,6 +377,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["boot", "switch"], required=True)
     ap.add_argument("--desktop", default="kde")
+    ap.add_argument("--gl", action="store_true", help="give the VM a 3D-capable graphics card")
+    ap.add_argument("--exe", default="", help="a 64-bit Windows test program to run on the desktop")
     ap.add_argument("--source", choices=["local", "ghcr"], default="local",
                     help="switch test: images from a registry on the test machine, or the published ones")
     ap.add_argument("--image", required=True)
