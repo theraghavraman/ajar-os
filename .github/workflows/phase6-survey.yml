@@ -52,6 +52,16 @@ jobs:
           done
           echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
           curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: How downloads.darlinghq.org lists nightly builds
+        if: always()
+        run: |
+          mkdir -p /tmp/dl && cd /tmp/dl
+          curl -fsSL https://downloads.darlinghq.org/ -o index.html
+          grep -oE '(src|href)="[^"]+"' index.html | head -20
+          for js in $(grep -oE 'src="[^"]+\.js"' index.html | sed 's/src="//; s/"$//'); do
+            case "$js" in http*) u="$js";; /*) u="https://downloads.darlinghq.org$js";; *) u="https://downloads.darlinghq.org/$js";; esac
+            echo "== $u"; curl -fsSL "$u" -o s.js && grep -oE '"https?://[^"]{6,120}"|`https?://[^`]{6,120}`|fetch\([^)]{0,120}\)|/nightly[^"]{0,80}|\.json[^"]{0,40}' s.js | sort -u | head -40
+          done
       - name: Darling builds for launchers, packages, appdb layout
         if: always()
         env:
