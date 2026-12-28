@@ -1,0 +1,25 @@
+---
+name: CPU compare (Fedora 45 vs Ubuntu 26.04 programs, same machine)
+on:
+  push:
+    branches: [phase4]
+    paths: ['tests/cpu/**', '.github/workflows/cpu-compare.yml']
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only to publish results to the cpu-compare-results branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Compare
+        run: tests/cpu/compare.sh | tee results.jsonl
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cp results.jsonl out/ && cd out
+          git init -q -b cpu-compare-results
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "CPU compare"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" cpu-compare-results

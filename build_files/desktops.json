@@ -226,7 +226,7 @@
       "process": "i3",
       "about": "A keyboard-driven tiling desktop for X11; Sway is its newer Wayland twin.",
       "status": "tested",
-      "note": "Asks a few setup questions the first time you log in."
+      "note": "Starts with i3's ready-made settings (no setup questions). Keyboard-driven."
     },
     {
       "id": "niri",
@@ -249,8 +249,8 @@
       "session": "niri",
       "process": "niri",
       "about": "Windows sit side by side on a strip that scrolls sideways.",
-      "status": "experimental",
-      "note": "Starts, but showed a black screen in Ajar's test machine (no 3D graphics there). Not checked on a real PC yet.",
+      "status": "tested",
+      "note": "Needs 3D graphics, which every normal PC has. In a virtual machine, turn on 3D acceleration.",
       "test_gl": true
     },
     {

@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -sP
 """Keep each desktop's own look settings (phase 4).
 
 Every Ajar desktop is its own system image, and the Desktop Switcher (or the
@@ -104,11 +104,27 @@ def handle(user, desktop, log):
     chown_tree(state, uid, gid)
 
 
+def local_users():
+    """People's accounts from /etc/passwd. Read directly, not through the
+    system's user lookup, which at this point of startup waits for other
+    services and cost about 5 seconds before the login screen."""
+    users = []
+    try:
+        with open("/etc/passwd") as f:
+            for line in f:
+                p = line.rstrip("\n").split(":")
+                if len(p) == 7 and p[2].isdigit() and p[3].isdigit():
+                    users.append(pwd.struct_passwd((p[0], p[1], int(p[2]), int(p[3]), p[4], p[5], p[6])))
+    except OSError:
+        return pwd.getpwall()
+    return users
+
+
 def main():
     desktop = current_desktop()
     def log(msg):
         print(msg, flush=True)
-    for user in pwd.getpwall():
+    for user in local_users():
         if user.pw_uid < 1000 or user.pw_uid >= 60000 or user.pw_shell.endswith(("nologin", "false")):
             continue
         try:
