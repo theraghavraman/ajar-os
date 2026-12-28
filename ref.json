@@ -1,0 +1,10 @@
+{
+ "runner": "Linux",
+ "machine": "x86_64",
+ "cpus": 4,
+ "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+ "zip_mips": 23394,
+ "python": "3.13.18",
+ "nbody_s": 0.696,
+ "fannkuch_s": 0.418
+}
