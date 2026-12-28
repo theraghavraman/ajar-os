@@ -375,8 +375,9 @@ def android(a, R, work, key):
         t0 = time.time()
         rc, out = root("/usr/libexec/ajar/android-system --init" + (" --software" if st.get("software_rendering_needed") else ""),
                        timeout=3600)
-        R.add("Android: Android is downloaded from Waydroid's server and set up", rc == 0,
-              f"{int(time.time() - t0)} s; " + out[-800:])
+        rc2, st2 = tester("ajar-android --status")
+        R.add("Android: Android is downloaded from Waydroid's server and set up",
+              rc == 0 and (jget(st2) or {}).get("initialized") is True, f"{int(time.time() - t0)} s; " + out[-800:])
         tester.put(Path(a.apps) / "F-Droid.apk", f"{HOME}/Downloads/F-Droid.apk")
         answers(tester, {"android-confirm": {"answer": True}, "downloaded-warning": {"answer": True}})
         t0 = time.time()
@@ -389,7 +390,8 @@ def android(a, R, work, key):
         R.add("Android: the Android app is in the normal app menu", "fdroid" in out.lower(), out[-300:])
         tester(env + "ajar-android --launch org.fdroid.fdroid; sleep 40", timeout=200)
         png = vm.qmp.screenshot(R.out / "50-android-fdroid.png")
-        R.add("Android: the app starts in a window", unique_colors(png) > 30, "see 50-android-fdroid.png", required=False)
+        R.add("Android: the app starts in a window", has and unique_colors(png) > 30, "see 50-android-fdroid.png",
+              required=False)
     finally:
         try:
             root("journalctl -b --no-pager -u waydroid-container | tail -60", quiet=True)
