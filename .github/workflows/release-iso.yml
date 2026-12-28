@@ -86,6 +86,8 @@ jobs:
 
           $([ "$PHASE" -ge 3 ] && echo "Phase 3 adds the Install Ajar app (pick the disk yourself; erase it, install beside Windows or another Linux, or partition it yourself; optional encryption; nothing is erased until you confirm) and reading and writing of most disk formats, plus APFS read-only, LUKS, BitLocker, LVM and RAID.")
 
+          $([ "$PHASE" -ge 4 ] && echo "Phase 4 adds 13 more desktops, each its own system image (GNOME, COSMIC, Cinnamon, Xfce, MATE, Budgie, LXQt, LXDE, Enlightenment, Sway, i3, niri, Miracle WM), and the Desktops app, which switches between them with one restart and keeps your files and each desktop's own look. The USB stick starts KDE Plasma; pick another desktop in the Desktops app after installing. See [DESKTOPS.md]($REPO_URL/blob/main/DESKTOPS.md) and [BENCHMARKS.md]($REPO_URL/blob/main/BENCHMARKS.md).")
+
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
           ## Download and join the $PARTS parts
