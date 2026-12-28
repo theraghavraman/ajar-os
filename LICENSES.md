@@ -21,8 +21,10 @@ the user agrees:
 | `iso/src/system_files/usr/share/anaconda/post-scripts/set-vconsole-keymap.ks` | Apache-2.0 | copied from [ublue-os/bazzite](https://github.com/ublue-os/bazzite) `installer/` |
 | `branding/ajar-logo.svg` | CC-BY-SA-4.0 | original artwork made for Ajar |
 | 7-Zip (`7zip`), Kate and Ark (added to every image Dec 28 2026) | 7-Zip: LGPL-2.1+ with the unRAR restriction and BSD-3-Clause parts; Kate and Ark: LGPL-2.0+/GPL-2.0+ | Fedora packages |
+| Theme Center themes (`themedata.py`): Ajar's own KDE colour schemes, GTK colours and wallpapers made from the Catppuccin, Nord, Dracula, Gruvbox, Rosé Pine and Everforest palettes (MIT) and the Tokyo Night palette (Apache-2.0); only the colour values come from these projects | the generated files: Apache-2.0 (code) and CC-BY-SA-4.0 (wallpapers); palettes: MIT / Apache-2.0 | written for Ajar; palettes from each project's official palette file, Dec 28 2026 |
+| Papirus icons, Breeze cursors, adw-gtk3, Noto, IBM Plex and Adwaita fonts, glibc language packs, rsync (phase 5) | Papirus GPL-3.0; Breeze cursors GPL-2.0+; adw-gtk3 LGPL-2.1; fonts OFL-1.1; glibc LGPL-2.1+; rsync GPL-3.0+ | Fedora packages |
 | `system_files/usr/share/ajar/desktop-previews/` | screenshots of each desktop taken by Ajar's own VM test; they show the desktops' own artwork (Fedora and GNOME wallpapers, CC-BY-SA; KDE, COSMIC, Cinnamon and others' icons under their free licences) | made for Ajar |
-| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app, the Desktops app, the Mailbox Viewer) | Apache-2.0 | written for Ajar |
+| `system_files/usr/lib/ajar/python/ajar/` (Windows App Runner, Universal Installer, Ajar Apps, file and disk image helpers, the Install Ajar app, the Desktops app, the Mailbox Viewer, the Theme Center, Welcome to Ajar) | Apache-2.0 | written for Ajar |
 | `tests/samples/` | Apache-2.0 | test files are generated at test time; Apple iWork samples are fetched from LibreOffice's own tests (MPL-2.0) and not shipped |
 
 ## In the built image and ISO

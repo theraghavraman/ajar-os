@@ -101,3 +101,10 @@ jobs:
           for d in cinnamon xfce mate budgie; do
             sudo podman run --rm ghcr.io/theraghavraman/ajar-os-$d:latest bash -c "echo '## $d'; for t in gsettings xfconf-query dconf; do command -v \$t >/dev/null && echo HAVE \$t || echo NO \$t; done; gsettings list-schemas 2>/dev/null | grep -iE 'cinnamon.desktop.interface|mate.interface|org.gnome.desktop.interface|budgie' | head"
           done
+      - name: Who starts KDE's Welcome Center
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            rpm -ql plasma-welcome | grep -vE "locale|/icons/|\.mo$|qml|/doc/" | head -40
+            grep -rl "plasma-welcome" /etc/xdg /usr/share/autostart /usr/lib/systemd /usr/libexec /usr/share/kservices6 /usr/lib64/qt6/plugins/kf6/kded 2>/dev/null | head
+            for f in $(grep -rl "plasma-welcome" /etc/xdg/autostart /usr/share/autostart /usr/libexec 2>/dev/null); do echo "== $f"; head -40 "$f"; done
+            rpm -ql plasma-setup 2>/dev/null | head -30'
