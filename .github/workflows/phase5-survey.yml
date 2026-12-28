@@ -1,0 +1,62 @@
+---
+name: Phase 5 theme survey (developer tool)
+
+# Lists which themes, icon sets, cursors, fonts, Plasma and GNOME tools
+# Fedora 45 packages, with licences, so the Theme Center is based on facts.
+on:
+  push:
+    branches: [phase5]
+    paths: ['.github/workflows/phase5-survey.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fedora 45 theme packages
+        run: |
+          sudo podman run --rm quay.io/fedora/fedora:45 bash -c '
+            dnf5 -q makecache >/dev/null 2>&1
+            echo "## search"
+            dnf5 -q repoquery --latest-limit=1 --qf "%{name}|%{evr}|%{license}|%{summary}\n" \
+              "*catppuccin*" "*dracula*" "*nord*" "*gruvbox*" "*tokyo*" "*rose-pine*" "*rosepine*" "*everforest*" \
+              "*kvantum*" "*papirus*" "*colloid*" "*orchis*" "*tela*" "*bibata*" "*breeze*cursor*" "*adw-gtk*" "*adwaita*" \
+              "*materia*" "*arc-theme*" "*arc-icon*" "*numix*" "*qogir*" "*vimix*" "*graphite*" "*fluent*" "*layan*" \
+              "plymouth-theme*" "plymouth-plugin*" "gnome-shell-extension*" "*qt5ct*" "*qt6ct*" "*kde-gtk-config*" \
+              "*plasma-workspace-wallpapers*" "*desktop-backgrounds*" "*xsettingsd*" "*gnome-tweaks*" "*dconf-editor*" \
+              "*darkman*" "*sddm*theme*" "*lightdm*greeter*" "*cosmic-settings*" "*ocs-url*" "*knewstuff*" \
+              "*google-noto-sans-fonts*" "*inter-fonts*" "*rsms-inter*" "*fira-code*" "*jetbrains-mono*" "*cantarell*" \
+              "*ibm-plex*" "*source-sans*" "*liberation-sans*" "*dejavu-sans-fonts*" "*open-sans*" "*roboto*" "*ubuntu-font*" \
+              "*mozilla-fira-sans*" "*adobe-source-sans*" "*lato*" 2>/dev/null | sort -u
+            echo "## welcome app tools"
+            for p in localectl langpacks-core glibc-all-langpacks ibus fcitx5 orca kmag kmousetool gnome-initial-setup \
+                     plasma-welcome kde-inotify-survey malcontent firefox ntfs-3g apfs-fuse hfsplus-tools rsync python3-pyqt6 \
+                     python3-pyqt6-base plymouth-theme-spinner plymouth-theme-bgrt plymouth-plugin-script; do
+              r=$(dnf5 -q repoquery --latest-limit=1 --qf "%{name} %{evr} %{license}\n" "$p" 2>/dev/null | head -1)
+              [ -n "$r" ] && echo "PKG $r" || echo "NOPKG $p"
+            done'
+      - name: What the KDE image already has
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os:latest bash -c '
+            echo "## look and feel"; ls /usr/share/plasma/look-and-feel/
+            echo "## plasma themes"; ls /usr/share/plasma/desktoptheme/
+            echo "## color schemes"; ls /usr/share/color-schemes/
+            echo "## icons"; ls /usr/share/icons/
+            echo "## gtk themes"; ls /usr/share/themes/
+            echo "## plymouth"; ls /usr/share/plymouth/themes/; cat /etc/plymouth/plymouthd.conf 2>/dev/null | grep -v "^#"
+            echo "## plasma login"; ls /usr/share/plasma-login* /usr/share/plasmalogin* 2>/dev/null; ls /etc/plasmalogin* /usr/lib/plasmalogin* 2>/dev/null
+            echo "## kvantum"; ls /usr/share/Kvantum 2>/dev/null
+            echo "## wallpapers"; ls /usr/share/wallpapers/ | head -40; ls /usr/share/backgrounds/ | head
+            echo "## tools"; for t in plasma-apply-lookandfeel plasma-apply-colorscheme plasma-apply-desktoptheme plasma-apply-cursortheme plasma-apply-wallpaperimage lookandfeeltool kwriteconfig6 qdbus qdbus6 plasmashell kpackagetool6 knewstuff-dialog6 kvantummanager gsettings plymouth-set-default-theme; do command -v $t >/dev/null && echo "HAVE $t" || echo "NO $t"; done
+            echo "## panels layout templates"; ls /usr/share/plasma/layout-templates/ 2>/dev/null
+            echo "## fonts"; fc-list : family | sort -u | head -60'
+      - name: What the GNOME image already has
+        run: |
+          sudo podman run --rm ghcr.io/theraghavraman/ajar-os-gnome:latest bash -c '
+            echo "## extensions"; ls /usr/share/gnome-shell/extensions/
+            echo "## icons"; ls /usr/share/icons/; echo "## themes"; ls /usr/share/themes/
+            for t in gnome-extensions gsettings gnome-tweaks; do command -v $t >/dev/null && echo "HAVE $t" || echo "NO $t"; done'
