@@ -22,8 +22,14 @@ systemctl --global enable ajar-theme-auto.timer
 # The welcome app starts once, at a user's first login. The desktops' own
 # welcome windows would open at the same time, so they are turned off; they
 # stay installed and can still be opened from the menu.
-# KDE starts its Welcome Center from a kded module (kded_plasma_welcome).
+# KDE starts its Welcome Center from a kded module (kded_plasma_welcome)
+# when LastSeenVersion in plasma-welcomerc is empty (see its kcfg file).
 if [ -f /usr/lib64/qt6/plugins/kf6/kded/kded_plasma_welcome.so ]; then
+    cat > /etc/xdg/plasma-welcomerc <<'PW'
+[General]
+LastSeenVersion=99.0.0
+ShowUpdatePage=false
+PW
     mkdir -p /etc/xdg
     cat >> /etc/xdg/kded6rc <<'KDED'
 

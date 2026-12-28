@@ -125,9 +125,10 @@ def theme_checks(R, tester, root, vm, d, out):
         R.add(f"{name}: the login screen uses the theme's wallpaper",
               "catppuccin-dark.svg" in (a1.get("login") or ""), a1.get("login"))
         rc, gtk = tester("grep -h prefer-dark ~/.config/gtk-3.0/settings.ini ~/.config/gtk-4.0/settings.ini; "
-                         "head -c 400 ~/.config/gtk-3.0/colors.css 2>/dev/null", quiet=True)
+                         "grep -ci '#1e1e2e' ~/.config/gtk-3.0/colors.css 2>/dev/null", quiet=True)
         R.add(f"{name}: GTK apps get the dark setting and the theme colours (KDE passes them on)",
-              "true" in gtk and "#1e1e2e" in gtk.lower(), gtk[-400:], required=False)
+              "true" in gtk and gtk.strip().splitlines()[-1:] != ["0"] and gtk.strip().splitlines()[-1:][0].isdigit(),
+              gtk[-400:], required=False)
     else:
         ok = (a1.get("scheme") == "'prefer-dark'" and a1.get("gtk") == "'adw-gtk3-dark'"
               and a1.get("icons") == "'Papirus-Dark'" and "catppuccin-dark.svg" in (a1.get("wallpaper") or ""))
