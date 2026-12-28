@@ -52,6 +52,22 @@ jobs:
           done
           echo "## nightly listing"; curl -fsSL https://downloads.darlinghq.org/ | head -c 1500; echo
           curl -fsSL "https://downloads.darlinghq.org/nightly/" | head -c 1500; echo
+      - name: Darling builds for launchers, packages, appdb layout
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in src/launchers-and-scripts.md; do gh api "repos/darlinghq/darling-docs/contents/$f" --jq .content | base64 -d | sed -n '/## Builds for launchers/,/^## [A-Z]/p' | head -80; done
+          for f in src/community/packages.md src/uninstall.md src/darling-shell.md; do echo "== $f"; gh api "repos/darlinghq/darling-docs/contents/$f" --jq .content | base64 -d | head -70; done
+          gh api "repos/darlinghq/darling-docs/contents/src/launchers-and-scripts.md" --jq .content | base64 -d | sed -n '/darling-appinfo/,+60p' | head -90
+          echo "## appdb software paths"
+          gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '.tree[] | select(.path|startswith("data/software")) | "\(.type) \(.path)"' | head -30
+          gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '[.tree[] | select(.path|startswith("data/software")) | select(.type=="blob") | .path] | length'
+          for f in $(gh api "repos/darlinghq/darling-appdb-database/git/trees/HEAD?recursive=1" --jq '[.tree[] | select(.type=="blob") | .path | select(startswith("data/software")) | select(endswith(".json"))] | .[0:6] | .[]'); do
+            echo "== $f"; gh api "repos/darlinghq/darling-appdb-database/contents/$f" --jq .content | base64 -d | head -40; done
+          gh api "repos/darlinghq/darling-appdb-database/contents/.github/scripts/validate_pr.py" --jq .content | base64 -d | sed -n '1,80p'
+          echo "## site"; curl -fsSL https://appdb.darlinghq.org/ | head -c 2000; echo
+          curl -fsSIL https://downloads.darlinghq.org/ | head -20
       - name: Flathub apps for gaming
         if: always()
         run: |
