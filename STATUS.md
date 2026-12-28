@@ -193,7 +193,7 @@ packages).
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.
 3. Phase 2: finished Dec 27 2026 (VM test run 52055801733). Preview published as pre-release `phase2-20261227` in 4 parts of 1,613,849,088 bytes (Raghav's pick), from tested ISO run 52076854983.
 4. Phase 3: finished Dec 27 2026 (see above). Preview published as pre-release `phase3-20261227` in 4 parts of 1,614,133,760 bytes (Raghav's pick), from tested ISO run 52127302989.
-5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026 (see above). Next is phase 5: the Theme Center and welcome app.
+5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026; fixes, benchmarks and the desktop switch fix Dec 28 (see above). Preview published as pre-release `phase4-20261228` in 4 parts of 1,614,784,000 bytes (Raghav's pick), from tested ISO run 52272459164 (18 of 18; phase 2 test run 52272459208, 68 of 68). Next is phase 5: the Theme Center and welcome app.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
