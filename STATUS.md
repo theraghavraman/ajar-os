@@ -172,16 +172,9 @@ packages).
 | i3 starts with its ready-made settings, no setup questions | works | same run, screenshot |
 | The settings keeper no longer holds up the login screen (it waited about 5 s) | works | same run: it finishes in under a second |
 | Benchmarks against Ubuntu 26.04 in identical virtual PCs, plus Windows and Mac references | done | [BENCHMARKS.md](BENCHMARKS.md) |
+| A desktop switch is no longer lost at restart. It was lost in 3 of 8 earlier tests: systemd's partition auto-discovery unmounted /boot after 2 idle minutes, so /boot was gone at shutdown before the update was finished ("Remounting /boot read-write: Invalid argument"). Ajar now keeps /boot mounted. | works | phase 4 run 52248616744 (commit f758132): switch test on 3 separate machines, 11 of 11 each; all 14 desktops passed again |
 
 ### Known gaps in phase 4
-- The desktop switch was lost at restart in 3 of 8 test runs: Fedora's
-  step that finishes an update at shutdown (`ostree-finalize-staged`) failed
-  with "Remounting /boot read-write: Invalid argument", so the PC came back
-  on the old desktop, which still works normally (the test checked). The cause is
-  not found yet. In the latest failure, something tried to unmount /boot
-  in the middle of the download (it was busy, so it stayed), and at shutdown
-  /boot was gone before the finishing step ran. The switch test now records
-  what happened just before that early unmount.
 - Ubuntu 26.04 reaches the desktop 4 to 10 s sooner and uses about half the
   disk space; Fedora's own builds of Python and 7-Zip are about 20% slower
   than Ubuntu's on the same machine. See BENCHMARKS.md.

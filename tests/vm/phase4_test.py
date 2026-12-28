@@ -353,7 +353,7 @@ def switch_test(a, R: Results, work: Path, key: Path):
               f"rc={rc}, {int(time.time() - t0)} s; " + st[-600:] + " | " + out[-600:])
         if not staged:
             raise TestFailure("switch failed")
-        rc, before = root("for m in /boot /sysroot /boot/efi; do findmnt -n -o TARGET,SOURCE,FSTYPE,OPTIONS $m; done; systemctl show -p ActiveState,SubState,BindsTo boot.mount; ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
+        rc, before = root("for m in /boot /sysroot /boot/efi; do findmnt -n -o TARGET,SOURCE,FSTYPE,OPTIONS $m; done; systemctl show -p ActiveState,SubState,BindsTo boot.mount; systemctl cat boot.automount 2>&1 | head -25; ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
                           "ls /boot/loader/entries/")
         up = reboot(root, vm)
         rc, after = root("bootc status 2>&1 | head -30; ls /boot/loader/entries/; "
