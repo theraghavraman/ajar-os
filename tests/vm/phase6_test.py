@@ -216,7 +216,7 @@ def extras(a, R, work, key):
               all(st.get(k) for k in ("lutris", "gamemode", "gamescope", "mangohud", "controller_rules", "overlay_on")),
               json.dumps(st)[:500])
         answers(tester, {"games-steam": {"answer": False}})
-        tester(env + "ajar-games --install steam --yes; true")
+        tester(env + "ajar-games --install steam; true")
         ev = [e for e in events(tester) if e.get("id") == "games-steam"]
         R.add(f"{d['name']}: Games: before installing Steam it says Steam isn't open source and isn't packaged by Valve; "
               "saying no installs nothing",

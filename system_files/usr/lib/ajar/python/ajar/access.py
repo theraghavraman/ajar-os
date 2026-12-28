@@ -5,6 +5,7 @@ Used by the welcome app and by `ajar-access` on the command line. Works on
 KDE Plasma (kwriteconfig6) and on GTK desktops (gsettings).
 """
 import argparse
+import glob
 import json
 import os
 import shutil
@@ -145,6 +146,31 @@ def typing(methods):
     return engines
 
 
+def engine_installed(engine):
+    """Whether an IBus typing method is installed. Asks IBus when it is
+    running; otherwise looks at the installed files (m17n methods are .mim
+    files, the others are listed in IBus's component files)."""
+    global _ibus_list
+    if _ibus_list is None:
+        _ibus_list = run(["ibus", "list-engine", "--name-only"]).stdout.split()
+    if _ibus_list:
+        return engine in _ibus_list
+    if engine.startswith("m17n:"):
+        _, lang, name = engine.split(":", 2)
+        return os.path.exists(f"/usr/share/m17n/{lang}-{name}.mim")
+    for comp in glob.glob("/usr/share/ibus/component/*.xml"):
+        try:
+            with open(comp, errors="replace") as f:
+                if f"<name>{engine}</name>" in f.read():
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+_ibus_list = None
+
+
 def status():
     fam = family()
     st = {"desktop": fam}
@@ -159,8 +185,7 @@ def status():
         st["large_text"] = gg("org.gnome.desktop.interface", "text-scaling-factor") not in ("1.0", "")
         st["input_sources"] = gg("org.gnome.desktop.input-sources", "sources")
     st["ibus_engines"] = gg("org.freedesktop.ibus.general", "preload-engines")
-    have = run(["ibus", "list-engine", "--name-only"]).stdout.split()
-    st["engines_available"] = sorted(k for k, (e, _) in ENGINES.items() if e in have) if have else None
+    st["engines_available"] = sorted(k for k, (e, _) in ENGINES.items() if engine_installed(e))
     st["orca"] = bool(shutil.which("orca"))
     return st
 
