@@ -189,7 +189,7 @@ def session_env(proc):
             "if echo \"$e\" | grep -q '^WAYLAND_DISPLAY='; then best=$pid; break; fi; "
             "[ -z \"$best\" ] && echo \"$e\" | grep -q '^DISPLAY=' && best=$pid; done; "
             "if [ -n \"$best\" ]; then while IFS= read -r -d '' kv; do case \"$kv\" in "
-            "WAYLAND_DISPLAY=*|DISPLAY=*|XAUTHORITY=*|XDG_SESSION_TYPE=*|XDG_CURRENT_DESKTOP=*|SWAYSOCK=*|NIRI_SOCKET=*|I3SOCK=*) "
+            "WAYLAND_DISPLAY=*|DISPLAY=*|XAUTHORITY=*|XDG_SESSION_TYPE=*|XDG_CURRENT_DESKTOP=*|KDE_SESSION_VERSION=*|DESKTOP_SESSION=*|XDG_SESSION_DESKTOP=*|SWAYSOCK=*|NIRI_SOCKET=*|I3SOCK=*) "
             "export \"$kv\";; esac; done < /proc/$best/environ; fi; echo \"display: $WAYLAND_DISPLAY $DISPLAY\"; ")
 
 
@@ -353,11 +353,12 @@ def switch_test(a, R: Results, work: Path, key: Path):
               f"rc={rc}, {int(time.time() - t0)} s; " + st[-600:] + " | " + out[-600:])
         if not staged:
             raise TestFailure("switch failed")
-        rc, before = root("ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
+        rc, before = root("findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS /boot /sysroot /boot/efi; ostree admin status; ls -la /run/ostree/ 2>&1; systemctl status ostree-finalize-staged.service --no-pager | head -8; "
                           "ls /boot/loader/entries/")
         up = reboot(root, vm)
         rc, after = root("bootc status 2>&1 | head -30; ls /boot/loader/entries/; "
-                         "journalctl -b -1 --no-pager -o cat -u ostree-finalize-staged.service -u ostree-finalize-staged.path | tail -40")
+                         "journalctl -b -1 --no-pager -o cat -u ostree-finalize-staged.service -u ostree-finalize-staged.path | tail -40; "
+                         "echo ===; journalctl -b -1 --no-pager -o short-monotonic | grep -E 'boot.mount|boot-efi|/boot|finalize|sysroot' | tail -40")
         rc, idconf = root("cat /usr/share/ajar/desktop.conf")
         R.add("One restart starts the new system", up and "ID=gnome" in idconf,
               ("before: " + before + " | after: " + after)[-2500:])

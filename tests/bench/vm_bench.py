@@ -82,7 +82,7 @@ chpasswd:
     - {{name: tester, password: {p4.TEST_PASSWORD}, type: text}}
 ssh_pwauth: false
 package_update: true
-packages: [ubuntu-desktop-minimal, 7zip]
+packages: [ubuntu-desktop-minimal, 7zip, fio]
 write_files:
   - path: /etc/gdm3/custom.conf
     content: |
@@ -208,15 +208,31 @@ def heavy(ssh):
         res.update({"python": j["python"], "py_nbody_s": j["nbody_s"], "py_fannkuch_s": j["fannkuch_s"]})
     except (ValueError, IndexError):
         res["py_raw"] = out[-300:]
-    rc, out = ssh("sync; dd if=/dev/zero of=$HOME/ddtest bs=1M count=1024 oflag=direct 2>&1 | tail -1; "
-                  "dd if=$HOME/ddtest of=/dev/null bs=1M iflag=direct 2>&1 | tail -1; rm -f $HOME/ddtest", timeout=600, quiet=True)
-    speeds = re.findall(r"([\d.,]+) ([MG])B/s", out)
-    def mbs(t):
-        v = float(t[0].replace(",", "."))
-        return round(v * (1000 if t[1] == "G" else 1))
-    if len(speeds) >= 2:
-        res["disk_write_mbs"], res["disk_read_mbs"] = mbs(speeds[0]), mbs(speeds[1])
-    res["dd_raw"] = out[-200:]
+    # Disk: the same fio job everywhere (1 GiB file in the home folder, direct I/O,
+    # 1 MiB blocks for MB/s, 4 KiB random blocks at queue depth 32 for IOPS).
+    fio = ("cd $HOME && fio --name=b --filename=fiotest --size=1G --direct=1 --ioengine=libaio "
+           "--output-format=json --group_reporting ")
+    jobs = {"seq_write": "--rw=write --bs=1M --iodepth=8", "seq_read": "--rw=read --bs=1M --iodepth=8",
+            "rand_read": "--rw=randread --bs=4k --iodepth=32 --runtime=20 --time_based",
+            "rand_write": "--rw=randwrite --bs=4k --iodepth=32 --runtime=20 --time_based"}
+    # Ajar's /usr is read-only; a temporary overlay (gone at the next start)
+    # lets us add fio for this measurement only.
+    ssh("command -v fio || { sudo bootc usr-overlay; sudo dnf5 -y -q install fio; }", timeout=600, quiet=True)
+    for k, opts in jobs.items():
+        rc, out = ssh(fio + opts + " 2>/dev/null", timeout=600, quiet=True)
+        try:
+            j = json.loads(out[out.find("{"):])["jobs"][0]
+            side = j["read"] if "read" in k else j["write"]
+            if k.startswith("seq"):
+                res[f"disk_{k}_mbs"] = round(side["bw_bytes"] / 1e6)
+            else:
+                res[f"disk_{k}_iops"] = round(side["iops"])
+        except (ValueError, KeyError, IndexError):
+            res[f"disk_{k}_raw"] = out[-200:]
+    ssh("rm -f $HOME/fiotest", quiet=True)
+    rc, v = ssh("Z=$(command -v 7zz || command -v 7z); $Z | head -3 | grep -i 7-zip; "
+                "systemd-analyze blame --no-pager | head -6", quiet=True)
+    res["versions_and_slowest_start_jobs"] = v.strip()
     rc, osr = ssh("grep PRETTY_NAME /etc/os-release; uname -r", quiet=True)
     res["os"] = osr.strip()
     return res
@@ -296,7 +312,8 @@ def main():
         sh(f"rm -f {a.work}/*.raw", check=False)
     # the test machine itself, without a VM, for scale
     host = {}
-    out = subprocess.run("7zz b 2>&1 | tail -4 || 7z b 2>&1 | tail -4", shell=True, capture_output=True, text=True).stdout
+    out = subprocess.run("Z=$(command -v 7zz || command -v 7z); $Z b 2>&1 | tail -4", shell=True,
+                         capture_output=True, text=True).stdout
     m = re.search(r"Tot:\s+\d+\s+\d+\s+(\d+)", out)
     host["zip_mips"] = int(m.group(1)) if m else None
     results["host-runner"] = host
