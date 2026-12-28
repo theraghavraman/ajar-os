@@ -57,7 +57,8 @@ jobs:
         run: |
           mkdir -p /tmp/dl && cd /tmp/dl
           curl -fsSL https://downloads.darlinghq.org/ -o index.html
-          grep -oE '(src|href)="[^"]+"' index.html | head -20
+          sed 's/data:image[^"]*//g' index.html | grep -oE "fetch\([^)]{0,200}\)|XMLHttpRequest|https?://[A-Za-z0-9./_?=&%-]{6,150}|[A-Za-z_]*(URL|Url|BASE|base|bucket|Bucket|prefix|Prefix)[A-Za-z_]* *[:=] *[^,;]{0,150}" | sort -u | head -60
+          sed 's/data:image[^"]*//g' index.html | grep -oE ".{0,200}fetch.{0,300}" | head -10
           for js in $(grep -oE 'src="[^"]+\.js"' index.html | sed 's/src="//; s/"$//'); do
             case "$js" in http*) u="$js";; /*) u="https://downloads.darlinghq.org$js";; *) u="https://downloads.darlinghq.org/$js";; esac
             echo "== $u"; curl -fsSL "$u" -o s.js && grep -oE '"https?://[^"]{6,120}"|`https?://[^`]{6,120}`|fetch\([^)]{0,120}\)|/nightly[^"]{0,80}|\.json[^"]{0,40}' s.js | sort -u | head -40
