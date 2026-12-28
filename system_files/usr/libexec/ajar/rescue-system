@@ -202,12 +202,14 @@ def copy_startup_files(sysroot, deployment, system_id):
                 boot_dev = dev
     uuid = next((d.get("uuid") for d in lsblk() if d.get("path") == boot_dev), None)
     print(f"/boot is on {boot_dev} (UUID {uuid})", flush=True)
-    static = os.path.join(deployment, "usr/lib/bootupd/grub2-static/grub-static-efi.cfg")
+    statics = sorted(glob.glob(os.path.join(deployment, "usr/lib/bootupd/grub2-static/*efi*.cfg")))
+    static = statics[0] if statics else ""
+    print("GRUB config from:", static or "none found", flush=True)
     for vendor in sorted(os.listdir(updates)):
         vdir = os.path.join(efi, vendor)
         if vendor.upper() == "BOOT" or not os.path.isdir(vdir):
             continue
-        if os.path.exists(static):
+        if static:
             sh(["cp", static, os.path.join(vdir, "grub.cfg")], check=True)
         if uuid:
             with open(os.path.join(vdir, "bootuuid.cfg"), "w") as f:
