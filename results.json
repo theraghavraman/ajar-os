@@ -1,0 +1,116 @@
+[
+  {
+    "name": "KDE Plasma: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: phase 6 packages are in the image (Android, gaming, typing methods, fonts, screen reader, printing, scanning, backup, Mac app support, rescue tools)",
+    "ok": true,
+    "detail": "ALL-INSTALLED",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: no tracking: Fedora's system counting is off and Firefox sends no telemetry",
+    "ok": true,
+    "detail": "masked\ncountme=0\n0\ntelemetry-off",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the new apps are in the menu (Mac Apps, Android Apps, Backup, Games, Drivers, Accessibility)",
+    "ok": true,
+    "detail": "6",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Backup finds the USB drive (and only removable drives)",
+    "ok": true,
+    "detail": "[{\"path\": \"/dev/sda\", \"uuid\": \"6BF3-DA0A\", \"label\": \"MYSTICK\", \"fstype\": \"exfat\", \"size\": 4294967296, \"mountpoint\": null, \"model\": \"QEMU     QEMU HARDDISK\"}]",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Backup copies the home folder to the USB drive",
+    "ok": true,
+    "detail": "Backup drive: MYSTICK (4 GB, exfat)\nAutomatic backups on\nBacked up 78 files to MYSTICK (4 GB, exfat) in 1 seconds (3 MB new). | [\n {\n  \"id\": \"236a50c4\",\n  \"time\": \"2026-12-29T06:58:23.92837338Z\",\n  \"host\": \"ajar\",\n  \"label\": \"Tue 29 Dec 2026, 06:58  (ajar)\"\n }\n]",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: automatic backup: the timer is on and backs up again when the last backup is a day old",
+    "ok": true,
+    "detail": "enabled\nResult=success | [\n {\n  \"id\": \"ef6868f1\",\n  \"time\": \"2026-12-29T06:58:28.521341711Z\",\n  \"host\": \"ajar\",\n  \"label\": \"Tue 29 Dec 2026, 06:58  (ajar)\"\n },\n {\n  \"id\": \"236a50c4\",\n  \"time\": \"2026-12-29T06:58:23.92837338Z\",\n  \"host\": \"ajar\",\n  \"label\": \"Tue 29 Dec 2026, 06:58  (ajar)\"\n }\n]",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: restore puts the older backup back into a new folder, files identical, and nothing at home is overwritten",
+    "ok": true,
+    "detail": "Restored into: /var/home/tester/Restored\nPictures/photo.jpg: OK\nDocuments/letter.txt: OK\nDocuments/Taxes/2026.txt: OK\nsecond version",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: restore of a single file works",
+    "ok": true,
+    "detail": "Restored into: /var/home/tester/One\nsecond version",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the Backup window opens",
+    "ok": true,
+    "detail": "see 30-kde-backup.png",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: accessibility: screen reader (Orca) starts, magnifier and large text turn on",
+    "ok": true,
+    "detail": "ications/org.freedesktop.IBus.Panel.Wayland.Gtk3.desktop\",\n \"ibus_engines\": \"['xkb:us::', 'libpinyin', 'm17n:hi:inscript2', 'm17n:ur:phonetic']\",\n \"engines_available\": [\n  \"amharic\",\n  \"arabic\",\n  \"bengali\",\n  \"gujarati\",\n  \"hindi\",\n  \"hindi-phonetic\",\n  \"japanese\",\n  \"kannada\",\n  \"korean\",\n  \"malayalam\",\n  \"persian\",\n  \"pinyin\",\n  \"suggestions\",\n  \"tamil\",\n  \"telugu\",\n  \"thai\",\n  \"urdu\",\n  \"vietnamese\"\n ],\n \"orca\": true\n}\n5402\nORCA-RUNNING\nbash: line 1: /proc/3328/environ: Permission denied\nbash: line 1: /proc/3349/environ: Permission denied\nbash: line 1: /proc/3679/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: typing methods: Chinese (Pinyin), Hindi and Urdu are set up and available",
+    "ok": true,
+    "detail": "{\"ibus_engines\": \"['xkb:us::', 'libpinyin', 'm17n:hi:inscript2', 'm17n:ur:phonetic']\", \"engines_available\": [\"amharic\", \"arabic\", \"bengali\", \"gujarati\", \"hindi\", \"hindi-phonetic\", \"japanese\", \"kannada\", \"korean\", \"malayalam\", \"persian\", \"pinyin\", \"suggestions\", \"tamil\", \"telugu\", \"thai\", \"urdu\", \"vietnamese\"], \"input_method\": \"/usr/share/applications/org.freedesktop.IBus.Panel.Wayland.Gtk3.desktop\", \"input_sources\": null}",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: accessibility settings turn off again",
+    "ok": true,
+    "detail": "\"korean\",\n  \"malayalam\",\n  \"persian\",\n  \"pinyin\",\n  \"suggestions\",\n  \"tamil\",\n  \"telugu\",\n  \"thai\",\n  \"urdu\",\n  \"vietnamese\"\n ],\n \"orca\": true\n}\nbash: line 1: /proc/3328/environ: Permission denied\nbash: line 1: /proc/3349/environ: Permission denied\nbash: line 1: /proc/3679/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Games: Lutris, GameMode, gamescope, MangoHud and controller support are ready; the performance overlay switch works",
+    "ok": true,
+    "detail": "{\"lutris\": true, \"mangohud\": true, \"gamemode\": true, \"gamescope\": true, \"controller_rules\": true, \"steam\": false, \"heroic\": false, \"overlay_on\": true, \"controllers\": []}",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Games: before installing Steam it says Steam isn't open source and isn't packaged by Valve; saying no installs nothing",
+    "ok": true,
+    "detail": "Steam is Valve's game store. It is not open source. Ajar installs it from Flathub, where it is packaged by the Flathub community rather than by Valve. The first time it starts, Steam asks you to accept Valve's Steam Subscriber Agreement.\n\nDownload size: several hundred MB.",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Drivers lists the graphics, Secure Boot and Bluetooth state, and finds nothing missing here",
+    "ok": true,
+    "detail": "{\"graphics\": [{\"slot\": \"0000:00:01.0\", \"class\": \"0x030000\", \"vendor\": \"1af4\", \"device\": \"1050\", \"driver\": \"virtio-pci\", \"maker\": \"virtual (virtio)\", \"name\": \"Red Hat, Inc. Virtio 1.0 GPU (rev 01)\"}], \"nvidia_card\": false, \"nvidia_image\": false, \"nvidia_driver_loaded\": false, \"wifi\": [], \"secure_boot\": {\"enabled\": false, \"state\": \"This system doesn't support Secure Boot\", \"ublue_key_enrolled\": false, \"enroll_pending\": false}, \"bluetooth\": {\"present\": false}, \"printers\": [], \"firmware_tool\": true, \"needs\": []}",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the Drivers window opens",
+    "ok": true,
+    "detail": "see 32-kde-drivers.png",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
