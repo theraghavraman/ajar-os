@@ -309,6 +309,13 @@ def main() -> int:
     vm = VM("1-live-boot", work, pflash(ovmf["code_sb"], vars1) + cdrom(iso, bootindex=0)
             + disk(target, TARGET_SERIAL, "qcow2") + disk(bystander, BYSTANDER_SERIAL, "raw"))
     try:
+        # The USB stick's start menu, for the install guide: pressing Up stops
+        # its 10-second countdown on the first entry, then Enter starts it.
+        time.sleep(6)
+        vm.qmp.send_keys(["up"])
+        time.sleep(2)
+        vm.qmp.screenshot(shots / "00-usb-start-menu.png")
+        vm.qmp.send_keys(["ret"])
         ok, colours, deadline, streak = False, 0, time.time() + 600, 0
         n = 0
         while time.time() < deadline and vm.running():
