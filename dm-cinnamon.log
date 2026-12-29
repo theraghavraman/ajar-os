@@ -1,0 +1,341 @@
+DM unit: lightdm
+Dec 29 06:47:26 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 06:47:27 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 06:47:41 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 06:47:41 ajar lightdm[1999]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 06:47:41 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+Dec 29 06:47:43 ajar lightdm[2440]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=962) by (uid=0)
+Dec 29 06:47:55 ajar systemd[1]: Stopping lightdm.service - Light Display Manager...
+Dec 29 06:47:55 ajar systemd[1]: lightdm.service: Deactivated successfully.
+Dec 29 06:47:55 ajar systemd[1]: Stopped lightdm.service - Light Display Manager.
+Dec 29 06:47:55 ajar systemd[1]: lightdm.service: Consumed 1.318s CPU time over 13.052s wall clock time, 195.9M memory peak.
+Dec 29 06:47:55 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 06:47:55 ajar lightdm[2862]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 06:47:55 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+===
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: /usr/lib/tmpfiles.d/static-nodes-permissions.conf:18: Failed to resolve group 'kvm': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: /usr/lib/tmpfiles.d/static-nodes-permissions.conf:19: Failed to resolve group 'kvm': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: /usr/lib/tmpfiles.d/static-nodes-permissions.conf:20: Failed to resolve group 'kvm': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-X,group:wheel:r-X", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[256]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/systemd.conf:11: Failed to resolve group 'utmp': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-X,group:wheel:r-X", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:15: Failed to resolve group 'utmp': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:16: Failed to resolve group 'utmp': Unknown group
+Dec 29 06:47:15 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:17: Failed to resolve group 'utmp': Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:13 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:34 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:43 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:44 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:45 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:46 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:47:15 fedora systemd-udevd[370]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:47:22 ajar kernel: kauditd_printk_skb: 44 callbacks suppressed
+Dec 29 06:47:26 ajar (udev-worker)[683]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:26 ajar systemd-tmpfiles[725]: "/home" already exists and is not a directory.
+Dec 29 06:47:26 ajar systemd-tmpfiles[725]: "/srv" already exists and is not a directory.
+Dec 29 06:47:26 ajar systemd-tmpfiles[725]: "/root" already exists and is not a directory.
+Dec 29 06:47:26 ajar systemd-tmpfiles[725]: fchmod() of / failed: Read-only file system
+Dec 29 06:47:39 ajar (dprobe-wrapper)[1758]: lm_sensors.service: Referenced but unset environment variable evaluates to an empty string: BUS_MODULES, HWMON_MODULES
+Dec 29 06:47:39 ajar systemd[1]: mcelog.service: Failed with result 'exit-code'.
+Dec 29 06:47:40 ajar accounts-daemon[1858]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:41 ajar lightdm[1999]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 06:47:43 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/ee.ria.qdigidoc4/*', skipping it.
+Dec 29 06:47:43 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/org.kde.discover.flatpak/*', skipping it.
+Dec 29 06:47:43 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/org.kde.discover.snap/*', skipping it.
+Dec 29 06:47:43 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/org.kde.kaichat/*', skipping it.
+Dec 29 06:47:43 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/io.github.syllo.nvtop/*', skipping it.
+Dec 29 06:47:43 ajar (udev-worker)[1950]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:43 ajar setroubleshoot[2006]: failed to retrieve rpm info for path '/sysroot/.bootc-aleph.json':
+Dec 29 06:47:44 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/org.kde.mobile.plasmasettings/*', skipping it.
+Dec 29 06:47:44 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/im.dino.Dino/*', skipping it.
+Dec 29 06:47:44 ajar appstreamcli[1805]: Found icon of unknown type 'unknown' in 'system/package/os/org.kde.kiten.desktop/*', skipping it.
+Dec 29 06:47:44 ajar dbus-broker-launch[2498]: Service file '/usr/share//dbus-1/services/nemo.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 06:47:44 ajar dbus-broker-launch[2498]: Service file '/usr/share//dbus-1/services/nemo.service' is not named after the D-Bus name 'org.Nemo'.
+Dec 29 06:47:44 ajar accounts-daemon[1858]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:44 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:47:44 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:47:46 ajar chronyd[1753]: System clock wrong by 1.475666 seconds
+Dec 29 06:47:47 ajar chronyd[1753]: System clock was stepped by 1.475666 seconds
+Dec 29 06:47:47 ajar setroubleshoot[2006]: SELinux is preventing bootupctl from getattr access on the file /sysroot/.bootc-aleph.json. For complete SELinux messages run: sealert -l 7840b25a-ce27-4732-b232-ae5daea73644
+Dec 29 06:47:48 ajar setroubleshoot[2006]: SELinux is preventing bootupctl from read access on the file .bootc-aleph.json. For complete SELinux messages run: sealert -l c672a722-15f4-44fa-9204-b8b435b137ff
+Dec 29 06:47:49 ajar setroubleshoot[2006]: SELinux is preventing bootupctl from open access on the file /sysroot/.bootc-aleph.json. For complete SELinux messages run: sealert -l 6c4e4ca9-568d-44de-8f34-97f3b5115408
+Dec 29 06:47:50 ajar setroubleshoot[2006]: SELinux is preventing lightdm from create access on the directory lightdm. For complete SELinux messages run: sealert -l ba5b4870-dfc1-48c8-ad2c-7fd1355a203a
+Dec 29 06:47:51 ajar setroubleshoot[2006]: SELinux is preventing lightdm from create access on the directory lightdm. For complete SELinux messages run: sealert -l ba5b4870-dfc1-48c8-ad2c-7fd1355a203a
+Dec 29 06:47:51 ajar setroubleshoot[2006]: SELinux is preventing chcon from using the mac_admin capability. For complete SELinux messages run: sealert -l 88b96eb0-5412-40ee-a438-8133eb128468
+Dec 29 06:47:51 ajar setroubleshoot[2006]: SELinux is preventing chcon from using the mac_admin capability. For complete SELinux messages run: sealert -l 88b96eb0-5412-40ee-a438-8133eb128468
+Dec 29 06:47:51 ajar setroubleshoot[2006]: SELinux is preventing tuned-ppd from write access on the directory tuned. For complete SELinux messages run: sealert -l 7c303c74-40f2-46c7-9ac3-b29e4a27b7a8
+Dec 29 06:47:54 ajar dbus-broker-launch[2809]: Service file '/usr/share//dbus-1/services/nemo.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 06:47:54 ajar dbus-broker-launch[2809]: Service file '/usr/share//dbus-1/services/nemo.service' is not named after the D-Bus name 'org.Nemo'.
+Dec 29 06:47:54 ajar accounts-daemon[1858]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:55 ajar (udev-worker)[2852]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:55 ajar lightdm[2862]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 06:47:55 ajar accounts-daemon[1858]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:56 ajar (udev-worker)[2853]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:56 ajar cupsd[3060]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 06:47:56 ajar cupsd[3060]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 06:47:56 ajar accounts-daemon[1858]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:56 ajar wireplumber[3122]: spa.bluez5: BlueZ system service is not available
+Dec 29 06:47:58 ajar goa-identity-se[3230]: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+Dec 29 06:47:59 ajar setroubleshoot[2006]: SELinux is preventing lightdm from create access on the directory lightdm. For complete SELinux messages run: sealert -l ba5b4870-dfc1-48c8-ad2c-7fd1355a203a
+Dec 29 06:48:00 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:48:00 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:48:00 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:48:00 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:48:01 ajar setroubleshoot[2006]: SELinux is preventing lightdm from create access on the directory lightdm. For complete SELinux messages run: sealert -l ba5b4870-dfc1-48c8-ad2c-7fd1355a203a
+Dec 29 06:48:01 ajar setroubleshoot[2006]: SELinux is preventing tuned-ppd from write access on the directory tuned. For complete SELinux messages run: sealert -l 7c303c74-40f2-46c7-9ac3-b29e4a27b7a8
+Dec 29 06:48:02 ajar setroubleshoot[2006]: SELinux is preventing tuned-ppd from write access on the directory tuned. For complete SELinux messages run: sealert -l 7c303c74-40f2-46c7-9ac3-b29e4a27b7a8
+Dec 29 06:48:04 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:48:04 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:48:05 ajar python3[3780]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:48:05 ajar python3[3780]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:48:06 ajar setroubleshoot[2006]: SELinux is preventing tuned-ppd from write access on the directory tuned. For complete SELinux messages run: sealert -l 7c303c74-40f2-46c7-9ac3-b29e4a27b7a8
+Dec 29 06:49:06 ajar kate[4978]: Sonnet: No speller backends available!
+Dec 29 06:49:22 ajar ksecretd[5142]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:49:22 ajar kwalletd6[5133]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.119'
+Dec 29 06:49:22 ajar kwalletd6[5133]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:49:22 ajar kwalletd6[5133]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:49:32 ajar ark[5352]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:49:32 ajar ark[5352]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:49:42 ajar kate[5542]: Sonnet: No speller backends available!
+Dec 29 06:49:56 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 06:49:56 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 06:49:56 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 06:50:22 ajar setroubleshoot[6188]: SELinux is preventing dbus-launch from using the 'nnp_transition, nosuid_transition' accesses on a process. For complete SELinux messages run: sealert -l 94d19355-e942-45a8-93f2-40a9d69d17e8
+Dec 29 06:50:26 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 06:50:26 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 06:50:26 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 06:50:32 ajar systemd[2789]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 06:50:32 ajar systemd[2789]: Failed to start grub-boot-success.service - Mark boot as successful.
+===
+[    42.422] Current Operating System: Linux ajar 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026 x86_64
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    42.440] (WW) Warning, couldn't open module fbdev
+[    42.440] (EE) Failed to load module "fbdev" (module does not exist, 0)
+[    42.440] (WW) Warning, couldn't open module vesa
+[    42.440] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    42.489] (II) Initializing extension MIT-SCREEN-SAVER
+Gjs-Message: 06:47:59.365: JS LOG: [LookingGlass/info] Settings successfully installed for network@cinnamon.org
+Gjs-Message: 06:47:59.374: JS LOG: [LookingGlass/info] Loaded applet network@cinnamon.org in 80 ms
+/usr/lib64/python3.15/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
+/usr/lib64/python3.15/site-packages/gi/events.py:890: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  if not isinstance(_get_event_loop_policy(), GLibEventLoopPolicy):
+Gjs-Message: 06:47:59.456: JS LOG: [LookingGlass/info] Installing settings for calendar@cinnamon.org
+Gjs-Message: 06:47:59.456: JS LOG: [LookingGlass/info] Settings successfully installed for calendar@cinnamon.org
+Gjs-Message: 06:47:59.474: JS LOG: calendar@cinnamon.org: Calendar events supported.
+Gjs-Message: 06:47:59.493: JS LOG: [LookingGlass/info] Loaded applet calendar@cinnamon.org in 119 ms
+Gjs-Message: 06:47:59.502: JS LOG: [LookingGlass/info] Role locked: tray
+Gjs-Message: 06:47:59.508: JS LOG: [LookingGlass/info] Loaded applet systray@cinnamon.org in 15 ms
+Gjs-Message: 06:47:59.541: JS LOG: [LookingGlass/info] Installing settings for grouped-window-list@cinnamon.org
+Gjs-Message: 06:47:59.541: JS LOG: [LookingGlass/info] Settings successfully installed for grouped-window-list@cinnamon.org
+Gjs-Message: 06:47:59.551: JS LOG: [LookingGlass/info] Role locked: panellauncher
+Gjs-Message: 06:47:59.551: JS LOG: [LookingGlass/info] Role locked: windowattentionhandler
+Gjs-Message: 06:47:59.590: JS LOG: [LookingGlass/info] Monitor Watch List updated: [0]
+Gjs-Message: 06:47:59.590: JS LOG: [LookingGlass/info] Loaded applet grouped-window-list@cinnamon.org in 82 ms
+Gjs-Message: 06:47:59.597: JS LOG: [LookingGlass/info] Installing settings for power@cinnamon.org
+Gjs-Message: 06:47:59.597: JS LOG: [LookingGlass/info] Settings successfully installed for power@cinnamon.org
+Gjs-Message: 06:47:59.634: JS LOG: [LookingGlass/info] Loaded applet power@cinnamon.org in 43 ms
+Gjs-Message: 06:47:59.727: JS LOG: [LookingGlass/info] Loaded applet keyboard@cinnamon.org in 83 ms
+Gjs-Message: 06:47:59.749: JS LOG: [LookingGlass/info] Installing settings for sound@cinnamon.org
+Gjs-Message: 06:47:59.750: JS LOG: [LookingGlass/info] Settings successfully installed for sound@cinnamon.org
+Gjs-Message: 06:47:59.807: JS LOG: [LookingGlass/info] Loaded applet sound@cinnamon.org in 78 ms
+Gjs-Message: 06:47:59.825: JS LOG: [LookingGlass/info] Installing settings for notifications@cinnamon.org
+Gjs-Message: 06:47:59.826: JS LOG: [LookingGlass/info] Settings successfully installed for notifications@cinnamon.org
+blueman-applet 06.47.59 WARNING  PluginManager:153 __load_plugin: Not loading DhcpClient because its conflict has higher priority
+blueman-applet 06.47.59 WARNING  PluginManager:153 __load_plugin: Not loading PPPSupport because its conflict has higher priority
+blueman-applet 06.47.59 WARNING  DiscvManager:122 update_menuitems: warning: Adapter is None
+Gjs-Message: 06:47:59.981: JS LOG: [LookingGlass/info] Loaded applet notifications@cinnamon.org in 174 ms
+Gjs-Message: 06:48:00.001: JS LOG: [LookingGlass/info] AppletManager started in 1957 ms
+Gjs-Message: 06:48:00.081: JS LOG: [LookingGlass/info] Cinnamon took 2644 ms to start
+Gjs-Message: 06:48:00.324: JS LOG: [LookingGlass/info] Adding systray: seapplet (16x16px)
+Gjs-Message: 06:48:00.391: JS LOG: [LookingGlass/info] Adding systray: seapplet (16x16px)
+Gjs-Message: 06:48:00.833: JS LOG: [LookingGlass/info] GPU offload supported: false
+
+(seapplet:3304): Gdk-CRITICAL **: 06:48:01.428: gdk_window_thaw_toplevel_updates: assertion 'window->update_and_descendants_freeze_count > 0' failed
+Gjs-Message: 06:48:01.970: JS LOG: Enabling WindowAttentionHandler
+Window manager warning: Buggy client sent a _NET_ACTIVE_WINDOW message with a timestamp of 0 for 0x3c00001
+xorg-x11-server-Xorg-21.1.26-1.fc45.x86_64
+===
+Dec 29 06:47:56 ajar systemd[2789]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 29 06:47:56 ajar systemd[2789]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 29 06:47:56 ajar systemd[2789]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 29 06:47:56 ajar wireplumber[3122]: spa.bluez5: BlueZ system service is not available
+Dec 29 06:47:56 ajar spice-vdagent[3153]: vdagent virtio channel /dev/virtio-ports/com.redhat.spice.0 does not exist, exiting
+Dec 29 06:47:56 ajar wireplumber[3122]: [0:00:43.558679020] [3122]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2
+Dec 29 06:47:57 ajar systemd[2789]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+Dec 29 06:47:57 ajar systemd[2789]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+Dec 29 06:47:57 ajar systemd[2789]: Starting gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+Dec 29 06:47:57 ajar systemd[2789]: Started gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+Dec 29 06:47:57 ajar systemd[2789]: Starting gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+Dec 29 06:47:57 ajar systemd[2789]: Started gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+Dec 29 06:47:57 ajar systemd[2789]: Starting gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+Dec 29 06:47:57 ajar systemd[2789]: Started dbus-:1.2-org.gnome.OnlineAccounts@0.service.
+Dec 29 06:47:57 ajar goa-daemon[3224]: goa-daemon version 3.58.1 starting
+Dec 29 06:47:57 ajar systemd[2789]: Started dbus-:1.2-org.gnome.Identity@0.service.
+Dec 29 06:47:57 ajar systemd[2789]: Started gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+Dec 29 06:47:58 ajar systemd[2789]: Starting cinnamon-background-daemon.service - Cinnamon background daemon...
+Dec 29 06:47:58 ajar goa-identity-se[3230]: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+Dec 29 06:47:58 ajar cinnamon-background-daemon[3263]: Starting up
+Dec 29 06:47:58 ajar cinnamon-background-daemon[3263]: MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+Dec 29 06:47:58 ajar cinnamon-background-daemon[3263]: MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+Dec 29 06:47:58 ajar systemd[2789]: Starting oo7-daemon.service - Secret service (oo7 implementation)...
+Dec 29 06:47:58 ajar systemd[2789]: Starting uresourced.service - User resource assignment daemon...
+Dec 29 06:47:58 ajar systemd[2789]: Starting xdg-user-dirs.service - User folders update...
+Dec 29 06:47:58 ajar systemd[2789]: Started cinnamon-background-daemon.service - Cinnamon background daemon.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-blueman-3299.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-cinnamon-killer-daemon-3285.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-geoclue-demo-agent-3284.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-localsearch-3-3300.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-nemo-autostart-3305.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-org.gnome.Evolution-alarm-notify-3286.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Started app-cinnamon-sealertauto-3304.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:47:58 ajar systemd[2789]: Finished xdg-user-dirs.service - User folders update.
+Dec 29 06:47:58 ajar systemd[2789]: Started uresourced.service - User resource assignment daemon.
+Dec 29 06:47:58 ajar systemd[2789]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+Dec 29 06:47:58 ajar oo7-daemon[3312]: 2026-12-29T06:47:58.727789Z  WARN oo7_daemon::capability: No process capabilities; relying on RLIMIT_MEMLOCK to lock memory
+Dec 29 06:47:58 ajar oo7-daemon[3312]: 2026-12-29T06:47:58.727817Z  WARN oo7_daemon::capability: Failed to lock memory pages (secrets may be swapped to disk): Cannot allocate memory (os error 12)
+Dec 29 06:47:59 ajar systemd[2789]: Starting evolution-source-registry.service - Evolution source registry...
+Dec 29 06:47:59 ajar cinnamon-killer-daemon[3285]: Bound Cinnamon restart to <Control><Alt>Escape.
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.239719Z  INFO oo7_daemon: Starting oo7-daemon
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.239750Z  INFO oo7_daemon::service::lifecycle: Starting PAM listener
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.241989Z  INFO oo7_daemon::pam_listener: PAM listener started on /run/user/1000/oo7-pam.sock
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.242888Z  INFO oo7_daemon::service::discovery: No keyrings discovered in data directory
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.242908Z  INFO oo7_daemon::service::lifecycle: No default collection found, creating 'Login' keyring
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.245330Z  INFO oo7_daemon::service::lifecycle: Created default 'Login' collection (locked)
+Dec 29 06:47:59 ajar oo7-daemon[3312]: 2026-12-29T06:47:59.245343Z  INFO oo7_daemon::service::lifecycle: Setting up collection 'login' (alias: default).
+Dec 29 06:47:59 ajar systemd[2789]: Started oo7-daemon.service - Secret service (oo7 implementation).
+Dec 29 06:47:59 ajar systemd[2789]: Reached target cinnamon-session.target - Cinnamon graphical session.
+Dec 29 06:47:59 ajar systemd[2789]: Reached target graphical-session.target - Current graphical user session.
+Dec 29 06:47:59 ajar systemd[2789]: spice-vdagent.service - Spice guest session agent skipped, unmet condition check ConditionPathExists=/run/spice-vdagentd/spice-vdagent-sock
+Dec 29 06:47:59 ajar systemd[2789]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 29 06:47:59 ajar systemd[2789]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 29 06:47:59 ajar systemd[2789]: Started evolution-source-registry.service - Evolution source registry.
+Dec 29 06:47:59 ajar systemd[2789]: Starting evolution-calendar-factory.service - Evolution calendar service...
+Dec 29 06:47:59 ajar systemd[2789]: Started evolution-calendar-factory.service - Evolution calendar service.
+Dec 29 06:47:59 ajar systemd[2789]: Starting evolution-addressbook-factory.service - Evolution address book service...
+Dec 29 06:47:59 ajar systemd[2789]: Starting obex.service - Bluetooth OBEX service...
+Dec 29 06:48:00 ajar obexd[3500]: OBEX daemon 5.88
+Dec 29 06:48:00 ajar mpris-proxy[2808]: org.bluez.obex appeared
+Dec 29 06:48:00 ajar systemd[2789]: Started obex.service - Bluetooth OBEX service.
+Dec 29 06:48:00 ajar mpris-proxy[2808]: Bluetooth Obex Client /org/bluez/obex found
+Dec 29 06:48:00 ajar systemd[2789]: Started evolution-addressbook-factory.service - Evolution address book service.
+Dec 29 06:48:00 ajar systemd[2789]: Started dbus-:1.2-org.cinnamon.CalendarServer@0.service.
+Dec 29 06:48:01 ajar systemd[2789]: Starting ibus-portal.service - IBus Portal...
+Dec 29 06:48:01 ajar systemd[2789]: Started ibus-portal.service - IBus Portal.
+Dec 29 06:48:03 ajar systemd[2789]: Started app-cinnamon-ajar-welcome-3780.scope - Application launched by cinnamon-session-binary.
+Dec 29 06:48:04 ajar systemd[2789]: Starting xdg-desktop-portal.service - Portal service...
+Dec 29 06:48:04 ajar systemd[2789]: Starting xdg-permission-store.service - sandboxed app permission store...
+Dec 29 06:48:04 ajar systemd[2789]: Started xdg-permission-store.service - sandboxed app permission store.
+Dec 29 06:48:04 ajar systemd[2789]: Starting xdg-document-portal.service - flatpak document portal service...
+Dec 29 06:48:04 ajar systemd[2789]: Started xdg-document-portal.service - flatpak document portal service.
+Dec 29 06:48:04 ajar systemd[2789]: Starting xdg-desktop-portal-xapp.service - Portal service (XApp implementation)...
+Dec 29 06:48:04 ajar sshd-session[3784]: Received disconnect from 10.0.2.2 port 55660:11: disconnected by user
+Dec 29 06:48:04 ajar sshd-session[3784]: Disconnected from user tester 10.0.2.2 port 55660
+Dec 29 06:48:04 ajar systemd[2789]: Started xdg-desktop-portal-xapp.service - Portal service (XApp implementation).
+Dec 29 06:48:04 ajar systemd[2789]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Dec 29 06:48:04 ajar systemd[2789]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Dec 29 06:48:04 ajar systemd[2789]: Started xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:04 ajar systemd[2789]: Starting oo7-portal.service - Secret portal service (oo7 implementation)...
+Dec 29 06:48:04 ajar oo7-portal[3903]: 2026-12-29T06:48:04.586053Z  INFO oo7_portal: Initializing oo7-portal 0.7.3
+Dec 29 06:48:04 ajar systemd[2789]: Started oo7-portal.service - Secret portal service (oo7 implementation).
+Dec 29 06:48:05 ajar python3[3780]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:48:05 ajar python3[3780]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:48:20 ajar cinnamon-calendar-server[3532]: SET TIME: from 2026-11-29T00:00:00Z to 2027-01-09T23:59:59Z
+Dec 29 06:48:20 ajar cinnamon-calendar-server[3532]: couldn't retrieve Clockenstein events: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 06:48:30 ajar sshd-session[4089]: Received disconnect from 10.0.2.2 port 39408:11: disconnected by user
+Dec 29 06:48:30 ajar sshd-session[4089]: Disconnected from user tester 10.0.2.2 port 39408
+Dec 29 06:48:33 ajar sshd-session[4135]: Received disconnect from 10.0.2.2 port 58342:11: disconnected by user
+Dec 29 06:48:33 ajar sshd-session[4135]: Disconnected from user tester 10.0.2.2 port 58342
+Dec 29 06:48:38 ajar sshd-session[4175]: Received disconnect from 10.0.2.2 port 58358:11: disconnected by user
+Dec 29 06:48:38 ajar sshd-session[4175]: Disconnected from user tester 10.0.2.2 port 58358
+Dec 29 06:48:40 ajar systemd[2789]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 06:49:05 ajar sshd-session[4219]: Received disconnect from 10.0.2.2 port 58364:11: disconnected by user
+Dec 29 06:49:05 ajar sshd-session[4219]: Disconnected from user tester 10.0.2.2 port 58364
+Dec 29 06:49:05 ajar sshd-session[4568]: Received disconnect from 10.0.2.2 port 56046:11: disconnected by user
+Dec 29 06:49:05 ajar sshd-session[4568]: Disconnected from user tester 10.0.2.2 port 56046
+Dec 29 06:49:06 ajar kate[4978]: Sonnet: No speller backends available!
+Dec 29 06:49:22 ajar systemd[2789]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 06:49:22 ajar systemd[2789]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 06:49:22 ajar ksecretd[5142]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:49:22 ajar kwalletd6[5133]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.119'
+Dec 29 06:49:22 ajar kwalletd6[5133]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:49:22 ajar kwalletd6[5133]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:49:32 ajar ark[5352]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:49:32 ajar ark[5352]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:49:42 ajar kate[5542]: Sonnet: No speller backends available!
+Dec 29 06:49:52 ajar sshd-session[4604]: Received disconnect from 10.0.2.2 port 56048:11: disconnected by user
+Dec 29 06:49:52 ajar sshd-session[4604]: Disconnected from user tester 10.0.2.2 port 56048
+Dec 29 06:49:53 ajar sshd-session[5590]: Received disconnect from 10.0.2.2 port 47438:11: disconnected by user
+Dec 29 06:49:53 ajar sshd-session[5590]: Disconnected from user tester 10.0.2.2 port 47438
+Dec 29 06:49:54 ajar sshd-session[5627]: Received disconnect from 10.0.2.2 port 47446:11: disconnected by user
+Dec 29 06:49:54 ajar sshd-session[5627]: Disconnected from user tester 10.0.2.2 port 47446
+Dec 29 06:50:30 ajar sshd-session[5663]: Received disconnect from 10.0.2.2 port 47456:11: disconnected by user
+Dec 29 06:50:30 ajar sshd-session[5663]: Disconnected from user tester 10.0.2.2 port 47456
+Dec 29 06:50:32 ajar systemd[2789]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 06:50:32 ajar grub2-set-bootflag[6304]: Creating tmpfile failed: Read-only file system
+Dec 29 06:50:32 ajar systemd[2789]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 06:50:32 ajar systemd[2789]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 06:50:32 ajar systemd[2789]: Failed to start grub-boot-success.service - Mark boot as successful.
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 06:47 .
+drwxr-xr-x. 18 root root       3980 Dec 29 06:47 ..
+drwxr-xr-x.  2 root root         80 Dec 29 06:47 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 06:47 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 06:47 renderD128
