@@ -212,6 +212,44 @@ Tests (VM, GitHub Actions, run 52311260092): 62 of 62 checks pass: KDE 32, GNOME
 - Firefox bookmarks are saved as a file to import (Firefox: Bookmarks, Manage bookmarks, Import and Backup); they are not added to Firefox automatically.
 - The welcome app is tested on KDE only; on GNOME the test checks that it opens.
 
+## Phase 6: Mac apps, Android apps and the remaining extras
+
+**Mac Apps (experimental)** (`ajar-mac`, opens .dmg, .pkg, .app and .zip files):
+- Before installing, Ajar looks inside the file and says what the app was made for (Intel, Apple silicon, PowerPC or classic Mac OS) and what Darling's app database says about it (read online; the database has no licence, so it isn't copied into Ajar).
+- Apps made only for Apple silicon are refused before anything is installed, with an explanation and suggestions.
+- Darling isn't part of Ajar, because it contains Apple's open-source code. The first time a Mac app is opened, Ajar asks, then downloads the newest Darling build from Darling's own server, checks it against Darling's checksums and installs it (about 40 seconds in the test).
+- When an app doesn't start, Ajar offers a Linux version or a similar app, or Darling's app database. A macOS virtual machine is only offered when the computer is a real Mac.
+- No Apple software or files are included in Ajar.
+
+**Android Apps** (`ajar-android`, opens .apk files): Waydroid from Fedora. The first time, Ajar asks, then downloads Android (LineageOS) from Waydroid's own server. Installed Android apps appear in the normal app menu. F-Droid can be added on request. On computers or virtual machines whose graphics Waydroid can't share, Android draws in software.
+
+**Backup** (`ajar-backup`): copies the home folder to a USB drive with restic; after the first backup only changes are copied. Automatic backups every day when the drive is plugged in (checked every 15 minutes), keeping 7 daily, 4 weekly and 12 monthly copies. Optional password. Old backups can be opened as folders, and restored into a new folder (whole or a single file); nothing at home is overwritten.
+
+**Rescue** (on the USB stick, "Rescue Ajar" in the start menu): finds Ajar on the disk (unlocking an encrypted disk if needed), starts the previous version, repairs startup (puts the start-up files back and makes the current version the default), opens personal files read-only to copy them off, and checks the disk without changing it.
+
+**Drivers** (`ajar-drivers`): shows the graphics card, Wi-Fi, Bluetooth, printers, scanners and Secure Boot. For NVIDIA cards there are NVIDIA versions of the KDE and GNOME images (`ajar-os-nvidia`, `ajar-os-gnome-nvidia`), built from Universal Blue's signed NVIDIA driver packages (the same packages Bluefin and Aurora use); the Drivers app switches to them and, with Secure Boot on, enrols the signing key (one-time password `ajar1234` at the next start). Broadcom Wi-Fi's driver can be switched on. Printing (CUPS, HP's driver, driverless printers) and scanning (SANE, driverless scanners) are included.
+
+**Games** (`ajar-games`): Lutris, GameMode, gamescope, MangoHud with GOverlay, and controller support are included. Steam and Heroic are installed from Flathub only after asking (Steam's question says it isn't open source and is packaged by the Flathub community rather than by Valve). One switch turns on the performance overlay for all games (Right Shift + F12 hides it).
+
+**Languages and accessibility** (`ajar-access`, and a new Accessibility page in Welcome to Ajar): screen reader (Orca, also Meta+Alt+S), magnifier, large text; typing methods for Chinese, Japanese, Korean, Hindi and other Indian languages, Urdu, Arabic, Persian, Amharic, Thai, Vietnamese, and word suggestions; fonts for the world's main scripts.
+
+**No ads, no tracking, no account**: Fedora's anonymous system count (countme) is switched off; Firefox's telemetry, studies and sponsored items are switched off by policy; no Ajar feature needs an account.
+
+Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
+- Extras on KDE: 19 of 19. Extras on GNOME: 19 of 19 (packages, no tracking, the six new apps in the menu, backup to a USB stick and restore of the older backup and of one file, automatic backup, screen reader, magnifier, large text, typing methods, Games and its overlay, Steam's question, Drivers and its window).
+- Android: 8 of 8: Android downloaded from Waydroid's server, F-Droid installed from its .apk, appears in the app menu and opens in a window.
+- NVIDIA images: KDE 8 of 8, GNOME 8 of 8: NVIDIA's driver 620.85.02 matches the kernel and is signed, the NVIDIA kernel settings are used, the driver is in the start-up files, and the desktop starts on a computer without an NVIDIA card. The driver itself can't load in the test machine (no NVIDIA card).
+- Mac apps: 11 of 11 checks; 14 real apps from their official sites, results in [MAC-APPS.md](MAC-APPS.md), failures included.
+
+### Known gaps in phase 6
+- Mac apps are experimental: in the test, 6 of 12 Intel-capable apps opened a window (VLC, KeePassXC, Transmission, HandBrake, Rectangle, and Audacity as far as its start screen); Firefox ran without a window; Maccy, AltTab, iTerm2 and Stats stop because Darling lacks parts of newer macOS (SwiftData, newer WebKit and CoreServices functions); Python's installer package installs, but IDLE stops because the package's after-install step needs a command Darling lacks.
+- Darling on Fedora 45: sound and video decoding inside Mac apps need FFmpeg 8 and libjpeg8, which Fedora 45 doesn't have.
+- Darling's builds are kept for 7 days on its server; if its server changes, Mac Apps can't be set up until Ajar is updated.
+- Android runs in software drawing in the test machine; with a real Intel or AMD graphics card it uses the card. NVIDIA cards need software drawing (a Waydroid limit).
+- The NVIDIA driver could not be tested with a real NVIDIA card; only the parts that don't need the card are tested.
+- Changing the backup password after the first backup isn't supported yet.
+- Steam and Heroic were not installed in the test (that needs the user's yes, and Steam needs an account).
+
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
 2. Signing: left out for now (Raghav's choice). GitHub doesn't let Claude's sessions write Actions secrets, so the key has to come from Raghav.

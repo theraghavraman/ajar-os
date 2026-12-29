@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Games
+GenericName=Set up gaming
+Comment=Steam, Heroic, Lutris, controllers and the performance overlay
+Exec=ajar-games
+Icon=applications-games
+Categories=Game;Settings;
+Keywords=steam;heroic;lutris;controller;gamepad;mangohud;overlay;fps;

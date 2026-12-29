@@ -181,4 +181,27 @@ sed -i -e 's/^Exec=.*/Exec=ajar-installer/' -e 's/^Name=.*/Name=Install Ajar/' \
 sed -i '/^Name\[/d' /usr/share/applications/liveinst.desktop
 grep -E '^(Name|Exec)=' /usr/share/applications/liveinst.desktop
 
+# Phase 6: Rescue Ajar. The "Rescue Ajar" boot entry (iso.yaml) adds
+# ajar.rescue=1; the rescue window then opens by itself after the live
+# session starts. The welcome app is for installed systems only.
+rm -f /etc/xdg/autostart/ajar-welcome.desktop
+cat >/etc/xdg/autostart/ajar-rescue.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Rescue Ajar
+Exec=ajar-rescue --if-rescue-boot
+Icon=ajar-logo-icon
+NoDisplay=true
+X-KDE-autostart-phase=2
+DESK
+cat >/usr/share/applications/ajar-rescue.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Rescue Ajar
+GenericName=Repair startup and recover files
+Exec=ajar-rescue
+Icon=ajar-logo-icon
+Categories=System;
+DESK
+
 dnf5 clean all

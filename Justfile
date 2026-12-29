@@ -103,6 +103,15 @@ build $target_image=image_name $tag=default_tag:
     if [[ -n "${DESKTOP:-}" ]]; then BUILD_ARGS+=("--build-arg" "DESKTOP=${DESKTOP}"); fi
     if [[ -n "${BASE_IMAGE:-}" ]]; then BUILD_ARGS+=("--build-arg" "BASE_IMAGE=${BASE_IMAGE}"); fi
     if [[ -n "${IMAGE_REF:-}" ]]; then BUILD_ARGS+=("--build-arg" "IMAGE_REF=${IMAGE_REF}"); fi
+    # Phase 6: the NVIDIA images add Universal Blue's NVIDIA packages built for
+    # the base image's kernel.
+    CONTAINERFILE=Containerfile
+    if [[ "${NVIDIA:-false}" == "true" ]]; then
+        KVER=$(skopeo inspect "docker://${BASE_IMAGE}" | jq -r '.Labels["ostree.linux"]')
+        FEDORA=$(skopeo inspect "docker://${BASE_IMAGE}" | jq -r '.Labels["org.opencontainers.image.version"]' | cut -d. -f1)
+        BUILD_ARGS+=("--build-arg" "AKMODS_IMAGE=ghcr.io/ublue-os/akmods-nvidia-open:main-${FEDORA}-${KVER%.x86_64}")
+        CONTAINERFILE=Containerfile.nvidia
+    fi
     LABELS=()
     if [[ -z "$(git status -s)" ]]; then
         GIT_SHA=$(git rev-parse --short HEAD)
@@ -126,7 +135,7 @@ build $target_image=image_name $tag=default_tag:
     LABELS+=("--label" "org.opencontainers.image.vendor={{ repo_organization }}")
 
     # This actually builds the image!
-    PODMAN_BUILD_ARGS=("${BUILD_ARGS[@]}" "${LABELS[@]}" --pull=newer --tag "${target_image}:${tag}" --file Containerfile)
+    PODMAN_BUILD_ARGS=("${BUILD_ARGS[@]}" "${LABELS[@]}" --pull=newer --tag "${target_image}:${tag}" --file "${CONTAINERFILE}")
 
     podman build "${PODMAN_BUILD_ARGS[@]}" .
 

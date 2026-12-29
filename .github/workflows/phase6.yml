@@ -1,0 +1,118 @@
+---
+name: Phase 6 test (Mac apps, Android apps, extras)
+
+on:
+  push:
+    branches: [phase6]
+    paths: ['build_files/**', 'system_files/**', 'branding/**', 'Containerfile', 'Containerfile.nvidia',
+            'tests/vm/phase6_test.py', 'tests/vm/fetch_test_apps.py', 'tests/vm/phase4_test.py',
+            'tests/vm/qemu_vm.py', '.github/workflows/phase6.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  test:
+    name: ${{ matrix.t.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        t:
+          - {mode: extras, desktop: kde, name: "Extras on KDE Plasma", image: ajar-os, base: "ghcr.io/ublue-os/kinoite-main:45", nvidia: false, branch: extras-kde}
+          - {mode: extras, desktop: gnome, name: "Extras on GNOME", image: ajar-os-gnome, base: "ghcr.io/ublue-os/silverblue-main:45", nvidia: false, branch: extras-gnome}
+          - {mode: mac, desktop: kde, name: "Mac apps with Darling", image: ajar-os, base: "ghcr.io/ublue-os/kinoite-main:45", nvidia: false, branch: mac}
+          - {mode: android, desktop: kde, name: "Android apps with Waydroid", image: ajar-os, base: "ghcr.io/ublue-os/kinoite-main:45", nvidia: false, branch: android}
+          - {mode: nvidia, desktop: kde, name: "NVIDIA version (KDE)", image: ajar-os-nvidia, base: "ghcr.io/ublue-os/kinoite-main:45", nvidia: true, branch: nvidia-kde}
+          - {mode: nvidia, desktop: gnome, name: "NVIDIA version (GNOME)", image: ajar-os-gnome-nvidia, base: "ghcr.io/ublue-os/silverblue-main:45", nvidia: true, branch: nvidia-gnome}
+    permissions:
+      contents: write   # only to publish results to test-results-phase6-* branches
+    env:
+      IMAGE: localhost/${{ matrix.t.image }}:test
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
+        with:
+          tool-cache: true
+      - name: Put container storage on a compressed btrfs file
+        run: |
+          set -x
+          sudo truncate -s 150G /mnt/podman-storage.img
+          sudo mkfs.btrfs -f -m single -d single /mnt/podman-storage.img
+          sudo podman system reset --force
+          LOOP=$(sudo losetup --find --show --direct-io=on /mnt/podman-storage.img)
+          sudo mkdir -p /mnt/podman-storage
+          sudo mount -o compress-force=zstd:1,discard=async,noatime "$LOOP" /mnt/podman-storage
+          sudo mkdir -p /mnt/podman-storage/storage /mnt/podman-storage/tmp /mnt/podman-storage/work
+          sudo mount --bind /mnt/podman-storage/storage /var/lib/containers/storage
+          sudo chown "$(id -u):$(id -g)" /mnt/podman-storage/work
+          df -h
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build the image
+        run: |
+          ARGS=(--build-arg DESKTOP=${{ matrix.t.desktop }} --build-arg BASE_IMAGE=${{ matrix.t.base }}
+                --build-arg IMAGE_REF=ghcr.io/theraghavraman/${{ matrix.t.image }})
+          FILE=Containerfile
+          if [ "${{ matrix.t.nvidia }}" = true ]; then
+            KVER=$(skopeo inspect "docker://${{ matrix.t.base }}" | jq -r '.Labels["ostree.linux"]')
+            FEDORA=$(skopeo inspect "docker://${{ matrix.t.base }}" | jq -r '.Labels["org.opencontainers.image.version"]' | cut -d. -f1)
+            ARGS+=(--build-arg "AKMODS_IMAGE=ghcr.io/ublue-os/akmods-nvidia-open:main-${FEDORA}-${KVER%.x86_64}")
+            FILE=Containerfile.nvidia
+            echo "kernel $KVER, Fedora $FEDORA"
+          fi
+          sudo env TMPDIR=/mnt/podman-storage/tmp podman build --pull=newer "${ARGS[@]}" -f "$FILE" -t "$IMAGE" .
+          sudo podman run --rm "$IMAGE" bash -c 'cat /usr/share/ajar/phase6-packages.txt | tail -40'
+      - name: Download the test apps
+        if: matrix.t.mode == 'mac' || matrix.t.mode == 'android'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tests/vm/fetch_test_apps.py /mnt/podman-storage/work/test-apps
+      - name: Install the VM tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils ovmf python3-pil openssh-client
+      - name: Run the phase 6 test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 tests/vm/phase6_test.py --mode ${{ matrix.t.mode }} --desktop ${{ matrix.t.desktop }} \
+            --image "$IMAGE" --image-name ${{ matrix.t.image }} --apps /mnt/podman-storage/work/test-apps \
+            --workdir /mnt/podman-storage/work --out "$PWD/vm-results"
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p vm-results/logs
+          for d in /mnt/podman-storage/work/phase6/p6-*; do
+            for f in serial.log qemu-command.txt qemu-stderr.log; do
+              sudo cp "$d/$f" "vm-results/logs/$(basename "$d")-$f" 2>/dev/null || true
+            done
+          done
+          cp /mnt/podman-storage/work/test-apps/apps.json vm-results/logs/ 2>/dev/null || true
+          sudo chown -R "$(id -u):$(id -g)" vm-results || true
+          [ -f vm-results/results.md ] && { echo "## ${{ matrix.t.name }}"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: test-results-phase6-${{ matrix.t.branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -d vm-results ] || exit 0
+          cd vm-results
+          { echo "# Phase 6 test: ${{ matrix.t.name }}"; echo; echo "- Commit: ${GITHUB_SHA::7} (${GITHUB_REF_NAME})";
+            echo "- Run: $RUN_URL"; echo; cat results.md 2>/dev/null || echo "No results file.";
+            [ -f MAC-APPS.md ] && { echo; cat MAC-APPS.md; }; } > README.md
+          git init -q -b "$BRANCH"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Phase 6 results for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"

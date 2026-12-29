@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Backup
+GenericName=Back up and restore personal files
+Comment=Back up your files to a USB drive automatically, and restore them
+Exec=ajar-backup
+Icon=drive-removable-media
+Categories=System;Utility;Archiving;
+Keywords=backup;restore;usb;copy;

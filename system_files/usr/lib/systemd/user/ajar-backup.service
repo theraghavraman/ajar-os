@@ -1,0 +1,8 @@
+[Unit]
+Description=Ajar Backup: back up personal files when the backup drive is plugged in
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ajar-backup --auto-check
+Nice=10
+IOSchedulingClass=idle

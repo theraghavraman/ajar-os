@@ -22,6 +22,10 @@ application/vnd.flatpak ajar-install.desktop
 application/vnd.flatpak.ref ajar-install.desktop
 application/vnd.snap ajar-install.desktop
 application/x-run-installer ajar-install.desktop
+# Mac apps (phase 6)
+application/x-apple-diskimage ajar-mac.desktop
+application/x-newton-compatible-pkg ajar-mac.desktop
+application/x-xar ajar-mac.desktop
 application/x-shellscript ajar-install.desktop
 application/x-compressed-tar ajar-install.desktop
 application/x-bzip-compressed-tar ajar-install.desktop

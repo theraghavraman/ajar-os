@@ -1,0 +1,63 @@
+#!/usr/bin/python3 -sP
+"""Root helper for Android Apps: set up Waydroid.
+
+--init       download Android from Waydroid's own server (waydroid init) and
+             start Waydroid's container service
+--software   use software drawing (for computers and virtual machines whose
+             graphics Waydroid can't share)
+"""
+import configparser
+import os
+import subprocess
+import sys
+
+CFG = "/var/lib/waydroid/waydroid.cfg"
+# Waydroid's own download server (the addresses given in Waydroid's docs).
+SYSTEM_OTA = "https://ota.waydro.id/system"
+VENDOR_OTA = "https://ota.waydro.id/vendor"
+
+
+def sh(cmd, check=True):
+    print("+", " ".join(cmd), flush=True)
+    r = subprocess.run(cmd)
+    if check and r.returncode != 0:
+        raise SystemExit(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}).")
+    return r.returncode
+
+
+def software():
+    c = configparser.ConfigParser()
+    c.optionxform = str
+    c.read(CFG)
+    if not c.has_section("properties"):
+        c.add_section("properties")
+    c.set("properties", "ro.hardware.gralloc", "default")
+    c.set("properties", "ro.hardware.egl", "swiftshader")
+    with open(CFG, "w") as f:
+        c.write(f)
+    sh(["waydroid", "upgrade", "--offline"], check=False)
+    print("Waydroid now draws in software.", flush=True)
+
+
+def main():
+    if os.geteuid() != 0:
+        raise SystemExit("This helper must run as root (through pkexec).")
+    args = sys.argv[1:]
+    if not args or any(a not in ("--init", "--software") for a in args):
+        raise SystemExit("usage: android-system [--init] [--software]")
+    if "--init" in args:
+        sh(["waydroid", "init", "-c", SYSTEM_OTA, "-v", VENDOR_OTA])
+        images = configparser.ConfigParser()
+        images.read(CFG)
+        path = images.get("waydroid", "images_path", fallback="/var/lib/waydroid/images")
+        missing = [n for n in ("system.img", "vendor.img") if not os.path.exists(os.path.join(path, n))]
+        if missing:
+            raise SystemExit("Android wasn't downloaded: " + ", ".join(missing) + " missing in " + path)
+        sh(["systemctl", "enable", "waydroid-container.service"], check=False)
+    if "--software" in args:
+        software()
+    sh(["systemctl", "restart", "waydroid-container.service"], check=False)
+
+
+if __name__ == "__main__":
+    main()

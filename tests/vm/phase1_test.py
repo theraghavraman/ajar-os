@@ -271,6 +271,7 @@ def main() -> int:
     ap.add_argument("--payload-image", default="ghcr.io/theraghavraman/ajar-os:latest")
     ap.add_argument("--workdir", type=Path, default=Path("tests/vm/_work"))
     ap.add_argument("--out", type=Path, default=Path("tests/vm/_work/results"))
+    ap.add_argument("--rescue", action="store_true", help="phase 6: also test Rescue Ajar from the USB stick")
     a = ap.parse_args()
 
     work = a.workdir.resolve()
@@ -569,6 +570,7 @@ def main() -> int:
         rc, _ = ssh("test -f /usr/share/ajar/update-test-marker")
         R.add("Rollback returns to the previous version after a restart", rc != 0,
               "marker file is gone" if rc != 0 else "marker file is still there")
+        ssh("echo 'my letter, kept safe' > ~/rescue-marker.txt; sync")
         ssh("sudo systemctl poweroff", timeout=30)
         try:
             vm.wait_exit(300)
@@ -584,7 +586,125 @@ def main() -> int:
     after = sha256(bystander)
     R.add("The disk that was not chosen is still unchanged after updates and rollback", after == bystander_sum,
           f"sha256 {after[:16]}...")
+    if a.rescue:
+        rescue_test(R, iso, ovmf, work, target, bystander, key, shots, vars3)
+        after = sha256(bystander)
+        R.add("Rescue: the disk that was not chosen is still unchanged", after == bystander_sum, f"sha256 {after[:16]}...")
     return 1 if R.failed else 0
+
+
+def _json_from(out: str):
+    """The JSON object a command printed on the serial console (after the echoed
+    command). The shell's terminal escape codes can sit on the same line."""
+    import re
+    clean = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", out)
+    clean = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", clean).replace("\r", "")
+    i = clean.find("{")
+    while i >= 0:
+        try:
+            return json.JSONDecoder().raw_decode(clean[i:])[0]
+        except ValueError:
+            i = clean.find("{", i + 1)
+    return None
+
+
+def rescue_test(R, iso, ovmf, work, target, bystander, key, shots, vars_installed):
+    """Phase 6: start the USB stick's "Rescue Ajar" entry and repair a broken system."""
+    cfg = (work / "isofiles/boot/grub2/grub.cfg").read_text()
+    i = cfg.find("Rescue Ajar")
+    block = cfg[i:cfg.find("}", i)] if i >= 0 else ""
+    m = re.search(r"^\s*linux\s+/images/pxeboot/vmlinuz\s+(.*)$", block, re.M)
+    R.add("Rescue: the USB stick's boot menu has a \"Rescue Ajar\" entry", bool(m and "ajar.rescue=1" in m.group(1)),
+          block[:300] if block else cfg[-600:])
+    if not m:
+        return
+    kernel, initrd = work / "isofiles/images/pxeboot/vmlinuz", work / "isofiles/images/pxeboot/initrd.img"
+    vars_r = work / "vars-rescue.fd"
+    shutil.copy(ovmf["vars"], vars_r)
+    append = m.group(1).replace("quiet", "").replace("rhgb", "").strip() + " console=tty0 console=ttyS0,115200"
+    vm = VM("7-rescue", work, pflash(ovmf["code"], vars_r) + cdrom(iso)
+            + disk(target, TARGET_SERIAL, "qcow2") + disk(bystander, BYSTANDER_SERIAL, "raw")
+            + ["-kernel", str(kernel), "-initrd", str(initrd), "-append", append])
+    try:
+        s = vm.serial
+        s.expect(r"login:", timeout=900)
+        s.send("liveuser\n")
+        mm = s.expect(r"(Password:|\$ )", timeout=120)
+        if mm.group(1) == "Password:":
+            s.send("\n")
+            s.expect(r"\$ ", timeout=60)
+        rc, _ = s.run("timeout 900 bash -c 'until pgrep -f [a]jar-rescue >/dev/null; do sleep 5; done'", timeout=960)
+        time.sleep(25)
+        png = vm.qmp.screenshot(shots / "07-rescue-window.png")
+        R.add("Rescue: the Rescue Ajar window opens by itself", rc == 0, f"{unique_colors(png)} colours on screen")
+        H = "sudo /usr/libexec/ajar/rescue-system"
+        rc, out = s.run(f"{H} --find", timeout=600)
+        found = _json_from(out) or {}
+        systems = found.get("systems", [])
+        sysid = systems[0]["id"] if systems else None
+        R.add("Rescue: finds the installed Ajar system and its versions",
+              bool(systems) and len(systems[0]["deployments"]) >= 2, json.dumps(found)[:800])
+        if not sysid:
+            return
+        rc, out = s.run(f"{H} --files {sysid}; for h in $({H} --files {sysid} | jq -r '.homes[]'); do "
+                        "sudo cat \"$h\"/tester/rescue-marker.txt 2>/dev/null; done", timeout=300)
+        R.add("Rescue: opens the personal files (read-only) so they can be copied off",
+              "my letter, kept safe" in out, out[-600:])
+        rc, out = s.run(f"{H} --previous {sysid}", timeout=600)
+        prev = _json_from(out) or {}
+        R.add("Rescue: \"Start the previous version\" makes the earlier version the default",
+              rc == 0 and prev.get("ok") is True and prev.get("before") != prev.get("after"), json.dumps(prev)[:1200])
+        # Break the startup files, as a failed disk tool or another system's installer might.
+        esp = f"$(lsblk -lnpo PATH,PARTTYPE /dev/disk/by-id/virtio-{TARGET_SERIAL} | awk 'tolower($2)==\"c12a7328-f81f-11d2-ba4b-00a0c93ec93b\" {{print $1}}')"
+        rc, out = s.run(f"sudo umount /run/ajar-rescue/*-rw/*/boot/efi /run/ajar-rescue/*-rw/boot/efi 2>/dev/null; "
+                        f"sudo mkdir -p /mnt/esp && sudo mount {esp} /mnt/esp && "
+                        "sudo mv /mnt/esp/EFI/fedora /mnt/esp/EFI-fedora.broken && sudo rm -rf /mnt/esp/EFI/BOOT && "
+                        "ls -R /mnt/esp | head -20; sudo umount /mnt/esp", timeout=120)
+        R.add("Rescue test: the startup files on the EFI partition were removed (broken on purpose)", rc == 0,
+              out[-400:], required=False)
+        rc, out = s.run(f"{H} --repair-boot {sysid}", timeout=1200)
+        rep = _json_from(out) or {}
+        files = " ".join(rep.get("files", []))
+        R.add("Rescue: \"Repair startup\" puts the startup files back",
+              rc == 0 and "shimx64.efi" in files.lower() and "grubx64.efi" in files.lower(), out[-1500:])
+        rc, out = s.run(f"{H} --unmount; {H} --check {sysid}", timeout=1800)
+        chk = _json_from(out) or {}
+        R.add("Rescue: \"Check the disk\" checks it without changing it", chk.get("rc") is not None,
+              json.dumps(chk)[:600], required=False)
+        s.run(f"{H} --unmount; sync", timeout=120)
+        s.send("sudo systemctl poweroff\n")
+        try:
+            vm.wait_exit(180)
+        except TestFailure:
+            pass
+    except TestFailure as e:
+        R.add("Rescue tests ran to the end", False, str(e))
+        return
+    finally:
+        vm.kill()
+    # Start from the disk again, with Secure Boot on, as after a real repair.
+    vars4 = work / "vars-after-rescue.fd"
+    shutil.copy(vars_installed, vars4)
+    vm = VM("8-after-rescue", work, pflash(ovmf["code_sb"], vars4)
+            + disk(target, TARGET_SERIAL, "qcow2") + disk(bystander, BYSTANDER_SERIAL, "raw")
+            + ["-netdev", f"user,id=n0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22", "-device", "virtio-net-pci,netdev=n0"],
+            no_reboot=False)
+    try:
+        ssh = SSH(key, user="tester")
+        up = ssh.wait_up(1800)
+        R.add("Rescue: after the repair the computer starts Ajar again (Secure Boot on)", up)
+        if up:
+            rc, _ = ssh("test -f /usr/share/ajar/update-test-marker")
+            R.add("Rescue: it started the previous version, as chosen in Rescue", rc == 0,
+                  "the previous version's marker file is present" if rc == 0 else "marker missing")
+            vm.qmp.screenshot(shots / "08-after-rescue.png")
+            ssh("sudo systemctl poweroff", timeout=30)
+            try:
+                vm.wait_exit(300)
+            except TestFailure:
+                pass
+    finally:
+        vm.kill()
 
 
 if __name__ == "__main__":
