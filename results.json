@@ -1,0 +1,50 @@
+[
+  {
+    "name": "KDE Plasma: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Android: Waydroid is installed and the kernel has Android's binder driver",
+    "ok": true,
+    "detail": "{\"installed\": true, \"initialized\": false, \"raw\": \"Waydroid is not initialized, run \\\"waydroid init\\\"\", \"software_rendering_needed\": true}",
+    "required": true
+  },
+  {
+    "name": "Android: Android is downloaded from Waydroid's server and set up",
+    "ok": true,
+    "detail": "40 s;  enable waydroid-container.service\n+ waydroid upgrade --offline\nWaydroid now draws in software.\n+ systemctl restart waydroid-container.service\n[06:38:00] Downloading https://sourceforge.net/projects/waydroid/files/images/system/lineage/waydroid_x86_64/lineage-20.0-20260927-VANILLA-waydroid_x86_64-system.zip/download\n[06:38:18] Validating system image\n[06:38:19] Extracting to /var/lib/waydroid/images\n[06:38:33] Downloading https://sourceforge.net/projects/waydroid/files/images/vendor/waydroid_x86_64/lineage-20.0-20261022-MAINLINE-waydroid_x86_64-vendor.zip/download\n[06:38:36] Validating vendor image\n[06:38:36] Extracting to /var/lib/waydroid/images\nCreated symlink '/etc/systemd/system/multi-user.target.wants/waydroid-container.service' \u2192 '/usr/lib/systemd/system/waydroid-container.service'.",
+    "required": true
+  },
+  {
+    "name": "Android: opening an .apk installs it (F-Droid)",
+    "ok": true,
+    "detail": "35 s; display: wayland-1 :2\nrc=0\nbash: line 1: /proc/3585/environ: Permission denied\nbash: line 1: /proc/3592/environ: Permission denied\nbash: line 1: /proc/3804/environ: Permission deniedName\": \"com.android.calculator2\",\n  \"categories\": \"\"\n },\n {\n  \"Name\": \"Clock\",\n  \"packageName\": \"com.android.deskclock\",\n  \"categories\": \"\"\n }\n]\nbash: line 1: /proc/3585/environ: Permission denied\nbash: line 1: /proc/3592/environ: Permission denied\nbash: line 1: /proc/3804/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "Android: the Android app is in the normal app menu",
+    "ok": true,
+    "detail": "roid.deskclock.desktop\nwaydroid.com.android.documentsui.desktop\nwaydroid.com.android.gallery3d.desktop\nwaydroid.com.android.inputmethod.latin.desktop\nwaydroid.com.android.settings.desktop\nwaydroid.org.fdroid.fdroid.desktop\nwaydroid.org.lineageos.aperture.desktop\nwaydroid.org.lineageos.eleven.desktop",
+    "required": true
+  },
+  {
+    "name": "Android: the app starts in a window",
+    "ok": true,
+    "detail": "see 50-android-fdroid.png",
+    "required": false
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]

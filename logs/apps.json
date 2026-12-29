@@ -1,0 +1,100 @@
+[
+ {
+  "name": "Firefox",
+  "file": "firefox.dmg",
+  "kind": "",
+  "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
+  "bytes": 168844096
+ },
+ {
+  "name": "VLC (Intel)",
+  "file": "vlc-intel64.dmg",
+  "kind": "",
+  "url": "http://mirror.lchost.net/videolan/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg",
+  "bytes": 63465193
+ },
+ {
+  "name": "VLC (Apple silicon)",
+  "file": "vlc-arm64.dmg",
+  "kind": "arm64-only",
+  "url": "https://ask4.mm.fcix.net/videolan-ftp/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+  "bytes": 56960605
+ },
+ {
+  "name": "KeePassXC (Intel)",
+  "file": "keepassxc-x86_64.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/52729242/5483dfa8-0da7-4e6e-a9bd-855ab43c434f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A10%3A40Z&rscd=attachment%3B+filename%3DKeePassXC-2.8.0-1-x86_64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A10%3A38Z&ske=2026-12-29T07%3A10%3A40Z&sks=b&skv=2018-11-09&sig=%2FP77OvdBJAumwhv729M0MJYuuqKoXCBI4FLwmQE%2B2qk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNzM3NCwibmJmIjoxNzk4NTI1NTc0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Hni-lG-Ydglho6pmjR6wjYr0GYO5EACgblhLz6Qm_Uc&response-content-disposition=attachment%3B%20filename%3DKeePassXC-2.8.0-1-x86_64.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 49791713
+ },
+ {
+  "name": "KeePassXC (Apple silicon)",
+  "file": "keepassxc-arm64.dmg",
+  "kind": "arm64-only",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/52729242/6e5d5fcb-344b-421e-be6f-028fee360934?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A22%3A22Z&rscd=attachment%3B+filename%3DKeePassXC-2.8.0-1-arm64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A21%3A54Z&ske=2026-12-29T07%3A22%3A22Z&sks=b&skv=2018-11-09&sig=qEUyO%2FpJMQUtoEJK2DWX%2FYGGlDWVcxLN3rmtRnz7DlU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNzM3NiwibmJmIjoxNzk4NTI1NTc2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.je4gMHcFhEsO_TJjpDyczscdcts0vUcF69MI_NhSxac&response-content-disposition=attachment%3B%20filename%3DKeePassXC-2.8.0-1-arm64.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 47786914
+ },
+ {
+  "name": "Transmission",
+  "file": "transmission.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/35129809/4b0a5021-abdc-44b1-aa9e-32e5f93e557d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A06%3A23Z&rscd=attachment%3B+filename%3DTransmission-4.1.5.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A05%3A30Z&ske=2026-12-29T07%3A06%3A23Z&sks=b&skv=2018-11-09&sig=X6tu5Dfvdml4HHkpQZFXmToEXGO%2FZI0G26AeVd4nR6A%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNzM3NywibmJmIjoxNzk4NTI1NTc3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.WOnN5T-lvJo2HybCxdPWNu3PIWwunYnn28fAM4wZ_tI&response-content-disposition=attachment%3B%20filename%3DTransmission-4.1.5.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 11516315
+ },
+ {
+  "name": "Rectangle",
+  "file": "rectangle.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/193162629/8a2d7954-fe52-4d9f-9408-5bdb475e47bf?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A16%3A07Z&rscd=attachment%3B+filename%3DRectangle2.0.7.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A15%3A13Z&ske=2026-12-29T07%3A16%3A07Z&sks=b&skv=2018-11-09&sig=2TK8qQO9h7Qqez9Z9GU%2BNIPjpX7Qfr1lxMNgEsfEKvw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNTg3NywibmJmIjoxNzk4NTI1NTc3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.YrcMVYPHeLE2cPZZO_b7TvddIHOjnhUpXTodskErYrY&response-content-disposition=attachment%3B%20filename%3DRectangle2.0.7.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 5452788
+ },
+ {
+  "name": "Maccy",
+  "file": "maccy.zip",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/119637215/b94c9475-3414-44c6-8aec-35348f68dc55?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A18%3A18Z&rscd=attachment%3B+filename%3DMaccy.app.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A18%3A18Z&ske=2026-12-29T07%3A18%3A18Z&sks=b&skv=2018-11-09&sig=Vn37evn%2BqAWzkjc9uHcA%2BwaBxWWOiSAYI3vbtnllL6o%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNTg3OCwibmJmIjoxNzk4NTI1NTc4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.EdyiNAvz1lxNd1U85Q8UGjHsfhYjAAtSJteVO8tOGCw&response-content-disposition=attachment%3B%20filename%3DMaccy.app.zip&response-content-type=application%2Foctet-stream",
+  "bytes": 5288775
+ },
+ {
+  "name": "AltTab",
+  "file": "alttab.zip",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/202353432/c24b42e8-1582-4f63-a536-ff4bbbf3e4c1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A25%3A33Z&rscd=attachment%3B+filename%3DAltTab-11.12.0.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A25%3A10Z&ske=2026-12-29T07%3A25%3A33Z&sks=b&skv=2018-11-09&sig=gii%2FHZt4%2BCCIlen9MMaXH17345gP888MZVOzIX9Uh7s%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNTg3OSwibmJmIjoxNzk4NTI1NTc5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.FlfV4UiMbfP0ulnQ85eWozCw9kmvbmKXStraayRH9Uk&response-content-disposition=attachment%3B%20filename%3DAltTab-11.12.0.zip&response-content-type=application%2Foctet-stream",
+  "bytes": 5133301
+ },
+ {
+  "name": "Audacity",
+  "file": "audacity-x86_64.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/32921736/2734d534-4f65-44c9-9d2e-f9e5e4b1cd67?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A24%3A42Z&rscd=attachment%3B+filename%3Daudacity-macOS-4.0.2-x86_64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A24%3A31Z&ske=2026-12-29T07%3A24%3A42Z&sks=b&skv=2018-11-09&sig=hGzLqBO%2BKxx0kccV0dKf7dphTtKsGUKCnT2y1P%2BXCVU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNzM4MCwibmJmIjoxNzk4NTI1NTgwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.mT92Ui1uw8GNTGsSEhoKuT4bnNIqq-1OaxF-SfVwUGg&response-content-disposition=attachment%3B%20filename%3Daudacity-macOS-4.0.2-x86_64.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 54394541
+ },
+ {
+  "name": "HandBrake",
+  "file": "handbrake.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/41215835/c167b49c-98bd-4e35-9fdd-6c8a097906ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A22%3A33Z&rscd=attachment%3B+filename%3DHandBrake-1.12.0.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A22%3A08Z&ske=2026-12-29T07%3A22%3A33Z&sks=b&skv=2018-11-09&sig=kpR1ZDe0OjjMGuIhCbkF7Ou612IO91qmwzvCB8XTyr4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNzM4MSwibmJmIjoxNzk4NTI1NTgxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XfcqbGS8j3TJUoazRwOZgx3orcpo_ORMe4SaPijkrBY&response-content-disposition=attachment%3B%20filename%3DHandBrake-1.12.0.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 51164193
+ },
+ {
+  "name": "iTerm2",
+  "file": "iterm2.zip",
+  "kind": "",
+  "url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.zip",
+  "bytes": 85862931
+ },
+ {
+  "name": "Stats",
+  "file": "stats.dmg",
+  "kind": "",
+  "url": "https://release-assets.githubusercontent.com/github-production-release-asset/189285554/5ba7e935-b08d-45c8-8a4c-05d40c740658?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A17%3A10Z&rscd=attachment%3B+filename%3DStats.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A16%3A30Z&ske=2026-12-29T07%3A17%3A10Z&sks=b&skv=2018-11-09&sig=UrXikgVyRzH%2F9zXPmesXQetBneme24ZW2QYCFVbwWEY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNTg4MiwibmJmIjoxNzk4NTI1NTgyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.PYBWOdmyAfHcXb2YWYx0TSsLiGH5_q6zalStXTDG8I0&response-content-disposition=attachment%3B%20filename%3DStats.dmg&response-content-type=application%2Foctet-stream",
+  "bytes": 9013507
+ },
+ {
+  "name": "Python (installer package)",
+  "file": "python.pkg",
+  "kind": "pkg",
+  "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-macos11.pkg",
+  "bytes": 75179000
+ }
+]
