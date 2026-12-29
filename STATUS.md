@@ -1,7 +1,7 @@
 # STATUS
 
-Last updated: 2026-12-27. Only things a test has shown are listed as working.
-Latest VM test results and screenshots: the `test-results` branch (phase 1) and the `test-results-phase2` branch (phase 2).
+Last updated: 2026-12-29. Only things a test has shown are listed as working.
+Latest VM test results and screenshots: the `test-results-*` branches; a summary of all of them is in [FULL-TEST.md](FULL-TEST.md).
 
 ## Phase 1: a basic KDE Plasma ISO that boots, installs, updates and rolls back
 
@@ -249,9 +249,17 @@ Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
 - Android runs in software drawing in the test machine; with a real Intel or AMD graphics card it uses the card. NVIDIA cards need software drawing (a Waydroid limit).
 - The NVIDIA driver could not be tested with a real NVIDIA card; only the parts that don't need the card are tested.
 - Changing the backup password after the first backup isn't supported yet.
-- In Rescue mode the live USB's own "Welcome to Ajar! / Install Ajar" window still opens on top of the Rescue window; it can be closed. To be fixed in phase 7.
+- ~~In Rescue mode the live USB's own "Welcome to Ajar! / Install Ajar" window opens on top of the Rescue window.~~ Fixed in phase 7.
 - "Repair startup" uses Fedora's own tool (bootupd) when it can; from a USB stick bootupd can't inspect the installed disk, so Ajar copies the system's own startup files and writes GRUB's pointer to /boot itself. Tested on the layout the installer makes (separate /boot), not on unusual layouts (RAID, several disks).
 - Steam and Heroic were not installed in the test (that needs the user's yes, and Steam needs an account).
+
+## Phase 7: full test, known problems and the install guide
+
+- **Full test** ([FULL-TEST.md](FULL-TEST.md), made by `tests/collect_full_test.py` from the `test-results-*` branches): every automatic test from the plan, run again on the main version on Dec 29 2026: all 14 desktops boot and log in with a picture, both NVIDIA images, Windows programs (64-bit, 32-bit, .msi), .deb/.rpm/Arch/AppImage/Flatpak packages opened from the menu, every sample file type, every filesystem, desktop and theme switch and undo, update and rollback, the installer leaving unpicked disks unchanged, Rescue, Mac apps, Android apps and the extras. 438 of 438 checks passed; the warnings are listed there and in KNOWN-PROBLEMS.md.
+- **Fixed in phase 7:** the live USB's "Welcome to Ajar! / Install Ajar" window no longer covers the Rescue window (checked by the USB test). A bug the new installer pictures showed: on a freshly started USB stick, the installer's and Rescue's administrator steps (sudo -n and pkexec) failed, so "Install beside" was never offered and installing from the window could fail. Earlier tests had run a plain sudo first, which hid it. The USB stick now lets its live user do these steps without a password (USB only), and the installer test checks this first in a fresh session (installer test run 52486091513: 19 of 19; USB stick test run 52478969489: 30 of 30, ISO 7,011,717,120 bytes).
+- **Known problems:** [KNOWN-PROBLEMS.md](KNOWN-PROBLEMS.md), in plain words with workarounds.
+- **Install guide:** [INSTALL.md](INSTALL.md), with pictures from the tests in `docs/install/` (start menu, desktop, each installer step, first start, Rescue).
+- The front page (README.md) is updated for the release.
 
 ## What comes next
 1. Hosting: Raghav chose a GitHub release in 3 parts. Phase 1 preview published as pre-release `phase1-20261226` (Dec 26 2026), parts of 1,627,176,960 bytes each, made by the "Publish an ISO as a release" workflow from tested run 51945154851.
@@ -261,6 +269,7 @@ Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
 5. Phase 4: desktops and the Desktop Switcher, tested Dec 27 2026; fixes, benchmarks and the desktop switch fix Dec 28 (see above). Preview published as pre-release `phase4-20261228` in 4 parts of 1,614,784,000 bytes (Raghav's pick), from tested ISO run 52272459164 (18 of 18; phase 2 test run 52272459208, 68 of 68). 
 6. Phase 5: the Theme Center and the welcome app, tested Dec 28 2026 (62 of 62: phase 5 run 52311260092). Preview published as pre-release `phase5-20261228` in 4 parts of 1,631,248,896 bytes (Raghav's pick), from tested ISO run 52317036904 (18 of 18; phase 2 test run 52317036979, 68 of 68). Next is phase 6: Mac apps, Android apps and the remaining extras.
 7. Phase 6: Mac apps, Android apps and the remaining extras, tested Dec 28 to 29 2026 (phase 6 run 52381441508, 73 of 73; ISO run 52428802744, 29 of 29 with the rescue; phase 2 test run 52428802750, 68 of 68). Preview published as pre-release `phase6-20261229` in 4 parts of 1,752,161,280 bytes (Raghav's pick). Next is phase 7: full test, known problems and the install guide; the public release waits for Raghav.
+8. Phase 7: full test, known problems and the install guide, Dec 29 2026 (see above). The public release waits for Raghav's yes, and so do the final name and image signing.
 
 ## Decisions made
 - Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
