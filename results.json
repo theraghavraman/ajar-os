@@ -1,0 +1,62 @@
+[
+  {
+    "name": "GNOME: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "GNOME: the image is the GNOME image, with its own login screen",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nPRETTY_NAME=\"Ajar 45 (GNOME, based on Fedora)\"\nalias\n/usr/lib/systemd/system/gdm.service",
+    "required": true
+  },
+  {
+    "name": "GNOME: automatic login set up for the test",
+    "ok": true,
+    "detail": "",
+    "required": false
+  },
+  {
+    "name": "GNOME: the test user is logged in through the login screen and the desktop is running",
+    "ok": true,
+    "detail": "3801 colours; Remote=yes Type=tty Class=user ; Remote=no Type=unspecified Class=manager ; Remote=no Type=wayland Class=user ; PROC-RUNNING | 11     0 root                  -     4769 user          -    no -; 12     0 root                  -     4774 manager-early -    no -;  2 60579 gnome-initial-setup-2 -     2451 manager-early -    no -;  7  1000 tester                -     3523 manager       -    no -;  9  1000 tester                seat0 3718 user          tty2 no -; Remote=no; Desktop=; Type=unspecified; State=active; Remote=no; Desktop=; Type=wayland; State=active",
+    "required": true
+  },
+  {
+    "name": "GNOME: the screen shows a graphical desktop",
+    "ok": true,
+    "detail": "3801 colours, see 01-gnome-desktop.png",
+    "required": false
+  },
+  {
+    "name": "GNOME: the Desktop Switcher lists every desktop and marks this one",
+    "ok": true,
+    "detail": "kde            KDE Plasma       ghcr.io/theraghavraman/ajar-os:latest\n* gnome          GNOME            ghcr.io/theraghavraman/ajar-os-gnome:latest\n  cosmic         COSMIC           ghcr.io/theraghavraman/ajar-os-cosmic:latest\n  cinnamon       Cinnamon         ghcr.io/theraghavraman/ajar-os-cinnamon:latest\n  xfce           Xfce             ghcr.io/theraghavraman/ajar-os-xfce:latest\n  mate           MATE             ghcr.io/theraghavraman/ajar-os-mate:latest\n  budgie         Budgie           ghcr.io/theraghavraman/ajar-os-budgie:latest\n  lxqt           LXQt             ghcr.io/theraghavraman/ajar-os-lxqt:latest\n  lxde           LXDE             ghcr.io/theraghavraman/ajar-os-lxde:latest\n  enlightenment  Enlightenment    ghcr.io/theraghavraman/ajar-os-enlightenment:latest\n  sway           Sway             ghcr.io/theraghavraman/ajar-os-sway:latest\n  i3             i3               ghcr.io/theraghavraman/ajar-os-i3:latest\n  niri           niri             ghcr.io/theraghavraman/ajar-os-niri:latest\n  miracle        Miracle WM       ghcr.io/theraghavraman/ajar-os-miracle:latest",
+    "required": true
+  },
+  {
+    "name": "GNOME: sample files open with a good app on double-click (9 of 9)",
+    "ok": true,
+    "detail": "sample.txt: org.kde.kate.desktop; sample.png: org.kde.gwenview.desktop; sample.svg: org.kde.gwenview.desktop; sample.pdf: org.kde.okular.desktop; sample.odt: libreoffice-writer.desktop; sample.zip: org.gnome.Nautilus.desktop; sample.srt: org.aegisub.Aegisub.desktop; sample.vtt: org.kde.kate.desktop; sample.mbox: ajar-mail-viewer.desktop",
+    "required": false
+  },
+  {
+    "name": "GNOME: a Windows program runs on double-click",
+    "ok": true,
+    "detail": "display: wayland-0 :0\n/var/home/tester/.local/share/ajar/windows/hello64/prefix/drive_c/ajar-test/hello64.txt\nran name=hello64 arch=x64 home-visible=no docs-visible=no\nbash: line 1: /proc/3523/environ: Permission denied\nbash: line 1: /proc/3530/environ: Permission denied",
+    "required": false
+  },
+  {
+    "name": "GNOME: the settings keeper ran, and the partition manager and USB writer are installed",
+    "ok": true,
+    "detail": "active\nkde-partitionmanager-26.12.0-1.fc45.x86_64\nmediawriter-5.3.2-3.fc45.x86_64\n/usr/share/applications/ajar-desktops.desktop",
+    "required": false
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]

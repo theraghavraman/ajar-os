@@ -1,0 +1,295 @@
+DM unit: gdm
+Dec 29 07:02:45 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:02:45 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:03:04 ajar systemd[1]: Starting gdm.service - GNOME Display Manager...
+Dec 29 07:03:05 ajar systemd[1]: Started gdm.service - GNOME Display Manager.
+Dec 29 07:03:07 ajar gdm[1932]: Gdm: GdmDisplay: Session never registered, failing
+Dec 29 07:03:07 ajar gdm[1932]: Gdm: Child process -2204 was already dead.
+Dec 29 07:03:07 ajar gdm[1932]: Gdm: GdmDisplay: Session never registered, failing
+Dec 29 07:03:07 ajar gdm[1932]: Gdm: Child process -2204 was already dead.
+Dec 29 07:03:24 ajar systemd[1]: Stopping gdm.service - GNOME Display Manager...
+Dec 29 07:03:28 ajar gdm[1932]: Gdm: GdmCommon: process (pid:2422, command 'gdm-session-worker [pam/gdm-launch-environment]') isn't dying after 5 seconds, now ignoring it.
+Dec 29 07:03:28 ajar systemd[1]: gdm.service: Deactivated successfully.
+Dec 29 07:03:28 ajar systemd[1]: Stopped gdm.service - GNOME Display Manager.
+Dec 29 07:03:29 ajar systemd[1]: Starting gdm.service - GNOME Display Manager...
+Dec 29 07:03:29 ajar systemd[1]: Started gdm.service - GNOME Display Manager.
+===
+Dec 29 07:03:29 ajar wireplumber[3854]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:03:29 ajar accounts-daemon[1791]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:03:31 ajar gsd-keyboard[3990]: g_variant_unref: assertion 'value != NULL' failed
+Dec 29 07:03:31 ajar gnome-session-service[3850]: Could not create transient scope for PID 4013: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Dec 29 07:03:31 ajar cupsd[4140]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:03:31 ajar cupsd[4140]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:03:31 ajar gnome-session-service[3850]: Could not create transient scope for PID 4059: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Dec 29 07:03:32 ajar goa-identity-se[4199]: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+Dec 29 07:03:32 ajar gnome-session-service[3850]: Could not retrieve current screensaver active state: Timeout was reached
+Dec 29 07:03:32 ajar gsd-usb-protection[4027]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:03:33 ajar gsd-media-keys[3995]: Failed to grab accelerator for keybinding settings:playback-repeat
+Dec 29 07:03:33 ajar gsd-media-keys[3995]: Failed to grab accelerator for keybinding settings:hibernate
+Dec 29 07:03:33 ajar gnome-shell-calendar-server[3936]: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
+Dec 29 07:03:33 ajar gnome-shell-calendar-server[3936]: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
+Dec 29 07:03:33 ajar gnome-shell-calendar-server[3936]: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
+Dec 29 07:03:33 ajar gnome-shell-calendar-server[3936]: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
+Dec 29 07:03:34 ajar gsd-xsettings[4531]: Failed to get current UI scaling factor: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Destination does not exist
+Dec 29 07:03:35 ajar python3[3984]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:03:35 ajar python3[3984]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:03:39 ajar accounts-daemon[1791]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:03:40 ajar avahi-daemon[1693]: Missed message org.freedesktop.DBus.Properties::GetAll()
+Dec 29 07:03:40 ajar avahi-daemon[1693]: Missed message org.freedesktop.DBus.Properties::GetAll()
+Dec 29 07:03:59 ajar gnome-software[4421]: updates-shell: failed to get upgrades: no plugin could handle listing distro upgrades
+Dec 29 07:04:07 ajar python3[5153]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:09 ajar systemd[2451]: gnome-session-manager@gnome-initial-setup.service: State 'stop-sigterm' timed out. Aborting.
+Dec 29 07:04:09 ajar systemd-coredump[5174]: Process 2777 (gnome-session-s) of user 60579 dumped core.
+                                             
+                                             Module libgvfscommon.so from rpm gvfs-1.62.0-4.fc45.x86_64
+                                             Module libgvfsdbus.so from rpm gvfs-1.62.0-4.fc45.x86_64
+                                             Module libdconfsettings.so from rpm dconf-51.0-1.fc45.x86_64
+                                             Module libbrotlicommon.so.1 from rpm brotli-1.2.1-1.fc45.x86_64
+                                             Module libgraphite2.so.3 from rpm graphite2-1.3.14-22.fc45.x86_64
+                                             Module libbrotlidec.so.1 from rpm brotli-1.2.1-1.fc45.x86_64
+                                             Module libharfbuzz.so.0 from rpm harfbuzz-15.0.0-2.fc45.x86_64
+                                             Module libpng16.so.16 from rpm libpng-1.6.59-1.fc45.x86_64
+                                             Module libbz2.so.1 from rpm bzip2-1.0.8-24.fc45.x86_64
+                                             Module libfreetype.so.6 from rpm freetype-2.14.3-3.fc45.x86_64
+                                             Module libfontconfig.so.1 from rpm fontconfig-2.18.4-1.fc45.x86_64
+                                             Module libxml2.so.16 from rpm libxml2-2.15.4-1.fc45.x86_64
+                                             Module libglycin-2.so.0 from rpm glycin-2.2.6-1.fc45.x86_64
+                                             Module libm.so.6 from rpm glibc-2.44-3.fc45.x86_64
+                                             Module libblkid.so.1 from rpm util-linux-2.42.4-1.fc45.x86_64
+                                             Module ld-linux-x86-64.so.2 from rpm glibc-2.44-3.fc45.x86_64
+                                             Module libseccomp.so.2 from rpm libseccomp-2.6.1-3.fc45.x86_64
+                                             Module libudev.so.1 from rpm systemd-262.2-1.fc45.x86_64
+                                             Module libxkbregistry.so.0 from rpm libxkbcommon-1.13.1-4.fc45.x86_64
+                                             Module libgdk_pixbuf-2.0.so.0 from rpm gdk-pixbuf2-2.44.8-3.fc45.x86_64
+                                             Module libpcre2-8.so.0 from rpm pcre2-10.49-1.fc45.x86_64
+                                             Module libffi.so.8 from rpm libffi-3.5.2-3.fc45.x86_64
+                                             Module libselinux.so.1 from rpm libselinux-3.11-5.fc45.x86_64
+                                             Module libmount.so.1 from rpm util-linux-2.42.4-1.fc45.x86_64
+                                             Module libz.so.1 from rpm zlib-ng-2.3.3-6.fc45.x86_64
+                                             Module libgmodule-2.0.so.0 from rpm glib2-2.90.2-1.fc45.x86_64
+                                             Module libc.so.6 from rpm glibc-2.44-3.fc45.x86_64
+                                             Module libsystemd.so.0 from rpm systemd-262.2-1.fc45.x86_64
+                                             Module libgnome-desktop-4.so.2 from rpm gnome-desktop3-51.0-1.fc45.x86_64
+                                             Module libglib-2.0.so.0 from rpm glib2-2.90.2-1.fc45.x86_64
+                                             Module libgobject-2.0.so.0 from rpm glib2-2.90.2-1.fc45.x86_64
+                                             Module libgio-2.0.so.0 from rpm glib2-2.90.2-1.fc45.x86_64
+                                             Module gnome-session-service from rpm gnome-session-51.0-1.fc45.x86_64
+                                             Stack trace of thread 2777:
+                                             #0  0x00007f6054335342 __syscall_cancel_arch (libc.so.6 + 0xf6342)
+                                             #1  0x00007f60543a5bc7 ppoll (libc.so.6 + 0x166bc7)
+                                             #2  0x00007f60546d8a96 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0xfaa96)
+                                             #3  0x00007f60546d8c57 g_main_loop_run (libglib-2.0.so.0 + 0xfac57)
+                                             #4  0x000055821c5e9f75 main (gnome-session-service + 0x12f75)
+                                             #5  0x00007f60542bc341 __libc_start_call_main (libc.so.6 + 0x7d341)
+                                             #6  0x00007f60542bc458 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x7d458)
+                                             #7  0x000055821c5ea055 _start (gnome-session-service + 0x13055)
+                                             
+                                             Stack trace of thread 2794:
+                                             #0  0x00007f60543b25ed syscall (libc.so.6 + 0x1735ed)
+                                             #1  0x00007f605470526b g_cond_wait (libglib-2.0.so.0 + 0x12726b)
+                                             #2  0x00007f605469b38c g_async_queue_pop_intern_unlocked (libglib-2.0.so.0 + 0xbd38c)
+                                             #3  0x00007f605470ebf4 g_thread_pool_spawn_thread (libglib-2.0.so.0 + 0x130bf4)
+                                             #4  0x00007f605470e762 g_thread_proxy (libglib-2.0.so.0 + 0x130762)
+                                             #5  0x00007f605432cc42 start_thread (libc.so.6 + 0xedc42)
+                                             #6  0x00007f60543b489c __clone3 (libc.so.6 + 0x17589c)
+                                             
+                                             Stack trace of thread 2796:
+                                             #0  0x00007f6054335342 __syscall_cancel_arch (libc.so.6 + 0xf6342)
+                                             #1  0x00007f60543a5bc7 ppoll (libc.so.6 + 0x166bc7)
+                                             #2  0x00007f60546d8a96 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0xfaa96)
+                                             #3  0x00007f60546d8c57 g_main_loop_run (libglib-2.0.so.0 + 0xfac57)
+                                             #4  0x00007f6054943962 gdbus_shared_thread_func.lto_priv.0 (libgio-2.0.so.0 + 0x1a0962)
+                                             #5  0x00007f605470e762 g_thread_proxy (libglib-2.0.so.0 + 0x130762)
+                                             #6  0x00007f605432cc42 start_thread (libc.so.6 + 0xedc42)
+                                             #7  0x00007f60543b489c __clone3 (libc.so.6 + 0x17589c)
+                                             
+                                             Stack trace of thread 2804:
+                                             #0  0x00007f6054335342 __syscall_cancel_arch (libc.so.6 + 0xf6342)
+                                             #1  0x00007f60543a5bc7 ppoll (libc.so.6 + 0x166bc7)
+                                             #2  0x00007f60546d8a96 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0xfaa96)
+                                             #3  0x00007f60546d8b53 g_main_context_iteration (libglib-2.0.so.0 + 0xfab53)
+                                             #4  0x00007f60445f70dd dconf_gdbus_worker_thread (libdconfsettings.so + 0xb0dd)
+                                             #5  0x00007f605470e762 g_thread_proxy (libglib-2.0.so.0 + 0x130762)
+                                             #6  0x00007f605432cc42 start_thread (libc.so.6 + 0xedc42)
+                                             #7  0x00007f60543b489c __clone3 (libc.so.6 + 0x17589c)
+                                             
+                                             Stack trace of thread 2795:
+                                             #0  0x00007f6054335342 __syscall_cancel_arch (libc.so.6 + 0xf6342)
+                                             #1  0x00007f60543a5bc7 ppoll (libc.so.6 + 0x166bc7)
+                                             #2  0x00007f60546d8a96 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0xfaa96)
+                                             #3  0x00007f60546d8b53 g_main_context_iteration (libglib-2.0.so.0 + 0xfab53)
+                                             #4  0x00007f60546d8ba1 glib_worker_main (libglib-2.0.so.0 + 0xfaba1)
+                                             #5  0x00007f605470e762 g_thread_proxy (libglib-2.0.so.0 + 0x130762)
+                                             #6  0x00007f605432cc42 start_thread (libc.so.6 + 0xedc42)
+                                             #7  0x00007f60543b489c __clone3 (libc.so.6 + 0x17589c)
+                                             ELF object binary architecture: AMD x86-64
+Dec 29 07:04:09 ajar systemd[2451]: gnome-session-manager@gnome-initial-setup.service: Main process exited, code=dumped, status=6/ABRT
+Dec 29 07:04:09 ajar systemd[2451]: gnome-session-manager@gnome-initial-setup.service: Failed with result 'timeout'.
+Dec 29 07:04:10 ajar gnome-session-ctl[5188]: Couldn't connect to session bus: Could not connect: Connection refused
+Dec 29 07:04:33 ajar kate[5457]: Sonnet: No speller backends available!
+Dec 29 07:04:33 ajar kate[5457]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:38 ajar gwenview[5540]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:40 ajar gnome-software[4421]: failed to get upgrades: no plugin could handle listing distro upgrades
+Dec 29 07:04:43 ajar gwenview[5635]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:49 ajar ksecretd[5740]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:49 ajar kwalletd6[5730]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.127'
+Dec 29 07:04:49 ajar kwalletd6[5730]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:04:49 ajar kwalletd6[5730]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:49 ajar okular[5708]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:56 ajar soffice.bin[5841]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:59 ajar org.gnome.Nautilus[5949]: Vulkan: ../src/amd/vulkan/radv_physical_device.c:2682: failed to query GPU info (VK_ERROR_INCOMPATIBLE_DRIVER)
+Dec 29 07:05:00 ajar gvfsd-recent[5994]: Unable to load /var/home/tester/.local/share/recently-used.xbel: Failed to open file “/var/home/tester/.local/share/recently-used.xbel”: No such file or directory
+Dec 29 07:05:09 ajar kate[6337]: Sonnet: No speller backends available!
+Dec 29 07:05:09 ajar kate[6337]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:05:14 ajar python3[6409]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:05:24 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:05:24 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:05:24 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:05:35 ajar systemd[3523]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:05:35 ajar systemd[3523]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:06:02 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:06:02 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:06:02 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 07:03:33 ajar systemd[3523]: Started localsearch-3.service - LocalSearch indexer.
+Dec 29 07:03:33 ajar systemd[3523]: Starting xdg-document-portal.service - flatpak document portal service...
+Dec 29 07:03:33 ajar systemd[3523]: Started xdg-document-portal.service - flatpak document portal service.
+Dec 29 07:03:33 ajar systemd[3523]: Started gnome-software.service - GNOME Software.
+Dec 29 07:03:33 ajar gnome-initial-setup[4420]: Starting gnome-initial-setup
+Dec 29 07:03:33 ajar gnome-initial-setup[4420]: Production mode: changes will be saved to disk
+Dec 29 07:03:33 ajar systemd[3523]: Starting xdg-desktop-portal-gnome.service - Portal service (GNOME implementation)...
+Dec 29 07:03:33 ajar gnome-initial-setup[4420]: Skipping gnome-initial-setup for existing user
+Dec 29 07:03:34 ajar systemd[3523]: Finished gnome-initial-setup-first-login.service - GNOME Initial Setup.
+Dec 29 07:03:34 ajar systemd[3523]: Started evolution-alarm-notify.service - Event and Task Reminders.
+Dec 29 07:03:34 ajar gnome-shell[3867]: GNOME Shell started at Tue Dec 29 2026 07:03:30 GMT+0000 (Coordinated Universal Time)
+Dec 29 07:03:34 ajar gnome-shell[3867]: Registering display with GDM
+Dec 29 07:03:34 ajar libcanberra-login-sound.desktop[4035]: Failed to play sound: File or data not found
+Dec 29 07:03:34 ajar gnome-shell[4504]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+Dec 29 07:03:34 ajar gnome-shell[4504]: >                   Using F23, ignoring XF86TouchpadOff
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Symbol map for key <FK23> redefined
+Dec 29 07:03:34 ajar gnome-shell[4504]: >                   Using last definition for conflicting fields
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Symbol map for key <FK24> redefined
+Dec 29 07:03:34 ajar gnome-shell[4504]: >                   Using last definition for conflicting fields
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Could not resolve keysym XF86ActionOnSelection
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Could not resolve keysym XF86ContextualInsert
+Dec 29 07:03:34 ajar gnome-shell[4504]: > Warning:          Could not resolve keysym XF86ContextualQuery
+Dec 29 07:03:34 ajar gnome-shell[4504]: Errors from xkbcomp are not fatal to the X server
+Dec 29 07:03:34 ajar systemd[3523]: Reached target gnome-session-x11-services.target - GNOME session X11 services.
+Dec 29 07:03:34 ajar systemd[3523]: Starting org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service...
+Dec 29 07:03:34 ajar gnome-shell[4530]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+Dec 29 07:03:34 ajar gnome-shell[4530]: > Warning:          Unsupported maximum keycode 709, clipping.
+Dec 29 07:03:34 ajar gnome-shell[4530]: >                   X11 cannot support keycodes above 255.
+Dec 29 07:03:34 ajar gnome-shell[4530]: > Warning:          Virtual modifier Hyper multiply defined
+Dec 29 07:03:34 ajar gnome-shell[4530]: >                   Using 0, ignoring 0
+Dec 29 07:03:34 ajar gnome-shell[4530]: > Warning:          Virtual modifier ScrollLock multiply defined
+Dec 29 07:03:34 ajar gnome-shell[4530]: >                   Using 0, ignoring 0
+Dec 29 07:03:34 ajar gnome-shell[4530]: Errors from xkbcomp are not fatal to the X server
+Dec 29 07:03:34 ajar systemd[3523]: Started org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service.
+Dec 29 07:03:34 ajar systemd[3523]: Reached target gnome-session-x11-services-ready.target - GNOME session X11 services.
+Dec 29 07:03:34 ajar systemd[3523]: org.gnome.SettingsDaemon.XSettings.target - GNOME XSettings target is inactive.
+Dec 29 07:03:34 ajar gsd-xsettings[4531]: Failed to get current UI scaling factor: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Destination does not exist
+Dec 29 07:03:35 ajar systemd[3523]: Started dbus-:1.2-org.gnome.Settings.GlobalShortcutsProvider@0.service.
+Dec 29 07:03:35 ajar gnome-shell[4552]: MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+Dec 29 07:03:35 ajar gnome-shell[4552]: MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+Dec 29 07:03:35 ajar systemd[3523]: Started xdg-desktop-portal-gnome.service - Portal service (GNOME implementation).
+Dec 29 07:03:35 ajar systemd[3523]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Dec 29 07:03:35 ajar systemd[3523]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Dec 29 07:03:35 ajar systemd[3523]: Starting oo7-portal.service - Secret portal service (oo7 implementation)...
+Dec 29 07:03:35 ajar systemd[3523]: Started xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:35 ajar oo7-portal[4619]: 2026-12-29T07:03:35.732943Z  INFO oo7_portal: Initializing oo7-portal 0.7.3
+Dec 29 07:03:35 ajar systemd[3523]: Started oo7-portal.service - Secret portal service (oo7 implementation).
+Dec 29 07:03:35 ajar python3[3984]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:03:35 ajar python3[3984]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:03:36 ajar systemd[3523]: Started dbus-:1.2-org.gnome.Epiphany.WebAppProvider@0.service.
+Dec 29 07:03:37 ajar systemd[3523]: dbus-:1.2-org.gnome.Shell.Screencast@0.service: Consumed 1.277s CPU time over 7.388s wall clock time, 60.3M memory peak.
+Dec 29 07:03:44 ajar gnome-software[4421]: libostree pull from 'flathub' for appstream2/x86_64 complete
+                                           security: GPG: summary+commit 
+                                           security: SIGN: disabled http: TLS
+                                           delta: parts: 2 loose: 4
+                                           transfer: secs: 3 size: 51.6 MB
+Dec 29 07:03:44 ajar gnome-software[4421]: /var/tmp/flatpak-cache-1XKH13/repo-RWKOfu: Pulled appstream2/x86_64 from flathub
+Dec 29 07:03:54 ajar systemd[3523]: Started dbus-:1.2-org.gnome.Epiphany.WebAppProvider@1.service.
+Dec 29 07:03:55 ajar sshd-session[4834]: Received disconnect from 10.0.2.2 port 44394:11: disconnected by user
+Dec 29 07:03:55 ajar sshd-session[4834]: Disconnected from user tester 10.0.2.2 port 44394
+Dec 29 07:03:59 ajar gnome-software[4421]: updates-shell: failed to get upgrades: no plugin could handle listing distro upgrades
+Dec 29 07:03:59 ajar sshd-session[4902]: Received disconnect from 10.0.2.2 port 47502:11: disconnected by user
+Dec 29 07:03:59 ajar sshd-session[4902]: Disconnected from user tester 10.0.2.2 port 47502
+Dec 29 07:04:05 ajar sshd-session[4945]: Received disconnect from 10.0.2.2 port 47516:11: disconnected by user
+Dec 29 07:04:05 ajar sshd-session[4945]: Disconnected from user tester 10.0.2.2 port 47516
+Dec 29 07:04:07 ajar python3[5153]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:09 ajar systemd[3523]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 07:04:32 ajar sshd-session[4999]: Received disconnect from 10.0.2.2 port 42244:11: disconnected by user
+Dec 29 07:04:32 ajar sshd-session[4999]: Disconnected from user tester 10.0.2.2 port 42244
+Dec 29 07:04:32 ajar sshd-session[5204]: Received disconnect from 10.0.2.2 port 51646:11: disconnected by user
+Dec 29 07:04:32 ajar sshd-session[5204]: Disconnected from user tester 10.0.2.2 port 51646
+Dec 29 07:04:33 ajar kate[5457]: Sonnet: No speller backends available!
+Dec 29 07:04:33 ajar kate[5457]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:38 ajar systemd[3523]: Started dbus-:1.2-org.freedesktop.FileManager1@0.service.
+Dec 29 07:04:38 ajar org.gnome.Nautilus[5553]: Connecting to org.freedesktop.Tracker3.Miner.Files
+Dec 29 07:04:38 ajar gwenview[5540]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:40 ajar gnome-software[4421]: failed to get upgrades: no plugin could handle listing distro upgrades
+Dec 29 07:04:43 ajar gwenview[5635]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:48 ajar systemd[3523]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 07:04:48 ajar systemd[3523]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 07:04:49 ajar ksecretd[5740]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:49 ajar kwalletd6[5730]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.127'
+Dec 29 07:04:49 ajar kwalletd6[5730]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:04:49 ajar kwalletd6[5730]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:49 ajar okular[5708]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:56 ajar soffice.bin[5841]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:04:58 ajar systemd[3523]: Started dbus-:1.2-org.gnome.Nautilus@0.service.
+Dec 29 07:04:58 ajar org.gnome.Nautilus[5949]: Connecting to org.freedesktop.Tracker3.Miner.Files
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: info: could not get caps: Function not implemented
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: error: vdrm_device_connect failed
+Dec 29 07:04:59 ajar nautilus[5949]: radv/amdgpu: failed to initialize device.
+Dec 29 07:04:59 ajar org.gnome.Nautilus[5949]: Vulkan: ../src/amd/vulkan/radv_physical_device.c:2682: failed to query GPU info (VK_ERROR_INCOMPATIBLE_DRIVER)
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: info: could not get caps: Function not implemented
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: warning: failed to connect to vdrm backend
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: error: failed to connect: No such file or directory
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: error: failed to connect to vdrm backend
+Dec 29 07:04:59 ajar nautilus[5949]: MESA: info: could not get caps: Function not implemented
+Dec 29 07:05:00 ajar gvfsd-recent[5994]: Unable to load /var/home/tester/.local/share/recently-used.xbel: Failed to open file “/var/home/tester/.local/share/recently-used.xbel”: No such file or directory
+Dec 29 07:05:01 ajar gvfsd[6021]: 2026-12-29 07:05:01,139:wsdd WARNING(pid 6021): no interface given, using all interfaces
+Dec 29 07:05:03 ajar systemd[3523]: dbus-:1.2-org.gnome.Nautilus@0.service: Unit process 6071 (bwrap) remains running after unit stopped.
+Dec 29 07:05:03 ajar systemd[3523]: dbus-:1.2-org.gnome.Nautilus@0.service: Consumed 5.268s CPU time over 5.180s wall clock time, 257.7M memory peak.
+Dec 29 07:05:09 ajar kate[6337]: Sonnet: No speller backends available!
+Dec 29 07:05:09 ajar kate[6337]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:05:14 ajar python3[6409]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:05:19 ajar sshd-session[5240]: Received disconnect from 10.0.2.2 port 51648:11: disconnected by user
+Dec 29 07:05:19 ajar sshd-session[5240]: Disconnected from user tester 10.0.2.2 port 51648
+Dec 29 07:05:21 ajar sshd-session[6424]: Received disconnect from 10.0.2.2 port 39934:11: disconnected by user
+Dec 29 07:05:21 ajar sshd-session[6424]: Disconnected from user tester 10.0.2.2 port 39934
+Dec 29 07:05:21 ajar sshd-session[6461]: Received disconnect from 10.0.2.2 port 39938:11: disconnected by user
+Dec 29 07:05:21 ajar sshd-session[6461]: Disconnected from user tester 10.0.2.2 port 39938
+Dec 29 07:05:35 ajar systemd[3523]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 07:05:35 ajar grub2-set-bootflag[6760]: Creating tmpfile failed: Read-only file system
+Dec 29 07:05:35 ajar systemd[3523]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:05:35 ajar systemd[3523]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:05:35 ajar systemd[3523]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:06:05 ajar sshd-session[6497]: Received disconnect from 10.0.2.2 port 39944:11: disconnected by user
+Dec 29 07:06:05 ajar sshd-session[6497]: Disconnected from user tester 10.0.2.2 port 39944
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:02 .
+drwxr-xr-x. 18 root root       3920 Dec 29 07:03 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:02 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:06 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:02 renderD128
