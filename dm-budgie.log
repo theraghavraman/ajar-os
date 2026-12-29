@@ -1,0 +1,356 @@
+DM unit: lightdm
+Dec 29 07:53:58 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:53:58 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:54:18 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 07:54:18 ajar lightdm[1984]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:54:19 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+Dec 29 07:54:21 ajar lightdm[2415]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=960) by (uid=0)
+Dec 29 07:54:28 ajar systemd[1]: Stopping lightdm.service - Light Display Manager...
+Dec 29 07:54:28 ajar systemd[1]: lightdm.service: Deactivated successfully.
+Dec 29 07:54:28 ajar systemd[1]: Stopped lightdm.service - Light Display Manager.
+Dec 29 07:54:28 ajar systemd[1]: lightdm.service: Consumed 2.279s CPU time over 8.674s wall clock time, 181.5M memory peak.
+Dec 29 07:54:28 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 07:54:28 ajar lightdm[2809]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:54:28 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+Dec 29 07:54:28 ajar lightdm[2818]: pam_selinux(lightdm-autologin:session): Failed to get current context for /dev/tty/7: Not a directory
+Dec 29 07:54:28 ajar lightdm[2818]: pam_unix(lightdm-autologin:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 07:54:29 ajar lightdm[2894]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=960) by (uid=0)
+Dec 29 07:58:05 ajar lightdm[2960]: PAM authentication for user: tester
+Dec 29 07:58:05 ajar lightdm[2960]: Captured PAM_AUTHTOK of length 12 bytes
+Dec 29 07:58:05 ajar lightdm[2960]: Captured authentication token of length 12 bytes, stashing for session
+Dec 29 07:58:05 ajar lightdm[2960]: Stashed password to try later in open session
+Dec 29 07:58:05 ajar lightdm[2809]: Failed to make DMRC cache directory /var/cache/lightdm/dmrc: Permission denied
+Dec 29 07:58:05 ajar lightdm[2960]: pam_unix(lightdm:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 07:58:05 ajar lightdm[2960]: auto_start argument detected
+Dec 29 07:58:05 ajar lightdm[2960]: Retrieved stashed password of length 12 bytes
+Dec 29 07:58:05 ajar lightdm[2960]: Running as different user (current UID=0, target UID=1000), forking to switch credentials
+Dec 29 07:58:05 ajar lightdm[2960]: Forked child process with PID 4171
+Dec 29 07:58:05 ajar lightdm[2960]: Child process completed successfully
+Dec 29 07:58:05 ajar lightdm[2960]: Successfully sent secret to oo7 daemon for user: tester
+===
+Dec 29 07:53:45 fedora systemd-tmpfiles[258]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[258]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[258]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/systemd.conf:11: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-X,group:wheel:r-X", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:15: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:16: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:53:45 fedora systemd-tmpfiles[269]: /usr/lib/tmpfiles.d/var.conf:17: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:13 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:34 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:43 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:44 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:45 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:46 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:53:45 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:53:57 ajar kernel: kauditd_printk_skb: 84 callbacks suppressed
+Dec 29 07:53:57 ajar (udev-worker)[671]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:53:58 ajar systemd-tmpfiles[716]: "/home" already exists and is not a directory.
+Dec 29 07:53:58 ajar systemd-tmpfiles[716]: "/srv" already exists and is not a directory.
+Dec 29 07:53:58 ajar systemd-tmpfiles[716]: "/root" already exists and is not a directory.
+Dec 29 07:53:58 ajar systemd-tmpfiles[716]: fchmod() of / failed: Read-only file system
+Dec 29 07:54:16 ajar (dprobe-wrapper)[1747]: lm_sensors.service: Referenced but unset environment variable evaluates to an empty string: BUS_MODULES, HWMON_MODULES
+Dec 29 07:54:17 ajar systemd[1]: mcelog.service: Failed with result 'exit-code'.
+Dec 29 07:54:17 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:54:18 ajar lightdm[1984]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:54:22 ajar (udev-worker)[1937]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:54:22 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:54:22 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:54:22 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:54:24 ajar chronyd[1741]: System clock wrong by 1.194272 seconds
+Dec 29 07:54:25 ajar chronyd[1741]: System clock was stepped by 1.194272 seconds
+Dec 29 07:54:27 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:54:28 ajar (udev-worker)[2798]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:54:28 ajar lightdm[2809]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:54:28 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:54:28 ajar lightdm[2818]: pam_selinux(lightdm-autologin:session): Failed to get current context for /dev/tty/7: Not a directory
+Dec 29 07:54:28 ajar (udev-worker)[2800]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:54:29 ajar (udev-worker)[2803]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:54:29 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:54:29 ajar (udev-worker)[2800]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:54:29 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:57:01 ajar systemd[2734]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:57:01 ajar systemd[2734]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:58:05 ajar lightdm[2809]: Failed to make DMRC cache directory /var/cache/lightdm/dmrc: Permission denied
+Dec 29 07:58:05 ajar (udev-worker)[4195]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:58:06 ajar accounts-daemon[1848]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:58:07 ajar systemd[2734]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:58:07 ajar systemd[2734]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:58:07 ajar systemd[2734]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:58:07 ajar budgie-session-binary[4307]: WARNING: Desktop file /etc/xdg/autostart/org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop for application org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop could not be parsed or references a missing TryExec binary
+Dec 29 07:58:07 ajar budgie-session-binary[4307]: WARNING: Desktop file /etc/xdg/autostart/org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop for application org.buddiesofbudgie.SettingsDaemon.DiskUtilityNotify.desktop could not be parsed or references a missing TryExec binary
+Dec 29 07:58:07 ajar gsd-usb-protection[4446]: Failed to get screen saver status: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:07 ajar gsd-power[4441]: Error setting property 'PowerSaveMode' on interface org.gnome.Mutter.DisplayConfig: Cannot invoke method; proxy is for the well-known name org.gnome.Mutter.DisplayConfig without an owner, and proxy was constructed with the G_DBUS_PROXY_FLAGS_DO_NOT_AUTO_START flag (g-io-error-quark, 0)
+Dec 29 07:58:07 ajar gsd-usb-protection[4446]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:07 ajar gsd-power[4441]: gsd_power_backlight_abs_to_percentage: assertion 'max > min' failed
+Dec 29 07:58:07 ajar gsd-sharing[4462]: Failed to stop gnome-user-share-webdav.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit gnome-user-share-webdav.service not loaded.
+Dec 29 07:58:07 ajar gsd-sharing[4462]: Failed to stop rygel.service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit rygel.service not loaded.
+Dec 29 07:58:08 ajar org.buddiesofbudgie.Services[4315]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:58:08 ajar org.buddiesofbudgie.Services[4315]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:58:08 ajar cupsd[4565]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:58:08 ajar cupsd[4565]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:58:08 ajar budgie-panel[4535]: manager.vala:1353: No panels to load
+Dec 29 07:58:08 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:58:08 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:58:08 ajar org.buddiesofbudgie.Services[4315]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for ''")
+Dec 29 07:58:08 ajar systemd[2734]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:58:08 ajar systemd[2734]: Dependency failed for oo7-portal.service - Secret portal service (oo7 implementation).
+Dec 29 07:58:08 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:58:08 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:58:08 ajar wireplumber[4551]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:58:08 ajar budgie-panel[4535]: gtk_widget_destroy: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 29 07:58:08 ajar budgie-panel[4535]: notifications_view.vala:188: Unable to connect to notifications dispatcher: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:08 ajar budgie-panel[4535]: OverlayMenus.vala:129: Unable to connect to Budgie XDGDirTracker: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:08 ajar budgie-panel[4535]: NotificationsApplet.vala:98: Failed to get notification dispatcher proxy: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:09 ajar budgie-daemon[4727]: osd.vala:161: Cannot move OSD: WaylandClient not initialized
+Dec 29 07:58:09 ajar budgie-daemon[4727]: brightness-util.vala:49: No backlight device found in /sys/class/backlight
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_daemon
+Dec 29 07:58:09 ajar budgie-daemon[4727]: background.vala:163: Failed to set background via standard AccountsService interface: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method “SetBackgroundFile”
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_9608aabc-035d-11f2-afc1-525400123456
+Dec 29 07:58:09 ajar org.buddiesofbudgie.budgie-desktop-view[4790]: file_item.vala:184: Trash folder does not exist. Creating the necessary directories.
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:117: Received register request for item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.64, sender=:1.64, owner=:1.64
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:119: Registering item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.64, sender=:1.64, owner=:1.64
+Dec 29 07:58:22 ajar python3[5033]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:59:15 ajar kate[5604]: Sonnet: No speller backends available!
+Dec 29 07:59:31 ajar ksecretd[5881]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:59:31 ajar kwalletd6[5848]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.116'
+Dec 29 07:59:31 ajar kwalletd6[5848]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:59:31 ajar kwalletd6[5848]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:59:41 ajar ark[6118]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:59:41 ajar ark[6118]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:59:51 ajar kate[6393]: Sonnet: No speller backends available!
+Dec 29 08:00:06 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 08:00:06 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 08:00:06 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 08:00:41 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 08:00:41 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 08:00:41 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+===
+[    47.592] Current Operating System: Linux ajar 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026 x86_64
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    47.606] (WW) Warning, couldn't open module fbdev
+[    47.606] (EE) Failed to load module "fbdev" (module does not exist, 0)
+[    47.606] (WW) Warning, couldn't open module vesa
+[    47.606] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    47.760] (II) Initializing extension MIT-SCREEN-SAVER
+00:01:33.915 [ERROR] [xwayland/xwm.c:1993] xcb error: op ConfigureWindow (no minor), code Window (no extension), sequence 217, value 4194305
+00:01:33.915 [ERROR] [xwayland/xwm.c:1993] xcb error: op ChangeProperty (no minor), code Window (no extension), sequence 220, value 4194305
+00:01:33.915 [ERROR] [xwayland/xwm.c:1993] xcb error: op DeleteProperty (no minor), code Window (no extension), sequence 221, value 4194305
+00:01:44.606 [ERROR] [xwayland/xwm.c:1993] xcb error: op ConfigureWindow (no minor), code Window (no extension), sequence 302, value 4194334
+00:01:44.606 [ERROR] [xwayland/xwm.c:1993] xcb error: op ChangeProperty (no minor), code Window (no extension), sequence 305, value 4194334
+00:01:44.606 [ERROR] [xwayland/xwm.c:1993] xcb error: op ConfigureWindow (no minor), code Window (no extension), sequence 307, value 4194334
+00:01:44.606 [ERROR] [xwayland/xwm.c:1993] xcb error: op ChangeProperty (no minor), code Window (no extension), sequence 310, value 4194334
+00:01:44.606 [ERROR] [xwayland/xwm.c:1993] xcb error: op DeleteProperty (no minor), code Window (no extension), sequence 311, value 4194334
+Refusing to try glamor on llvmpipe
+XWAYLAND: Disabling GLAMOR support
+EGL setup failed, disabling glamor
+Failed to initialize glamor, falling back to sw
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+> Warning:          Virtual modifier Hyper multiply defined
+>                   Using 0, ignoring 0
+> Warning:          Virtual modifier ScrollLock multiply defined
+>                   Using 0, ignoring 0
+Errors from xkbcomp are not fatal to the X server
+00:01:59.485 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+00:01:59.487 [ERROR] [xwayland/xwm.c:1466] Failed to get window property
+xorg-x11-server-Xorg-21.1.26-1.fc45.x86_64
+===
+Dec 29 07:58:08 ajar budgie-panel[4535]: gtk_widget_destroy: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 29 07:58:08 ajar budgie-panel[4535]: notifications_view.vala:188: Unable to connect to notifications dispatcher: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:08 ajar budgie-panel[4535]: OverlayMenus.vala:129: Unable to connect to Budgie XDGDirTracker: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:08 ajar budgie-panel[4535]: NotificationsApplet.vala:98: Failed to get notification dispatcher proxy: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Dec 29 07:58:09 ajar budgie-daemon[4727]: Window<->Workspace association is not available on your compositor
+Dec 29 07:58:09 ajar budgie-daemon[4727]: osd.vala:161: Cannot move OSD: WaylandClient not initialized
+Dec 29 07:58:09 ajar budgie-daemon[4727]: brightness-util.vala:49: No backlight device found in /sys/class/backlight
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_daemon
+Dec 29 07:58:09 ajar budgie-session-binary[4307]: Entering running state
+Dec 29 07:58:09 ajar budgie-daemon[4727]: background.vala:163: Failed to set background via standard AccountsService interface: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method “SetBackgroundFile”
+Dec 29 07:58:09 ajar vmware-user.desktop[4819]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 29 07:58:09 ajar vmware-user.desktop[4819]: vmware-user: failed to start vmware-user
+Dec 29 07:58:09 ajar org.buddiesofbudgie.BudgieDaemon.desktop[4796]: 2026-12-29 07:58:09 - [main.c:332] Found config * for output Virtual-1 (Red Hat, Inc. QEMU Monitor)
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:149: Registered status notifier host org.freedesktop.StatusNotifierHost-budgie_9608aabc-035d-11f2-afc1-525400123456
+Dec 29 07:58:09 ajar systemd[2734]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+Dec 29 07:58:09 ajar systemd[2734]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+Dec 29 07:58:09 ajar org.buddiesofbudgie.budgie-desktop-view[4790]: Window<->Workspace association is not available on your compositor
+Dec 29 07:58:09 ajar org.buddiesofbudgie.budgie-desktop-view[4790]: file_item.vala:184: Trash folder does not exist. Creating the necessary directories.
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:117: Received register request for item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.64, sender=:1.64, owner=:1.64
+Dec 29 07:58:09 ajar budgie-daemon[4727]: statusnotifier.vala:119: Registering item with service=/org/ayatana/NotificationItem/nm_applet, path=/org/ayatana/NotificationItem/nm_applet, name=:1.64, sender=:1.64, owner=:1.64
+Dec 29 07:58:13 ajar sshd-session[4989]: Received disconnect from 10.0.2.2 port 43924:11: disconnected by user
+Dec 29 07:58:13 ajar sshd-session[4989]: Disconnected from user tester 10.0.2.2 port 43924
+Dec 29 07:58:15 ajar budgie-screenshot-dialog[5032]: Window<->Workspace association is not available on your compositor
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Loaded keybinds template from /usr/share/budgie-desktop/labwc/keybinds.xml.example
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Adopted pre-existing static keybind 'XF86AudioNext' (content matches template exactly)
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Adopted pre-existing static keybind 'XF86AudioPause' (content matches template exactly)
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Adopted pre-existing static keybind 'XF86AudioPlay' (content matches template exactly)
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Adopted pre-existing static keybind 'XF86AudioPrev' (content matches template exactly)
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Adopted pre-existing static keybind 'XF86AudioStop' (content matches template exactly)
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: No -static key found for 'decrease-text-size'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: No -static key found for 'toggle-contrast'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: No -static key found for 'increase-text-size'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: No -static key found for 'on-screen-keyboard'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'home' is empty, checking -static: ['XF86Explorer']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'home'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'calculator' is empty, checking -static: ['XF86Calculator']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'calculator'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'email' is empty, checking -static: ['XF86Mail']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'email'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'search' is empty, checking -static: ['XF86Search']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'search'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'control-center' is empty, checking -static: ['XF86Tools']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'control-center'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'eject' is empty, checking -static: ['XF86Eject']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'eject'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'media' is empty, checking -static: ['XF86AudioMedia']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'media'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'mic-mute' is empty, checking -static: ['XF86AudioMicMute']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'mic-mute'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'volume-down' is empty, checking -static: ['XF86AudioLowerVolume', '<Ctrl>XF86AudioLowerVolume']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'volume-down'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'volume-mute' is empty, checking -static: ['XF86AudioMute']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'volume-mute'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'volume-up' is empty, checking -static: ['XF86AudioRaiseVolume', '<Ctrl>XF86AudioRaiseVolume']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'volume-up'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'screen-brightness-up' is empty, checking -static: ['XF86MonBrightnessUp']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'screen-brightness-up'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'screen-brightness-down' is empty, checking -static: ['XF86MonBrightnessDown']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'screen-brightness-down'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'next' is empty, checking -static: ['XF86AudioNext', '<Ctrl>XF86AudioNext']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'next'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'previous' is empty, checking -static: ['XF86AudioPrev', '<Ctrl>XF86AudioPrev']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'previous'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'play' is empty, checking -static: ['XF86AudioPlay', '<Ctrl>XF86AudioPlay']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'play'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'pause' is empty, checking -static: ['XF86AudioPause']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'pause'
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Main key 'stop' is empty, checking -static: ['XF86AudioStop']
+Dec 29 07:58:20 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using -static values for 'stop'
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Using default keyboard layout: us
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: No XKB options found from any source
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Final XKB options: 
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Got 1 locale variables from locale1
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Updated environment file: /var/home/tester/.config/budgie-desktop/labwc/environment
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Subscribed to org.buddiesofbudgie.KeyboardLayout.LayoutChanged
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Monitoring /var/home/tester/.config/budgie-desktop/labwc/environment for keyboard layout changes
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Published CurrentLayout=us
+Dec 29 07:58:22 ajar /usr/libexec/budgie-desktop/labwc-bridge[5096]: Published CurrentLayout=us
+Dec 29 07:58:22 ajar python3[5033]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:58:38 ajar sshd-session[5179]: Received disconnect from 10.0.2.2 port 44770:11: disconnected by user
+Dec 29 07:58:38 ajar sshd-session[5179]: Disconnected from user tester 10.0.2.2 port 44770
+Dec 29 07:58:41 ajar sshd-session[5225]: Received disconnect from 10.0.2.2 port 44774:11: disconnected by user
+Dec 29 07:58:41 ajar sshd-session[5225]: Disconnected from user tester 10.0.2.2 port 44774
+Dec 29 07:58:46 ajar sshd-session[5263]: Received disconnect from 10.0.2.2 port 44786:11: disconnected by user
+Dec 29 07:58:47 ajar sshd-session[5263]: Disconnected from user tester 10.0.2.2 port 44786
+Dec 29 07:59:14 ajar sshd-session[5305]: Received disconnect from 10.0.2.2 port 42408:11: disconnected by user
+Dec 29 07:59:14 ajar sshd-session[5305]: Disconnected from user tester 10.0.2.2 port 42408
+Dec 29 07:59:14 ajar sshd-session[5423]: Received disconnect from 10.0.2.2 port 48700:11: disconnected by user
+Dec 29 07:59:14 ajar sshd-session[5423]: Disconnected from user tester 10.0.2.2 port 48700
+Dec 29 07:59:15 ajar kate[5604]: Sonnet: No speller backends available!
+Dec 29 07:59:30 ajar systemd[2734]: Created slice background.slice - User Background Tasks Slice.
+Dec 29 07:59:30 ajar systemd[2734]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 07:59:30 ajar systemd[2734]: Starting flatpak-user-update.service - Flatpak Automatic Update...
+Dec 29 07:59:30 ajar systemd[2734]: Starting systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories...
+Dec 29 07:59:30 ajar systemd[2734]: Finished systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories.
+Dec 29 07:59:31 ajar flatpak[5855]: Nothing unused to uninstall
+Dec 29 07:59:31 ajar flatpak[5862]: Nothing to update.
+Dec 29 07:59:31 ajar flatpak[5874]: Working on the user installation at /var/home/tester/.local/share/flatpak
+Dec 29 07:59:31 ajar flatpak[5874]: Checking remotes...
+Dec 29 07:59:31 ajar flatpak[5874]: Pruning objects
+Dec 29 07:59:31 ajar systemd[2734]: Finished flatpak-user-update.service - Flatpak Automatic Update.
+Dec 29 07:59:31 ajar systemd[2734]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 07:59:31 ajar ksecretd[5881]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:59:31 ajar kwalletd6[5848]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.116'
+Dec 29 07:59:31 ajar kwalletd6[5848]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:59:31 ajar kwalletd6[5848]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:59:41 ajar ark[6118]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:59:41 ajar ark[6118]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:59:51 ajar kate[6393]: Sonnet: No speller backends available!
+Dec 29 08:00:01 ajar sshd-session[5460]: Received disconnect from 10.0.2.2 port 48706:11: disconnected by user
+Dec 29 08:00:01 ajar sshd-session[5460]: Disconnected from user tester 10.0.2.2 port 48706
+Dec 29 08:00:02 ajar sshd-session[6468]: Received disconnect from 10.0.2.2 port 36312:11: disconnected by user
+Dec 29 08:00:02 ajar sshd-session[6468]: Disconnected from user tester 10.0.2.2 port 36312
+Dec 29 08:00:03 ajar sshd-session[6505]: Received disconnect from 10.0.2.2 port 36320:11: disconnected by user
+Dec 29 08:00:03 ajar sshd-session[6505]: Disconnected from user tester 10.0.2.2 port 36320
+Dec 29 08:00:20 ajar systemd[2734]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 08:00:20 ajar systemd[2734]: Starting ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in...
+Dec 29 08:00:20 ajar systemd[2734]: Finished ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in.
+Dec 29 08:00:43 ajar sshd-session[6541]: Received disconnect from 10.0.2.2 port 36322:11: disconnected by user
+Dec 29 08:00:43 ajar sshd-session[6541]: Disconnected from user tester 10.0.2.2 port 36322
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:53 .
+drwxr-xr-x. 18 root root       4040 Dec 29 07:54 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:53 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:58 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:53 renderD128
