@@ -1,0 +1,116 @@
+[
+  {
+    "name": "GNOME: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "GNOME: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "GNOME: phase 6 packages are in the image (Android, gaming, typing methods, fonts, screen reader, printing, scanning, backup, Mac app support, rescue tools)",
+    "ok": true,
+    "detail": "ALL-INSTALLED",
+    "required": true
+  },
+  {
+    "name": "GNOME: no tracking: Fedora's system counting is off and Firefox sends no telemetry",
+    "ok": true,
+    "detail": "masked\ncountme=0\n0\ntelemetry-off",
+    "required": true
+  },
+  {
+    "name": "GNOME: the new apps are in the menu (Mac Apps, Android Apps, Backup, Games, Drivers, Accessibility)",
+    "ok": true,
+    "detail": "6",
+    "required": true
+  },
+  {
+    "name": "GNOME: Backup finds the USB drive (and only removable drives)",
+    "ok": true,
+    "detail": "[{\"path\": \"/dev/sda\", \"uuid\": \"7BB3-D515\", \"label\": \"MYSTICK\", \"fstype\": \"exfat\", \"size\": 4294967296, \"mountpoint\": null, \"model\": \"QEMU     QEMU HARDDISK\"}]",
+    "required": true
+  },
+  {
+    "name": "GNOME: Backup copies the home folder to the USB drive",
+    "ok": true,
+    "detail": "Backup drive: MYSTICK (4 GB, exfat)\nAutomatic backups on\nBacked up 32 files to MYSTICK (4 GB, exfat) in 1 seconds (3 MB new). | [\n {\n  \"id\": \"c747271b\",\n  \"time\": \"2026-12-29T06:37:15.283754879Z\",\n  \"host\": \"ip-10-0-2-15.us-west-2.compute.internal\",\n  \"label\": \"Tue 29 Dec 2026, 06:37  (ip-10-0-2-15.us-west-2.compute.internal)\"\n }\n]",
+    "required": true
+  },
+  {
+    "name": "GNOME: automatic backup: the timer is on and backs up again when the last backup is a day old",
+    "ok": true,
+    "detail": "enabled\nResult=success | te.internal\",\n  \"label\": \"Tue 29 Dec 2026, 06:37  (ip-10-0-2-15.us-west-2.compute.internal)\"\n },\n {\n  \"id\": \"c747271b\",\n  \"time\": \"2026-12-29T06:37:15.283754879Z\",\n  \"host\": \"ip-10-0-2-15.us-west-2.compute.internal\",\n  \"label\": \"Tue 29 Dec 2026, 06:37  (ip-10-0-2-15.us-west-2.compute.internal)\"\n }\n]",
+    "required": true
+  },
+  {
+    "name": "GNOME: restore puts the older backup back into a new folder, files identical, and nothing at home is overwritten",
+    "ok": true,
+    "detail": "Restored into: /var/home/tester/Restored\nPictures/photo.jpg: OK\nDocuments/letter.txt: OK\nDocuments/Taxes/2026.txt: OK\nsecond version",
+    "required": true
+  },
+  {
+    "name": "GNOME: restore of a single file works",
+    "ok": true,
+    "detail": "Restored into: /var/home/tester/One\nsecond version",
+    "required": true
+  },
+  {
+    "name": "GNOME: the Backup window opens",
+    "ok": true,
+    "detail": "see 30-gnome-backup.png",
+    "required": true
+  },
+  {
+    "name": "GNOME: accessibility: screen reader (Orca) starts, magnifier and large text turn on",
+    "ok": true,
+    "detail": "es\": \"[('xkb', 'us'), ('ibus', 'libpinyin'), ('ibus', 'm17n:hi:inscript2'), ('ibus', 'm17n:ur:phonetic')]\",\n \"ibus_engines\": \"['xkb:us::eng', 'libpinyin', 'm17n:hi:inscript2', 'm17n:ur:phonetic']\",\n \"engines_available\": [\n  \"amharic\",\n  \"arabic\",\n  \"bengali\",\n  \"gujarati\",\n  \"hindi\",\n  \"hindi-phonetic\",\n  \"japanese\",\n  \"kannada\",\n  \"korean\",\n  \"malayalam\",\n  \"persian\",\n  \"pinyin\",\n  \"suggestions\",\n  \"tamil\",\n  \"telugu\",\n  \"thai\",\n  \"urdu\",\n  \"vietnamese\"\n ],\n \"orca\": true\n}\n5702\nORCA-RUNNING\nbash: line 1: /proc/3100/environ: Permission denied\nbash: line 1: /proc/3102/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "GNOME: typing methods: Chinese (Pinyin), Hindi and Urdu are set up and available",
+    "ok": true,
+    "detail": "{\"ibus_engines\": \"['xkb:us::eng', 'libpinyin', 'm17n:hi:inscript2', 'm17n:ur:phonetic']\", \"engines_available\": [\"amharic\", \"arabic\", \"bengali\", \"gujarati\", \"hindi\", \"hindi-phonetic\", \"japanese\", \"kannada\", \"korean\", \"malayalam\", \"persian\", \"pinyin\", \"suggestions\", \"tamil\", \"telugu\", \"thai\", \"urdu\", \"vietnamese\"], \"input_method\": null, \"input_sources\": \"[('xkb', 'us'), ('ibus', 'libpinyin'), ('ibus', 'm17n:hi:inscript2'), ('ibus', 'm17n:ur:phonetic')]\"}",
+    "required": true
+  },
+  {
+    "name": "GNOME: accessibility settings turn off again",
+    "ok": true,
+    "detail": "\",\n  \"hindi-phonetic\",\n  \"japanese\",\n  \"kannada\",\n  \"korean\",\n  \"malayalam\",\n  \"persian\",\n  \"pinyin\",\n  \"suggestions\",\n  \"tamil\",\n  \"telugu\",\n  \"thai\",\n  \"urdu\",\n  \"vietnamese\"\n ],\n \"orca\": true\n}\nbash: line 1: /proc/3100/environ: Permission denied\nbash: line 1: /proc/3102/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "GNOME: Games: Lutris, GameMode, gamescope, MangoHud and controller support are ready; the performance overlay switch works",
+    "ok": true,
+    "detail": "{\"lutris\": true, \"mangohud\": true, \"gamemode\": true, \"gamescope\": true, \"controller_rules\": true, \"steam\": false, \"heroic\": false, \"overlay_on\": true, \"controllers\": []}",
+    "required": true
+  },
+  {
+    "name": "GNOME: Games: before installing Steam it says Steam isn't open source and isn't packaged by Valve; saying no installs nothing",
+    "ok": true,
+    "detail": "Steam is Valve's game store. It is not open source. Ajar installs it from Flathub, where it is packaged by the Flathub community rather than by Valve. The first time it starts, Steam asks you to accept Valve's Steam Subscriber Agreement.\n\nDownload size: several hundred MB.",
+    "required": true
+  },
+  {
+    "name": "GNOME: Drivers lists the graphics, Secure Boot and Bluetooth state, and finds nothing missing here",
+    "ok": true,
+    "detail": "{\"graphics\": [{\"slot\": \"0000:00:01.0\", \"class\": \"0x030000\", \"vendor\": \"1af4\", \"device\": \"1050\", \"driver\": \"virtio-pci\", \"maker\": \"virtual (virtio)\", \"name\": \"Red Hat, Inc. Virtio 1.0 GPU (rev 01)\"}], \"nvidia_card\": false, \"nvidia_image\": false, \"nvidia_driver_loaded\": false, \"wifi\": [], \"secure_boot\": {\"enabled\": false, \"state\": \"This system doesn't support Secure Boot\", \"ublue_key_enrolled\": false, \"enroll_pending\": false}, \"bluetooth\": {\"present\": false}, \"printers\": [], \"firmware_tool\": true, \"needs\": []}",
+    "required": true
+  },
+  {
+    "name": "GNOME: the Drivers window opens",
+    "ok": true,
+    "detail": "see 32-gnome-drivers.png",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
