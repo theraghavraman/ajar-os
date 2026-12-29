@@ -1,0 +1,298 @@
+[
+ {
+  "name": "Firefox",
+  "file": "firefox.dmg",
+  "source": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "162.0.2",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "10.15.0",
+  "result": "still running after 25 seconds, but no window appeared",
+  "seconds": 47,
+  "screenshot": "40-mac-firefox.png",
+  "colours": 16959,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "VLC (Intel)",
+  "file": "vlc-intel64.dmg",
+  "source": "http://volico.mm.fcix.net/videolan-ftp/vlc/3.0.24/macosx/vlc-3.0.24-intel64.dmg",
+  "kind": "",
+  "archs": [
+   "x86_64"
+  ],
+  "version": "3.0.24",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "10.7.5",
+  "result": "starts and shows a window",
+  "seconds": 40,
+  "screenshot": "40-mac-vlc-intel.png",
+  "colours": 15934,
+  "screen_changed": 0.158
+ },
+ {
+  "name": "VLC (Apple silicon)",
+  "file": "vlc-arm64.dmg",
+  "source": "https://plug-mirror.rcac.purdue.edu/vlc/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+  "kind": "arm64-only",
+  "archs": [
+   "arm64"
+  ],
+  "version": "3.0.24",
+  "can_run": false,
+  "why": "Its code is only for Apple silicon (M1 and newer Macs). A PC's Intel or AMD processor can't run it, and Darling has no emulator for it on a PC.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "10.7.5",
+  "result": "can't run on a PC (refused before installing, with alternatives offered)",
+  "darling_output": "",
+  "seconds": 14,
+  "screenshot": "40-mac-vlc-apple-silicon.png",
+  "colours": 16951,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "KeePassXC (Intel)",
+  "file": "keepassxc-x86_64.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/52729242/5483dfa8-0da7-4e6e-a9bd-855ab43c434f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A34%3A26Z&rscd=attachment%3B+filename%3DKeePassXC-2.8.0-1-x86_64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A34%3A00Z&ske=2026-12-29T07%3A34%3A26Z&sks=b&skv=2018-11-09&sig=3SJt%2FLM9iMuMx2p8keijumynhVLakWMCmONZN9eTr%2FM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyODE0NiwibmJmIjoxNzk4NTI2MzQ2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.7qZVu8Iv_VFz7H28QW4s_zGEL1eMXo4HF5MFdUe8pB0&response-content-disposition=attachment%3B%20filename%3DKeePassXC-2.8.0-1-x86_64.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64"
+  ],
+  "version": "2.8.0",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "",
+  "result": "starts and shows a window",
+  "seconds": 39,
+  "screenshot": "40-mac-keepassxc-intel.png",
+  "colours": 6910,
+  "screen_changed": 0.495
+ },
+ {
+  "name": "KeePassXC (Apple silicon)",
+  "file": "keepassxc-arm64.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/52729242/6e5d5fcb-344b-421e-be6f-028fee360934?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A30%3A51Z&rscd=attachment%3B+filename%3DKeePassXC-2.8.0-1-arm64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A30%3A03Z&ske=2026-12-29T07%3A30%3A51Z&sks=b&skv=2018-11-09&sig=EngayItk6FtKI2wyiu1vAgqnmrkibaC%2FLAcy8qkyeoo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyODE0NiwibmJmIjoxNzk4NTI2MzQ2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.7qZVu8Iv_VFz7H28QW4s_zGEL1eMXo4HF5MFdUe8pB0&response-content-disposition=attachment%3B%20filename%3DKeePassXC-2.8.0-1-arm64.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "arm64-only",
+  "archs": [
+   "arm64"
+  ],
+  "version": "2.8.0",
+  "can_run": false,
+  "why": "Its code is only for Apple silicon (M1 and newer Macs). A PC's Intel or AMD processor can't run it, and Darling has no emulator for it on a PC.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "",
+  "result": "can't run on a PC (refused before installing, with alternatives offered)",
+  "darling_output": "",
+  "seconds": 13,
+  "screenshot": "40-mac-keepassxc-apple-silicon.png",
+  "colours": 16962,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "Transmission",
+  "file": "transmission.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/35129809/4b0a5021-abdc-44b1-aa9e-32e5f93e557d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A20%3A15Z&rscd=attachment%3B+filename%3DTransmission-4.1.5.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A19%3A45Z&ske=2026-12-29T07%3A20%3A15Z&sks=b&skv=2018-11-09&sig=G0aurYJ3FlyYQOBc9SF9ET3OUogoExySqBtTOixuEZ0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyODE0NywibmJmIjoxNzk4NTI2MzQ3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.MsjvvKgGLQmTZcALDMYXZ3ueQ3jPhRRR0YE4DzFDOFQ&response-content-disposition=attachment%3B%20filename%3DTransmission-4.1.5.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "4.1.5",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 12.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "12.0",
+  "result": "starts and shows a window",
+  "seconds": 37,
+  "screenshot": "40-mac-transmission.png",
+  "colours": 14157,
+  "screen_changed": 0.276
+ },
+ {
+  "name": "Rectangle",
+  "file": "rectangle.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/193162629/8a2d7954-fe52-4d9f-9408-5bdb475e47bf?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A31%3A45Z&rscd=attachment%3B+filename%3DRectangle2.0.7.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A30%3A49Z&ske=2026-12-29T07%3A31%3A45Z&sks=b&skv=2018-11-09&sig=0vBT%2B5ayD2Vd%2FP3TrXfJIocEluT6oGahkiMn3O8uOwo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNjY0OCwibmJmIjoxNzk4NTI2MzQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.zpgjAAvDDoP8Dy7qycERUurEWAwhXYZe8XU5Ltentb0&response-content-disposition=attachment%3B%20filename%3DRectangle2.0.7.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "2.0.7",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 14.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "14.0",
+  "result": "starts and shows a window",
+  "seconds": 36,
+  "screenshot": "40-mac-rectangle.png",
+  "colours": 15738,
+  "screen_changed": 0.1
+ },
+ {
+  "name": "Maccy",
+  "file": "maccy.zip",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/119637215/b94c9475-3414-44c6-8aec-35348f68dc55?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A36%3A07Z&rscd=attachment%3B+filename%3DMaccy.app.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A35%3A50Z&ske=2026-12-29T07%3A36%3A07Z&sks=b&skv=2018-11-09&sig=PjCX60cvSPrAbEBs19%2F922solK%2FzZPoE6sVxwvuxWeU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNjY0OCwibmJmIjoxNzk4NTI2MzQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.zpgjAAvDDoP8Dy7qycERUurEWAwhXYZe8XU5Ltentb0&response-content-disposition=attachment%3B%20filename%3DMaccy.app.zip&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "2.8.0",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 14.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "14.0",
+  "result": "didn't start (Darling stopped it after 1.0 s); Linux alternatives offered",
+  "darling_output": "dyld: Library not loaded: /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData\n  Referenced from: /Applications/Maccy.app/Contents/MacOS/Maccy\n  Reason: image not found\nabort_with_payload: reason: dyld: No shared cache present\nLibrary not loaded: /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData\n  Referenced from: /Applications/Maccy.app/Contents/MacOS/Maccy\n  Reason: image not found; code: 1\n",
+  "seconds": 12,
+  "screenshot": "40-mac-maccy.png",
+  "colours": 16983,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "AltTab",
+  "file": "alttab.zip",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/202353432/c24b42e8-1582-4f63-a536-ff4bbbf3e4c1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A19%3A26Z&rscd=attachment%3B+filename%3DAltTab-11.12.0.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A19%3A15Z&ske=2026-12-29T07%3A19%3A26Z&sks=b&skv=2018-11-09&sig=UJuON2R72xhHJoDe%2F3Kr94lK6smj0M5FWoYjOGhYE14%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNjY0OSwibmJmIjoxNzk4NTI2MzQ5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.LKZETedGiyzVVvpa8IjzMstsTXyVdXmxX8qt_v5FEj4&response-content-disposition=attachment%3B%20filename%3DAltTab-11.12.0.zip&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "11.12.0",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 12.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "12.0",
+  "result": "didn't start (Darling stopped it after 2.6 s); Linux alternatives offered",
+  "darling_output": "Cannot load libjpeg.so.8 (ELF): libjpeg.so.8: cannot open shared object file: No such file or directory\n",
+  "seconds": 14,
+  "screenshot": "40-mac-alttab.png",
+  "colours": 16984,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "Audacity",
+  "file": "audacity-x86_64.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/32921736/2734d534-4f65-44c9-9d2e-f9e5e4b1cd67?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A33%3A20Z&rscd=attachment%3B+filename%3Daudacity-macOS-4.0.2-x86_64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A32%3A54Z&ske=2026-12-29T07%3A33%3A20Z&sks=b&skv=2018-11-09&sig=ATwqwt%2FWMDeycjfBsGGpyvM0Aj6yE%2Bel2Tjx6GJ9NyM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyODE0OSwibmJmIjoxNzk4NTI2MzQ5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.VjVmgsmjjzvaj4ktVHhsOgcT9mCpLNgP9O3_J4UjYyw&response-content-disposition=attachment%3B%20filename%3Daudacity-macOS-4.0.2-x86_64.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64"
+  ],
+  "version": "4.0.2",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 13.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "13.0",
+  "result": "starts and shows a window",
+  "seconds": 44,
+  "screenshot": "40-mac-audacity.png",
+  "colours": 10255,
+  "screen_changed": 0.289
+ },
+ {
+  "name": "HandBrake",
+  "file": "handbrake.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/41215835/c167b49c-98bd-4e35-9fdd-6c8a097906ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A23%3A31Z&rscd=attachment%3B+filename%3DHandBrake-1.12.0.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A22%3A40Z&ske=2026-12-29T07%3A23%3A31Z&sks=b&skv=2018-11-09&sig=zjpQ4q6%2Fues3lS25Jx5MA%2FAujZOULXpnLjU2NIsRFvg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyODE1MCwibmJmIjoxNzk4NTI2MzUwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.rQLMYCqF7pBJYR4qx5VZu44NJ4VKnEuF-Z5ZrztZ8c8&response-content-disposition=attachment%3B%20filename%3DHandBrake-1.12.0.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "1.12.0",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "10.13.4",
+  "result": "starts and shows a window",
+  "seconds": 39,
+  "screenshot": "40-mac-handbrake.png",
+  "colours": 4881,
+  "screen_changed": 0.62
+ },
+ {
+  "name": "iTerm2",
+  "file": "iterm2.zip",
+  "source": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.zip",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "3.7.11",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 13.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "13.0",
+  "result": "didn't start (Darling stopped it after 1.4 s); Linux alternatives offered",
+  "darling_output": "dyld: Symbol not found: _$sSo9WKWebViewC6WebKitE18evaluateJavaScript_2in12contentWorldypSgSS_So11WKFrameInfoCSgSo09WKContentJ0CtYaKF\n  Referenced from: /Applications/iTerm.app/Contents/MacOS/../Frameworks/iTermSwiftPackages.framework/Versions/A/iTermSwiftPackages (which was built for Mac OS X 13.0)\n  Expected in: /usr/lib/swift/libswiftWebKit.dylib\n\nabort_with_payload: reason: Symbol not found: _$sSo9WKWebViewC6WebKitE18evaluateJavaScript_2in12contentWorldypSgSS_So11WKFrameInfoCSgSo09WKContentJ0CtYaKF\n  Referenced from: /Applications/iTerm.app/Contents/MacOS/../Frameworks/iTermSwiftPackages.framework/Versions/A/iTermSwiftPackages (which was built for Mac OS X 13.0)\n  Expected in: /usr/lib/swift/libswiftWebKit.dylib\n; code: 4\n",
+  "seconds": 16,
+  "screenshot": "40-mac-iterm2.png",
+  "colours": 16984,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "Stats",
+  "file": "stats.dmg",
+  "source": "https://release-assets.githubusercontent.com/github-production-release-asset/189285554/5ba7e935-b08d-45c8-8a4c-05d40c740658?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T07%3A29%3A53Z&rscd=attachment%3B+filename%3DStats.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T06%3A29%3A38Z&ske=2026-12-29T07%3A29%3A53Z&sks=b&skv=2018-11-09&sig=UiBlvII81FpR%2Bmj7okm8EhgAcHuQDbIXm9DzeqlCs7Y%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODUyNjY1MSwibmJmIjoxNzk4NTI2MzUxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.tDAi4_DP49lCUmadvBhYb8JMqoV9fNtur71oGwH44_w&response-content-disposition=attachment%3B%20filename%3DStats.dmg&response-content-type=application%2Foctet-stream",
+  "kind": "",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "3.1.6",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run. It asks for macOS 12.0 or newer, and Darling provides macOS 11, so it is less likely to work.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "12.0",
+  "result": "didn't start (Darling stopped it after 1.1 s); Linux alternatives offered",
+  "darling_output": "dyld: Symbol not found: _CSDiskSpaceGetRecoveryEstimate\n  Referenced from: /Applications/Stats.app/Contents/MacOS/../Frameworks/Disk.framework/Versions/A/Disk (which was built for Mac OS X 12.0)\n  Expected in: /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices\n\nabort_with_payload: reason: Symbol not found: _CSDiskSpaceGetRecoveryEstimate\n  Referenced from: /Applications/Stats.app/Contents/MacOS/../Frameworks/Disk.framework/Versions/A/Disk (which was built for Mac OS X 12.0)\n  Expected in: /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices\n; code: 4\n",
+  "seconds": 12,
+  "screenshot": "40-mac-stats.png",
+  "colours": 16984,
+  "screen_changed": 0.0
+ },
+ {
+  "name": "Python (installer package)",
+  "file": "python.pkg",
+  "source": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-macos11.pkg",
+  "kind": "pkg",
+  "archs": [
+   "x86_64",
+   "arm64"
+  ],
+  "version": "3.14.11",
+  "can_run": true,
+  "why": "Its code is for Intel processors, which this computer can run.",
+  "appdb": null,
+  "appdb_listed": false,
+  "min_macos": "",
+  "result": "didn't start (Darling stopped it after 0.2 s); Linux alternatives offered",
+  "darling_output": "Traceback (most recent call last):\n  File \"/Volumes/SystemRoot/var/home/tester/.darling/Applications/Python 3.14/IDLE.app/Contents/MacOS/IDLE\", line 23, in <module>\n    os.execve(executable, sys.argv, os.environ)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Volumes/SystemRoot/var/home/tester/.darling/Applications/Python 3.14/IDLE.app/Contents/MacOS/Python'\n",
+  "seconds": 34,
+  "screenshot": "40-mac-python-installer-package.png",
+  "colours": 16985,
+  "screen_changed": 0.0
+ }
+]

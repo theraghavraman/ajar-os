@@ -1,0 +1,68 @@
+[
+  {
+    "name": "KDE Plasma: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: Darling is downloaded from Darling's own server, checked against its checksums and installed",
+    "ok": true,
+    "detail": "43 s; : 80%\n  darling-20261228-589edfaa27-macho.tar.xz: 90%\n  darling-20261228-589edfaa27-macho.tar.xz: 100%\n  checked darling-20261228-589edfaa27-macho.tar.xz\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 15%\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 31%\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 47%\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 63%\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 79%\n  darling-20261228-589edfaa27-host-x86_64.tar.xz: 95%\n  checked darling-20261228-589edfaa27-host-x86_64.tar.xz\nDarling darling-20261228-589edfaa27 is installed in /opt/darling.",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: Darling reports itself ready",
+    "ok": true,
+    "detail": "{\"installed\": true, \"real_mac\": false, \"schema\": 1, \"darling\": {\"branch\": \"master\", \"commit\": \"589edfaa27\", \"install_prefix\": \"/opt/darling\", \"libexec\": \"/opt/darling/libexec/darling\", \"setuid\": true}, \"mode\": {\"selected\": \"root\", \"reason\": \"setuid-install\", \"privilege\": \"privileged\"}, \"host\": {\"userns_allowed\": true, \"apparmor_restricts_userns\": false, \"binfmt_macho_registered\": false, \"muvm\": false, \"fuse_overlayfs\": true, \"bwrap_available\": true, \"bwrap_path\": \"/usr/sbin/bwrap\"}, \"sandbox\": {\"type\": null, \"app_id\": null, \"instance_id\": null, \"version\": null, \"runtime\": false, \"multiarch\": false}, \"session\": {\"xdg_runtime_dir\": \"/run/user/1000\", \"display\": {\"x11\": false, \"wayland\": false, \"backend\": null, \"source\": null}, \"pulse\": {\"server\": null, \"runtime_path\": null, \"cookie\": \"/var/ho",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: Darling's macOS shell starts (sw_vers, uname)",
+    "ok": true,
+    "detail": "ProductName:    macOS\nProductVersion: 26.4\nBuildVersion:   25E246\nDarwin ajar 25.4.0 Darwin Kernel Version 25.4.0 x86_64\nSetting up a new Darling prefix at /var/home/tester/.darling",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: no macOS virtual machine is offered on a PC",
+    "ok": true,
+    "detail": "real_mac=False",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: 14 real Mac apps tried, results published (failures included)",
+    "ok": true,
+    "detail": "6 showed a window, 2 refused as Apple-silicon only, 6 didn't (see MAC-APPS.md)",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: at least one real Mac app starts and shows its window",
+    "ok": true,
+    "detail": "VLC (Intel), KeePassXC (Intel), Transmission, Rectangle, Audacity, HandBrake",
+    "required": false
+  },
+  {
+    "name": "Mac Apps: an app made only for Apple silicon is refused before installing, with an explanation",
+    "ok": true,
+    "detail": "[{\"name\": \"VLC (Apple silicon)\", \"file\": \"vlc-arm64.dmg\", \"source\": \"https://plug-mirror.rcac.purdue.edu/vlc/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg\", \"kind\": \"arm64-only\", \"archs\": [\"arm64\"], \"version\": \"3.0.24\", \"can_run\": false, \"why\": \"Its code is only for Apple silicon (M1 and newer Macs). A PC's Intel or AMD processor can't run it, and Darling has no emulator for it on a PC.\", \"appdb\": null,",
+    "required": true
+  },
+  {
+    "name": "Mac Apps: every app's processor type is detected before installing",
+    "ok": true,
+    "detail": "[[\"Firefox\", [\"x86_64\", \"arm64\"]], [\"VLC (Intel)\", [\"x86_64\"]], [\"VLC (Apple silicon)\", [\"arm64\"]], [\"KeePassXC (Intel)\", [\"x86_64\"]], [\"KeePassXC (Apple silicon)\", [\"arm64\"]], [\"Transmission\", [\"x86_64\", \"arm64\"]], [\"Rectangle\", [\"x86_64\", \"arm64\"]], [\"Maccy\", [\"x86_64\", \"arm64\"]], [\"AltTab\", [\"x86_64\", \"arm64\"]], [\"Audacity\", [\"x86_64\"]], [\"HandBrake\", [\"x86_64\", \"arm64\"]], [\"iTerm2\", [\"x86_64\", \"arm64\"]], [\"Stats\", [\"x86_64\", \"arm64\"]], [\"Python (installer package)\", [\"x86_64\", \"arm64\"]]]",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
