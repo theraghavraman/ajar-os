@@ -1,0 +1,62 @@
+[
+  {
+    "name": "MATE: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "MATE: the image is the MATE image, with its own login screen",
+    "ok": true,
+    "detail": "ID=mate\nNAME=MATE\nSESSION=mate\nSESSION_FILE=/usr/share/xsessions/mate.desktop\nDM=lightdm\nPROCESS=mate-session\nPRETTY_NAME=\"Ajar 45 (MATE, based on Fedora)\"\nalias\n/usr/lib/systemd/system/lightdm.service",
+    "required": true
+  },
+  {
+    "name": "MATE: automatic login set up for the test",
+    "ok": true,
+    "detail": "",
+    "required": false
+  },
+  {
+    "name": "MATE: the test user is logged in through the login screen and the desktop is running",
+    "ok": true,
+    "detail": "6049 colours; Remote=yes Type=tty Class=user ; Remote=no Type=unspecified Class=manager ; Remote=no Type=x11 Class=user ; PROC-RUNNING | 11    0 root   -     3532 user          - no -; 12    0 root   -     3539 manager-early - no -;  6 1000 tester -     2511 manager       - no -;  9 1000 tester seat0 2650 user          - no -; Remote=no; Desktop=; Type=unspecified; State=active; Remote=no; Desktop=mate; Type=x11; State=active",
+    "required": true
+  },
+  {
+    "name": "MATE: the screen shows a graphical desktop",
+    "ok": true,
+    "detail": "6049 colours, see 01-mate-desktop.png",
+    "required": false
+  },
+  {
+    "name": "MATE: the Desktop Switcher lists every desktop and marks this one",
+    "ok": true,
+    "detail": "kde            KDE Plasma       ghcr.io/theraghavraman/ajar-os:latest\n  gnome          GNOME            ghcr.io/theraghavraman/ajar-os-gnome:latest\n  cosmic         COSMIC           ghcr.io/theraghavraman/ajar-os-cosmic:latest\n  cinnamon       Cinnamon         ghcr.io/theraghavraman/ajar-os-cinnamon:latest\n  xfce           Xfce             ghcr.io/theraghavraman/ajar-os-xfce:latest\n* mate           MATE             ghcr.io/theraghavraman/ajar-os-mate:latest\n  budgie         Budgie           ghcr.io/theraghavraman/ajar-os-budgie:latest\n  lxqt           LXQt             ghcr.io/theraghavraman/ajar-os-lxqt:latest\n  lxde           LXDE             ghcr.io/theraghavraman/ajar-os-lxde:latest\n  enlightenment  Enlightenment    ghcr.io/theraghavraman/ajar-os-enlightenment:latest\n  sway           Sway             ghcr.io/theraghavraman/ajar-os-sway:latest\n  i3             i3               ghcr.io/theraghavraman/ajar-os-i3:latest\n  niri           niri             ghcr.io/theraghavraman/ajar-os-niri:latest\n  miracle        Miracle WM       ghcr.io/theraghavraman/ajar-os-miracle:latest",
+    "required": true
+  },
+  {
+    "name": "MATE: sample files open with a good app on double-click (9 of 9)",
+    "ok": true,
+    "detail": "sample.txt: pluma.desktop; sample.png: eom.desktop; sample.svg: eom.desktop; sample.pdf: atril.desktop; sample.odt: libreoffice-writer.desktop; sample.zip: engrampa.desktop; sample.srt: org.aegisub.Aegisub.desktop; sample.vtt: org.kde.kate.desktop; sample.mbox: ajar-mail-viewer.desktop",
+    "required": false
+  },
+  {
+    "name": "MATE: a Windows program runs on double-click",
+    "ok": true,
+    "detail": "efix/drive_c/ajar-test/hello64.txt\nran name=hello64 arch=x64 home-visible=no docs-visible=no\nbash: line 1: /proc/2511/environ: Permission denied\nbash: line 1: /proc/2514/environ: Permission denied\nbash: line 1: /proc/2686/environ: Permission denied\nbash: line 1: /proc/5405/environ: Permission denied",
+    "required": false
+  },
+  {
+    "name": "MATE: the settings keeper ran, and the partition manager and USB writer are installed",
+    "ok": true,
+    "detail": "active\nkde-partitionmanager-26.12.0-1.fc45.x86_64\nmediawriter-5.3.2-3.fc45.x86_64\n/usr/share/applications/ajar-desktops.desktop",
+    "required": false
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
