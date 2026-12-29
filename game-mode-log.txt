@@ -1,0 +1,839 @@
+bhistory.so.8.2
+	libharfbuzz.so.0 -> libharfbuzz.so.0.61020.0
+	libharfbuzz-icu.so.0 -> libharfbuzz-icu.so.0.61020.0
+	libharfbuzz-gobject.so.0 -> libharfbuzz-gobject.so.0.61020.0
+	libgudev-1.0.so.0 -> libgudev-1.0.so.0.3.0
+	libgthread-2.0.so.0 -> libgthread-2.0.so.0.8400.4
+	libgssapi_krb5.so.2 -> libgssapi_krb5.so.2.2
+	libgraphite2.so.3 -> libgraphite2.so.3.2.1
+	libgraphene-1.0.so.0 -> libgraphene-1.0.so.0.1000.8
+	libgpg-error.so.0 -> libgpg-error.so.0.38.0
+	libgomp.so.1 -> libgomp.so.1.0.0
+	libgobject-2.0.so.0 -> libgobject-2.0.so.0.8400.4
+	libgnutls.so.30 -> libgnutls.so.30.40.3
+	libgmp.so.10 -> libgmp.so.10.5.0
+	libgmodule-2.0.so.0 -> libgmodule-2.0.so.0.8400.4
+	libglib-2.0.so.0 -> libglib-2.0.so.0.8400.4
+	libgio-2.0.so.0 -> libgio-2.0.so.0.8400.4
+	libgfortran.so.5 -> libgfortran.so.5.0.0
+	libgdk_pixbuf-2.0.so.0 -> libgdk_pixbuf-2.0.so.0.4200.12
+	libgcrypt.so.20 -> libgcrypt.so.20.5.0
+	libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so -> libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so
+	libfribidi.so.0 -> libfribidi.so.0.4.0
+	libfreetype.so.6 -> libfreetype.so.6.20.2
+	libfreeblpriv3.so -> libfreeblpriv3.so
+	libfreebl3.so -> libfreebl3.so
+	libformw.so.6 -> libformw.so.6.5
+	libfontconfig.so.1 -> libfontconfig.so.1.12.1
+	libfl.so.2 -> libfl.so.2.0.0
+	libexpatw.so.1 -> libexpatw.so.1.13.0
+	libdxvk_dxgi.so.0 -> libdxvk_dxgi.so.0.20701
+	libdxvk_d3d9.so.0 -> libdxvk_d3d9.so.0.20701
+	libdxvk_d3d8.so.0 -> libdxvk_d3d8.so.0.20701
+	libdxvk_d3d11.so.0 -> libdxvk_d3d11.so.0.20701
+	libdxvk_d3d10core.so.0 -> libdxvk_d3d10core.so.0.20701
+	libduktape.so.207 -> libduktape.so.207
+	libdrop_ambient.so.0 -> libdrop_ambient.so.0.0.0
+	libdeflate.so.0 -> libdeflate.so.0
+	libdecor-0.so.0 -> libdecor-0.so.0.200.2
+	libdebconfclient.so.0 -> libdebconfclient.so.0.0.0
+	libdconf.so.1 -> libdconf.so.1.0.0
+	libdbus-1.so.3 -> libdbus-1.so.3.38.5
+	libdb-5.3.so -> libdb-5.3.so
+	libdav1d.so.7 -> libdav1d.so.7.0.0
+	libdatrie.so.1 -> libdatrie.so.1.4.0
+	libcurl.so.4 -> libcurl.so.4.8.0
+	libcurl-gnutls.so.4 -> libcurl-gnutls.so.4.8.0
+	libcups.so.2 -> libcups.so.2
+	libcrypto.so.3 -> libcrypto.so.3
+	libcrypt.so.1 -> libcrypt.so.1.1.0
+	libcom_err.so.2 -> libcom_err.so.2.1
+	libcap.so.2 -> libcap.so.2.75
+	libcap-ng.so.0 -> libcap-ng.so.0.0.0
+	libcairo.so.2 -> libcairo.so.2.11804.4
+	libcairo-gobject.so.2 -> libcairo-gobject.so.2.11804.4
+	libc_malloc_debug.so.0 -> libc_malloc_debug.so.0
+	libbz2.so.1.0 -> libbz2.so.1.0.4
+	libbsd.so.0 -> libbsd.so.0.12.2
+	libbrotlienc.so.1 -> libbrotlienc.so.1.1.0
+	libbrotlidec.so.1 -> libbrotlidec.so.1.1.0
+	libbrotlicommon.so.1 -> libbrotlicommon.so.1.1.0
+	libblkid.so.1 -> libblkid.so.1.1.0
+	libavahi-common.so.3 -> libavahi-common.so.3.5.4
+	libavahi-client.so.3 -> libavahi-client.so.3.2.9
+	libaudit.so.1 -> libaudit.so.1.0.0
+	libattr.so.1 -> libattr.so.1.1.2502
+	libatspi.so.0 -> libatspi.so.0.0.1
+	libatomic.so.1 -> libatomic.so.1.2.0
+	libatk-bridge-2.0.so.0 -> libatk-bridge-2.0.so.0.0.0
+	libatk-1.0.so.0 -> libatk-1.0.so.0.25611.1
+	libasyncns.so.0 -> libasyncns.so.0.3.1
+	libasound.so.2 -> libasound.so.2.0.0
+	libapt-pkg.so.7.0 -> libapt-pkg.so.7.0.0
+	libacl.so.1 -> libacl.so.1.1.2302
+	libXtst.so.6 -> libXtst.so.6.1.0
+	libXt.so.6 -> libXt.so.6.0.0
+	libXss.so.1 -> libXss.so.1.0.0
+	libXrender.so.1 -> libXrender.so.1.3.0
+	libXrandr.so.2 -> libXrandr.so.2.2.0
+	libXpresent.so.1 -> libXpresent.so.1.0.0
+	libXpm.so.4 -> libXpm.so.4.11.0
+	libXmu.so.6 -> libXmu.so.6.2.0
+	libXinerama.so.1 -> libXinerama.so.1.0.0
+	libXi.so.6 -> libXi.so.6.1.0
+	libXft.so.2 -> libXft.so.2.3.6
+	libXdmcp.so.6 -> libXdmcp.so.6.0.0
+	libXdamage.so.1 -> libXdamage.so.1.1.0
+	libXcursor.so.1 -> libXcursor.so.1.0.2
+	libXcomposite.so.1 -> libXcomposite.so.1.0.0
+	libXaw.so.7 -> libXaw7.so.7.0.0
+	libXNVCtrl.so.0 -> libXNVCtrl.so.0.0.0
+	libSM.so.6 -> libSM.so.6.0.1
+	libSDL3_ttf.so.0 -> libSDL3_ttf.so.0.2.2
+	libSDL3_net.so.0 -> libSDL3_net.so.0.2.0
+	libSDL3_mixer.so.0 -> libSDL3_mixer.so.0.2.6
+	libSDL3_image.so.0 -> libSDL3_image.so.0.4.10
+	libSDL3.so.0 -> libSDL3.so.0.4.22
+	libSDL2-2.0.so.0 -> libSDL2-2.0.so.0.3200.74
+	libOSMesa.so.8 -> libOSMesa.so.8.0.0
+	libICE.so.6 -> libICE.so.6.3.0
+	libFLAC.so.14 -> libFLAC.so.14.0.0
+/lib: (from <builtin>:0)
+	libinproctrace.so -> libinproctrace.so
+/lib64: (from <builtin>:0)
+
+pv-adverb[10862]: D: stderr: /sbin/ldconfig: Can't stat /usr/lib/pressure-vessel/overrides/lib/i386-linux-gnu: No such file or directory
+/sbin/ldconfig: Can't stat /usr/local/lib/i386-linux-gnu: No such file or directory
+/sbin/ldconfig: Path `/usr/lib/i386-linux-gnu' given more than once
+(from /etc/ld.so.conf.d/i386-linux-gnu.conf:4 and /etc/ld.so.conf.d/i386-linux-gnu.conf:3)
+/sbin/ldconfig: Can't stat /usr/local/lib/i686-linux-gnu: No such file or directory
+/sbin/ldconfig: Can't stat /lib/i686-linux-gnu: No such file or directory
+/sbin/ldconfig: Can't stat /usr/lib/i686-linux-gnu: No such file or directory
+/sbin/ldconfig: Can't stat /usr/local/lib/x86_64-linux-gnu: No such file or directory
+/sbin/ldconfig: Path `/usr/lib/x86_64-linux-gnu' given more than once
+(from /etc/ld.so.conf.d/x86_64-linux-gnu.conf:4 and /etc/ld.so.conf.d/x86_64-linux-gnu.conf:3)
+/sbin/ldconfig: Can't stat /libx32: No such file or directory
+/sbin/ldconfig: Path `/usr/lib' given more than once
+(from <builtin>:0 and <builtin>:0)
+/sbin/ldconfig: Path `/usr/lib64' given more than once
+(from <builtin>:0 and <builtin>:0)
+/sbin/ldconfig: Can't stat /usr/libx32: No such file or directory
+
+pv-adverb[10862]: D: Wait status 0
+pv-adverb[10862]: D: -> exit status 0
+pv-adverb[10862]: D: run: '/sbin/ldconfig' '-p'
+pv-adverb[10862]: D: stdout: 514 libs found in cache `/etc/ld.so.cache'
+	libzstd.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libzstd.so.1
+	libzstd.so.1 (libc6) => /lib/i386-linux-gnu/libzstd.so.1
+	libz.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libz.so.1
+	libz.so.1 (libc6) => /lib/i386-linux-gnu/libz.so.1
+	libxxhash.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxxhash.so.0
+	libxshmfence.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxshmfence.so.1
+	libxshmfence.so.1 (libc6) => /lib/i386-linux-gnu/libxshmfence.so.1
+	libxml2.so.16 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxml2.so.16
+	libxml2.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxml2.so.2
+	libxkbfile.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxkbfile.so.1
+	libxkbcommon.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxkbcommon.so.0
+	libxkbcommon.so.0 (libc6) => /lib/i386-linux-gnu/libxkbcommon.so.0
+	libxkbcommon-x11.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0
+	libxkbcommon-x11.so.0 (libc6) => /lib/i386-linux-gnu/libxkbcommon-x11.so.0
+	libxcb.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb.so.1
+	libxcb.so.1 (libc6) => /lib/i386-linux-gnu/libxcb.so.1
+	libxcb-xvmc.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xvmc.so.0
+	libxcb-xv.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xv.so.0
+	libxcb-xtest.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xtest.so.0
+	libxcb-xkb.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-xkb.so.1
+	libxcb-xkb.so.1 (libc6) => /lib/i386-linux-gnu/libxcb-xkb.so.1
+	libxcb-xinput.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xinput.so.0
+	libxcb-xinerama.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xinerama.so.0
+	libxcb-xf86dri.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-xf86dri.so.0
+	libxcb-xfixes.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-xfixes.so.0
+	libxcb-xfixes.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-xfixes.so.0
+	libxcb-util.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-util.so.1
+	libxcb-sync.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-sync.so.1
+	libxcb-sync.so.1 (libc6) => /lib/i386-linux-gnu/libxcb-sync.so.1
+	libxcb-shm.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-shm.so.0
+	libxcb-shm.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-shm.so.0
+	libxcb-shape.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-shape.so.0
+	libxcb-screensaver.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-screensaver.so.0
+	libxcb-res.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-res.so.0
+	libxcb-render.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-render.so.0
+	libxcb-render.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-render.so.0
+	libxcb-render-util.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-render-util.so.0
+	libxcb-record.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-record.so.0
+	libxcb-randr.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-randr.so.0
+	libxcb-randr.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-randr.so.0
+	libxcb-present.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-present.so.0
+	libxcb-present.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-present.so.0
+	libxcb-keysyms.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-keysyms.so.1
+	libxcb-image.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-image.so.0
+	libxcb-icccm.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-icccm.so.4
+	libxcb-glx.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-glx.so.0
+	libxcb-glx.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-glx.so.0
+	libxcb-ewmh.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-ewmh.so.2
+	libxcb-dri3.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libxcb-dri3.so.0
+	libxcb-dri3.so.0 (libc6) => /lib/i386-linux-gnu/libxcb-dri3.so.0
+	libxcb-dri2.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-dri2.so.0
+	libxcb-dpms.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-dpms.so.0
+	libxcb-damage.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-damage.so.0
+	libxcb-cursor.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-cursor.so.0
+	libxcb-composite.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libxcb-composite.so.0
+	libwebpmux.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebpmux.so.3
+	libwebpdemux.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebpdemux.so.2
+	libwebp.so.7 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebp.so.7
+	libwayland-server.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwayland-server.so.0
+	libwayland-server.so.0 (libc6) => /lib/i386-linux-gnu/libwayland-server.so.0
+	libwayland-egl.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwayland-egl.so.1
+	libwayland-egl.so.1 (libc6) => /lib/i386-linux-gnu/libwayland-egl.so.1
+	libwayland-cursor.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwayland-cursor.so.0
+	libwayland-cursor.so.0 (libc6) => /lib/i386-linux-gnu/libwayland-cursor.so.0
+	libwayland-client.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libwayland-client.so.0
+	libwayland-client.so.0 (libc6) => /lib/i386-linux-gnu/libwayland-client.so.0
+	libwaffle-1.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwaffle-1.so.0
+	libwaffle-1.so.0 (libc6) => /lib/i386-linux-gnu/libwaffle-1.so.0
+	libv4l2.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libv4l2.so.0
+	libv4l2.so.0 (libc6) => /lib/i386-linux-gnu/libv4l2.so.0
+	libv4l1.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libv4l1.so.0
+	libv4l1.so.0 (libc6) => /lib/i386-linux-gnu/libv4l1.so.0
+	libv4lconvert.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libv4lconvert.so.0
+	libv4lconvert.so.0 (libc6) => /lib/i386-linux-gnu/libv4lconvert.so.0
+	libvulkan.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libvulkan.so.1
+	libvulkan.so.1 (libc6) => /lib/i386-linux-gnu/libvulkan.so.1
+	libvpx.so.9 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvpx.so.9
+	libvpx.so.9 (libc6) => /lib/i386-linux-gnu/libvpx.so.9
+	libvorbisfile.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvorbisfile.so.3
+	libvorbisfile.so.3 (libc6) => /lib/i386-linux-gnu/libvorbisfile.so.3
+	libvorbisenc.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvorbisenc.so.2
+	libvorbisenc.so.2 (libc6) => /lib/i386-linux-gnu/libvorbisenc.so.2
+	libvorbis.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvorbis.so.0
+	libvorbis.so.0 (libc6) => /lib/i386-linux-gnu/libvorbis.so.0
+	libvkd3d.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvkd3d.so.1
+	libvkd3d-utils.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvkd3d-utils.so.1
+	libvkd3d-shader.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvkd3d-shader.so.1
+	libvdpau.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libvdpau.so.1
+	libvdpau.so.1 (libc6) => /lib/i386-linux-gnu/libvdpau.so.1
+	libva.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libva.so.2
+	libva.so.2 (libc6) => /lib/i386-linux-gnu/libva.so.2
+	libva-x11.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libva-x11.so.2
+	libva-x11.so.2 (libc6) => /lib/i386-linux-gnu/libva-x11.so.2
+	libva-wayland.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libva-wayland.so.2
+	libva-wayland.so.2 (libc6) => /lib/i386-linux-gnu/libva-wayland.so.2
+	libva-glx.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libva-glx.so.2
+	libva-glx.so.2 (libc6) => /lib/i386-linux-gnu/libva-glx.so.2
+	libva-drm.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libva-drm.so.2
+	libva-drm.so.2 (libc6) => /lib/i386-linux-gnu/libva-drm.so.2
+	libuuid.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libuuid.so.1
+	libuuid.so.1 (libc6) => /lib/i386-linux-gnu/libuuid.so.1
+	libutil.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libutil.so.1
+	libutil.so.1 (libc6) => /lib/i386-linux-gnu/libutil.so.1
+	libutempter.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libutempter.so.0
+	libusb-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libusb-1.0.so.0
+	libusb-1.0.so.0 (libc6) => /lib/i386-linux-gnu/libusb-1.0.so.0
+	libunistring.so.5 (libc6,x86-64) => /lib/x86_64-linux-gnu/libunistring.so.5
+	libunistring.so.5 (libc6) => /lib/i386-linux-gnu/libunistring.so.5
+	libudev.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libudev.so.1
+	libudev.so.1 (libc6) => /lib/i386-linux-gnu/libudev.so.1
+	libtinfo.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtinfo.so.6
+	libtiff.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtiff.so.6
+	libtic.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtic.so.6
+	libthread_db.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libthread_db.so.1
+	libthread_db.so.1 (libc6) => /lib/i386-linux-gnu/libthread_db.so.1
+	libtheoraenc.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtheoraenc.so.1
+	libtheoraenc.so.1 (libc6) => /lib/i386-linux-gnu/libtheoraenc.so.1
+	libtheoradec.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtheoradec.so.1
+	libtheoradec.so.1 (libc6) => /lib/i386-linux-gnu/libtheoradec.so.1
+	libtheora.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtheora.so.0
+	libtheora.so.0 (libc6) => /lib/i386-linux-gnu/libtheora.so.0
+	libthai.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libthai.so.0
+	libtbbmalloc_proxy.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtbbmalloc_proxy.so.2
+	libtbbmalloc.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtbbmalloc.so.2
+	libtbbbind_2_5.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtbbbind_2_5.so.3
+	libtbb.so.12 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtbb.so.12
+	libtasn1.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtasn1.so.6
+	libtasn1.so.6 (libc6) => /lib/i386-linux-gnu/libtasn1.so.6
+	libsystemd.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libsystemd.so.0
+	libsystemd.so.0 (libc6) => /lib/i386-linux-gnu/libsystemd.so.0
+	libsteam-runtime-tools-0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsteam-runtime-tools-0.so.0
+	libstdc++.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libstdc++.so.6
+	libstdc++.so.6 (libc6) => /lib/i386-linux-gnu/libstdc++.so.6
+	libssl3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libssl3.so
+	libssl.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libssl.so.3
+	libssl.so.3 (libc6) => /lib/i386-linux-gnu/libssl.so.3
+	libssh2.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libssh2.so.1
+	libssh2.so.1 (libc6) => /lib/i386-linux-gnu/libssh2.so.1
+	libsqlite3.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsqlite3.so.0
+	libsqlite3.so.0 (libc6) => /lib/i386-linux-gnu/libsqlite3.so.0
+	libspeexdsp.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libspeexdsp.so.1
+	libspeexdsp.so.1 (libc6) => /lib/i386-linux-gnu/libspeexdsp.so.1
+	libspeex.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libspeex.so.1
+	libspdlog.so.1.17 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libspdlog.so.1.17
+	libsoup-3.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsoup-3.0.so.0
+	libsoup-3.0.so.0 (libc6) => /lib/i386-linux-gnu/libsoup-3.0.so.0
+	libsoftokn3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libsoftokn3.so
+	libsndfile.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsndfile.so.1
+	libsndfile.so.1 (libc6) => /lib/i386-linux-gnu/libsndfile.so.1
+	libsmime3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libsmime3.so
+	libsmartcols.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsmartcols.so.1
+	libsharpyuv.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsharpyuv.so.0
+	libsepol.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsepol.so.2
+	libsensors.so.5 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsensors.so.5
+	libsensors.so.5 (libc6) => /lib/i386-linux-gnu/libsensors.so.5
+	libsensors.so.4 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libsensors.so.4
+	libsemanage.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsemanage.so.2
+	libselinux.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libselinux.so.1
+	libselinux.so.1 (libc6) => /lib/i386-linux-gnu/libselinux.so.1
+	libseccomp.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libseccomp.so.2
+	libsamplerate.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libsamplerate.so.0
+	libsamplerate.so.0 (libc6) => /lib/i386-linux-gnu/libsamplerate.so.0
+	librt.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/librt.so.1
+	librt.so.1 (libc6) => /lib/i386-linux-gnu/librt.so.1
+	libresolv.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libresolv.so.2
+	libresolv.so.2 (libc6) => /lib/i386-linux-gnu/libresolv.so.2
+	libreadline.so.8 (libc6,x86-64) => /lib/x86_64-linux-gnu/libreadline.so.8
+	libquadmath.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libquadmath.so.0
+	libp11-kit.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libp11-kit.so.0
+	libp11-kit.so.0 (libc6) => /lib/i386-linux-gnu/libp11-kit.so.0
+	libpulse.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpulse.so.0
+	libpulse.so.0 (libc6) => /lib/i386-linux-gnu/libpulse.so.0
+	libpulse-simple.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpulse-simple.so.0
+	libpulse-simple.so.0 (libc6) => /lib/i386-linux-gnu/libpulse-simple.so.0
+	libpulse-mainloop-glib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpulse-mainloop-glib.so.0
+	libpulse-mainloop-glib.so.0 (libc6) => /lib/i386-linux-gnu/libpulse-mainloop-glib.so.0
+	libpthread.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libpthread.so.0
+	libpthread.so.0 (libc6) => /lib/i386-linux-gnu/libpthread.so.0
+	libpsx.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpsx.so.2
+	libpsx.so.2 (libc6) => /lib/i386-linux-gnu/libpsx.so.2
+	libpsl.so.5 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpsl.so.5
+	libpsl.so.5 (libc6) => /lib/i386-linux-gnu/libpsl.so.5
+	libproxy.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libproxy.so.1
+	libproxy.so.1 (libc6) => /lib/i386-linux-gnu/libproxy.so.1
+	libpng16.so.16 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libpng16.so.16
+	libpng16.so.16 (libc6) => /lib/i386-linux-gnu/libpng16.so.16
+	libplds4.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libplds4.so
+	libplc4.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libplc4.so
+	libpixman-1.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpixman-1.so.0
+	libpixman-1.so.0 (libc6) => /lib/i386-linux-gnu/libpixman-1.so.0
+	libpipewire-0.3.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpipewire-0.3.so.0
+	libpipewire-0.3.so.0 (libc6) => /lib/i386-linux-gnu/libpipewire-0.3.so.0
+	libpcsclite_real.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpcsclite_real.so.1
+	libpcsclite_real.so.1 (libc6) => /lib/i386-linux-gnu/libpcsclite_real.so.1
+	libpcsclite.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpcsclite.so.1
+	libpcsclite.so.1 (libc6) => /lib/i386-linux-gnu/libpcsclite.so.1
+	libpcre2-8.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpcre2-8.so.0
+	libpcre2-8.so.0 (libc6) => /lib/i386-linux-gnu/libpcre2-8.so.0
+	libpcprofile.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libpcprofile.so
+	libpcprofile.so (libc6) => /lib/i386-linux-gnu/libpcprofile.so
+	libpciaccess.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libpciaccess.so.0
+	libpci.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpci.so.3
+	libpangoxft-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpangoxft-1.0.so.0
+	libpangoft2-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpangoft2-1.0.so.0
+	libpangocairo-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpangocairo-1.0.so.0
+	libpango-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpango-1.0.so.0
+	libpanelw.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpanelw.so.6
+	libpamc.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpamc.so.0
+	libpam_misc.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpam_misc.so.0
+	libpam.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libpam.so.0
+	libopusurl.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopusurl.so.0
+	libopusfile.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopusfile.so.0
+	libopus.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopus.so.0
+	libopus.so.0 (libc6) => /lib/i386-linux-gnu/libopus.so.0
+	libopenxr_loader.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopenxr_loader.so.1
+	libopenblas.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopenblas.so.0
+	libopenal.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libopenal.so.1
+	libogg.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libogg.so.0
+	libogg.so.0 (libc6) => /lib/i386-linux-gnu/libogg.so.0
+	libnss3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libnss3.so
+	libnssutil3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libnssutil3.so
+	libnssdbm3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libnssdbm3.so
+	libnssckbi.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libnssckbi.so
+	libnss_myhostname.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnss_myhostname.so.2
+	libnss_myhostname.so.2 (libc6) => /lib/i386-linux-gnu/libnss_myhostname.so.2
+	libnss_hesiod.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnss_hesiod.so.2
+	libnss_hesiod.so.2 (libc6) => /lib/i386-linux-gnu/libnss_hesiod.so.2
+	libnss_files.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libnss_files.so.2
+	libnss_files.so.2 (libc6) => /lib/i386-linux-gnu/libnss_files.so.2
+	libnss_dns.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libnss_dns.so.2
+	libnss_dns.so.2 (libc6) => /lib/i386-linux-gnu/libnss_dns.so.2
+	libnss_compat.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libnss_compat.so.2
+	libnss_compat.so.2 (libc6) => /lib/i386-linux-gnu/libnss_compat.so.2
+	libnspr4.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libnspr4.so
+	libnsl.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnsl.so.1
+	libnsl.so.1 (libc6) => /lib/i386-linux-gnu/libnsl.so.1
+	libnotify.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnotify.so.4
+	libngtcp2_crypto_gnutls.so.8 (libc6,x86-64) => /lib/x86_64-linux-gnu/libngtcp2_crypto_gnutls.so.8
+	libngtcp2_crypto_gnutls.so.8 (libc6) => /lib/i386-linux-gnu/libngtcp2_crypto_gnutls.so.8
+	libngtcp2.so.16 (libc6,x86-64) => /lib/x86_64-linux-gnu/libngtcp2.so.16
+	libngtcp2.so.16 (libc6) => /lib/i386-linux-gnu/libngtcp2.so.16
+	libnghttp3.so.9 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnghttp3.so.9
+	libnghttp3.so.9 (libc6) => /lib/i386-linux-gnu/libnghttp3.so.9
+	libnghttp2.so.14 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnghttp2.so.14
+	libnghttp2.so.14 (libc6) => /lib/i386-linux-gnu/libnghttp2.so.14
+	libnettle.so.8 (libc6,x86-64) => /lib/x86_64-linux-gnu/libnettle.so.8
+	libnettle.so.8 (libc6) => /lib/i386-linux-gnu/libnettle.so.8
+	libncursesw.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libncursesw.so.6
+	libmvec.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libmvec.so.1
+	libmpg123.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libmpg123.so.0
+	libmpg123.so.0 (libc6) => /lib/i386-linux-gnu/libmpg123.so.0
+	libmount.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libmount.so.1
+	libmount.so.1 (libc6) => /lib/i386-linux-gnu/libmount.so.1
+	libmenuw.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libmenuw.so.6
+	libmemusage.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libmemusage.so
+	libmemusage.so (libc6) => /lib/i386-linux-gnu/libmemusage.so
+	libmd.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libmd.so.0
+	libmagic.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libmagic.so.1
+	libm.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libm.so.6
+	libm.so.6 (libc6) => /lib/i386-linux-gnu/libm.so.6
+	liblz4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/liblz4.so.1
+	liblzma.so.5 (libc6,x86-64) => /lib/x86_64-linux-gnu/liblzma.so.5
+	liblzma.so.5 (libc6) => /lib/i386-linux-gnu/liblzma.so.5
+	liblastlog2.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/liblastlog2.so.2
+	liblapack.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/liblapack.so.3
+	libk5crypto.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libk5crypto.so.3
+	libk5crypto.so.3 (libc6) => /lib/i386-linux-gnu/libk5crypto.so.3
+	libkrb5support.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libkrb5support.so.0
+	libkrb5support.so.0 (libc6) => /lib/i386-linux-gnu/libkrb5support.so.0
+	libkrb5.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libkrb5.so.3
+	libkrb5.so.3 (libc6) => /lib/i386-linux-gnu/libkrb5.so.3
+	libkmod.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libkmod.so.2
+	libkeyutils.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libkeyutils.so.1
+	libkeyutils.so.1 (libc6) => /lib/i386-linux-gnu/libkeyutils.so.1
+	libjsoncpp.so.26 (libc6,x86-64) => /lib/x86_64-linux-gnu/libjsoncpp.so.26
+	libjson-glib-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libjson-glib-1.0.so.0
+	libjson-glib-1.0.so.0 (libc6) => /lib/i386-linux-gnu/libjson-glib-1.0.so.0
+	libjpeg.so.62 (libc6,x86-64) => /lib/x86_64-linux-gnu/libjpeg.so.62
+	libjpeg.so.62 (libc6) => /lib/i386-linux-gnu/libjpeg.so.62
+	libitm.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libitm.so.1
+	libinproctrace.so (libc6,x86-64) => /lib/libinproctrace.so
+	libigdgmm.so.12 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libigdgmm.so.12
+	libidn2.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libidn2.so.0
+	libidn2.so.0 (libc6) => /lib/i386-linux-gnu/libidn2.so.0
+	libicuuc.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicuuc.so.76
+	libicutu.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicutu.so.76
+	libicutest.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicutest.so.76
+	libicui18n.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicui18n.so.76
+	libicuio.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicuio.so.76
+	libicudata.so.76 (libc6,x86-64) => /lib/x86_64-linux-gnu/libicudata.so.76
+	libhwloc.so.15 (libc6,x86-64) => /lib/x86_64-linux-gnu/libhwloc.so.15
+	libhogweed.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libhogweed.so.6
+	libhogweed.so.6 (libc6) => /lib/i386-linux-gnu/libhogweed.so.6
+	libhistory.so.8 (libc6,x86-64) => /lib/x86_64-linux-gnu/libhistory.so.8
+	libharfbuzz.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libharfbuzz.so.0
+	libharfbuzz-icu.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libharfbuzz-icu.so.0
+	libharfbuzz-gobject.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libharfbuzz-gobject.so.0
+	libgudev-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgudev-1.0.so.0
+	libgudev-1.0.so.0 (libc6) => /lib/i386-linux-gnu/libgudev-1.0.so.0
+	libgthread-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgthread-2.0.so.0
+	libgthread-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libgthread-2.0.so.0
+	libgssapi_krb5.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2
+	libgssapi_krb5.so.2 (libc6) => /lib/i386-linux-gnu/libgssapi_krb5.so.2
+	libgraphite2.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgraphite2.so.3
+	libgraphene-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgraphene-1.0.so.0
+	libgraphene-1.0.so.0 (libc6) => /lib/i386-linux-gnu/libgraphene-1.0.so.0
+	libgpg-error.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgpg-error.so.0
+	libgpg-error.so.0 (libc6) => /lib/i386-linux-gnu/libgpg-error.so.0
+	libgomp.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgomp.so.1
+	libgobject-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgobject-2.0.so.0
+	libgobject-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libgobject-2.0.so.0
+	libgnutls.so.30 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgnutls.so.30
+	libgnutls.so.30 (libc6) => /lib/i386-linux-gnu/libgnutls.so.30
+	libgmp.so.10 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgmp.so.10
+	libgmp.so.10 (libc6) => /lib/i386-linux-gnu/libgmp.so.10
+	libgmodule-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgmodule-2.0.so.0
+	libgmodule-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libgmodule-2.0.so.0
+	libglib-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libglib-2.0.so.0
+	libglib-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libglib-2.0.so.0
+	libgio-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgio-2.0.so.0
+	libgio-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libgio-2.0.so.0
+	libgfortran.so.5 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgfortran.so.5
+	libgdk_pixbuf-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0
+	libgcrypt.so.20 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgcrypt.so.20
+	libgcrypt.so.20 (libc6) => /lib/i386-linux-gnu/libgcrypt.so.20
+	libgcc_s.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libgcc_s.so.1
+	libgcc_s.so.1 (libc6) => /lib/i386-linux-gnu/libgcc_s.so.1
+	libgbm.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libgbm.so.1
+	libgbm.so.1 (libc6) => /lib/i386-linux-gnu/libgbm.so.1
+	libgallium-26.3.3.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libgallium-26.3.3.so
+	libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so
+	libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so (libc6) => /lib/i386-linux-gnu/libgallium-25.0.7-2+steamrt4.1+deb13u1+bsrt4.1.so
+	libfribidi.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libfribidi.so.0
+	libfribidi.so.0 (libc6) => /lib/i386-linux-gnu/libfribidi.so.0
+	libfreetype.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libfreetype.so.6
+	libfreetype.so.6 (libc6) => /lib/i386-linux-gnu/libfreetype.so.6
+	libfreebl3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libfreebl3.so
+	libfreeblpriv3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libfreeblpriv3.so
+	libformw.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libformw.so.6
+	libfontconfig.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libfontconfig.so.1
+	libfontconfig.so.1 (libc6) => /lib/i386-linux-gnu/libfontconfig.so.1
+	libfmt.so.12 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libfmt.so.12
+	libfl.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libfl.so.2
+	libffi.so.8 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libffi.so.8
+	libffi.so.8 (libc6) => /lib/i386-linux-gnu/libffi.so.8
+	libexpatw.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libexpatw.so.1
+	libexpatw.so.1 (libc6) => /lib/i386-linux-gnu/libexpatw.so.1
+	libexpat.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libexpat.so.1
+	libexpat.so.1 (libc6) => /lib/i386-linux-gnu/libexpat.so.1
+	libelf.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libelf.so.1
+	libelf.so.1 (libc6) => /lib/i386-linux-gnu/libelf.so.1
+	libedit.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libedit.so.0
+	libdxvk_d3d11.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdxvk_d3d11.so.0
+	libdxvk_d3d10core.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdxvk_d3d10core.so.0
+	libdxvk_d3d9.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdxvk_d3d9.so.0
+	libdxvk_d3d8.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdxvk_d3d8.so.0
+	libdxvk_dxgi.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdxvk_dxgi.so.0
+	libduktape.so.207 (libc6,x86-64) => /lib/x86_64-linux-gnu/libduktape.so.207
+	libduktape.so.207 (libc6) => /lib/i386-linux-gnu/libduktape.so.207
+	libdrop_ambient.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdrop_ambient.so.0
+	libdrm_radeon.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdrm_radeon.so.1
+	libdrm_nouveau.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdrm_nouveau.so.2
+	libdrm_intel.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdrm_intel.so.1
+	libdrm_amdgpu.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdrm_amdgpu.so.1
+	libdrm_amdgpu.so.1 (libc6) => /lib/i386-linux-gnu/libdrm_amdgpu.so.1
+	libdrm.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdrm.so.2
+	libdrm.so.2 (libc6) => /lib/i386-linux-gnu/libdrm.so.2
+	libdl.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdl.so.2
+	libdl.so.2 (libc6) => /lib/i386-linux-gnu/libdl.so.2
+	libdisplay-info.so.3 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libdisplay-info.so.3
+	libdeflate.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdeflate.so.0
+	libdecor-0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdecor-0.so.0
+	libdecor-0.so.0 (libc6) => /lib/i386-linux-gnu/libdecor-0.so.0
+	libdebconfclient.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdebconfclient.so.0
+	libdconf.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdconf.so.1
+	libdconf.so.1 (libc6) => /lib/i386-linux-gnu/libdconf.so.1
+	libdbus-1.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdbus-1.so.3
+	libdbus-1.so.3 (libc6) => /lib/i386-linux-gnu/libdbus-1.so.3
+	libdb-5.3.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libdb-5.3.so
+	libdav1d.so.7 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdav1d.so.7
+	libdav1d.so.7 (libc6) => /lib/i386-linux-gnu/libdav1d.so.7
+	libdatrie.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libdatrie.so.1
+	libcurl.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcurl.so.4
+	libcurl-gnutls.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcurl-gnutls.so.4
+	libcurl-gnutls.so.4 (libc6) => /lib/i386-linux-gnu/libcurl-gnutls.so.4
+	libcups.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcups.so.2
+	libcups.so.2 (libc6) => /lib/i386-linux-gnu/libcups.so.2
+	libcrypto.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcrypto.so.3
+	libcrypto.so.3 (libc6) => /lib/i386-linux-gnu/libcrypto.so.3
+	libcrypt.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcrypt.so.1
+	libcom_err.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcom_err.so.2
+	libcom_err.so.2 (libc6) => /lib/i386-linux-gnu/libcom_err.so.2
+	libcap.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcap.so.2
+	libcap.so.2 (libc6) => /lib/i386-linux-gnu/libcap.so.2
+	libcap-ng.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcap-ng.so.0
+	libcairo.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcairo.so.2
+	libcairo.so.2 (libc6) => /lib/i386-linux-gnu/libcairo.so.2
+	libcairo-gobject.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcairo-gobject.so.2
+	libc_malloc_debug.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libc_malloc_debug.so.0
+	libc_malloc_debug.so.0 (libc6) => /lib/i386-linux-gnu/libc_malloc_debug.so.0
+	libc.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libc.so.6
+	libc.so.6 (libc6) => /lib/i386-linux-gnu/libc.so.6
+	libbz2.so.1.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libbz2.so.1.0
+	libbz2.so.1.0 (libc6) => /lib/i386-linux-gnu/libbz2.so.1.0
+	libbsd.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libbsd.so.0
+	libbrotlienc.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libbrotlienc.so.1
+	libbrotlienc.so.1 (libc6) => /lib/i386-linux-gnu/libbrotlienc.so.1
+	libbrotlidec.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libbrotlidec.so.1
+	libbrotlidec.so.1 (libc6) => /lib/i386-linux-gnu/libbrotlidec.so.1
+	libbrotlicommon.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libbrotlicommon.so.1
+	libbrotlicommon.so.1 (libc6) => /lib/i386-linux-gnu/libbrotlicommon.so.1
+	libblkid.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libblkid.so.1
+	libblkid.so.1 (libc6) => /lib/i386-linux-gnu/libblkid.so.1
+	libblas.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libblas.so.3
+	libavahi-common.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libavahi-common.so.3
+	libavahi-common.so.3 (libc6) => /lib/i386-linux-gnu/libavahi-common.so.3
+	libavahi-client.so.3 (libc6,x86-64) => /lib/x86_64-linux-gnu/libavahi-client.so.3
+	libavahi-client.so.3 (libc6) => /lib/i386-linux-gnu/libavahi-client.so.3
+	libaudit.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libaudit.so.1
+	libattr.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libattr.so.1
+	libatspi.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libatspi.so.0
+	libatomic.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libatomic.so.1
+	libatomic.so.1 (libc6) => /lib/i386-linux-gnu/libatomic.so.1
+	libatk-1.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libatk-1.0.so.0
+	libatk-bridge-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0
+	libasyncns.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libasyncns.so.0
+	libasyncns.so.0 (libc6) => /lib/i386-linux-gnu/libasyncns.so.0
+	libasound.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libasound.so.2
+	libasound.so.2 (libc6) => /lib/i386-linux-gnu/libasound.so.2
+	libapt-pkg.so.7.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libapt-pkg.so.7.0
+	libanl.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libanl.so.1
+	libanl.so.1 (libc6) => /lib/i386-linux-gnu/libanl.so.1
+	libacl.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libacl.so.1
+	libX11.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libX11.so.6
+	libX11.so.6 (libc6) => /lib/i386-linux-gnu/libX11.so.6
+	libX11-xcb.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libX11-xcb.so.1
+	libX11-xcb.so.1 (libc6) => /lib/i386-linux-gnu/libX11-xcb.so.1
+	libXxf86vm.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libXxf86vm.so.1
+	libXxf86vm.so.1 (libc6) => /lib/i386-linux-gnu/libXxf86vm.so.1
+	libXtst.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXtst.so.6
+	libXtst.so.6 (libc6) => /lib/i386-linux-gnu/libXtst.so.6
+	libXt.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXt.so.6
+	libXss.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXss.so.1
+	libXss.so.1 (libc6) => /lib/i386-linux-gnu/libXss.so.1
+	libXrender.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXrender.so.1
+	libXrender.so.1 (libc6) => /lib/i386-linux-gnu/libXrender.so.1
+	libXrandr.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXrandr.so.2
+	libXrandr.so.2 (libc6) => /lib/i386-linux-gnu/libXrandr.so.2
+	libXpresent.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXpresent.so.1
+	libXpm.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXpm.so.4
+	libXmu.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXmu.so.6
+	libXinerama.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXinerama.so.1
+	libXinerama.so.1 (libc6) => /lib/i386-linux-gnu/libXinerama.so.1
+	libXi.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXi.so.6
+	libXi.so.6 (libc6) => /lib/i386-linux-gnu/libXi.so.6
+	libXft.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXft.so.2
+	libXfixes.so.3 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libXfixes.so.3
+	libXfixes.so.3 (libc6) => /lib/i386-linux-gnu/libXfixes.so.3
+	libXext.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libXext.so.6
+	libXext.so.6 (libc6) => /lib/i386-linux-gnu/libXext.so.6
+	libXdmcp.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXdmcp.so.6
+	libXdmcp.so.6 (libc6) => /lib/i386-linux-gnu/libXdmcp.so.6
+	libXdamage.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXdamage.so.1
+	libXcursor.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXcursor.so.1
+	libXcursor.so.1 (libc6) => /lib/i386-linux-gnu/libXcursor.so.1
+	libXcomposite.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXcomposite.so.1
+	libXcomposite.so.1 (libc6) => /lib/i386-linux-gnu/libXcomposite.so.1
+	libXaw.so.7 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXaw.so.7
+	libXau.so.6 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libXau.so.6
+	libXau.so.6 (libc6) => /lib/i386-linux-gnu/libXau.so.6
+	libXNVCtrl.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libXNVCtrl.so.0
+	libVkLayer_MESA_vram_report_limit.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libVkLayer_MESA_vram_report_limit.so
+	libVkLayer_MESA_screenshot.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libVkLayer_MESA_screenshot.so
+	libVkLayer_MESA_overlay.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libVkLayer_MESA_overlay.so
+	libVkLayer_MESA_device_select.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+	libSPIRV-Tools.so (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libSPIRV-Tools.so
+	libSM.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSM.so.6
+	libSDL3_ttf.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL3_ttf.so.0
+	libSDL3_net.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL3_net.so.0
+	libSDL3_mixer.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL3_mixer.so.0
+	libSDL3_image.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL3_image.so.0
+	libSDL3.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL3.so.0
+	libSDL3.so.0 (libc6) => /lib/i386-linux-gnu/libSDL3.so.0
+	libSDL2-2.0.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libSDL2-2.0.so.0
+	libSDL2-2.0.so.0 (libc6) => /lib/i386-linux-gnu/libSDL2-2.0.so.0
+	libOpenGL.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libOpenGL.so.0
+	libOpenCL.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libOpenCL.so.1
+	libOSMesa.so.8 (libc6,x86-64) => /lib/x86_64-linux-gnu/libOSMesa.so.8
+	libOSMesa.so.8 (libc6) => /lib/i386-linux-gnu/libOSMesa.so.8
+	libLLVM.so.23.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libLLVM.so.23.1
+	libICE.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libICE.so.6
+	libGLdispatch.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGLdispatch.so.0
+	libGLdispatch.so.0 (libc6) => /lib/i386-linux-gnu/libGLdispatch.so.0
+	libGLX_mesa.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGLX_mesa.so.0
+	libGLX_mesa.so.0 (libc6) => /lib/i386-linux-gnu/libGLX_mesa.so.0
+	libGLX.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGLX.so.0
+	libGLX.so.0 (libc6) => /lib/i386-linux-gnu/libGLX.so.0
+	libGLESv2.so.2 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGLESv2.so.2
+	libGLESv1_CM.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGLESv1_CM.so.1
+	libGL.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libGL.so.1
+	libGL.so.1 (libc6) => /lib/i386-linux-gnu/libGL.so.1
+	libFLAC.so.14 (libc6,x86-64) => /lib/x86_64-linux-gnu/libFLAC.so.14
+	libFLAC.so.14 (libc6) => /lib/i386-linux-gnu/libFLAC.so.14
+	libEGL_mesa.so.0 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libEGL_mesa.so.0
+	libEGL_mesa.so.0 (libc6) => /lib/i386-linux-gnu/libEGL_mesa.so.0
+	libEGL.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libEGL.so.1
+	libEGL.so.1 (libc6) => /lib/i386-linux-gnu/libEGL.so.1
+	libBrokenLocale.so.1 (libc6,x86-64) => /usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/libBrokenLocale.so.1
+	libBrokenLocale.so.1 (libc6) => /lib/i386-linux-gnu/libBrokenLocale.so.1
+	ld-linux.so.2 (libc6) => /lib/i386-linux-gnu/ld-linux.so.2
+	ld-linux.so.2 (libc6) => /lib/ld-linux.so.2
+	ld-linux-x86-64.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+	ld-linux-x86-64.so.2 (libc6,x86-64) => /lib/ld-linux-x86-64.so.2
+	ld-linux-x86-64.so.2 (libc6,x86-64) => /lib64/ld-linux-x86-64.so.2
+Cache generated by: ldconfig (GNU libc) stable release version 2.44
+
+pv-adverb[10862]: D: Wait status 0
+pv-adverb[10862]: D: -> exit status 0
+pv-adverb[10862]: D: Generated ld.so.cache in /var/pressure-vessel/ldso
+pv-adverb[10862]: D: Setting LD_LIBRARY_PATH to "/usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/aliases:/usr/lib/pressure-vessel/overrides/lib/i386-linux-gnu/aliases"
+pv-adverb[10862]: D: Looking for /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/x86_64-linux-gnu-detect-lib
+pv-adverb[10862]: D: run: '/usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/x86_64-linux-gnu-detect-lib'
+pv-adverb[10862]: D: stdout: lib64
+
+pv-adverb[10862]: D: Wait status 0
+pv-adverb[10862]: D: -> exit status 0
+pv-adverb[10862]: D: Looking for /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/i386-linux-gnu-detect-lib
+pv-adverb[10862]: D: run: '/usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/i386-linux-gnu-detect-lib'
+pv-adverb[10862]: D: stdout: lib/i386-linux-gnu
+
+pv-adverb[10862]: D: Wait status 0
+pv-adverb[10862]: D: -> exit status 0
+pv-adverb[10862]: D: Making sure locales are available
+pv-adverb[10862]: D: Looking for /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-locale-gen
+pv-adverb[10862]: D: run: '/usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-locale-gen' '--output-dir' '/tmp/pressure-vessel-locales-02QGB4' '--verbose'
+pv-adverb[10862]: D: stderr: pv-locale-gen: No locales need to be generated
+
+pv-adverb[10862]: D: Wait status 0
+pv-adverb[10862]: D: -> exit status 0
+pv-adverb[10862]: I: No locales have been generated
+pv-adverb[10862]: I: No locales were missing
+pv-adverb[10862]: D: Launching child process...
+pv-adverb[10862]: D: Command-line:
+pv-adverb[10862]: D: 	'/usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/x86_64-linux-gnu-exec'
+pv-adverb[10862]: D: 	'--compatible-rlimit'
+pv-adverb[10862]: D: 	'--'
+pv-adverb[10862]: D: 	'/var/home/tester/.local/share/umu/umu-shim'
+pv-adverb[10862]: D: 	'/var/home/tester/.local/share/Steam/compatibilitytools.d/UMU-Proton-11.0-2e-x86_64/proton'
+pv-adverb[10862]: D: 	'waitforexitandrun'
+pv-adverb[10862]: D: 	'/var/home/tester/ajar-samples/windows/game.exe'
+pv-adverb[10862]: D: Environment:
+pv-adverb[10862]: D: 	'AJAR_TEST_ANSWERS=/var/home/tester/.local/share/ajar/test/answers.json'
+pv-adverb[10862]: D: 	'AJAR_TEST_LOG=/var/home/tester/.local/share/ajar/test/log.jsonl'
+pv-adverb[10862]: D: 	'AT_SPI_BUS_ADDRESS=unix:path=/run/pressure-vessel/at-spi-bus'
+pv-adverb[10862]: D: 	'DBUS_SESSION_BUS_ADDRESS=unix:path=/run/pressure-vessel/bus'
+pv-adverb[10862]: D: 	'DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket'
+pv-adverb[10862]: D: 	'DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima:'
+pv-adverb[10862]: D: 	'DEBUGINFOD_URLS=ima:enforcing https://debuginfod.fedoraproject.org/ ima:ignore '
+pv-adverb[10862]: D: 	'DISPLAY=:2'
+pv-adverb[10862]: D: 	'EDITOR=/usr/bin/nano'
+pv-adverb[10862]: D: 	'EXE=/var/home/tester/ajar-samples/windows/game.exe'
+pv-adverb[10862]: D: 	'FONTCONFIG_PATH='
+pv-adverb[10862]: D: 	'GAMEID=umu-default'
+pv-adverb[10862]: D: 	'GBM_BACKENDS_PATH=/usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/gbm'
+pv-adverb[10862]: D: 	'HOME=/var/home/tester'
+pv-adverb[10862]: D: 	'KDEDIRS=/usr'
+pv-adverb[10862]: D: 	'KDE_FULL_SESSION=true'
+pv-adverb[10862]: D: 	'KDE_SESSION_VERSION=6'
+pv-adverb[10862]: D: 	'LANG=en_US.UTF-8'
+pv-adverb[10862]: D: 	'LD_LIBRARY_PATH=/usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/aliases:/usr/lib/pressure-vessel/overrides/lib/i386-linux-gnu/aliases'
+pv-adverb[10862]: D: 	'LESSOPEN=||/usr/bin/lesspipe.sh %s'
+pv-adverb[10862]: D: 	'LIBGL_DRIVERS_PATH=/usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/dri'
+pv-adverb[10862]: D: 	'LIBVA_DRIVERS_PATH=/usr/lib/pressure-vessel/overrides/lib/x86_64-linux-gnu/dri'
+pv-adverb[10862]: D: 	'LOGNAME=tester'
+pv-adverb[10862]: D: 	'MOTD_SHOWN=pam'
+pv-adverb[10862]: D: 	'PATH=/usr/bin:/bin'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_ARCHITECTURES=x86_64-linux-gnu:i386-linux-gnu'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_COPY_RUNTIME=1'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_FILESYSTEMS_RW=/var/home/tester/.local/share/umu:/var/home/tester/.local/share/Steam/compatibilitytools.d:/var/home/tester/.local/share/ajar/windows/game:/var/home/tester/ajar-samples/windows'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_HOME=/var/home/tester/.local/share/ajar/windows/game/home'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_RUNTIME=steamrt4_platform_4.0.20261209.273066'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_RUNTIME_BASE=/var/home/tester/.local/share/umu/steamrt4'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_SHARE_HOME=0'
+pv-adverb[10862]: D: 	'PRESSURE_VESSEL_VERBOSE=1'
+pv-adverb[10862]: D: 	'PROTONPATH=/var/home/tester/.local/share/Steam/compatibilitytools.d/UMU-Proton-11.0-2e-x86_64'
+pv-adverb[10862]: D: 	'PROTON_CRASH_REPORT_DIR=/tmp/umu_crashreports'
+pv-adverb[10862]: D: 	'PROTON_VERB=waitforexitandrun'
+pv-adverb[10862]: D: 	'PULSE_CLIENTCONFIG=/run/pressure-vessel/pulse/config'
+pv-adverb[10862]: D: 	'PULSE_SERVER=unix:/run/pressure-vessel/pulse/native'
+pv-adverb[10862]: D: 	'RUNTIMEPATH=/var/home/tester/.local/share/umu/steamrt4'
+pv-adverb[10862]: D: 	'SELINUX_LEVEL_REQUESTED='
+pv-adverb[10862]: D: 	'SELINUX_ROLE_REQUESTED='
+pv-adverb[10862]: D: 	'SELINUX_USE_CURRENT_RANGE='
+pv-adverb[10862]: D: 	'SHELL=/bin/bash'
+pv-adverb[10862]: D: 	'SHLVL=0'
+pv-adverb[10862]: D: 	'SSH_ASKPASS=/usr/bin/ksshaskpass'
+pv-adverb[10862]: D: 	'SSH_CLIENT=10.0.2.2 32854 22'
+pv-adverb[10862]: D: 	'SSH_CONNECTION=10.0.2.2 32854 10.0.2.15 22'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_APP_ID=1928a3aff9493e441892c769f33f48c8'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_CLIENT_INSTALL_PATH='
+pv-adverb[10862]: D: 	'STEAM_COMPAT_DATA_PATH=/var/home/tester/.local/share/ajar/windows/game/prefix'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_INSTALL_PATH=/var/home/tester/ajar-samples/windows'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_LAUNCHER_SERVICE='
+pv-adverb[10862]: D: 	'STEAM_COMPAT_LIBRARY_PATHS=/var'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_MOUNTS=/var/home/tester/.local/share/Steam/compatibilitytools.d/UMU-Proton-11.0-2e-x86_64:/var/home/tester/.local/share/umu/steamrt4'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_SHADER_PATH=/var/home/tester/.local/share/ajar/windows/game/prefix/shadercache'
+pv-adverb[10862]: D: 	'STEAM_COMPAT_TOOL_PATHS=/var/home/tester/.local/share/Steam/compatibilitytools.d/UMU-Proton-11.0-2e-x86_64:/var/home/tester/.local/share/umu/steamrt4'
+pv-adverb[10862]: D: 	'STEAM_RUNTIME_LIBRARY_PATH=/usr/lib64/pipewire-0.3/jack:/usr/lib64/llvm21/lib64:/usr/lib64:/var/home/tester/ajar-samples/windows'
+pv-adverb[10862]: D: 	'STORE='
+pv-adverb[10862]: D: 	'SteamAppId=default'
+pv-adverb[10862]: D: 	'SteamGameId=default'
+pv-adverb[10862]: D: 	'TZDIR=/usr/share/zoneinfo'
+pv-adverb[10862]: D: 	'UMU_CONTAINER_NSENTER='
+pv-adverb[10862]: D: 	'UMU_ID=umu-default'
+pv-adverb[10862]: D: 	'UMU_INVOCATION_ID=bddabe8958073fc22a12ac3d755e332d'
+pv-adverb[10862]: D: 	'UMU_LOG=1'
+pv-adverb[10862]: D: 	'UMU_NO_PROTON='
+pv-adverb[10862]: D: 	'UMU_NO_RUNTIME='
+pv-adverb[10862]: D: 	'UMU_RUNTIME_UPDATE='
+pv-adverb[10862]: D: 	'UMU_STEAM_GAME_ID='
+pv-adverb[10862]: D: 	'UMU_ZENITY='
+pv-adverb[10862]: D: 	'USER=tester'
+pv-adverb[10862]: D: 	'VK_DRIVER_FILES=/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/asahi_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/broadcom_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/dzn_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/freedreno_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/gfxstream_vk_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/nouveau_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/panfrost_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/powervr_mesa_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/virtio_icd.x86_64.json'
+pv-adverb[10862]: D: 	'VK_ICD_FILENAMES=/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/asahi_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/broadcom_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/dzn_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/freedreno_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/gfxstream_vk_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/nouveau_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/panfrost_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/powervr_mesa_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/lib/pressure-vessel/overrides/share/vulkan/icd.d/virtio_icd.x86_64.json'
+pv-adverb[10862]: D: 	'VK_IMPLICIT_LAYER_PATH=/usr/lib/pressure-vessel/overrides/share/vulkan/implicit_layer.d'
+pv-adverb[10862]: D: 	'VK_LAYER_PATH=/usr/lib/pressure-vessel/overrides/share/vulkan/explicit_layer.d'
+pv-adverb[10862]: D: 	'WAYLAND_DISPLAY=wayland-1'
+pv-adverb[10862]: D: 	'WINEPREFIX=/var/home/tester/.local/share/ajar/windows/game/prefix'
+pv-adverb[10862]: D: 	'XAUTHORITY=/run/pressure-vessel/Xauthority'
+pv-adverb[10862]: D: 	'XCURSOR_PATH=/var/home/tester/.local/share/ajar/windows/game/home/.local/share/icons:~/.icons:/usr/share/icons:/usr/share/pixmaps:/usr/X11R6/lib/X11/icons:/run/host/user-share/icons:/run/host/share/icons'
+pv-adverb[10862]: D: 	'XDG_CACHE_HOME=/var/home/tester/.local/share/ajar/windows/game/home/.cache'
+pv-adverb[10862]: D: 	'XDG_CONFIG_HOME=/var/home/tester/.local/share/ajar/windows/game/home/.config'
+pv-adverb[10862]: D: 	'XDG_CURRENT_DESKTOP=KDE'
+pv-adverb[10862]: D: 	'XDG_DATA_DIRS=/usr/lib/pressure-vessel/overrides/share:/var/home/tester/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/run/host/user-share:/run/host/share'
+pv-adverb[10862]: D: 	'XDG_DATA_HOME=/var/home/tester/.local/share/ajar/windows/game/home/.local/share'
+pv-adverb[10862]: D: 	'XDG_RUNTIME_DIR=/run/user/1000'
+pv-adverb[10862]: D: 	'XDG_SESSION_CLASS=user'
+pv-adverb[10862]: D: 	'XDG_SESSION_ID=10'
+pv-adverb[10862]: D: 	'XDG_SESSION_TYPE=wayland'
+pv-adverb[10862]: D: 	'__EGL_VENDOR_LIBRARY_FILENAMES=/usr/lib/pressure-vessel/overrides/share/glvnd/egl_vendor.d/50_mesa.json'
+pv-adverb[10862]: D: 	'container=pressure-vessel'
+pv-adverb[10862]: D: 	'PWD=/var/home/tester'
+pv-adverb[10862]: D: Inherited file descriptors:
+pv-adverb[10862]: D: 	(none)
+pv-adverb[10862]: D: Redirections:
+pv-adverb[10862]: D: 	1: dup from 3 (pipe:[59493])
+pv-adverb[10862]: D: 	2: dup from 4 (pipe:[59493])
+pv-adverb[10862]: D: 	2: dup from 6 (pipe:[59493])
+pv-adverb[10862]: D: Close other fds: y
+pv-adverb[10862]: D: Exit with parent: y
+pv-adverb[10862]: D: Forward signals: y
+pv-adverb[10862]: D: Subreaper: y
+pv-adverb[10862]: D: Terminate child processes when signaled: y
+pv-adverb[10862]: D: Terminate child processes when command exits: n
+ProtonFixes[10887] INFO: Running protonfixes on "UMU-Proton-11.0-2e", build at 2026-11-18 19:54:47+00:00.
+ProtonFixes[10887] INFO: Running checks
+ProtonFixes[10887] INFO: All checks successful
+ProtonFixes[10887] WARN: Game title not found in CSV
+ProtonFixes[10887] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: No store specified, using UMU database
+ProtonFixes[10887] INFO: Using early stage global defaults for UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: No store specified, using UMU database
+ProtonFixes[10887] INFO: No early stage global protonfix found for UNKNOWN (umu-default)
+Proton: Upgrading prefix from None to UMU-Proton-11.0-100 with UMU-Proton-11.0-2e (/var/home/tester/.local/share/ajar/windows/game/prefix/)
+Proton: Error while copying to "/var/home/tester/.local/share/ajar/windows/game/prefix/pfx/drive_c/windows/system32/amdxcffx64.dll": No such file or directory
+Proton: Error: unable to use parent for game drive, path /var
+ProtonFixes[10887] INFO: Running protonfixes on "UMU-Proton-11.0-2e", build at 2026-11-18 19:54:47+00:00.
+ProtonFixes[10887] INFO: Running checks
+ProtonFixes[10887] INFO: All checks successful
+ProtonFixes[10887] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: No store specified, using UMU database
+ProtonFixes[10887] INFO: Using main stage global defaults for UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: Non-steam game UNKNOWN (umu-default)
+ProtonFixes[10887] INFO: No store specified, using UMU database
+ProtonFixes[10887] INFO: No main stage global protonfix found for UNKNOWN (umu-default)
+Proton: /var/home/tester/ajar-samples/windows/game.exe
+Proton: Executable a unix path, launching with /unix option.
+fsync: up and running.
+pv-adverb[10862]: D: Child 10900 exited with wait status 0
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: warning: failed to connect to vdrm backend
+MESA: error: failed to connect: No such file or directory
+MESA: error: failed to connect to vdrm backend
+MESA: info: could not get caps: Function not implemented
+pv-adverb[10862]: D: Child 10972 exited with wait status 0
+MESA: info: could not get caps: Function not implemented
+MESA: error: vdrm_device_connect failed
+radv/amdgpu: failed to initialize device.
+MESA: info: could not get caps: Function not implemented
+MESA: warning: failed to connect to vdrm backend
+MESA: error: failed to connect: No such file or directory
+MESA: error: failed to connect to vdrm backend
+MESA: info: could not get caps: Function not implemented
+pv-adverb[10862]: D: Child 10976 exited with wait status 0
+pv-adverb[10862]: D: Child 10967 exited with wait status 0
+pv-adverb[10862]: D: Child 10942 exited with wait status 0
+pv-adverb[10862]: D: Child 10957 exited with wait status 0
+pv-adverb[10862]: D: Child 10920 exited with wait status 0
+pv-adverb[10862]: D: Child 10914 exited with wait status 0
+pv-adverb[10862]: D: Child 10905 exited with wait status 0
+pv-adverb[10862]: D: Child 10927 exited with wait status 0
+pv-adverb[10862]: D: Child 10902 exited with wait status 0
+pv-adverb[10862]: D: Child 10887 exited with wait status 0
+pv-adverb[10862]: D: Command exited with status 0
+pv-adverb[10862]: D: Child 10969 exited with wait status 0
+pv-adverb[10862]: D: Child 10898 exited with wait status 0
+pv-adverb[10862]: D: No more child processes
+pv-adverb[10862]: D: Exiting with status 0
+pv-adverb[10862]: D: Releasing lock 11
+[umu.umu_run:744] DEBUG: Child 10819 exited with wait status: 0

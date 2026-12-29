@@ -1,0 +1,395 @@
+{
+ "files": [
+  {
+   "file": "sample.odt",
+   "mime": "application/vnd.oasis.opendocument.text",
+   "group": "documents"
+  },
+  {
+   "file": "sample.ods",
+   "mime": "application/vnd.oasis.opendocument.spreadsheet",
+   "group": "documents"
+  },
+  {
+   "file": "sample.odp",
+   "mime": "application/vnd.oasis.opendocument.presentation",
+   "group": "documents"
+  },
+  {
+   "file": "sample.odg",
+   "mime": "application/vnd.oasis.opendocument.graphics",
+   "group": "documents"
+  },
+  {
+   "file": "sample.docx",
+   "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+   "group": "documents"
+  },
+  {
+   "file": "sample.xlsx",
+   "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "group": "documents"
+  },
+  {
+   "file": "sample.pptx",
+   "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+   "group": "documents"
+  },
+  {
+   "file": "sample.doc",
+   "mime": "application/msword",
+   "group": "documents"
+  },
+  {
+   "file": "sample.xls",
+   "mime": "application/vnd.ms-excel",
+   "group": "documents"
+  },
+  {
+   "file": "sample.ppt",
+   "mime": "application/vnd.ms-powerpoint",
+   "group": "documents"
+  },
+  {
+   "file": "sample.rtf",
+   "mime": "application/rtf",
+   "group": "documents"
+  },
+  {
+   "file": "sample.pdf",
+   "mime": "application/pdf",
+   "group": "documents"
+  },
+  {
+   "file": "sample.csv",
+   "mime": "text/csv",
+   "group": "documents"
+  },
+  {
+   "file": "sample.pages",
+   "mime": "application/vnd.apple.pages",
+   "group": "documents"
+  },
+  {
+   "file": "sample.numbers",
+   "mime": "application/vnd.apple.numbers",
+   "group": "documents"
+  },
+  {
+   "file": "sample.key",
+   "mime": "application/vnd.apple.keynote",
+   "group": "documents"
+  },
+  {
+   "file": "sample.epub",
+   "mime": "application/epub+zip",
+   "group": "ebooks"
+  },
+  {
+   "file": "sample.fb2",
+   "mime": "application/x-fictionbook+xml",
+   "group": "ebooks"
+  },
+  {
+   "file": "sample.djvu",
+   "mime": "image/vnd.djvu",
+   "group": "ebooks"
+  },
+  {
+   "file": "sample.png",
+   "mime": "image/png",
+   "group": "images"
+  },
+  {
+   "file": "sample.jpg",
+   "mime": "image/jpeg",
+   "group": "images"
+  },
+  {
+   "file": "sample.gif",
+   "mime": "image/gif",
+   "group": "images"
+  },
+  {
+   "file": "sample.webp",
+   "mime": "image/webp",
+   "group": "images"
+  },
+  {
+   "file": "sample.tiff",
+   "mime": "image/tiff",
+   "group": "images"
+  },
+  {
+   "file": "sample.bmp",
+   "mime": "image/bmp",
+   "group": "images"
+  },
+  {
+   "file": "sample.psd",
+   "mime": "image/vnd.adobe.photoshop",
+   "group": "images"
+  },
+  {
+   "file": "sample.ico",
+   "mime": "image/vnd.microsoft.icon",
+   "group": "images"
+  },
+  {
+   "file": "sample.svg",
+   "mime": "image/svg+xml",
+   "group": "images"
+  },
+  {
+   "file": "sample.heic",
+   "mime": "image/heif",
+   "group": "images"
+  },
+  {
+   "file": "sample.avif",
+   "mime": "image/avif",
+   "group": "images"
+  },
+  {
+   "file": "sample.jxl",
+   "mime": "image/jxl",
+   "group": "images"
+  },
+  {
+   "file": "sample.dng",
+   "mime": "image/x-adobe-dng",
+   "group": "images"
+  },
+  {
+   "file": "sample.mp4",
+   "mime": "video/mp4",
+   "group": "video"
+  },
+  {
+   "file": "sample.mkv",
+   "mime": "video/x-matroska",
+   "group": "video"
+  },
+  {
+   "file": "sample.webm",
+   "mime": "video/webm",
+   "group": "video"
+  },
+  {
+   "file": "sample.avi",
+   "mime": "video/x-msvideo",
+   "group": "video"
+  },
+  {
+   "file": "sample.mov",
+   "mime": "video/quicktime",
+   "group": "video"
+  },
+  {
+   "file": "sample.mp3",
+   "mime": "audio/mpeg",
+   "group": "audio"
+  },
+  {
+   "file": "sample.flac",
+   "mime": "audio/flac",
+   "group": "audio"
+  },
+  {
+   "file": "sample.ogg",
+   "mime": "audio/x-vorbis+ogg",
+   "group": "audio"
+  },
+  {
+   "file": "sample.opus",
+   "mime": "audio/x-opus+ogg",
+   "group": "audio"
+  },
+  {
+   "file": "sample.wav",
+   "mime": "audio/x-wav",
+   "group": "audio"
+  },
+  {
+   "file": "sample.m4a",
+   "mime": "audio/mp4",
+   "group": "audio"
+  },
+  {
+   "file": "sample.zip",
+   "mime": "application/zip",
+   "group": "archives"
+  },
+  {
+   "file": "sample.7z",
+   "mime": "application/x-7z-compressed",
+   "group": "archives"
+  },
+  {
+   "file": "sample.tar.xz",
+   "mime": "application/x-xz-compressed-tar",
+   "group": "archives"
+  },
+  {
+   "file": "readme.txt.gz",
+   "mime": "application/gzip",
+   "group": "archives"
+  },
+  {
+   "file": "sample.stl",
+   "mime": "model/stl",
+   "group": "3d"
+  },
+  {
+   "file": "sample.obj",
+   "mime": "model/obj",
+   "group": "3d"
+  },
+  {
+   "file": "sample.ply",
+   "mime": "application/x-ply",
+   "group": "3d"
+  },
+  {
+   "file": "sample.gltf",
+   "mime": "model/gltf+json",
+   "group": "3d"
+  },
+  {
+   "file": "sample.glb",
+   "mime": "model/gltf-binary",
+   "group": "3d"
+  },
+  {
+   "file": "sample.3mf",
+   "mime": "model/3mf",
+   "group": "3d"
+  },
+  {
+   "file": "sample.dxf",
+   "mime": "image/vnd.dxf",
+   "group": "3d"
+  },
+  {
+   "file": "sample.ttf",
+   "mime": "font/ttf",
+   "group": "fonts"
+  },
+  {
+   "file": "sample.otf",
+   "mime": "font/otf",
+   "group": "fonts"
+  },
+  {
+   "file": "sample.py",
+   "mime": "text/x-python3",
+   "group": "code"
+  },
+  {
+   "file": "sample.c",
+   "mime": "text/x-csrc",
+   "group": "code"
+  },
+  {
+   "file": "sample.js",
+   "mime": "text/javascript",
+   "group": "code"
+  },
+  {
+   "file": "sample.json",
+   "mime": "application/json",
+   "group": "code"
+  },
+  {
+   "file": "sample.yaml",
+   "mime": "application/yaml",
+   "group": "code"
+  },
+  {
+   "file": "sample.md",
+   "mime": "text/markdown",
+   "group": "code"
+  },
+  {
+   "file": "sample.txt",
+   "mime": "text/plain",
+   "group": "code"
+  },
+  {
+   "file": "sample.rs",
+   "mime": "text/rust",
+   "group": "code"
+  },
+  {
+   "file": "sample.sql",
+   "mime": "application/sql",
+   "group": "code"
+  },
+  {
+   "file": "sample.html",
+   "mime": "text/html",
+   "group": "code"
+  },
+  {
+   "file": "sample.sqlite",
+   "mime": "application/vnd.sqlite3",
+   "group": "databases"
+  },
+  {
+   "file": "sample.eml",
+   "mime": "message/rfc822",
+   "group": "email"
+  },
+  {
+   "file": "sample.mbox",
+   "mime": "application/mbox",
+   "group": "email"
+  },
+  {
+   "file": "sample.srt",
+   "mime": "application/x-subrip",
+   "group": "subtitles"
+  },
+  {
+   "file": "sample.vtt",
+   "mime": "text/vtt",
+   "group": "subtitles"
+  },
+  {
+   "file": "sample.ass",
+   "mime": "text/x-ssa",
+   "group": "subtitles"
+  },
+  {
+   "file": "sample.torrent",
+   "mime": "application/x-bittorrent",
+   "group": "torrents"
+  },
+  {
+   "file": "sample.iso",
+   "mime": "application/vnd.efi.iso",
+   "group": "disk-images"
+  },
+  {
+   "file": "sample.img",
+   "mime": "application/vnd.efi.img",
+   "group": "disk-images"
+  },
+  {
+   "file": "sample.qcow2",
+   "mime": "application/x-qemu-disk",
+   "group": "disk-images"
+  },
+  {
+   "file": "mystery.xyzq",
+   "mime": "application/octet-stream",
+   "group": "unknown"
+  },
+  {
+   "file": "photo-without-ending",
+   "mime": "image/png",
+   "group": "unknown"
+  }
+ ],
+ "skipped": []
+}

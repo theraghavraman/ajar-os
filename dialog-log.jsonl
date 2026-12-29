@@ -1,0 +1,2 @@
+{"time": 1798528377.599706, "kind": "choose", "id": "disk-image", "title": "Open sample.iso?", "text": "sample.iso is a disk image. You can look at the files inside it, or write it to a USB stick (for example to install a system from it).", "details": null, "options": ["browse", "write"], "answer": "browse"}
+{"time": 1798528379.716371, "kind": "disk-mounted", "id": "disk-mounted", "mounts": ["/run/media/tester/AJARSAMPLE1"]}

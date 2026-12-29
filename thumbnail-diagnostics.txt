@@ -1,0 +1,35 @@
+/var/home/tester/Samples/3d/sample.3mf: model/3mf
+/var/home/tester/Samples/3d/sample.dxf: image/vnd.dxf
+/var/home/tester/Samples/3d/sample.glb: model/gltf-binary
+/var/home/tester/Samples/3d/sample.gltf: model/gltf+json
+/var/home/tester/Samples/3d/sample.obj: model/obj
+/var/home/tester/Samples/3d/sample.ply: application/vnd.ply
+/var/home/tester/Samples/3d/sample.stl: model/stl
+/usr/share/thumbnailers/f3d-plugin-alembic.thumbnailer:MimeType=application/vnd.abc
+/usr/share/thumbnailers/f3d-plugin-assimp.thumbnailer:MimeType=application/vnd.fbx;application/vnd.dae;image/vnd.dxf;application/vnd.off;application/vnd.x;model/3mf
+/usr/share/thumbnailers/f3d-plugin-draco.thumbnailer:MimeType=application/vnd.drc;model/gltf+json;model/gltf-binary
+/usr/share/thumbnailers/f3d-plugin-hdf.thumbnailer:MimeType=application/vnd.vtkhdf;application/vnd.exodus;application/netcdf;application/x-netcdf
+/usr/share/thumbnailers/f3d-plugin-native.thumbnailer:MimeType=application/vnd.3ds;application/gml+xml;application/dicom;model/gltf+json;model/gltf-binary;application/vnd.mhd;application/vnd.nrrd;model/obj;application/vnd.pts;model/stl;image/x-tga;image/vnd.radiance;model/vrml;application/vnd.vtk;application/vnd.vtu;application/vnd.vtp;application/vnd.vti;application/vnd.vtr;application/vnd.vts;application/vnd.vtm;application/vnd.mdl;application/vnd.spz;application/vnd.splat;application/vnd.ply
+/usr/share/thumbnailers/f3d-plugin-occt.thumbnailer:MimeType=model/iges;application/vnd.step;application/vnd.brep;application/vnd.xbf
+/usr/share/thumbnailers/heif.thumbnailer:MimeType=image/heif;image/avif;
+audiothumbnail.so
+blenderthumbnail.so
+comicbookthumbnail.so
+cursorthumbnail.so
+directorythumbnail.so
+djvuthumbnail.so
+ebookthumbnail.so
+exrthumbnail.so
+ffmpegthumbs.so
+fontthumbnail.so
+gsthumbnail.so
+imagethumbnail.so
+jpegthumbnail.so
+kraorathumbnail.so
+mobithumbnail.so
+opendocumentthumbnail.so
+rawthumbnail.so
+svgthumbnail.so
+textthumbnail.so
+windowsexethumbnail.so
+windowsimagethumbnail.so

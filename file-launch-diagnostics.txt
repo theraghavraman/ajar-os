@@ -1,0 +1,83 @@
+$ which xdg-open kde-open kde-open6 kioclient kioclient6; XDG_UTILS_DEBUG_LEVEL=3 timeout 60 xdg-open /var/home/tester/ajar-samples/files/sample.png; echo rc=$?
+/usr/bin/xdg-open
+/usr/bin/kde-open
+/usr/bin/kioclient
+rc=0
+which: no kde-open6 in (/var/home/tester/.local/bin:/var/home/tester/.local/bin:/var/home/tester/bin:/usr/local/bin:/usr/bin)
+which: no kioclient6 in (/var/home/tester/.local/bin:/var/home/tester/.local/bin:/var/home/tester/bin:/usr/local/bin:/usr/bin)
+Selected DE kde
+
+$ sleep 8; pgrep -a gwenview; pgrep -a -u tester kded6 | head -2; pgrep -a -u tester kwin | head -2
+31272 /usr/bin/gwenview /var/home/tester/ajar-samples/files/sample.png
+3876 /usr/bin/kded6
+3860 /usr/bin/kwin_wayland_wrapper --xwayland
+3869 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :2 --xwayland-initfd 11 --xwayland-init-display :3 --xwayland-xauthority /run/user/1000/xauth_IZBnFz --xwayland
+
+$ journalctl --user -n 40 --no-pager 2>&1 | tail -40
+Dec 29 06:52:58 ajar sshd-session[30277]: Disconnected from user tester 10.0.2.2 port 43862
+Dec 29 06:52:59 ajar systemd[3183]: Started podman-30692.scope.
+Dec 29 06:52:59 ajar systemd[3183]: Started podman-30702.scope.
+Dec 29 06:52:59 ajar systemd[3183]: Started podman-30681.scope.
+Dec 29 06:52:59 ajar podman[30681]: container exec 2f6d39abbd97722ec31f6174b97c47e4cd3d27cc0bd1e214e721418db0d217fa (image=docker.io/library/ubuntu:26.04, name=ajar-ubuntu, org.opencontainers.image.title=ubuntu, org.opencontainers.image.version=26.04, distrobox.unshare_groups=0, manager=distrobox, org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00, org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+                                    
+                                    Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+                                    It is the world's most popular operating system across public clouds and OpenStack clouds.
+                                    It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+                                    Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+                                    )
+Dec 29 06:52:59 ajar podman[30681]: container exec_died 2f6d39abbd97722ec31f6174b97c47e4cd3d27cc0bd1e214e721418db0d217fa (image=docker.io/library/ubuntu:26.04, name=ajar-ubuntu, org.opencontainers.image.title=ubuntu, execID=bc13ab11797a73e0a6203ea9adbb6305b5c3cb85f382a0392e63aeb5baec67f2, org.opencontainers.image.version=26.04, distrobox.unshare_groups=0, manager=distrobox, org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00, org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+                                    
+                                    Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+                                    It is the world's most popular operating system across public clouds and OpenStack clouds.
+                                    It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+                                    Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+                                    )
+Dec 29 06:52:59 ajar sshd-session[30619]: Received disconnect from 10.0.2.2 port 35706:11: disconnected by user
+Dec 29 06:52:59 ajar sshd-session[30619]: Disconnected from user tester 10.0.2.2 port 35706
+Dec 29 06:53:16 ajar sshd-session[30807]: Received disconnect from 10.0.2.2 port 35708:11: disconnected by user
+Dec 29 06:53:16 ajar sshd-session[30807]: Disconnected from user tester 10.0.2.2 port 35708
+Dec 29 06:53:17 ajar sshd-session[30932]: Received disconnect from 10.0.2.2 port 37674:11: disconnected by user
+Dec 29 06:53:17 ajar sshd-session[30932]: Disconnected from user tester 10.0.2.2 port 37674
+Dec 29 06:53:21 ajar sshd-session[31019]: Received disconnect from 10.0.2.2 port 57680:11: disconnected by user
+Dec 29 06:53:21 ajar sshd-session[31019]: Disconnected from user tester 10.0.2.2 port 57680
+Dec 29 06:53:23 ajar sshd-session[31103]: Received disconnect from 10.0.2.2 port 57690:11: disconnected by user
+Dec 29 06:53:23 ajar sshd-session[31103]: Disconnected from user tester 10.0.2.2 port 57690
+Dec 29 06:53:24 ajar sshd-session[31165]: Received disconnect from 10.0.2.2 port 57694:11: disconnected by user
+Dec 29 06:53:24 ajar sshd-session[31165]: Disconnected from user tester 10.0.2.2 port 57694
+Dec 29 06:53:24 ajar systemd[3183]: Started app-org.kde.gwenview@35e08eb3976f4dc78182a497bd6837de.service - Gwenview - Image Viewer.
+Dec 29 06:53:24 ajar sshd-session[31204]: Received disconnect from 10.0.2.2 port 57702:11: disconnected by user
+Dec 29 06:53:24 ajar sshd-session[31204]: Disconnected from user tester 10.0.2.2 port 57702
+Dec 29 06:53:25 ajar systemd[3183]: Starting plasma-dolphin.service - Dolphin file manager...
+Dec 29 06:53:25 ajar systemd[3183]: Started plasma-dolphin.service - Dolphin file manager.
+Dec 29 06:53:26 ajar gwenview[31272]: QImageReader::read() using format hint "psd" failed: "Unknown error"
+Dec 29 06:53:26 ajar gwenview[31272]: A bad Qt image decoder moved the buffer to 7867 in a call to canRead()! Rewinding.
+Dec 29 06:53:26 ajar gwenview[31272]: Image format is actually "psd" not "psd"
+Dec 29 06:53:33 ajar sshd-session[31277]: Received disconnect from 10.0.2.2 port 57714:11: disconnected by user
+Dec 29 06:53:33 ajar sshd-session[31277]: Disconnected from user tester 10.0.2.2 port 57714
+
+$ pkill gwenview; timeout 25 gwenview /var/home/tester/ajar-samples/files/sample.png; echo rc=$?
+rc=124
+
+$ loginctl list-sessions; loginctl show-user tester | head -20
+SESSION  UID USER   SEAT  LEADER CLASS   TTY  IDLE SINCE
+     10 1000 tester seat0 3772   user    tty1 no   -
+     15 1000 tester -     4444   user    -    no   -
+    156 1000 tester -     31645  user    -    no   -
+      6 1000 tester -     3183   manager -    no   -
+
+4 sessions listed.
+UID=1000
+GID=1000
+Name=tester
+Timestamp=Tue 2026-12-29 06:35:12 UTC
+TimestampMonotonic=44872071
+RuntimePath=/run/user/1000
+Service=user@1000.service
+Slice=user-1000.slice
+Display=10
+State=active
+Sessions=156 15 10 6
+IdleHint=no
+IdleSinceHint=0
+IdleSinceHintMonotonic=0
+Linger=yes

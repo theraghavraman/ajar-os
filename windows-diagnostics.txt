@@ -1,0 +1,177 @@
+$ echo DISPLAY=$DISPLAY WAYLAND=$WAYLAND_DISPLAY XAUTH=$XAUTHORITY; ls -la /tmp/.X11-unix $XDG_RUNTIME_DIR | head -30
+DISPLAY=:2 WAYLAND=wayland-1 XAUTH=/run/user/1000/xauth_IZBnFz
+/run/user/1000:
+total 12
+drwx------. 11 tester tester 480 Dec 29 06:36 .
+drwxr-xr-x.  3 root   root    60 Dec 29 06:35 ..
+drwx------.  2 tester tester  60 Dec 29 06:35 at-spi
+srw-rw-rw-.  1 tester tester   0 Dec 29 06:35 bus
+drwx------.  2 tester tester  60 Dec 29 06:35 dconf
+dr-x------.  2 tester tester   0 Jan  1  1970 doc
+srw-------.  1 tester tester   0 Dec 29 06:35 drkonqi-coredump-launcher
+drwx------.  2 tester tester  60 Dec 29 06:35 gcr
+drwx------.  2 tester tester  40 Dec 29 06:35 gvfs
+drwx------.  2 tester tester  40 Dec 29 06:35 gvfsd
+-rw-------.  1 tester tester 310 Dec 29 06:35 iceauth_sOyAyQ
+-rw-r--r--.  1 tester tester  67 Dec 29 06:35 KSMserver__2
+-rw-------.  1 tester tester   0 Dec 29 06:35 kwin-xwayland-eis-socket.3869.lock
+srw-rw-rw-.  1 tester tester   0 Dec 29 06:35 pipewire-0
+-rw-r-----.  1 tester tester   0 Dec 29 06:35 pipewire-0.lock
+srw-rw-rw-.  1 tester tester   0 Dec 29 06:35 pipewire-0-manager
+-rw-r-----.  1 tester tester   0 Dec 29 06:35 pipewire-0-manager.lock
+drwx------.  2 tester tester  80 Dec 29 06:35 pulse
+srw-------.  1 tester tester   0 Dec 29 06:35 ssh-agent.socket
+drwxr-xr-x. 10 tester tester 320 Dec 29 06:35 systemd
+drwxr-xr-x.  3 tester tester  60 Dec 29 06:35 varlink
+srwxr-xr-x.  1 tester tester   0 Dec 29 06:35 wayland-1
+-rw-r-----.  1 tester tester   0 Dec 29 06:35 wayland-1.lock
+-rw-------.  1 tester tester 188 Dec 29 06:35 xauth_IZBnFz
+
+/tmp/.X11-unix:
+total 0
+drwxrwxrwt.  2 root   root    80 Dec 29 06:35 .
+
+$ getenforce; rpm -qa | grep -i -E '^wine' | sort | head -30; ls /usr/lib64/wine /usr/lib/wine 2>&1 | head
+Enforcing
+wine-11.23-1.fc45.x86_64
+wine-alsa-11.23-1.fc45.x86_64
+wine-arial-winefonts-11.23-1.fc45.noarch
+wine-cms-11.23-1.fc45.x86_64
+wine-common-11.23-1.fc45.noarch
+wine-core-11.23-1.fc45.x86_64
+wine-courier-winefonts-11.23-1.fc45.noarch
+wine-desktop-11.23-1.fc45.noarch
+wine-filesystem-11.23-1.fc45.noarch
+wine-fixedsys-winefonts-11.23-1.fc45.noarch
+wine-ldap-11.23-1.fc45.x86_64
+wine-marlett-winefonts-11.23-1.fc45.noarch
+wine-mono-11.3.0-1.fc45.noarch
+wine-ms-sans-serif-winefonts-11.23-1.fc45.noarch
+wine-opencl-11.23-1.fc45.x86_64
+wine-pulseaudio-11.23-1.fc45.x86_64
+wine-small-winefonts-11.23-1.fc45.noarch
+wine-smartcard-11.23-1.fc45.x86_64
+wine-symbol-winefonts-11.23-1.fc45.noarch
+wine-systemd-11.23-1.fc45.noarch
+wine-system-winefonts-11.23-1.fc45.noarch
+wine-tahoma-winefonts-11.23-1.fc45.noarch
+wine-times-new-roman-winefonts-11.23-1.fc45.noarch
+winetricks-20260125-2.fc45.noarch
+wine-twain-11.23-1.fc45.x86_64
+wine-webdings-winefonts-11.23-1.fc45.noarch
+wine-winefonts-11.23-1.fc45.noarch
+wine-wingdings-winefonts-11.23-1.fc45.noarch
+ls: cannot access '/usr/lib64/wine': No such file or directory
+ls: cannot access '/usr/lib/wine': No such file or directory
+
+$ ls -Z /usr/lib64/wine/i386-windows/ntdll.dll /usr/bin/wine 2>&1
+ls: cannot access '/usr/lib64/wine/i386-windows/ntdll.dll': No such file or directory
+system_u:object_r:bin_t:s0 /usr/bin/wine
+
+$ rpm -ql wine-core | grep -E 'windows/ntdll|wow64' | head; rpm -q --qf '%{ARCH}\n' wine-core
+/usr/lib64/wine-wow64/wine
+/usr/lib64/wine-wow64/wine/i386-windows/acledit.dll
+/usr/lib64/wine-wow64/wine/i386-windows/aclui.dll
+/usr/lib64/wine-wow64/wine/i386-windows/activeds.dll
+/usr/lib64/wine-wow64/wine/i386-windows/activeds.tlb
+/usr/lib64/wine-wow64/wine/i386-windows/actxprxy.dll
+/usr/lib64/wine-wow64/wine/i386-windows/adsldp.dll
+/usr/lib64/wine-wow64/wine/i386-windows/adsldpc.dll
+/usr/lib64/wine-wow64/wine/i386-windows/advapi32.dll
+/usr/lib64/wine-wow64/wine/i386-windows/advpack.dll
+x86_64
+
+$ rm -rf ~/plainpfx; WINEPREFIX=$HOME/plainpfx WINEDEBUG=err+all timeout -s KILL 180 wine /var/home/tester/ajar-samples/windows/hello32.exe > ~/plain32.log 2>&1; WINEPREFIX=$HOME/plainpfx wineserver -k; grep -v MESA ~/plain32.log | tail -12; cat ~/plainpfx/drive_c/ajar-test/hello32.txt
+0094:fixme:file:NtLockFile I/O completion on lock not implemented yet
+0094:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0094:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+0094:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+00f0:fixme:msg:pack_message msg 14 (WM_ERASEBKGND) not supported yet
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0114:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0114:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0024:fixme:winediag:loader_init wine-staging 11.23 is a testing version containing experimental patches.
+0024:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+ran name=hello32 arch=x86 home-visible=no docs-visible=no
+
+$ sudo semodule -DB; rm -rf ~/pfxd; (WINEPREFIX=$HOME/pfxd timeout -s KILL 150 wine /var/home/tester/ajar-samples/windows/hello32.exe > ~/plain32d.log 2>&1 &); sleep 40; ps -eZ | grep -i -E 'wine|preloader' | head -8; sleep 115; WINEPREFIX=$HOME/pfxd wineserver -k; sudo journalctl --no-pager -b --since '-4min' | grep -i 'avc:.*denied' | grep -v -E 'bootupd|tuned' | sort | uniq -c | sort -rn | head -12; sudo semodule -B; ls -Z /usr/bin/wine* /usr/lib64/wine-wow64/wine/x86_64-unix/wine* 2>/dev/null | head
+system_u:object_r:bin_t:s0 /usr/bin/wine
+system_u:object_r:wine_exec_t:s0 /usr/bin/wine64
+      system_u:object_r:bin_t:s0 /usr/bin/wineboot
+      system_u:object_r:bin_t:s0 /usr/bin/winecfg
+      system_u:object_r:bin_t:s0 /usr/bin/wineconsole
+      system_u:object_r:bin_t:s0 /usr/bin/winedbg
+system_u:object_r:wine_exec_t:s0 /usr/bin/winedump
+      system_u:object_r:bin_t:s0 /usr/bin/winefile
+system_u:object_r:wine_exec_t:s0 /usr/bin/winemaker
+      system_u:object_r:bin_t:s0 /usr/bin/winemine
+
+$ sudo journalctl --no-pager -b | grep -i -E 'avc:.*denied' | tail -15; getsebool selinuxuser_execmod; ls -Z $(rpm -ql wine-core | grep -E 'i386-windows/ntdll.dll$')
+Dec 29 06:35:03 ajar audit[1767]: AVC avc:  denied  { getattr } for  pid=1767 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="vda3" ino=377326 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Dec 29 06:35:03 ajar audit[1767]: AVC avc:  denied  { read } for  pid=1767 comm="bootupctl" name=".bootc-aleph.json" dev="vda3" ino=377326 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Dec 29 06:35:03 ajar audit[1767]: AVC avc:  denied  { open } for  pid=1767 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="vda3" ino=377326 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Dec 29 06:35:07 ajar audit[2452]: AVC avc:  denied  { mac_admin } for  pid=2452 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Dec 29 06:35:07 ajar audit[2470]: AVC avc:  denied  { mac_admin } for  pid=2470 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Dec 29 06:35:09 ajar audit[2806]: AVC avc:  denied  { mac_admin } for  pid=2806 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Dec 29 06:35:09 ajar audit[2808]: AVC avc:  denied  { mac_admin } for  pid=2808 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Dec 29 06:35:09 ajar audit[2859]: AVC avc:  denied  { mac_admin } for  pid=2859 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Dec 29 06:35:09 ajar audit[2866]: AVC avc:  denied  { mac_admin } for  pid=2866 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+selinuxuser_execmod --> on
+system_u:object_r:lib_t:s0 /usr/lib64/wine-wow64/wine/i386-windows/ntdll.dll
+
+$ old=$(getsebool selinuxuser_execmod | awk '{print $3}'); sudo setsebool selinuxuser_execmod 1; WINEPREFIX=$HOME/plainpfx3 WINEDEBUG=err+all timeout -s KILL 180 wine /var/home/tester/ajar-samples/windows/hello32.exe > ~/plain32c.log 2>&1; WINEPREFIX=$HOME/plainpfx3 wineserver -k; sudo setsebool selinuxuser_execmod $old; grep -v MESA ~/plain32c.log | tail -8; echo EXECMOD-RESULT; cat ~/plainpfx3/drive_c/ajar-test/hello32.txt
+00f8:fixme:msg:pack_message msg 14 (WM_ERASEBKGND) not supported yet
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0024:fixme:winediag:loader_init wine-staging 11.23 is a testing version containing experimental patches.
+0024:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+EXECMOD-RESULT
+ran name=hello32 arch=x86 home-visible=no docs-visible=no
+
+$ sudo setenforce 0; WINEPREFIX=$HOME/plainpfx2 WINEDEBUG=err+all timeout -s KILL 180 wine /var/home/tester/ajar-samples/windows/hello32.exe > ~/plain32b.log 2>&1; WINEPREFIX=$HOME/plainpfx2 wineserver -k; sudo setenforce 1; grep -v MESA ~/plain32b.log | tail -8; echo PERMISSIVE-RESULT; cat ~/plainpfx2/drive_c/ajar-test/hello32.txt
+00f0:fixme:msg:pack_message msg 14 (WM_ERASEBKGND) not supported yet
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0114:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0114:err:setupapi:do_file_copyW Unsupported style(s) 0x10
+0024:fixme:winediag:loader_init wine-staging 11.23 is a testing version containing experimental patches.
+0024:fixme:winediag:loader_init Please mention your exact version when filing bug reports on winehq.org.
+PERMISSIVE-RESULT
+ran name=hello32 arch=x86 home-visible=no docs-visible=no
+
+$ env | grep -E 'DISPLAY|XAUTH|WAYLAND'
+XAUTHORITY=/run/user/1000/xauth_IZBnFz
+WAYLAND_DISPLAY=wayland-1
+DISPLAY=:2
+
+$ sudo ausearch -m avc -ts boot 2>/dev/null | tail -25 || sudo journalctl -k --no-pager | grep -i avc | tail -25
+
+
+$ bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /var/home --bind /tmp /tmp cat /proc/self/mountinfo | grep -E ' / | /tmp | /usr ' | head
+643 2 0:41 / / ro,nosuid,nodev,relatime master:1 - overlay composefs ro,seclabel,lowerdir+=/run/ostree/.private/cfsroot-lower,datadir+=/sysroot/ostree/repo/objects,redirect_dir=on,metacopy=on
+655 643 0:37 / /sysroot ro,nosuid,nodev,relatime master:3 - btrfs /dev/vda3 rw,seclabel,discard=async,space_cache=v2,subvolid=5,subvol=/
+657 643 0:9 / /dev ro,nosuid,nodev master:5 - devtmpfs devtmpfs rw,seclabel,size=4096k,nr_inodes=1361703,mode=755,inode64
+658 657 0:29 / /dev/shm ro,nosuid,nodev master:6 - tmpfs tmpfs rw,seclabel,inode64,usrquota
+662 657 0:30 / /dev/pts ro,nosuid,nodev,noexec,relatime master:7 - devpts devpts rw,seclabel,gid=5,mode=600,ptmxmode=000
+663 657 0:24 / /dev/mqueue ro,nosuid,nodev,noexec,relatime master:22 - mqueue mqueue rw,seclabel
+775 657 0:48 / /dev/hugepages ro,nosuid,nodev,relatime master:19 - hugetlbfs hugetlbfs rw,seclabel,pagesize=2M
+776 643 0:28 / /sys ro,nosuid,nodev,noexec,relatime master:8 - sysfs sysfs rw,seclabel
+781 776 0:10 / /sys/kernel/security ro,nosuid,nodev,noexec,relatime master:9 - securityfs securityfs rw
+782 776 0:32 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime master:10 - cgroup2 cgroup2 rw,seclabel,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting
+
+$ p=$(ls -d ~/.local/share/ajar/windows/ajar-test-app*/prefix | head -1); WINEPREFIX=$p timeout 60 wine 'C:\Program Files\Ajar Test App\ajartest.exe' 2>&1 | tail -8; cat $p/drive_c/ajar-test/msi-app.txt; ls -R "$p/drive_c/ProgramData/Microsoft/Windows/Start Menu" | head -20; find ~/.local/share/ajar/windows/ajar-test-app*/home/.local/share/applications -name '*.desktop' -exec cat {} \;
+wine: invalid directory  in WINEPREFIX: not an absolute path
+ls: cannot access '/var/home/tester/.local/share/ajar/windows/ajar-test-app*/prefix': No such file or directory
+cat: /drive_c/ajar-test/msi-app.txt: No such file or directory
+ls: cannot access '/drive_c/ProgramData/Microsoft/Windows/Start Menu': No such file or directory
+find: ‘/var/home/tester/.local/share/ajar/windows/ajar-test-app*/home/.local/share/applications’: No such file or directory
+
+$ tail -n 40 ~/.local/share/ajar/windows/game*/last-run.log 2>/dev/null; ls ~/.local/share/umu ~/.local/share/Steam 2>&1 | head
+ls: cannot access '/var/home/tester/.local/share/umu': No such file or directory
+ls: cannot access '/var/home/tester/.local/share/Steam': No such file or directory
