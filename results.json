@@ -1,0 +1,62 @@
+[
+  {
+    "name": "KDE Plasma: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the image is the KDE Plasma image, with its own login screen",
+    "ok": true,
+    "detail": "ID=kde\nNAME=KDE Plasma\nSESSION=plasma\nSESSION_FILE=/usr/share/wayland-sessions/plasma.desktop\nDM=plasmalogin\nPROCESS=plasmashell\nPRETTY_NAME=\"Ajar 45 (KDE Plasma, based on Fedora)\"\nalias\n/usr/lib/systemd/system/plasmalogin.service",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: automatic login set up for the test",
+    "ok": true,
+    "detail": "",
+    "required": false
+  },
+  {
+    "name": "KDE Plasma: the test user is logged in through the login screen and the desktop is running",
+    "ok": true,
+    "detail": "6987 colours; Remote=yes Type=tty Class=user ; Remote=no Type=unspecified Class=manager ; Remote=no Type=wayland Class=user ; PROC-RUNNING | 11    0 root   -     4344 user          -    no -; 12    0 root   -     4349 manager-early -    no -;  7 1000 tester -     3578 manager       -    no -;  9 1000 tester seat0 3678 user          tty1 no -; Remote=no; Desktop=; Type=unspecified; State=active; Remote=no; Desktop=KDE; Type=wayland; State=active",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the screen shows a graphical desktop",
+    "ok": true,
+    "detail": "6987 colours, see 01-kde-desktop.png",
+    "required": false
+  },
+  {
+    "name": "KDE Plasma: the Desktop Switcher lists every desktop and marks this one",
+    "ok": true,
+    "detail": "* kde            KDE Plasma       ghcr.io/theraghavraman/ajar-os:latest\n  gnome          GNOME            ghcr.io/theraghavraman/ajar-os-gnome:latest\n  cosmic         COSMIC           ghcr.io/theraghavraman/ajar-os-cosmic:latest\n  cinnamon       Cinnamon         ghcr.io/theraghavraman/ajar-os-cinnamon:latest\n  xfce           Xfce             ghcr.io/theraghavraman/ajar-os-xfce:latest\n  mate           MATE             ghcr.io/theraghavraman/ajar-os-mate:latest\n  budgie         Budgie           ghcr.io/theraghavraman/ajar-os-budgie:latest\n  lxqt           LXQt             ghcr.io/theraghavraman/ajar-os-lxqt:latest\n  lxde           LXDE             ghcr.io/theraghavraman/ajar-os-lxde:latest\n  enlightenment  Enlightenment    ghcr.io/theraghavraman/ajar-os-enlightenment:latest\n  sway           Sway             ghcr.io/theraghavraman/ajar-os-sway:latest\n  i3             i3               ghcr.io/theraghavraman/ajar-os-i3:latest\n  niri           niri             ghcr.io/theraghavraman/ajar-os-niri:latest\n  miracle        Miracle WM       ghcr.io/theraghavraman/ajar-os-miracle:latest",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: sample files open with a good app on double-click (9 of 9)",
+    "ok": true,
+    "detail": "sample.txt: org.kde.kate.desktop; sample.png: org.kde.gwenview.desktop; sample.svg: org.kde.gwenview.desktop; sample.pdf: org.kde.okular.desktop; sample.odt: libreoffice-writer.desktop; sample.zip: org.kde.ark.desktop; sample.srt: org.aegisub.Aegisub.desktop; sample.vtt: org.kde.kate.desktop; sample.mbox: ajar-mail-viewer.desktop",
+    "required": false
+  },
+  {
+    "name": "KDE Plasma: a Windows program runs on double-click",
+    "ok": false,
+    "detail": "display: wayland-1 :2\nbash: line 1: /proc/3578/environ: Permission denied\nbash: line 1: /proc/3580/environ: Permission denied\nbash: line 1: /proc/3787/environ: Permission denied\ncat: '/var/home/tester/.local/share/ajar/windows/*/prefix/drive_c/ajar-test/hello64.txt': No such file or directory",
+    "required": false
+  },
+  {
+    "name": "KDE Plasma: the settings keeper ran, and the partition manager and USB writer are installed",
+    "ok": true,
+    "detail": "active\nkde-partitionmanager-26.12.0-1.fc45.x86_64\nmediawriter-5.3.2-3.fc45.x86_64\n/usr/share/applications/ajar-desktops.desktop",
+    "required": false
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]

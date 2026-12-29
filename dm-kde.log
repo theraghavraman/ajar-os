@@ -1,0 +1,298 @@
+DM unit: plasmalogin
+Dec 29 07:05:41 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:05:41 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:05:55 ajar systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+Dec 29 07:05:55 ajar systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+Dec 29 07:05:55 ajar plasmalogin-helper[1988]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                               Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                               If this causes problems, reconfigure your locale. See the locale(1) manual
+                                               for more information.
+Dec 29 07:05:56 ajar plasmalogin-helper[1988]: pam_unix(plasmalogin-autologin:session): session opened for user plasma-setup(uid=967) by plasma-setup(uid=0)
+Dec 29 07:05:56 ajar plasmalogin-helper[1988]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
+Dec 29 07:05:56 ajar plasmalogin-helper[1988]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: open_session called without kwallet5_key
+Dec 29 07:05:56 ajar plasmalogin-helper[1988]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
+Dec 29 07:06:10 ajar systemd[1]: Stopping plasmalogin.service - Plasma Login Manager...
+Dec 29 07:06:10 ajar systemd[1]: plasmalogin.service: Deactivated successfully.
+Dec 29 07:06:10 ajar systemd[1]: Stopped plasmalogin.service - Plasma Login Manager.
+Dec 29 07:06:10 ajar systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+Dec 29 07:06:10 ajar systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+===
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen available rect 0
+Dec 29 07:06:11 ajar plasmashell[2466]: requesting unexisting screen geometry 0
+Dec 29 07:06:11 ajar (udev-worker)[3667]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:06:11 ajar accounts-daemon[1790]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:06:11 ajar wireplumber[3809]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:06:12 ajar kwin_wayland[3787]: XKB: [XKB-107] inet:442:58: unrecognized keysym "XF86ElectronicPrivacyScreenOn"
+Dec 29 07:06:12 ajar kwin_wayland[3787]: XKB: [XKB-107] inet:443:58: unrecognized keysym "XF86ElectronicPrivacyScreenOff"
+Dec 29 07:06:12 ajar kwin_wayland[3787]: XKB: [XKB-107] inet:444:58: unrecognized keysym "XF86ActionOnSelection"
+Dec 29 07:06:12 ajar kwin_wayland[3787]: XKB: [XKB-107] inet:445:58: unrecognized keysym "XF86ContextualInsert"
+Dec 29 07:06:12 ajar kwin_wayland[3787]: XKB: [XKB-107] inet:446:58: unrecognized keysym "XF86ContextualQuery"
+Dec 29 07:06:12 ajar plasma-keyboard[3875]: qtvirtualkeyboard currently is not supported at client-side, use QT_IM_MODULES=qtvirtualkeyboard at compositor-side.
+Dec 29 07:06:13 ajar plasmashell[3807]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:06:13 ajar kded6[3792]: Failed to connect to Bolt manager DBus interface: 
+Dec 29 07:06:14 ajar kded6[3792]: Unable to register service to systemBus: "com.redhat.NewPrinterNotification"
+Dec 29 07:06:14 ajar org_kde_powerdevil[3901]: [  3901] Watching for DPMS state changes unimplemented
+Dec 29 07:06:14 ajar org_kde_powerdevil[3901]: [  3901][  0.457174] (ddca_get_display_refs         ) Called with include_invalid_displays=false
+Dec 29 07:06:14 ajar org_kde_powerdevil[3901]: [  3901][  0.457178] (ddca_get_display_refs         ) Returning DDCA_Display_Ref list:
+Dec 29 07:06:14 ajar kded6[3792]: No object for name "@DEFAULT_SOURCE@"
+Dec 29 07:06:14 ajar kded6[3792]: PendingCall Error: "Could not activate remote peer 'org.bluez': unit failed"
+Dec 29 07:06:14 ajar backlighthelper[4086]: no kernel backlight interface found
+Dec 29 07:06:14 ajar org_kde_powerdevil[3901]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 29 07:06:14 ajar org_kde_powerdevil[3901]: org.kde.powerdevil.backlighthelper.brightness failed -1
+Dec 29 07:06:14 ajar plasmashell[3807]: Activity added twice "b32efbd7-89f6-4c30-b555-6593f9ce21fa"
+Dec 29 07:06:15 ajar org_kde_powerdevil[3901]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 29 07:06:17 ajar /usr/libexec/xdg-desktop-portal[4127]: /usr/share/applications/kde-mimeapps.list contains a [Added Associations] group, but it is not permitted here.  Only the non-desktop-specific mimeapps.list file may add or remove associations.
+Dec 29 07:06:17 ajar org_kde_powerdevil[3901]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+Dec 29 07:06:17 ajar kactivitymanagerd[3882]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 29 07:06:17 ajar polkit-kde-authentication-agent-1[3900]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3900/root")
+Dec 29 07:06:17 ajar kded6[3792]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar org_kde_powerdevil[3901]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar xembedsniproxy[3902]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 29 07:06:17 ajar xembedsniproxy[3902]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+Dec 29 07:06:17 ajar xwaylandvideobridge[4111]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar gmenudbusmenuproxy[3890]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 29 07:06:17 ajar gmenudbusmenuproxy[3890]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+Dec 29 07:06:17 ajar kdeconnectd[4109]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar plasma-keyboard[3875]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar DiscoverNotifier[4142]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar kactivitymanagerd[3882]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+Dec 29 07:06:17 ajar polkit-kde-authentication-agent-1[3900]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3900/root")
+Dec 29 07:06:17 ajar kaccess[3894]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar python3[4106]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar ksplashqml[3790]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:17 ajar xdg-desktop-portal-kde[4172]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: Final member StackingOrder is overridden in class QQmlDMAbstractItemModelData. The override won't be used.
+Dec 29 07:06:20 ajar plasmashell[3807]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:21 ajar systemd[2008]: dbus-:1.2-org.freedesktop.Notifications@0.service: Failed with result 'exit-code'.
+Dec 29 07:06:21 ajar systemd[2008]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+Dec 29 07:06:21 ajar dbus-broker-launch[2202]: Activation request for 'org.bluez.obex' failed.
+Dec 29 07:06:21 ajar plasmashell[3807]: No object for name "@DEFAULT_SOURCE@"
+Dec 29 07:06:23 ajar accounts-daemon[1790]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:06:37 ajar dbus-broker-launch[4370]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 07:06:37 ajar dbus-broker-launch[4370]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 07:07:20 ajar systemd[3578]: dbus-:1.3-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+Dec 29 07:07:29 ajar kwalletd6[5061]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:07:38 ajar systemd[3578]: app-libreoffice\x2dwriter@7b4c1ede704f464984b2530a2f84f251.service: Failed with result 'exit-code'.
+Dec 29 07:07:39 ajar ark[5282]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:08:01 ajar kde-open[5781]: For security reasons, launching executables is not allowed in this context.
+Dec 29 07:08:21 ajar systemd[3578]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:08:21 ajar systemd[3578]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property passwordField for Qt::ItemDataRole(259) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property expectingPrompt for Qt::ItemDataRole(260) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property type for Qt::ItemDataRole(257) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property iconName for Qt::ItemDataRole(258) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property showPrompt for Qt::ItemDataRole(262) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property tooltip for Qt::ItemDataRole(261) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property enabled for Qt::UserRole at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml:294:9: QML Connections: Detected function "onPamTimeoutChanged" in Connections element. This is probably intended to be a signal handler but no signal of the target matches the name.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: PamAuthenticators: Authenticator changed to PamAuthenticators::Authenticator::Regular
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Worker not ready yet, cannot authenticate.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Worker not ready yet, cannot authenticate.
+Dec 29 07:11:12 ajar kwin_wayland[3787]: Input method is trying to show itself but without a context. Aborting.
+Dec 29 07:13:04 ajar dbus-broker-launch[6045]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 07:13:04 ajar dbus-broker-launch[6045]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: QSqlQuery::value: not positioned on a valid record
+Dec 29 07:06:18 ajar plasmashell[3807]: Final member StackingOrder is overridden in class QQmlDMAbstractItemModelData. The override won't be used.
+Dec 29 07:06:20 ajar systemd[3578]: Finished plasma-ksplash.service - Splash screen shown during boot.
+Dec 29 07:06:20 ajar systemd[3578]: plasma-ksplash.service: Consumed 2.568s CPU time over 8.852s wall clock time, 104.2M memory peak.
+Dec 29 07:06:20 ajar systemd[3578]: Started dbus-:1.3-org.kde.KSplash@1.service.
+Dec 29 07:06:20 ajar plasmashell[3807]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:06:21 ajar plasmashell[3807]: No object for name "@DEFAULT_SOURCE@"
+Dec 29 07:06:37 ajar sshd-session[4414]: Received disconnect from 10.0.2.2 port 52246:11: disconnected by user
+Dec 29 07:06:37 ajar sshd-session[4414]: Disconnected from user tester 10.0.2.2 port 52246
+Dec 29 07:06:40 ajar sshd-session[4460]: Received disconnect from 10.0.2.2 port 52250:11: disconnected by user
+Dec 29 07:06:40 ajar sshd-session[4460]: Disconnected from user tester 10.0.2.2 port 52250
+Dec 29 07:06:45 ajar sshd-session[4497]: Received disconnect from 10.0.2.2 port 43696:11: disconnected by user
+Dec 29 07:06:45 ajar sshd-session[4497]: Disconnected from user tester 10.0.2.2 port 43696
+Dec 29 07:07:12 ajar sshd-session[4549]: Received disconnect from 10.0.2.2 port 43710:11: disconnected by user
+Dec 29 07:07:12 ajar sshd-session[4549]: Disconnected from user tester 10.0.2.2 port 43710
+Dec 29 07:07:12 ajar sshd-session[4665]: Received disconnect from 10.0.2.2 port 52520:11: disconnected by user
+Dec 29 07:07:12 ajar sshd-session[4665]: Disconnected from user tester 10.0.2.2 port 52520
+Dec 29 07:07:13 ajar systemd[3578]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 07:07:13 ajar systemd[3578]: Started app-org.kde.kate@7964a996931744889e4cb9ab2399298b.service - Kate - Advanced Text Editor.
+Dec 29 07:07:18 ajar systemd[3578]: Started app-org.kde.gwenview@1efa6ef801444b94b8325424d5458715.service - Gwenview - Image Viewer.
+Dec 29 07:07:18 ajar systemd[3578]: Starting plasma-dolphin.service - Dolphin file manager...
+Dec 29 07:07:19 ajar systemd[3578]: Started plasma-dolphin.service - Dolphin file manager.
+Dec 29 07:07:20 ajar plasma_waitforname[4257]: WaitForName: Service was not registered within timeout
+Dec 29 07:07:20 ajar systemd[3578]: dbus-:1.3-org.kde.KSplash@1.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:07:20 ajar systemd[3578]: dbus-:1.3-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+Dec 29 07:07:23 ajar systemd[3578]: Started app-org.kde.gwenview@0b66514715a94093a43ebf51d4eacd98.service - Gwenview - Image Viewer.
+Dec 29 07:07:28 ajar systemd[3578]: Started app-org.kde.okular@dcbb4e24a8d74dc487b4e73d920ff39d.service - Okular - Document Viewer.
+Dec 29 07:07:29 ajar systemd[3578]: Started dbus-:1.3-org.kde.kwalletd6@0.service.
+Dec 29 07:07:29 ajar kwalletd6[5061]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:07:33 ajar systemd[3578]: Started app-libreoffice\x2dwriter@7b4c1ede704f464984b2530a2f84f251.service - LibreOffice Writer - Word Processor.
+Dec 29 07:07:34 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 29 07:07:34 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:34 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:34 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:38 ajar systemd[3578]: app-libreoffice\x2dwriter@7b4c1ede704f464984b2530a2f84f251.service: Main process exited, code=exited, status=255/EXCEPTION
+Dec 29 07:07:38 ajar systemd[3578]: app-libreoffice\x2dwriter@7b4c1ede704f464984b2530a2f84f251.service: Failed with result 'exit-code'.
+Dec 29 07:07:38 ajar systemd[3578]: app-libreoffice\x2dwriter@7b4c1ede704f464984b2530a2f84f251.service: Consumed 2.621s CPU time over 4.814s wall clock time, 585.4M memory peak.
+Dec 29 07:07:39 ajar systemd[3578]: Started app-org.kde.ark@76a7c3ade6c04793b6c4f4b192cc045c.service - Ark - Archiving Tool.
+Dec 29 07:07:39 ajar ark[5282]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:07:44 ajar systemd[3578]: Started app-org.aegisub.Aegisub@202ae69648c841728098d22efa5801ef.service - Aegisub - Subtitle Editor.
+Dec 29 07:07:44 ajar systemd[3578]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 29 07:07:45 ajar systemd[3578]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 29 07:07:45 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+Dec 29 07:07:45 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:45 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:45 ajar kwin_wayland_wrapper[3893]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+Dec 29 07:07:48 ajar systemd[3578]: app-org.aegisub.Aegisub@202ae69648c841728098d22efa5801ef.service: Consumed 855ms CPU time over 4.810s wall clock time, 90.2M memory peak.
+Dec 29 07:07:49 ajar systemd[3578]: Started app-org.kde.kate@5387f2aaf7684228959da02595c7a1f5.service - Kate - Advanced Text Editor.
+Dec 29 07:07:54 ajar systemd[3578]: Started app-ajar\x2dmail\x2dviewer@77a24c422b5d473e8ba1f68d8ea7913c.service - Mailbox Viewer.
+Dec 29 07:07:59 ajar sshd-session[4702]: Received disconnect from 10.0.2.2 port 52526:11: disconnected by user
+Dec 29 07:07:59 ajar sshd-session[4702]: Disconnected from user tester 10.0.2.2 port 52526
+Dec 29 07:08:01 ajar sshd-session[5611]: Received disconnect from 10.0.2.2 port 59162:11: disconnected by user
+Dec 29 07:08:01 ajar sshd-session[5611]: Disconnected from user tester 10.0.2.2 port 59162
+Dec 29 07:08:01 ajar sshd-session[5648]: Received disconnect from 10.0.2.2 port 59168:11: disconnected by user
+Dec 29 07:08:01 ajar sshd-session[5648]: Disconnected from user tester 10.0.2.2 port 59168
+Dec 29 07:08:01 ajar kde-open[5781]: For security reasons, launching executables is not allowed in this context.
+Dec 29 07:08:21 ajar systemd[3578]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 07:08:21 ajar grub2-set-bootflag[5800]: Creating tmpfile failed: Read-only file system
+Dec 29 07:08:21 ajar systemd[3578]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:08:21 ajar systemd[3578]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:08:21 ajar systemd[3578]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:09:21 ajar systemd[3578]: Starting ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in...
+Dec 29 07:09:21 ajar systemd[3578]: Finished ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in.
+Dec 29 07:10:21 ajar systemd[3578]: Starting flatpak-user-update.service - Flatpak Automatic Update...
+Dec 29 07:10:21 ajar flatpak[5873]: Nothing unused to uninstall
+Dec 29 07:10:21 ajar flatpak[5877]: Nothing to update.
+Dec 29 07:10:21 ajar flatpak[5883]: Working on the user installation at /var/home/tester/.local/share/flatpak
+Dec 29 07:10:21 ajar flatpak[5883]: Checking remotes...
+Dec 29 07:10:21 ajar flatpak[5883]: Pruning objects
+Dec 29 07:10:21 ajar systemd[3578]: Finished flatpak-user-update.service - Flatpak Automatic Update.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property passwordField for Qt::ItemDataRole(259) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property expectingPrompt for Qt::ItemDataRole(260) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property type for Qt::ItemDataRole(257) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property iconName for Qt::ItemDataRole(258) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property showPrompt for Qt::ItemDataRole(262) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property tooltip for Qt::ItemDataRole(261) at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Property enabled for Qt::UserRole at QModelIndex(0,0,0x0,PAMAuthenticatorModel(0x55cb8efc5b90)) has no notify signal
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml:294:9: QML Connections: Detected function "onPamTimeoutChanged" in Connections element. This is probably intended to be a signal handler but no signal of the target matches the name.
+Dec 29 07:11:12 ajar systemd[3578]: Starting systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories...
+Dec 29 07:11:12 ajar systemd[3578]: Finished systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: PamAuthenticators: Authenticator changed to PamAuthenticators::Authenticator::Regular
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Worker not ready yet, cannot authenticate.
+Dec 29 07:11:12 ajar kscreenlocker_greet[5923]: Worker not ready yet, cannot authenticate.
+Dec 29 07:11:12 ajar kwin_wayland[3787]: Input method is trying to show itself but without a context. Aborting.
+Dec 29 07:13:02 ajar sshd-session[5684]: Received disconnect from 10.0.2.2 port 59172:11: disconnected by user
+Dec 29 07:13:02 ajar sshd-session[5684]: Disconnected from user tester 10.0.2.2 port 59172
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:05 .
+drwxr-xr-x. 18 root root       3920 Dec 29 07:05 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:05 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:11 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:05 renderD128
