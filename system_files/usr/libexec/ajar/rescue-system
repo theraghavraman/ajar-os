@@ -195,7 +195,8 @@ def copy_startup_files(sysroot, deployment, system_id):
     os.makedirs(efi, exist_ok=True)
     for src in sources:
         print("Copying startup files from", os.path.relpath(src, deployment), flush=True)
-        r = sh(["cp", "-a", "--remove-destination", src + "/.", efi + "/"])
+        # FAT keeps no hard links, owners or modes: copy plain files.
+        r = sh(["cp", "-rL", "--no-preserve=all", "--remove-destination", src + "/.", efi + "/"])
         if r.returncode != 0:
             raise SystemExit("Putting the startup files back failed: " + (r.stderr or "")[-300:])
     vendors = sorted({v for src in sources for v in os.listdir(src)})
