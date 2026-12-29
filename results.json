@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Image installed onto a virtual disk with bootc",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Installed system starts and accepts SSH",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Test user logged in to KDE Plasma",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Phase 3 disk tools are installed",
+    "ok": true,
+    "detail": "apfs-fuse-0-34.20200928gitee71aa5.fc45.x86_64\ngdisk-1.0.10-6.fc45.x86_64\nudisks2-lvm2-2.12.0-1.fc45.x86_64\nudisks2-btrfs-2.12.0-1.fc45.x86_64\nkde-partitionmanager-26.12.0-1.fc45.x86_64\nmediawriter-5.3.2-3.fc45.x86_64\ncryptsetup-2.8.9-1.fc45.x86_64\nlvm2-2.03.43-2.fc45.x86_64\nmdadm-4.6-3.fc45.x86_64\nntfs-3g-2026.2.25-3.fc45.x86_64\nexfatprogs-1.4.5-1.fc45.x86_64\nf2fs-tools-1.16.0-11.fc45.x86_64\nxfsprogs-7.1.1-1.fc45.1.x86_64\nbtrfs-progs-7.1-1.fc45.x86_64\nhfsplus-tools-540.1.linux3-38.fc45.x86_64\ndosfstools-4.2-19.fc45.x86_64\ne2fsprogs-1.47.4-2.fc45.x86_64",
+    "required": true
+  },
+  {
+    "name": "EXT2: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJEXT2; r  4096 Dec 29 06:16 . drwxr-x---+ 3 root   root      60 Dec 29 06:21 .. -rw-r--r--  1 tester tester    13 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-ext2",
+    "required": true
+  },
+  {
+    "name": "EXT3: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJEXT3; r  4096 Dec 29 06:16 . drwxr-x---+ 3 root   root      60 Dec 29 06:21 .. -rw-r--r--  1 tester tester    13 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-ext3",
+    "required": true
+  },
+  {
+    "name": "EXT4: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJEXT4; r  4096 Dec 29 06:16 . drwxr-x---+ 3 root   root      60 Dec 29 06:21 .. -rw-r--r--  1 tester tester    13 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-ext4",
+    "required": true
+  },
+  {
+    "name": "BTRFS: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJBTRFS; total 20 drwxr-xr-x  1 tester tester 18 Dec 29 06:16 . drwxr-x---+ 3 root   root   60 Dec 29 06:21 .. -rw-r--r--  1 tester tester 14 Dec 29 06:16 hello.txt Ajar aj-btrfs",
+    "required": true
+  },
+  {
+    "name": "XFS: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJXFS; total 4 drwxr-xr-x  2 tester tester 23 Dec 29 06:16 . drwxr-x---+ 3 root   root   60 Dec 29 06:21 .. -rw-r--r--  1 tester tester 12 Dec 29 06:16 hello.txt Ajar aj-xfs",
+    "required": true
+  },
+  {
+    "name": "F2FS: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJF2FS; total 5 drwxr-xr-x  2 tester tester 4096 Dec 29 06:16 . drwxr-x---+ 3 root   root     60 Dec 29 06:21 .. -rw-r--r--  1 tester tester   13 Dec 29 06:16 hello.txt Ajar aj-f2fs",
+    "required": true
+  },
+  {
+    "name": "FAT: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJFAT; total 24 drwxr-xr-x. 2 tester tester 16384 Jan  1  1970 . drwxr-x---+ 3 root   root      60 Dec 29 06:21 .. -rw-r--r--. 1 tester tester    12 Dec 29 06:16 hello.txt Ajar aj-fat",
+    "required": true
+  },
+  {
+    "name": "EXFAT: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJEXFAT; total 64 drwxr-xr-x. 2 tester tester 32768 Dec 29 06:21 . drwxr-x---+ 3 root   root      60 Dec 29 06:21 .. -rwxr-xr-x. 1 tester tester    14 Dec 29 06:16 hello.txt Ajar aj-exfat",
+    "required": true
+  },
+  {
+    "name": "NTFS: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJNTFS; total 5 drwxrwxrwx  1 tester tester 4096 Dec 29 06:16 . drwxr-x---+ 3 root   root     60 Dec 29 06:21 .. -rwxrwxrwx  1 tester tester   13 Dec 29 06:16 hello.txt Ajar aj-ntfs",
+    "required": true
+  },
+  {
+    "name": "HFSPLUS: mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJHFSPLUS; total 4 drwxr-xr-x  1 tester tester  4 Dec 29 06:16 . drwxr-x---+ 3 root   root   60 Dec 29 06:21 .. -rw-r--r--  1 tester tester 16 Dec 29 06:16 hello.txt Ajar aj-hfsplus",
+    "required": true
+  },
+  {
+    "name": "APFS: mounts read-only and reads",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/925441e0-476e-4426-993e-e160aa5fc4a3; total 0 drwxr-xr-x 1 tester tester 0 Dec 29 06:16 private-dir drwxr-xr-x 1 tester tester 0 Dec 29 06:16 root",
+    "required": true
+  },
+  {
+    "name": "LUKS: unlocks with its passphrase",
+    "ok": true,
+    "detail": "Unlocked /dev/vdb12 as /dev/dm-1.",
+    "required": true
+  },
+  {
+    "name": "LUKS (ext4 inside): mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJLUKSFS; r  4096 Dec 29 06:16 . drwxr-x---+ 4 root   root      80 Dec 29 06:21 .. -rw-r--r--  1 tester tester    13 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-luks",
+    "required": true
+  },
+  {
+    "name": "BitLocker: unlocks with its password",
+    "ok": true,
+    "detail": "Unlocked /dev/vdb13 as /dev/dm-1.",
+    "required": true
+  },
+  {
+    "name": "BitLocker (NTFS inside): mounts",
+    "ok": false,
+    "detail": "cryptsetup's BitLocker test images hold only part of a drive, so the NTFS inside can't be read; unlocking is the part this image can test. Error mounting /dev/dm-1: GDBus.Error:org.freedesktop.UDisks2.Error.Failed: Error mounting /dev/dm-1 at /run/media/tester/68844E71844E41B4: Unknown error when mounting /dev/dm-1 | t '/dev/mapper/DESKTOP-NPM7RCA_H:_7_4_2019': Input/output error\nNTFS is either inconsistent, or there is a hardware fault, or it's a\nSoftRAID/FakeRAID hardware. In the first case run chkdsk /f on Windows\nthen reboot into Windows twice. The usage of the /f parameter is very\nimportant! If the device is a SoftRAID/FakeRAID then first activate\nit and mount a different device under the /dev/mapper/ directory, (e.g.\n/dev/mapper/nvidia_eahaabcc1). Please see the 'dmraid' documentation\nfor more details.",
+    "required": false
+  },
+  {
+    "name": "LVM: volume group found",
+    "ok": true,
+    "detail": "1 logical volume(s) in volume group \"ajarvg\" now active\ntotal 0\nlrwxrwxrwx. 1 root root 7 Dec 29 06:20 data -> ../dm-0",
+    "required": true
+  },
+  {
+    "name": "LVM (ext4 logical volume): mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJLVM; er  4096 Dec 29 06:16 . drwxr-x---+ 4 root   root      80 Dec 29 06:21 .. -rw-r--r--  1 tester tester    12 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-lvm",
+    "required": true
+  },
+  {
+    "name": "RAID 1: array assembled when the computer started",
+    "ok": true,
+    "detail": "Personalities : [raid1] \nmd127 : active raid1 vdb15[0] vdb16[1]\n      306176 blocks super 1.2 [2/2] [UU]\n      \nunused devices: <none>\ntotal 0\nlrwxrwxrwx. 1 root root 8 Dec 29 06:20 ajarraid -> ../md127",
+    "required": true
+  },
+  {
+    "name": "RAID 1 (ext4): mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJRAID; r  4096 Dec 29 06:16 . drwxr-x---+ 4 root   root      80 Dec 29 06:21 .. -rw-r--r--  1 tester tester    13 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-raid",
+    "required": true
+  },
+  {
+    "name": "GPT and MBR partition tables are read",
+    "ok": true,
+    "detail": "dos\ngpt",
+    "required": true
+  },
+  {
+    "name": "MBR disk (ext4): mounts, reads and writes",
+    "ok": true,
+    "detail": "mounted at /run/media/tester/AJMBR; er  4096 Dec 29 06:16 . drwxr-x---+ 4 root   root      80 Dec 29 06:22 .. -rw-r--r--  1 tester tester    12 Dec 29 06:16 hello.txt drwx------  2 tester tester 16384 Dec 29 06:16 lost+found Ajar aj-mbr",
+    "required": true
+  },
+  {
+    "name": "ZFS and bcachefs kernel support (not included on purpose)",
+    "ok": true,
+    "detail": "modinfo: ERROR: Module zfs not found.\nmodinfo: ERROR: Module bcachefs not found.",
+    "required": false
+  },
+  {
+    "name": "Partition: opens a window",
+    "ok": true,
+    "detail": "[\"KDE Partition Manager\"] colours 6478",
+    "required": true
+  },
+  {
+    "name": "Media Writer: opens a window",
+    "ok": true,
+    "detail": "[\"Fedora Media Writer\"] colours 7275",
+    "required": true
+  }
+]

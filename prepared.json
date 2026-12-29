@@ -1,0 +1,17 @@
+{
+  "aj-ext2": "ok",
+  "aj-ext3": "ok",
+  "aj-ext4": "ok",
+  "aj-btrfs": "ok",
+  "aj-xfs": "ok",
+  "aj-f2fs": "ok",
+  "aj-fat": "ok",
+  "aj-exfat": "ok",
+  "aj-ntfs": "ok",
+  "aj-hfsplus": "ok",
+  "aj-apfs": "ok",
+  "aj-luks": "ok",
+  "aj-bitlk": "ok",
+  "aj-lvm": "ok",
+  "aj-raid": "ok"
+}
