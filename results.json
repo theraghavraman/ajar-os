@@ -1,0 +1,116 @@
+[
+  {
+    "name": "A fresh USB session can do the installer's and Rescue's administrator steps without a password",
+    "ok": true,
+    "detail": "SUDO-42\nPKEXEC-42",
+    "required": true
+  },
+  {
+    "name": "Installer lists every disk with its name, size and contents",
+    "ok": true,
+    "detail": "[   61.568323] SGI XFS with ACLs, security attributes, realtime, scrub, repair, quota, no debug enabled\n[   61.607577] JFS: nTxBlock = 8192, nTxLock = 65536\nDisk (54 GB), virtual (/dev/vda)\nEmpty: no partitions.\n\nDisk (64 GB), virtual (/dev/vdb)\n\ufffd\ufffd\ufffd \ufffd\ufffd\ufffdSYSTEM\ufffd\ufffd\ufffd, 273 MB, FAT\n\u2022 \ufffd\ufffd\ufffdWindows\ufffd\ufffd\ufffd, 15 GB, NTFS (Windows)\n\ufffd\ufffd\ufffd 49 GB not used\n\nDisk (2.1 GB), virtual (/dev/vdc)\n\ufffd\ufffd\ufffd \ufffd\ufffd\ufffdKEEPME\ufffd\ufffd\ufffd, 1.1 GB, ext4\n\ufffd\ufffd\ufffd 1.1 GB not used",
+    "required": true
+  },
+  {
+    "name": "The live USB itself is never offered",
+    "ok": true,
+    "detail": "[]",
+    "required": true
+  },
+  {
+    "name": "Installer window opens with no disk picked",
+    "ok": true,
+    "detail": "see 10-installer-pick-disk.png",
+    "required": false
+  },
+  {
+    "name": "With no disk picked, the installer stops and installs nothing",
+    "ok": true,
+    "detail": "[{\"time\": 1798535025.939022, \"kind\": \"installer-stopped\", \"id\": \"installer-stopped\", \"reason\": \"no disk picked\"}]",
+    "required": true
+  },
+  {
+    "name": "Partition it myself: Fedora's installer opens, offered only the picked disk",
+    "ok": true,
+    "detail": "future.\n#   Use the Anaconda configuration files instead.\n#\n\n%include /usr/share/anaconda/ajar-payload.ks\n\nignoredisk --only-use=disk/by-id/virtio-AJARWINDOWS\n09:03:55,722 WRN kickstart: Command ignoredisk will be parsed in DBus module.\nDEBUG:anaconda.modules.storage.disk_selection.selection:Exclusive disks are set to '['vdb']'.\nDEBUG:anaconda.modules.storage.disk_selection.selection:Ignored disks are set to '[]'.\nINFO:blivet:DeviceTree.populate: ignored_disks is [] ; exclusive_disks is ['vdb']",
+    "required": true
+  },
+  {
+    "name": "Partition it myself: the installer's defaults are put back afterwards",
+    "ok": true,
+    "detail": "0",
+    "required": false
+  },
+  {
+    "name": "Install beside Windows: offered because the disk has enough unused space",
+    "ok": true,
+    "detail": "[{\"time\": 1798535233.1027176, \"kind\": \"installer-beside-check\", \"id\": \"installer-beside-check\", \"possible\": true, \"text\": \"Ajar will use the 49 GB that is not used, and keep everything else.\"}]",
+    "required": true
+  },
+  {
+    "name": "Install beside Windows: installer finished",
+    "ok": true,
+    "detail": "nfiguring storage\n.\nInstalling boot loader\n.\nPerforming post-installation setup tasks\n.\nImporting certificates\n.\nConfiguring installed system\n.\nWriting network configuration\n.\nCreating users\n.\nConfiguring addons\n.\nGenerating initramfs\n....\nStoring configuration files and kickstarts\n.\nRunning post-installation scripts\n.\nFinalizing installation\n.\nComplete!\nInstallation complete. Press ENTER to quit:",
+    "required": true
+  },
+  {
+    "name": "Install beside Windows: the Windows partition is unchanged, byte for byte, and Windows' boot file is still there",
+    "ok": true,
+    "detail": "before ['bcc1fb0f0b07d3bd', 'e4dcc1bba465222a'] after ['bcc1fb0f0b07d3bd', 'e4dcc1bba465222a']",
+    "required": true
+  },
+  {
+    "name": "Install beside Windows: Ajar's partitions are in the unused space",
+    "ok": true,
+    "detail": "NAME    SIZE FSTYPE LABEL\nvdb      60G        \n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvdb1  260M vfat   SYSTEM\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvdb2   14G ntfs   Windows\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvdb3    2G ext4   \n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvdb4 43.7G btrfs  anaconda",
+    "required": true
+  },
+  {
+    "name": "Erase: the confirmation names the disk and says it will be erased",
+    "ok": true,
+    "detail": "Everything on Disk (54 GB) (/dev/vda) will be erased.\nThe disk will be encrypted: you'll type your passphrase each time the computer starts.\nNo other disk will be touched.",
+    "required": true
+  },
+  {
+    "name": "Erase with encryption: installer finished",
+    "ok": true,
+    "detail": "nfiguring storage\n.\nInstalling boot loader\n.\nPerforming post-installation setup tasks\n.\nImporting certificates\n.\nConfiguring installed system\n.\nWriting network configuration\n.\nCreating users\n.\nConfiguring addons\n.\nGenerating initramfs\n....\nStoring configuration files and kickstarts\n.\nRunning post-installation scripts\n.\nFinalizing installation\n.\nComplete!\nInstallation complete. Press ENTER to quit:",
+    "required": true
+  },
+  {
+    "name": "Erase with encryption: the disk is encrypted (LUKS)",
+    "ok": true,
+    "detail": "NAME                                           SIZE FSTYPE\nvda                                             50G \n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvda1                                         600M vfat\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvda2                                           2G ext4\n\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdvda3                                        47.4G crypto_LUKS\n  \ufffd\ufffd\ufffd\ufffd\ufffd\ufffdluks-65a5b230-e98d-4304-aefc-047d16a1e5d3 47.4G btrfs",
+    "required": true
+  },
+  {
+    "name": "The passphrase is not left behind in a file",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Erasing disk A left disk B's Windows partition unchanged",
+    "ok": true,
+    "detail": "['bcc1fb0f0b07d3bd', 'e4dcc1bba465222a']",
+    "required": true
+  },
+  {
+    "name": "The disk that was never picked is unchanged after everything",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Encrypted install on A (after typing the passphrase): starts and shows a graphical screen",
+    "ok": true,
+    "detail": "11672 colours after 120s",
+    "required": true
+  },
+  {
+    "name": "Install beside Windows on B: starts and shows a graphical screen",
+    "ok": true,
+    "detail": "11672 colours after 100s",
+    "required": true
+  }
+]

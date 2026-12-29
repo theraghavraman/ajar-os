@@ -1,0 +1,14 @@
+
+[   61.568323] SGI XFS with ACLs, security attributes, realtime, scrub, repair, quota, no debug enabled
+[   61.607577] JFS: nTxBlock = 8192, nTxLock = 65536
+Disk (54 GB), virtual (/dev/vda)
+Empty: no partitions.
+
+Disk (64 GB), virtual (/dev/vdb)
+��� ���SYSTEM���, 273 MB, FAT
+• ���Windows���, 15 GB, NTFS (Windows)
+��� 49 GB not used
+
+Disk (2.1 GB), virtual (/dev/vdc)
+��� ���KEEPME���, 1.1 GB, ext4
+��� 1.1 GB not used
