@@ -1,0 +1,301 @@
+DM unit: cosmic-greeter
+Dec 29 06:53:35 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 06:53:36 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 06:53:56 ajar systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Dec 29 06:53:56 ajar greetd[2005]: pam_unix(greetd-greeter:session): session opened for user cosmic-greeter(uid=964) by (uid=0)
+Dec 29 06:54:14 ajar systemd[1]: Stopping cosmic-greeter.service - COSMIC Greeter...
+Dec 29 06:54:14 ajar systemd[1]: cosmic-greeter.service: Deactivated successfully.
+Dec 29 06:54:14 ajar systemd[1]: Stopped cosmic-greeter.service - COSMIC Greeter.
+Dec 29 06:54:14 ajar systemd[1]: Started cosmic-greeter.service - COSMIC Greeter.
+Dec 29 06:54:14 ajar greetd[2793]: pam_unix(greetd-greeter:session): session opened for user cosmic-greeter(uid=964) by (uid=0)
+Dec 29 06:57:52 ajar greetd[2955]: PAM authentication for user: tester
+Dec 29 06:57:52 ajar greetd[2955]: Captured PAM_AUTHTOK of length 12 bytes
+Dec 29 06:57:52 ajar greetd[2955]: Captured authentication token of length 12 bytes, stashing for session
+Dec 29 06:57:52 ajar greetd[2955]: Stashed password to try later in open session
+Dec 29 06:57:52 ajar greetd[2955]: pam_unix(cosmic-greeter:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 06:57:52 ajar greetd[2955]: auto_start argument detected
+Dec 29 06:57:52 ajar greetd[2955]: Retrieved stashed password of length 12 bytes
+Dec 29 06:57:52 ajar greetd[2955]: Running as different user (current UID=0, target UID=1000), forking to switch credentials
+Dec 29 06:57:52 ajar greetd[2955]: Forked child process with PID 4203
+Dec 29 06:57:52 ajar greetd[2955]: Child process completed successfully
+Dec 29 06:57:52 ajar greetd[2955]: Successfully sent secret to oo7 daemon for user: tester
+===
+Dec 29 06:57:54 ajar cosmic-panel[4378]: [EGL] 0x3003 (BAD_ALLOC) eglInitialize: DRI2: failed to get driver name
+Dec 29 06:57:54 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:54 ajar cosmic-session[4217]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Dec 29 06:57:54 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/i18n-embed/src/requester.rs:293 on main
+Dec 29 06:57:54 ajar cosmic-session[4217]: 
+Dec 29 06:57:55 ajar cosmic-session[4217]: could not read cache file
+Dec 29 06:57:55 ajar cosmic-session[4217]: No such file or directory (os error 2)
+Dec 29 06:57:55 ajar xdg-desktop-portal-cosmic[4635]: Unable to parse your locale: ParserError(InvalidLanguage)
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]:   ERROR  Overlap notify subscription cannot be created for surface. No matching layer surface found.
+Dec 29 06:57:56 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/iced_winit/src/platform_specific/wayland/event_loop/state.rs:1673 on 
+Dec 29 06:57:56 ajar cosmic-session[4217]: 
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar python3[4522]: Icon theme "Pop-Extra" not found.
+Dec 29 06:57:56 ajar python3[4522]: Icon theme "pop-os-branding" not found.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:56 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 29 06:57:56 ajar cosmic-session[4217]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: Re-initializing Gles context due to Wayland window
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-session[4217]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-session[4217]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:58 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:57:58 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:57:59 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 06:57:59 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 06:58:00 ajar python3[4522]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:58:36 ajar python3[5571]: Icon theme "Pop-Extra" not found.
+Dec 29 06:58:36 ajar python3[5571]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:18 ajar kwalletd6[6516]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.225'
+Dec 29 06:59:18 ajar kwalletd6[6516]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:59:24 ajar soffice.bin[6745]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:24 ajar soffice.bin[6745]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:25 ajar soffice.bin[6760]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:25 ajar soffice.bin[6760]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:27 ajar cosmic-session[4217]: thread 'main' (4442) panicked at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/iced_tiny_skia/src/window/compositor.rs:207:10:
+Dec 29 06:59:27 ajar cosmic-session[4217]: Create pixel map
+Dec 29 06:59:27 ajar cosmic-session[4217]: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Dec 29 06:59:27 ajar cosmic-session[4217]: process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet ' failed with code 101
+Dec 29 06:59:27 ajar cosmic-session[4217]: cosmic-files-applet exited with error 101
+Dec 29 06:59:27 ajar cosmic-session[4217]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Dec 29 06:59:27 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/i18n-embed/src/requester.rs:293 on main
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:27 ajar cosmic-session[4217]:   ERROR  Overlap notify subscription cannot be created for surface. No matching layer surface found.
+Dec 29 06:59:27 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/iced_winit/src/platform_specific/wayland/event_loop/state.rs:1673 on 
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:29 ajar ark[7014]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:29 ajar ark[7014]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:29 ajar ark[7014]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:59:29 ajar ark[7014]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:59:44 ajar python3[7673]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:44 ajar python3[7673]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:53 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 06:59:53 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 06:59:53 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:00:08 ajar cupsd[8055]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:00:08 ajar cupsd[8055]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:00:33 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:00:33 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:00:33 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar xdg-desktop-portal-cosmic[4635]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:57 ajar systemd[2731]: Starting com.system76.CosmicStatusNotifierWatcher.service - COSMIC Status Notifier Watcher backend...
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]:    WARN  Re-initializing Gles context due to Wayland window
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]:     at /builddir/build/BUILD/cosmic-initial-setup-1.12.0-build/cosmic-initial-setup/vendor/wgpu-hal/src/gles/egl.rs:1076 on main
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: ZINK: failed to choose pdev
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 29 06:57:57 ajar systemd[2731]: Started org.freedesktop.impl.portal.desktop.cosmic.service - Portal service (COSMIC implementation).
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:57 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:57 ajar systemd[2731]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:58 ajar cosmic-applet-status-area[4977]: Acquired bus name: org.kde.StatusNotifierWatcher
+Dec 29 06:57:58 ajar systemd[2731]: Started com.system76.CosmicStatusNotifierWatcher.service - COSMIC Status Notifier Watcher backend.
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: info: could not get caps: Function not implemented
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: MESA: error: vdrm_device_connect failed
+Dec 29 06:57:58 ajar cosmic-initial-setup[4554]: radv/amdgpu: failed to initialize device.
+Dec 29 06:57:58 ajar dbus-broker-launch[5174]: Ready
+Dec 29 06:57:58 ajar systemd[2731]: Started dbus-:1.185-org.a11y.atspi.Registry@0.service.
+Dec 29 06:57:58 ajar systemd[2731]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Dec 29 06:57:58 ajar at-spi2-registryd[5182]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Dec 29 06:57:59 ajar systemd[2731]: Started xdg-desktop-portal.service - Portal service.
+Dec 29 06:57:59 ajar systemd[2731]: Starting oo7-portal.service - Secret portal service (oo7 implementation)...
+Dec 29 06:57:59 ajar oo7-portal[5199]: 2026-12-29T06:57:59.173566Z  INFO oo7_portal: Initializing oo7-portal 0.7.3
+Dec 29 06:57:59 ajar systemd[2731]: Started oo7-portal.service - Secret portal service (oo7 implementation).
+Dec 29 06:57:59 ajar sshd-session[5214]: Received disconnect from 10.0.2.2 port 45272:11: disconnected by user
+Dec 29 06:57:59 ajar sshd-session[5214]: Disconnected from user tester 10.0.2.2 port 45272
+Dec 29 06:58:00 ajar python3[4522]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 06:58:26 ajar sshd-session[5337]: Received disconnect from 10.0.2.2 port 41440:11: disconnected by user
+Dec 29 06:58:26 ajar sshd-session[5337]: Disconnected from user tester 10.0.2.2 port 41440
+Dec 29 06:58:29 ajar sshd-session[5389]: Received disconnect from 10.0.2.2 port 41446:11: disconnected by user
+Dec 29 06:58:29 ajar sshd-session[5389]: Disconnected from user tester 10.0.2.2 port 41446
+Dec 29 06:58:34 ajar sshd-session[5436]: Received disconnect from 10.0.2.2 port 37786:11: disconnected by user
+Dec 29 06:58:34 ajar sshd-session[5436]: Disconnected from user tester 10.0.2.2 port 37786
+Dec 29 06:58:36 ajar python3[5571]: Icon theme "Pop-Extra" not found.
+Dec 29 06:58:36 ajar python3[5571]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:01 ajar sshd-session[5477]: Received disconnect from 10.0.2.2 port 37796:11: disconnected by user
+Dec 29 06:59:01 ajar sshd-session[5477]: Disconnected from user tester 10.0.2.2 port 37796
+Dec 29 06:59:01 ajar sshd-session[5601]: Received disconnect from 10.0.2.2 port 38744:11: disconnected by user
+Dec 29 06:59:01 ajar sshd-session[5601]: Disconnected from user tester 10.0.2.2 port 38744
+Dec 29 06:59:17 ajar systemd[2731]: Created slice background.slice - User Background Tasks Slice.
+Dec 29 06:59:17 ajar systemd[2731]: Starting systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories...
+Dec 29 06:59:17 ajar systemd[2731]: Finished systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories.
+Dec 29 06:59:18 ajar systemd[2731]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 06:59:18 ajar systemd[2731]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 06:59:18 ajar kwalletd6[6516]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.225'
+Dec 29 06:59:18 ajar kwalletd6[6516]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:59:24 ajar soffice.bin[6745]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:24 ajar soffice.bin[6745]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:25 ajar soffice.bin[6760]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:25 ajar soffice.bin[6760]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:27 ajar cosmic-session[4217]: thread 'main' (4442) panicked at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/iced_tiny_skia/src/window/compositor.rs:207:10:
+Dec 29 06:59:27 ajar cosmic-session[4217]: Create pixel map
+Dec 29 06:59:27 ajar cosmic-session[4217]: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Dec 29 06:59:27 ajar cosmic-session[4217]: process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet ' failed with code 101
+Dec 29 06:59:27 ajar cosmic-session[4217]: cosmic-files-applet exited with error 101
+Dec 29 06:59:27 ajar cosmic-session[4217]: draining stdin receiver before restarting process
+Dec 29 06:59:27 ajar cosmic-session[4217]: sleeping for 3ms before restarting process cosmic-files-applet (restart 0)
+Dec 29 06:59:27 ajar cosmic-session[4217]: restarted process ' WAYLAND_DISPLAY=wayland-1 DISPLAY=:1 XDG_SESSION_TYPE=wayland COSMIC_VERSION=1.12.0 cosmic-files-applet ', now at 1 restarts
+Dec 29 06:59:27 ajar cosmic-session[4217]:   ERROR  Unable to parse your locale: ParserError(InvalidLanguage)
+Dec 29 06:59:27 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/i18n-embed/src/requester.rs:293 on main
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:27 ajar systemd[2731]: Started cosmic-files-applet.scope.
+Dec 29 06:59:27 ajar cosmic-session[4217]:   ERROR  Overlap notify subscription cannot be created for surface. No matching layer surface found.
+Dec 29 06:59:27 ajar cosmic-session[4217]:     at /builddir/build/BUILD/cosmic-files-1.12.0-build/cosmic-files-epoch-1.12.0/vendor/iced_winit/src/platform_specific/wayland/event_loop/state.rs:1673 on 
+Dec 29 06:59:27 ajar cosmic-session[4217]: 
+Dec 29 06:59:29 ajar ark[7014]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:29 ajar ark[7014]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:29 ajar ark[7014]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:59:29 ajar ark[7014]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:59:34 ajar systemd[2731]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 29 06:59:34 ajar systemd[2731]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 29 06:59:44 ajar python3[7673]: Icon theme "Pop-Extra" not found.
+Dec 29 06:59:44 ajar python3[7673]: Icon theme "pop-os-branding" not found.
+Dec 29 06:59:48 ajar sshd-session[5637]: Received disconnect from 10.0.2.2 port 38756:11: disconnected by user
+Dec 29 06:59:48 ajar sshd-session[5637]: Disconnected from user tester 10.0.2.2 port 38756
+Dec 29 06:59:50 ajar sshd-session[7686]: Received disconnect from 10.0.2.2 port 57282:11: disconnected by user
+Dec 29 06:59:50 ajar sshd-session[7686]: Disconnected from user tester 10.0.2.2 port 57282
+Dec 29 06:59:50 ajar sshd-session[7723]: Received disconnect from 10.0.2.2 port 57286:11: disconnected by user
+Dec 29 06:59:50 ajar sshd-session[7723]: Disconnected from user tester 10.0.2.2 port 57286
+Dec 29 06:59:52 ajar oo7-daemon-login[4210]: Timed out after 120s, no daemon connected
+Dec 29 07:00:04 ajar systemd[2731]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 07:00:04 ajar systemd[2731]: Starting ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in...
+Dec 29 07:00:05 ajar systemd[2731]: Finished ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in.
+Dec 29 07:00:35 ajar sshd-session[7759]: Received disconnect from 10.0.2.2 port 57292:11: disconnected by user
+Dec 29 07:00:35 ajar sshd-session[7759]: Disconnected from user tester 10.0.2.2 port 57292
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 06:53 .
+drwxr-xr-x. 18 root root       3920 Dec 29 06:53 ..
+drwxr-xr-x.  2 root root         80 Dec 29 06:53 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 06:57 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 06:53 renderD128
