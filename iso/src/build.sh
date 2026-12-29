@@ -31,6 +31,24 @@ dnf5 install -y livesys-scripts
 sed -i "s/^livesys_session=.*/livesys_session=kde/" /etc/sysconfig/livesys
 systemctl enable livesys.service livesys-late.service
 
+# The person using the USB stick may do administrator steps (install, rescue)
+# without a password, like on Fedora's own live USB. Without this, sudo -n
+# and pkexec fail in a fresh live session (found in the phase 7 full test).
+# Only on the USB stick: an installed Ajar never has these files.
+install -d -m 750 /etc/sudoers.d
+echo 'liveuser ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/ajar-live
+chmod 440 /etc/sudoers.d/ajar-live
+visudo -cf /etc/sudoers.d/ajar-live
+install -d -m 755 /etc/polkit-1/rules.d
+cat >/etc/polkit-1/rules.d/49-ajar-live.rules <<'RULES'
+// Ajar USB stick only: the live user may do administrator steps without a password.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "liveuser") {
+        return polkit.Result.YES;
+    }
+});
+RULES
+
 # --- 3. Installer ------------------------------------------------------------
 # The bootc kickstart command below already makes the installed system take
 # its updates from ${PAYLOAD_REF}. Once Ajar has a signing key, a %post step

@@ -189,6 +189,12 @@ def main() -> int:
     try:
         # ---------------------------------------------------------- live boot 1
         live = Live("p3-live1", a, ovmf, disks, work)
+        # Before anything else uses sudo (a password typed earlier is remembered
+        # for a while, which hid this until phase 7): the installer and Rescue
+        # run their administrator steps with "sudo -n" and pkexec.
+        rc, adm = live.run("sudo -n true && echo SUDO-$((40+2)); pkexec true && echo PKEXEC-$((40+2))", timeout=120)
+        R.add("A fresh USB session can do the installer's and Rescue's administrator steps without a password",
+              "SUDO-42" in adm and "PKEXEC-42" in adm, adm.strip()[-200:])
         rc, listing = live.run("ajar-installer --list", timeout=300)
         (out / "installer-list.txt").write_text(listing)
         rc, js = live.run("ajar-installer --list --json", timeout=300)
@@ -198,7 +204,7 @@ def main() -> int:
             found = []
         serials = {d.get("serial"): d for d in found}
         ok = {"AJARTARGET", "AJARWINDOWS", "AJAROTHER"} <= set(serials) and \
-            "NTFS" in listing and "Windows" in listing and "KEEPME" in listing
+            "NTFS" in listing and "Windows" in listing and "KEEPME" in listing and "not used" in listing
         R.add("Installer lists every disk with its name, size and contents", ok, listing[:600])
         live_usb = [d for d in found if d.get("is_live_usb")]
         R.add("The live USB itself is never offered", all(d["serial"] not in ("AJARTARGET", "AJARWINDOWS", "AJAROTHER")
