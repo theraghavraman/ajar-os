@@ -1,0 +1,98 @@
+[
+  {
+    "name": "GNOME: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "GNOME: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "GNOME: at the first login the Ajar welcome app opens, and the desktop's own welcome window does not",
+    "ok": true,
+    "detail": "3932 /usr/bin/python3 -sP /usr/bin/ajar-welcome --first-start",
+    "required": true
+  },
+  {
+    "name": "GNOME: theme files are in the image (icons, cursors, fonts, 15 wallpapers, 15 colour schemes)",
+    "ok": true,
+    "detail": "papirus-icon-theme-20250501-3.fc45.noarch\nadw-gtk3-theme-6.5-1.fc45.noarch\nbreeze-cursor-theme-6.8.4-1.fc45.noarch\nibm-plex-sans-fonts-20260526-2.fc45.noarch\n15\n15",
+    "required": true
+  },
+  {
+    "name": "GNOME: Catppuccin dark changes dark mode, GTK style, icons, cursor, font, accent and wallpaper",
+    "ok": true,
+    "detail": "{\"family\": \"gnome\", \"scheme\": \"'prefer-dark'\", \"gtk\": \"'adw-gtk3-dark'\", \"icons\": \"'Papirus-Dark'\", \"cursor\": \"'Breeze_Light'\", \"font\": \"'Noto Sans 11'\", \"mono\": \"'Noto Sans Mono 11'\", \"accent\": \"'purple'\", \"wallpaper\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"wallpaper_dark\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"lock\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"login\": null} | display: wayland-0 :0\nApplied.\nrc=0\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "GNOME: GTK 3 and GTK 4 apps get the theme's colours",
+    "ok": true,
+    "detail": "/var/home/tester/.config/gtk-4.0/gtk.css:29\n/var/home/tester/.config/gtk-3.0/gtk.css:29\n@define-color window_bg_color #1e1e2e;",
+    "required": true
+  },
+  {
+    "name": "GNOME: the screen changed (screenshot)",
+    "ok": true,
+    "detail": "see 11-gnome-catppuccin-dark.png",
+    "required": true
+  },
+  {
+    "name": "GNOME: Nord light applies (light mode, light icons, IBM Plex font)",
+    "ok": true,
+    "detail": "{\"family\": \"gnome\", \"scheme\": \"'default'\", \"gtk\": \"'adw-gtk3'\", \"icons\": \"'Papirus-Light'\", \"cursor\": \"'breeze_cursors'\", \"font\": \"'IBM Plex Sans 11'\", \"mono\": \"'IBM Plex Mono 11'\", \"accent\": \"'blue'\", \"wallpaper\": \"'file:///usr/share/backgrounds/ajar/nord-light.svg'\", \"wallpaper_dark\": \"'file:///usr/share/backgrounds/ajar/nord-light.svg'\", \"lock\": \"'file:///usr/share/backgrounds/ajar/nord-light.svg'\", \"login\": null}",
+    "required": true
+  },
+  {
+    "name": "GNOME: Undo goes back one step (to Catppuccin dark)",
+    "ok": true,
+    "detail": "{\"family\": \"gnome\", \"scheme\": \"'prefer-dark'\", \"gtk\": \"'adw-gtk3-dark'\", \"icons\": \"'Papirus-Dark'\", \"cursor\": \"'Breeze_Light'\", \"font\": \"'Noto Sans 11'\", \"mono\": \"'Noto Sans Mono 11'\", \"accent\": \"'purple'\", \"wallpaper\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"wallpaper_dark\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"lock\": \"'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'\", \"login\": null} | display: wayland-0 :0\nPut back the look from before.\nrc=0\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "GNOME: Undo again puts back exactly the look from before the Theme Center was used",
+    "ok": true,
+    "detail": "{}",
+    "required": true
+  },
+  {
+    "name": "GNOME: Undo also removes the GTK colour file it added",
+    "ok": true,
+    "detail": "ls: cannot access '/var/home/tester/.config/gtk-4.0/gtk.css': No such file or directory\n{\n \"desktop\": \"gnome\",\n \"family\": \"gnome\",\n \"state\": {},\n \"undo_steps\": 0\n}",
+    "required": true
+  },
+  {
+    "name": "GNOME: Automatic mode is light in the day and switches to dark in the evening, by a timer",
+    "ok": true,
+    "detail": "day 'default', night 'prefer-dark'; hed to dark\nrc=0\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied; timer enabled\nactive",
+    "required": true
+  },
+  {
+    "name": "GNOME: a theme file that contains a script shows a warning first",
+    "ok": true,
+    "detail": "This theme contains scripts or programs. A theme only needs pictures and settings, so scripts are unusual: they can run anything on your computer, with your files. Install it only if you trust where i | display: wayland-0 :0\nNot installed.\nrc=1\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "GNOME: saying no installs nothing",
+    "ok": true,
+    "detail": "display: wayland-0 :0\nNot installed.\nrc=1\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied0",
+    "required": true
+  },
+  {
+    "name": "GNOME: a theme file without scripts installs without a warning",
+    "ok": true,
+    "detail": "display: wayland-0 :0\nInstalled: AjarTestClean (colors). Undo removes it again.\nrc=0\nbash: line 1: /proc/3416/environ: Permission denied\nbash: line 1: /proc/3418/environ: Permission denied | AjarTestClean.colors",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]

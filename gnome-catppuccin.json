@@ -1,0 +1,14 @@
+{
+ "family": "gnome",
+ "scheme": "'prefer-dark'",
+ "gtk": "'adw-gtk3-dark'",
+ "icons": "'Papirus-Dark'",
+ "cursor": "'Breeze_Light'",
+ "font": "'Noto Sans 11'",
+ "mono": "'Noto Sans Mono 11'",
+ "accent": "'purple'",
+ "wallpaper": "'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'",
+ "wallpaper_dark": "'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'",
+ "lock": "'file:///usr/share/backgrounds/ajar/catppuccin-dark.svg'",
+ "login": null
+}

@@ -1,0 +1,14 @@
+{
+ "family": "gnome",
+ "scheme": "'default'",
+ "gtk": "'Adwaita'",
+ "icons": "'Adwaita'",
+ "cursor": "'Adwaita'",
+ "font": "'Adwaita Sans 11'",
+ "mono": "'Adwaita Mono 11'",
+ "accent": "'blue'",
+ "wallpaper": "'file:///usr/share/backgrounds/gnome/adwaita-l.jxl'",
+ "wallpaper_dark": "'file:///usr/share/backgrounds/gnome/adwaita-d.jxl'",
+ "lock": "'file:///usr/share/backgrounds/gnome/adwaita-timed.xml'",
+ "login": null
+}
