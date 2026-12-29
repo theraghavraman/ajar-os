@@ -1,0 +1,237 @@
+08:59:29.346688 lvs[2954] commands/toolcontext.c:438  Setting log debug classes to 2031
+08:59:29.346818 lvs[2954] commands/toolcontext.c:364  log/journal contains a value which is not a string.  Ignoring.
+08:59:29.346824 lvs[2954] commands/toolcontext.c:450  Logging initialised at Tue Dec 29 08:59:29 2026
+08:59:29.346835 lvs[2954] config/config.c:290  Loading config file: /etc/lvm/lvmlocal.conf
+08:59:29.346977 lvs[2954] misc/lvm-globals.c:192  LVM activation checks disabled
+08:59:29.347186 lvs[2954] device/dev-cache.c:1251  devices/preferred_names not found in config: using built-in preferences
+08:59:29.347198 lvs[2954] metadata/vg.c:63  Allocated VG #orphans_lvm2 at 0x55822f4b7ad8.
+08:59:29.347201 lvs[2954] format_text/format-text.c:2689  Initialised format: lvm2
+08:59:29.347206 lvs[2954] striped/striped.c:279  Initialised segtype: striped
+08:59:29.347208 lvs[2954] striped/striped.c:279  Initialised segtype: linear
+08:59:29.347210 lvs[2954] zero/zero.c:99  Initialised segtype: zero
+08:59:29.347212 lvs[2954] error/errseg.c:101  Initialised segtype: error
+08:59:29.347216 lvs[2954] snapshot/snapshot.c:274  Initialised segtype: snapshot
+08:59:29.347219 lvs[2954] mirror/mirrored.c:536  Initialised segtype: mirror
+08:59:29.347221 lvs[2954] raid/raid.c:690  Initialised segtype: raid0
+08:59:29.347223 lvs[2954] raid/raid.c:690  Initialised segtype: raid0_meta
+08:59:29.347225 lvs[2954] raid/raid.c:690  Initialised segtype: raid1
+08:59:29.347226 lvs[2954] raid/raid.c:690  Initialised segtype: raid10
+08:59:29.347228 lvs[2954] raid/raid.c:690  Initialised segtype: raid10_near
+08:59:29.347230 lvs[2954] raid/raid.c:690  Initialised segtype: raid4
+08:59:29.347231 lvs[2954] raid/raid.c:690  Initialised segtype: raid5
+08:59:29.347233 lvs[2954] raid/raid.c:690  Initialised segtype: raid5_n
+08:59:29.347235 lvs[2954] raid/raid.c:690  Initialised segtype: raid5_la
+08:59:29.347236 lvs[2954] raid/raid.c:690  Initialised segtype: raid5_ls
+08:59:29.347238 lvs[2954] raid/raid.c:690  Initialised segtype: raid5_ra
+08:59:29.347240 lvs[2954] raid/raid.c:690  Initialised segtype: raid5_rs
+08:59:29.347242 lvs[2954] raid/raid.c:690  Initialised segtype: raid6
+08:59:29.347243 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_n_6
+08:59:29.347245 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_nc
+08:59:29.347247 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_nr
+08:59:29.347248 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_zr
+08:59:29.347250 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_ls_6
+08:59:29.347252 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_rs_6
+08:59:29.347282 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_la_6
+08:59:29.347285 lvs[2954] raid/raid.c:690  Initialised segtype: raid6_ra_6
+08:59:29.347288 lvs[2954] thin/thin.c:820  Initialised segtype: thin-pool
+08:59:29.347292 lvs[2954] thin/thin.c:820  Initialised segtype: thin
+08:59:29.347294 lvs[2954] cache_segtype/cache.c:823  Initialised segtype: cache-pool
+08:59:29.347296 lvs[2954] cache_segtype/cache.c:837  Initialised segtype: cache
+08:59:29.347299 lvs[2954] vdo/vdo.c:650  Initialised segtypes: vdo, vdo-pool.
+08:59:29.347302 lvs[2954] writecache/writecache.c:387  Initialised segtype: writecache
+08:59:29.347304 lvs[2954] integrity/integrity.c:346  Initialised segtype: integrity
+08:59:29.347312 lvs[2954] filters/filter-type.c:61  LVM type filter initialised.
+08:59:29.347314 lvs[2954] filters/filter-deviceid.c:66  deviceid filter initialised.
+08:59:29.347324 lvs[2954] filters/filter-sysfs.c:101  Sysfs filter initialised.
+08:59:29.347327 lvs[2954] filters/filter-usable.c:114  Usable device filter initialised (scan_lvs 0).
+08:59:29.347356 lvs[2954] filters/filter-mpath.c:87  mpath filter initialised.
+08:59:29.347358 lvs[2954] filters/filter-partitioned.c:68  Partitioned filter initialised.
+08:59:29.347374 lvs[2954] filters/filter-signature.c:88  signature filter initialised.
+08:59:29.347376 lvs[2954] filters/filter-md.c:149  MD filter initialised.
+08:59:29.347378 lvs[2954] filters/filter-composite.c:99  Composite filter initialised.
+08:59:29.347381 lvs[2954] filters/filter-persistent.c:190  Persistent filter initialised.
+08:59:29.347431 lvs[2954] lvmcmdline.c:3210  DEGRADED MODE. Incomplete RAID LVs will be processed.
+08:59:29.347453 lvs[2954] lvmcmdline.c:3218  Processing command: lvs --nosuffix --units=b --reportformat json_std -a -o vg_name,lv_name,lv_uuid,lv_size,lv_attr,segtype,origin,pool_lv,data_lv,metadata_lv,lv_role,move_pv,data_percent,metadata_percent,copy_percent,lv_tags '--config=log {level=7 file=/tmp/lvm.log syslog=0}'
+08:59:29.347455 lvs[2954] lvmcmdline.c:3219  Command pid: 2954
+08:59:29.347457 lvs[2954] lvmcmdline.c:3220  System ID: 
+08:59:29.347458 lvs[2954] lvmcmdline.c:3223  O_DIRECT will be used
+08:59:29.347462 lvs[2954] locking/locking.c:144  File locking settings: readonly:0 sysinit:0 ignorelockingfailure:0 global/metadata_read_only:0 global/wait_for_locks:1.
+08:59:29.357457 lvs[2954] libdm-common.c:1054  Preparing SELinux context for /run/lock/lvm to system_u:object_r:lvm_lock_t:s0.
+08:59:29.357629 lvs[2954] libdm-common.c:1057  Resetting SELinux context to default value.
+08:59:29.357646 lvs[2954] lvmcmdline.c:3036  Using md_component_checks auto use_full_md_check 0
+08:59:29.357680 lvs[2954] device/dev-mpath.c:220  multipath wwids file not found
+08:59:29.357956 lvs[2954] libdm-report.c:5246  {
+08:59:29.357965 lvs[2954] libdm-report.c:5278      "report": [
+08:59:29.358111 lvs[2954] misc/lvm-flock.c:233  Locking /run/lock/lvm/P_global RB
+08:59:29.358446 lvs[2954] libdm-common.c:1054  Preparing SELinux context for /run/lock/lvm/P_global to system_u:object_r:lvm_lock_t:s0.
+08:59:29.358477 lvs[2954] misc/lvm-flock.c:114  _do_flock /run/lock/lvm/P_global:aux WB
+08:59:29.358637 lvs[2954] misc/lvm-flock.c:47  _undo_flock /run/lock/lvm/P_global:aux
+08:59:29.358658 lvs[2954] misc/lvm-flock.c:114  _do_flock /run/lock/lvm/P_global RB
+08:59:29.358678 lvs[2954] libdm-common.c:1057  Resetting SELinux context to default value.
+08:59:29.358693 lvs[2954] cache/lvmcache.c:1527  lvmcache label scan begin
+08:59:29.358695 lvs[2954] label/label.c:1251  Finding devices to scan
+08:59:29.358953 lvs[2954] activate/activate.c:501  Getting driver version
+08:59:29.358977 lvs[2954] ioctl/libdm-iface.c:2481  dm version   [ opencount flush ]   [2048]
+08:59:29.359051 lvs[2954] ioctl/libdm-iface.c:2481  dm names UUID     [ noopencount noflush ]   [16384]
+08:59:29.359061 lvs[2954] device/dev-cache.c:1368  Creating DM cache for devno and uuid.
+08:59:29.359074 lvs[2954] device/dev-cache.c:2155  Devices file not found, ignoring.
+08:59:29.359075 lvs[2954] device/dev-cache.c:1221  Creating list of system devices.
+08:59:29.359348 lvs[2954] device/dev-cache.c:757  Found dev 11:0 /dev/block/11:0 - new.
+08:59:29.359363 lvs[2954] device/dev-cache.c:757  Found dev 251:0 /dev/block/251:0 - new.
+08:59:29.359372 lvs[2954] device/dev-cache.c:757  Found dev 253:0 /dev/block/253:0 - new.
+08:59:29.359380 lvs[2954] device/dev-cache.c:757  Found dev 253:16 /dev/block/253:16 - new.
+08:59:29.359388 lvs[2954] device/dev-cache.c:757  Found dev 253:17 /dev/block/253:17 - new.
+08:59:29.359395 lvs[2954] device/dev-cache.c:757  Found dev 253:32 /dev/block/253:32 - new.
+08:59:29.359402 lvs[2954] device/dev-cache.c:757  Found dev 7:0 /dev/block/7:0 - new.
+08:59:29.359408 lvs[2954] device/dev-cache.c:893  Skipping "/dev/bsg/" (no block devices).
+08:59:29.359435 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/cdrom - new alias.
+08:59:29.359442 lvs[2954] device/dev-cache.c:893  Skipping "/dev/char/" (no block devices).
+08:59:29.359507 lvs[2954] device/dev-cache.c:893  Skipping "/dev/cpu/" (no block devices).
+08:59:29.359639 lvs[2954] device/dev-cache.c:779  Found dev 253:0 /dev/disk/by-diskseq/1 - new alias.
+08:59:29.359650 lvs[2954] device/dev-cache.c:779  Found dev 253:16 /dev/disk/by-diskseq/2 - new alias.
+08:59:29.359658 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-diskseq/2-part1 - new alias.
+08:59:29.359666 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-diskseq/3 - new alias.
+08:59:29.359673 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-diskseq/5 - new alias.
+08:59:29.359732 lvs[2954] device/dev-cache.c:779  Found dev 7:0 /dev/disk/by-diskseq/7 - new alias.
+08:59:29.359740 lvs[2954] device/dev-cache.c:779  Found dev 251:0 /dev/disk/by-diskseq/8 - new alias.
+08:59:29.359765 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-id/ata-QEMU_DVD-ROM_QM00011 - new alias.
+08:59:29.359775 lvs[2954] device/dev-cache.c:779  Found dev 253:16 /dev/disk/by-id/virtio-AJAROTHER - new alias.
+08:59:29.359793 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-id/virtio-AJAROTHER-part1 - new alias.
+08:59:29.359810 lvs[2954] device/dev-cache.c:779  Found dev 253:0 /dev/disk/by-id/virtio-AJARTARGET - new alias.
+08:59:29.359828 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-id/virtio-AJARTESTKS - new alias.
+08:59:29.359859 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-label/AJARTEST - new alias.
+08:59:29.359874 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-label/Ajar-Live - new alias.
+08:59:29.359881 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-label/KEEPME - new alias.
+08:59:29.359895 lvs[2954] device/dev-cache.c:779  Found dev 251:0 /dev/disk/by-label/zram0 - new alias.
+08:59:29.359922 lvs[2954] device/dev-cache.c:779  Found dev 7:0 /dev/disk/by-loop-inode/11:0-2758 - new alias.
+08:59:29.359954 lvs[2954] device/dev-cache.c:779  Found dev 7:0 /dev/disk/by-loop-ref/\x2frun\x2finitramfs\x2flive\x2fLiveOS\x2fsquashfs.img - new alias.
+08:59:29.359985 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-partuuid/29901c57-df73-4cc4-922a-f0494b2510fb - new alias.
+08:59:29.360048 lvs[2954] device/dev-cache.c:779  Found dev 253:0 /dev/disk/by-path/pci-0000:00:03.0 - new alias.
+08:59:29.360066 lvs[2954] device/dev-cache.c:779  Found dev 253:16 /dev/disk/by-path/pci-0000:00:04.0 - new alias.
+08:59:29.360132 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/pci-0000:00:04.0-part/by-label/KEEPME - new alias.
+08:59:29.360170 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/pci-0000:00:04.0-part/by-partnum/1 - new alias.
+08:59:29.360190 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/pci-0000:00:04.0-part/by-partuuid/29901c57-df73-4cc4-922a-f0494b2510fb - new alias.
+08:59:29.360212 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/pci-0000:00:04.0-part/by-uuid/73fda64d-f41a-4f5c-a5f6-abf49eb55af2 - new alias.
+08:59:29.360220 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/pci-0000:00:04.0-part1 - new alias.
+08:59:29.360238 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-path/pci-0000:00:05.0 - new alias.
+08:59:29.360293 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-path/pci-0000:00:1f.2-ata-6 - new alias.
+08:59:29.360300 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-path/pci-0000:00:1f.2-ata-6.0 - new alias.
+08:59:29.360307 lvs[2954] device/dev-cache.c:779  Found dev 253:0 /dev/disk/by-path/virtio-pci-0000:00:03.0 - new alias.
+08:59:29.360321 lvs[2954] device/dev-cache.c:779  Found dev 253:16 /dev/disk/by-path/virtio-pci-0000:00:04.0 - new alias.
+08:59:29.360337 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-path/virtio-pci-0000:00:04.0-part1 - new alias.
+08:59:29.360351 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-path/virtio-pci-0000:00:05.0 - new alias.
+08:59:29.360380 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/disk/by-uuid/2026-12-29-08-53-45-00 - new alias.
+08:59:29.360387 lvs[2954] device/dev-cache.c:779  Found dev 251:0 /dev/disk/by-uuid/47ab0f34-8621-409e-b656-40fbeddb6daf - new alias.
+08:59:29.360402 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/disk/by-uuid/5B76-C387 - new alias.
+08:59:29.360416 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/disk/by-uuid/73fda64d-f41a-4f5c-a5f6-abf49eb55af2 - new alias.
+08:59:29.360431 lvs[2954] device/dev-cache.c:893  Skipping "/dev/dma_heap/" (no block devices).
+08:59:29.360438 lvs[2954] device/dev-cache.c:893  Skipping "/dev/dri/" (no block devices).
+08:59:29.360473 lvs[2954] device/dev-cache.c:1185  Skipping "/dev/fd" (symbolic link to directory).
+08:59:29.360486 lvs[2954] device/dev-cache.c:1190  Skipping "/dev/hugepages" (different filesystem in directory).
+08:59:29.360518 lvs[2954] device/dev-cache.c:893  Skipping "/dev/input/" (no block devices).
+08:59:29.360568 lvs[2954] device/dev-cache.c:779  Found dev 7:0 /dev/live-base - new alias.
+08:59:29.360581 lvs[2954] device/dev-cache.c:779  Found dev 7:0 /dev/loop0 - new alias.
+08:59:29.360676 lvs[2954] device/dev-cache.c:1190  Skipping "/dev/mqueue" (different filesystem in directory).
+08:59:29.360830 lvs[2954] device/dev-cache.c:1190  Skipping "/dev/pts" (different filesystem in directory).
+08:59:29.360881 lvs[2954] device/dev-cache.c:1190  Skipping "/dev/shm" (different filesystem in directory).
+08:59:29.360905 lvs[2954] device/dev-cache.c:893  Skipping "/dev/snd/" (no block devices).
+08:59:29.360908 lvs[2954] device/dev-cache.c:779  Found dev 11:0 /dev/sr0 - new alias.
+08:59:29.361198 lvs[2954] device/dev-cache.c:779  Found dev 253:0 /dev/vda - new alias.
+08:59:29.361203 lvs[2954] device/dev-cache.c:779  Found dev 253:16 /dev/vdb - new alias.
+08:59:29.361210 lvs[2954] device/dev-cache.c:779  Found dev 253:17 /dev/vdb1 - new alias.
+08:59:29.361216 lvs[2954] device/dev-cache.c:779  Found dev 253:32 /dev/vdc - new alias.
+08:59:29.361405 lvs[2954] device/dev-cache.c:779  Found dev 251:0 /dev/zram0 - new alias.
+08:59:29.361724 lvs[2954] label/label.c:1341  Filtering devices to scan (nodata)
+08:59:29.361744 lvs[2954] filters/filter-type.c:29  /dev/cdrom: Skipping: Unrecognised LVM device type 11
+08:59:29.361765 lvs[2954] device/dev-io.c:120  /dev/zram0: size is 12087296 sectors
+08:59:29.361769 lvs[2954] device/dev-io.c:462  Closed /dev/zram0
+08:59:29.361771 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/zram0.
+08:59:29.361785 lvs[2954] device/dev-io.c:120  /dev/vda: size is 83886080 sectors
+08:59:29.361789 lvs[2954] device/dev-io.c:462  Closed /dev/vda
+08:59:29.361791 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vda.
+08:59:29.361806 lvs[2954] device/dev-io.c:120  /dev/vdb: size is 4194304 sectors
+08:59:29.361810 lvs[2954] device/dev-io.c:462  Closed /dev/vdb
+08:59:29.361812 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vdb.
+08:59:29.361827 lvs[2954] device/dev-io.c:120  /dev/vdb1: size is 2097152 sectors
+08:59:29.361830 lvs[2954] device/dev-io.c:462  Closed /dev/vdb1
+08:59:29.361832 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vdb1.
+08:59:29.361848 lvs[2954] device/dev-io.c:120  /dev/vdc: size is 131072 sectors
+08:59:29.361851 lvs[2954] device/dev-io.c:462  Closed /dev/vdc
+08:59:29.361853 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vdc.
+08:59:29.361871 lvs[2954] device/dev-io.c:120  /dev/live-base: size is 12865496 sectors
+08:59:29.361875 lvs[2954] device/dev-io.c:462  Closed /dev/live-base
+08:59:29.361876 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/live-base.
+08:59:29.361879 lvs[2954] label/label.c:1359  Filtering devices to scan done (nodata)
+08:59:29.362050 lvs[2954] label/hints.c:720  Reading hint file
+08:59:29.362115 lvs[2954] label/hints.c:1479  get_hints: no entries
+08:59:29.362124 lvs[2954] label/label.c:841  Checking fd limit for num_devs 6 want 38 soft 1024 hard 524288
+08:59:29.362141 lvs[2954] label/label.c:644  Scanning 6 devices for VG info.
+08:59:29.362150 lvs[2954] label/label.c:570  open /dev/zram0 ro di 0 fd 7
+08:59:29.362845 lvs[2954] label/label.c:570  open /dev/vda ro di 1 fd 8
+08:59:29.364374 lvs[2954] label/label.c:570  open /dev/vdb ro di 2 fd 9
+08:59:29.364913 lvs[2954] label/label.c:570  open /dev/vdb1 ro di 3 fd 10
+08:59:29.365399 lvs[2954] label/label.c:570  open /dev/vdc ro di 4 fd 11
+08:59:29.366862 lvs[2954] label/label.c:570  open /dev/live-base ro di 5 fd 12
+08:59:29.367474 lvs[2954] label/label.c:683  Scanning submitted 6 reads
+08:59:29.367484 lvs[2954] label/label.c:717  Processing data from device /dev/zram0 251:0 di 0.
+08:59:29.367494 lvs[2954] device/dev-io.c:96  /dev/zram0: using cached size 12087296 sectors
+08:59:29.367515 lvs[2954] device/dev-io.c:96  /dev/zram0: using cached size 12087296 sectors
+08:59:29.367517 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/zram0.
+08:59:29.367520 lvs[2954] label/label.c:399  /dev/zram0: No lvm label detected
+08:59:29.367548 lvs[2954] label/label.c:717  Processing data from device /dev/vda 253:0 di 1.
+08:59:29.367554 lvs[2954] device/dev-io.c:96  /dev/vda: using cached size 83886080 sectors
+08:59:29.367558 lvs[2954] device/dev-io.c:96  /dev/vda: using cached size 83886080 sectors
+08:59:29.367560 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vda.
+08:59:29.367562 lvs[2954] label/label.c:399  /dev/vda: No lvm label detected
+08:59:29.367566 lvs[2954] label/label.c:717  Processing data from device /dev/vdb 253:16 di 2.
+08:59:29.367571 lvs[2954] device/dev-io.c:96  /dev/vdb: using cached size 4194304 sectors
+08:59:29.367574 lvs[2954] device/dev-io.c:96  /dev/vdb: using cached size 4194304 sectors
+08:59:29.367576 lvs[2954] filters/filter-partitioned.c:35  /dev/vdb: Skipping: Partition table signature found
+08:59:29.367579 lvs[2954] label/label.c:382  <backtrace>
+08:59:29.367582 lvs[2954] label/label.c:717  Processing data from device /dev/vdb1 253:17 di 3.
+08:59:29.367587 lvs[2954] device/dev-io.c:96  /dev/vdb1: using cached size 2097152 sectors
+08:59:29.367588 lvs[2954] device/dev-io.c:96  /dev/vdb1: using cached size 2097152 sectors
+08:59:29.367590 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vdb1.
+08:59:29.367616 lvs[2954] label/label.c:399  /dev/vdb1: No lvm label detected
+08:59:29.367620 lvs[2954] label/label.c:717  Processing data from device /dev/vdc 253:32 di 4.
+08:59:29.367626 lvs[2954] device/dev-io.c:96  /dev/vdc: using cached size 131072 sectors
+08:59:29.367627 lvs[2954] device/dev-io.c:96  /dev/vdc: using cached size 131072 sectors
+08:59:29.367629 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/vdc.
+08:59:29.367631 lvs[2954] label/label.c:399  /dev/vdc: No lvm label detected
+08:59:29.367634 lvs[2954] label/label.c:717  Processing data from device /dev/live-base 7:0 di 5.
+08:59:29.367639 lvs[2954] device/dev-io.c:96  /dev/live-base: using cached size 12865496 sectors
+08:59:29.367669 lvs[2954] device/dev-io.c:96  /dev/live-base: using cached size 12865496 sectors
+08:59:29.367671 lvs[2954] filters/filter-persistent.c:133  filter caching good /dev/live-base.
+08:59:29.367673 lvs[2954] label/label.c:399  /dev/live-base: No lvm label detected
+08:59:29.367676 lvs[2954] label/label.c:751  Scanned devices: read errors 0 process errors 0 failed 0
+08:59:29.367700 lvs[2954] label/hints.c:1004  Writing hint file 4
+08:59:29.367778 lvs[2954] filters/filter-type.c:29  /dev/cdrom: Skipping: Unrecognised LVM device type 11
+08:59:29.367780 lvs[2954] device/dev-io.c:96  /dev/zram0: using cached size 12087296 sectors
+08:59:29.367832 lvs[2954] device/dev-io.c:96  /dev/vda: using cached size 83886080 sectors
+08:59:29.367834 lvs[2954] device/dev-io.c:96  /dev/vdb: using cached size 4194304 sectors
+08:59:29.367835 lvs[2954] device/dev-io.c:96  /dev/vdb1: using cached size 2097152 sectors
+08:59:29.367837 lvs[2954] device/dev-io.c:96  /dev/vdc: using cached size 131072 sectors
+08:59:29.367838 lvs[2954] device/dev-io.c:96  /dev/live-base: using cached size 12865496 sectors
+08:59:29.367856 lvs[2954] label/hints.c:1128  Wrote hint file with devs_hash 3613837937 count 6
+08:59:29.367863 lvs[2954] cache/lvmcache.c:1637  lvmcache label scan done
+08:59:29.367865 lvs[2954] toollib.c:4229  Obtaining the complete list of VGs before processing their LVs
+08:59:29.367878 lvs[2954] toollib.c:4249  No volume groups found.
+08:59:29.367896 lvs[2954] libdm-report.c:5274          {
+08:59:29.367900 lvs[2954] libdm-report.c:5278              "lv": [
+08:59:29.367903 lvs[2954] libdm-report.c:5552              ]
+08:59:29.367906 lvs[2954] libdm-report.c:5556          }
+08:59:29.367910 lvs[2954] libdm-report.c:5552      ]
+08:59:29.367915 lvs[2954] libdm-report.c:5271      ,
+08:59:29.367918 lvs[2954] libdm-report.c:5278      "log": [
+08:59:29.367953 lvs[2954] libdm-report.c:5552      ]
+08:59:29.367957 lvs[2954] libdm-report.c:5625  }
+08:59:29.367960 lvs[2954] misc/lvm-flock.c:85  Unlocking /run/lock/lvm/P_global
+08:59:29.367964 lvs[2954] misc/lvm-flock.c:47  _undo_flock /run/lock/lvm/P_global
+08:59:29.367989 lvs[2954] cache/lvmcache.c:2588  Destroy lvmcache content
+08:59:29.368004 lvs[2954] commands/toolcontext.c:1914  Reloading config files
+08:59:29.368007 lvs[2954] activate/fs.c:503  Syncing device names
+08:59:29.368012 lvs[2954] cache/lvmcache.c:2588  Destroy lvmcache content
+08:59:29.368020 lvs[2954] metadata/vg.c:78  Freeing VG #orphans_lvm2 at 0x55822f4b7ad8.
+08:59:29.368025 lvs[2954] device/dev-cache.c:1308  Destroying DM devno cache.
+08:59:29.368026 lvs[2954] device/dev-cache.c:1314  Destroying DM uuid cache.
+08:59:29.368038 lvs[2954] config/config.c:290  Loading config file: /etc/lvm/lvm.conf

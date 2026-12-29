@@ -1,0 +1,9 @@
++ for vol in /mnt/sysimage/home /mnt/sysimage/var
++ mountpoint -q /mnt/sysimage/home
++ mkdir -p /mnt/sysimage/home/.ajar-install-tmp
++ mount --bind /mnt/sysimage/home/.ajar-install-tmp /var/tmp
++ echo /mnt/sysimage/home/.ajar-install-tmp
++ break
++ df -h /var/tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        38G  6.2M   37G   1% /var/tmp

@@ -1,0 +1,41 @@
++ ro=()
++ read -r target options
+++ findmnt -rn -o TARGET,OPTIONS -R /mnt/sysimage
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=258,subvol=/root, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,nosuid,nodev,noexec,relatime, == *,ro,* ]]
++ read -r target options
++ [[ ,ro,relatime,seclabel, == *,ro,* ]]
++ ro+=("$target")
++ read -r target options
++ [[ ,rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,nosuid,nodev,noexec,relatime,seclabel, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/var, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=257,subvol=/home, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=257,subvol=/home, == *,ro,* ]]
++ read -r target options
++ [[ ,ro,relatime,seclabel, == *,ro,* ]]
++ ro+=("$target")
++ read -r target options
++ [[ ,rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/var, == *,ro,* ]]
++ read -r target options
++ [[ ,rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=257,subvol=/home, == *,ro,* ]]
++ read -r target options
++ for t in "${ro[@]}"
++ mount -o remount,rw /mnt/sysimage/boot
++ for t in "${ro[@]}"
++ mount -o remount,rw /mnt/sysimage/ostree/deploy/default/deploy/77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.0/boot
++ ostree admin --sysroot=/mnt/sysimage instutil set-kargs --merge console=tty0 console=ttyS0,115200
+Bootloader updated; bootconfig swap: yes; bootversion: boot.0.1, deployment count change: 0
++ for t in "${ro[@]}"
++ mount -o remount,ro /mnt/sysimage/boot
++ for t in "${ro[@]}"
++ mount -o remount,ro /mnt/sysimage/ostree/deploy/default/deploy/77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.0/boot

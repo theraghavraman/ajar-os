@@ -1,0 +1,188 @@
+[
+  {
+    "name": "USB stick boots through its menu with Secure Boot on and reaches a graphical desktop",
+    "ok": true,
+    "detail": "10775 colours on screen after 80s",
+    "required": true
+  },
+  {
+    "name": "Live system is named Ajar",
+    "ok": true,
+    "detail": "NAME='Ajar', PRETTY_NAME='Ajar 45 (KDE Plasma, based on Fedora)'",
+    "required": true
+  },
+  {
+    "name": "Live KDE Plasma session starts",
+    "ok": true,
+    "detail": "plasmashell running; 10769 colours on screen",
+    "required": true
+  },
+  {
+    "name": "Installer (Anaconda) installs onto the chosen disk, automated",
+    "ok": true,
+    "detail": "the installer reported 'Installation complete' and restarted the computer",
+    "required": true
+  },
+  {
+    "name": "The disk that was not chosen is unchanged after installing",
+    "ok": true,
+    "detail": "sha256 before 2db27f4e349f7f34..., after 2db27f4e349f7f34...",
+    "required": true
+  },
+  {
+    "name": "Installed system boots (Secure Boot on) and accepts a login",
+    "ok": true,
+    "detail": "SSH login worked",
+    "required": true
+  },
+  {
+    "name": "Secure Boot is on in the installed system",
+    "ok": true,
+    "detail": "SecureBoot enabled",
+    "required": true
+  },
+  {
+    "name": "Installed system is named Ajar",
+    "ok": true,
+    "detail": "NAME='Ajar', PRETTY_NAME='Ajar 45 (KDE Plasma, based on Fedora)'",
+    "required": true
+  },
+  {
+    "name": "Installed system shows its graphical login screen",
+    "ok": true,
+    "detail": "display manager active; 12300 colours on screen",
+    "required": true
+  },
+  {
+    "name": "Installed system gets its updates from the published Ajar image",
+    "ok": true,
+    "detail": "\u25cf ostree-unverified-registry:ghcr.io/theraghavraman/ajar-os:latest",
+    "required": true
+  },
+  {
+    "name": "Updates are signature-checked",
+    "ok": false,
+    "detail": "no signing key yet (left out for now by choice), so updates are not signature-checked",
+    "required": false
+  },
+  {
+    "name": "Background updates are switched on",
+    "ok": true,
+    "detail": "timer enabled; AutomaticUpdatePolicy=stage",
+    "required": true
+  },
+  {
+    "name": "Test update source selected",
+    "ok": true,
+    "detail": "10.0.2.2:5000/ajar-os:latest",
+    "required": true
+  },
+  {
+    "name": "Background update service downloads and stages the new version",
+    "ok": true,
+    "detail": "staged by rpm-ostreed-automatic",
+    "required": true
+  },
+  {
+    "name": "Update is applied after a restart",
+    "ok": true,
+    "detail": "new version's marker file is present",
+    "required": true
+  },
+  {
+    "name": "Previous version is kept for the boot menu",
+    "ok": true,
+    "detail": "rollback: 10.0.2.2:5000/ajar-os:latest",
+    "required": true
+  },
+  {
+    "name": "Boot menu lists more than one version",
+    "ok": true,
+    "detail": "ostree-1.conf ostree-2.conf",
+    "required": true
+  },
+  {
+    "name": "Rollback returns to the previous version after a restart",
+    "ok": true,
+    "detail": "marker file is gone",
+    "required": true
+  },
+  {
+    "name": "The disk that was not chosen is still unchanged after updates and rollback",
+    "ok": true,
+    "detail": "sha256 2db27f4e349f7f34...",
+    "required": true
+  },
+  {
+    "name": "Rescue: the USB stick's boot menu has a \"Rescue Ajar\" entry",
+    "ok": true,
+    "detail": "Rescue Ajar (repair startup, recover files)' {\n  linux /images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=Ajar-Live enforcing=0 rd.live.image ajar.rescue=1\n  initrd /images/pxeboot/initrd.img",
+    "required": true
+  },
+  {
+    "name": "Rescue: the Rescue Ajar window opens by itself",
+    "ok": true,
+    "detail": "10487 colours on screen",
+    "required": true
+  },
+  {
+    "name": "Rescue: the live USB's install window doesn't cover the Rescue window",
+    "ok": true,
+    "detail": "-bace-d0a7e459e5da;type=command;machineid=1acae25da4d64ea4ba07833c163362b0;user=liveuser;hostname=localhost-live;bootid=1b365fd4-0db5-441d-97fd-365987209b40;pid=2207;cwd=/var/home/liveuser\u001b\\W-CLOSED-6",
+    "required": true
+  },
+  {
+    "name": "Rescue: finds the installed Ajar system and its versions",
+    "ok": true,
+    "detail": "{\"systems\": [{\"id\": \"/dev/vda3\", \"disk\": \"/dev/vda\", \"sysroot_ro\": \"/run/ajar-rescue/dev_vda3-ro/root\", \"deployments\": [{\"path\": \"/run/ajar-rescue/dev_vda3-ro/root/ostree/deploy/default/deploy/77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.1\", \"stateroot\": \"default\", \"name\": \"Ajar 45 (KDE Plasma, based on Fedora)\", \"version\": \"45.20261222.0 (KDE)\"}, {\"path\": \"/run/ajar-rescue/dev_vda3-ro/root/ostree/deploy/default/deploy/ff41aae79ee549b0200b32165d39bd537135057a9158327d82cb5c439f197621.0\", \"stateroot\": \"default\", \"name\": \"Ajar 45 (KDE Plasma, based on Fedora)\", \"version\": \"45.20261222.0 (KDE)\"}], \"esp\": \"/dev/vda1\", \"fstype\": \"btrfs\", \"size\": 40170946560}], \"locked\": []}",
+    "required": true
+  },
+  {
+    "name": "Rescue: opens the personal files (read-only) so they can be copied off",
+    "ok": true,
+    "detail": "1b23ff8d341be86c62f14e3dd79ed\u001b\\\u001b]3008;start=63ddbeabe1214ecd9b381bfa5f48d8f4;user=liveuser;hostname=localhost-live;machineid=1acae25da4d64ea4ba07833c163362b0;bootid=1b365fd40db5441d97fd365987209b40;pid=2803;pidfdid=8832;comm=sudo;targetuser=root;type=session\u001b\\my letter, kept safe\r\n\u001b]3008;end=63ddbeabe1214ecd9b381bfa5f48d8f4\u001b\\\u001b]3008;start=0c88b1373ba34b67910a2ff4276e724f;user=liveuser;hostname=localhost-live;machineid=1acae25da4d64ea4ba07833c163362b0;bootid=1b365fd40db5441d97fd365987209b40;pid=2807;pidfdid=633;comm=sudo;targetuser=root;type=session\u001b\\\u001b]3008;end=0c88b1373ba34b67910a2ff4276e724f\u001b\\",
+    "required": true
+  },
+  {
+    "name": "Rescue: \"Start the previous version\" makes the earlier version the default",
+    "ok": true,
+    "detail": "{\"ok\": true, \"message\": \"Transaction complete; bootconfig swap: no; bootversion: boot.0.0, deployment count change: 0\", \"before\": \"  default 77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.1\\n    origin: <unknown origin type>\\n  default ff41aae79ee549b0200b32165d39bd537135057a9158327d82cb5c439f197621.0\\n    origin: <unknown origin type>\\n\", \"after\": \"  default ff41aae79ee549b0200b32165d39bd537135057a9158327d82cb5c439f197621.0\\n    origin: <unknown origin type>\\n  default 77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.1\\n    origin: <unknown origin type>\\n\"}",
+    "required": true
+  },
+  {
+    "name": "Rescue test: the startup files on the EFI partition were removed (broken on purpose)",
+    "ok": true,
+    "detail": "BOOTX64.CSV\r\nbootuuid.cfg\r\ngrub.cfg\r\ngrubia32.efi\r\ngrubx64.efi\r\nmmia32.efi\r\nmmx64.efi\r\nshim.efi\r\nshimia32.efi\r\nshimx64.efi\r\n\u001b]3008;start=e3dbba3cae7543b0b2c94a8b3e31d157;user=liveuser;hostname=localhost-live;machineid=1acae25da4d64ea4ba07833c163362b0;bootid=1b365fd40db5441d97fd365987209b40;pid=2899;pidfdid=4889;comm=sudo;targetuser=root;type=session\u001b\\\u001b]3008;end=e3dbba3cae7543b0b2c94a8b3e31d157\u001b\\",
+    "required": false
+  },
+  {
+    "name": "Rescue: \"Repair startup\" puts the startup files back",
+    "ok": true,
+    "detail": "6] EXT4-fs (vda2): mounted filesystem bab31847-b8b4-4692-989e-75025ef338c8 ro without journal. Quota mode: none.\r\n[  107.773432] EXT4-fs (vda2): unmounting filesystem bab31847-b8b4-4692-989e-75025ef338c8.\r\n[  107.788864] EXT4-fs (vda2): mounted filesystem bab31847-b8b4-4692-989e-75025ef338c8 r/w with ordered data mode. Quota mode: none.\r\nerror: boot data installation failed: failed to install, invalid re-install attempted: Loading saved state: Getting parent device: Inspecting root filesystem: Inspecting filesystem: Subprocess failed: ExitStatus(unix_wait_status(256))\r\n\r\n\r\nbootupd couldn't do it; copying the startup files directly.\r\nCopying startup files from usr/lib/efi/grub2/1:2.12-84.fc45/EFI\r\nCopying startup files from usr/lib/efi/shim/16.1-7/EFI\r\n/boot is on /dev/vda2 (UUID bab31847-b8b4-4692-989e-75025ef338c8)\r\nGRUB config from: /run/ajar-rescue/dev_vda3-rw/root/ostree/deploy/default/deploy/77d23ce51b88de62510454a661b85a01d06b4f29515f3e7e4cc94ae36102714e.1/usr/lib/bootupd/grub2-static/grub-static-efi.cfg\r\n\r\n{\"repaired\": true, \"esp\": \"/dev/vda1\", \"files\": [\"EFI/BOOT/BOOTIA32.EFI\", \"EFI/BOOT/BOOTX64.EFI\", \"EFI/BOOT/fbia32.efi\", \"EFI/BOOT/fbx64.efi\", \"EFI/fedora/BOOTIA32.CSV\", \"EFI/fedora/BOOTX64.CSV\", \"EFI/fedora/bootuuid.cfg\", \"EFI/fedora/grub.cfg\", \"EFI/fedora/grubia32.efi\", \"EFI/fedora/grubx64.efi\", \"EFI/fedora/mmia32.efi\", \"EFI/fedora/mmx64.efi\", \"EFI/fedora/shim.efi\", \"EFI/fedora/shimia32.efi\", \"EFI/fedora/shimx64.efi\"]}\r\n\u001b]3008;end=cbb93a7bbd4f47199f74abb5c8563f3c\u001b\\",
+    "required": true
+  },
+  {
+    "name": "Rescue: \"Check the disk\" checks it without changing it",
+    "ok": true,
+    "detail": "{\"device\": \"/dev/vda3\", \"fstype\": \"btrfs\", \"rc\": 0, \"clean\": true, \"output\": \"Opening filesystem to check...\\nChecking filesystem on /dev/vda3\\nUUID: dc29495e-ab03-4fed-9a80-e360b3d1efb6\\nfound 12188065792 bytes used, no error found\\ntotal csum bytes: 11350952\\ntotal tree bytes: 548618240\\ntotal fs tree bytes: 520192000\\ntotal extent tree bytes: 14123008\\nbtree space waste bytes: 103316527\\nfile data blocks allocated: 15005233152\\n referenced 14136352768\\n[1/8] checking log skipped (none written)\\n[2/8] checking root items\\n[3/8] checking extents\\n[4/8] checking free space tree\\n[5/8] checking",
+    "required": false
+  },
+  {
+    "name": "Rescue: after the repair the computer starts Ajar again (Secure Boot on)",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Rescue: it started the previous version, as chosen in Rescue",
+    "ok": true,
+    "detail": "the previous version's marker file is present",
+    "required": true
+  },
+  {
+    "name": "Rescue: the disk that was not chosen is still unchanged",
+    "ok": true,
+    "detail": "sha256 2db27f4e349f7f34...",
+    "required": true
+  }
+]

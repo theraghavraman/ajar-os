@@ -1,0 +1,6 @@
++ '[' -s /tmp/ajar-install-tmp-in-use ']'
+++ cat /tmp/ajar-install-tmp-in-use
++ dir=/mnt/sysimage/home/.ajar-install-tmp
++ umount /var/tmp
++ rm -rf /mnt/sysimage/home/.ajar-install-tmp
++ rm -f /tmp/ajar-install-tmp-in-use
