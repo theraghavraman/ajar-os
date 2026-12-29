@@ -1,4 +1,4 @@
-# Ajar (working name)
+# Ajar
 
 A Linux operating system for normal 64-bit Intel and AMD PCs, built on
 Fedora Atomic. The goal: someone coming from Windows, macOS or any Linux
@@ -10,8 +10,8 @@ Ajar is based on Fedora but is not Fedora and is not made or endorsed by the
 Fedora Project. It is built from Universal Blue's
 [image-template](https://github.com/ublue-os/image-template).
 
-> **Status:** preview. All 7 planned phases are built and tested in virtual
-> machines; it hasn't had a public release yet. Read
+> **Status:** first public release, Ajar 1.0 (Dec 29 2026). All 7 planned
+> phases are built and tested in virtual machines. Read
 > [KNOWN-PROBLEMS.md](KNOWN-PROBLEMS.md) before you install.
 
 - **Install:** [INSTALL.md](INSTALL.md), step by step with pictures.

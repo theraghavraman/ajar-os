@@ -75,12 +75,13 @@ jobs:
           RUN_ID: ${{ inputs.run-id }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           PHASE: ${{ inputs.phase }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
           iso_sum=$(cut -d' ' -f1 "iso/$ISO_NAME-CHECKSUM")
           names=$(for i in $(seq 1 "$PARTS"); do printf '%s.part%s ' "$ISO_NAME" "$i"; done)
           win=$(for i in $(seq 1 "$PARTS"); do printf '%s.part%s' "$ISO_NAME" "$i"; [ "$i" -lt "$PARTS" ] && printf " + "; true; done)
           cat > notes.md <<NOTES
-          This is a **phase $PHASE preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back.
+          $(if [ "$PHASE" -ge 7 ] && [ "$PRERELEASE" != "true" ]; then echo "This is the **first public release** of Ajar: a Linux system for 64-bit PCs on Fedora Atomic, with KDE Plasma, that starts from a USB stick, installs, updates itself in the background and can roll back. **Start with the [install guide]($REPO_URL/blob/main/INSTALL.md) and read the [known problems]($REPO_URL/blob/main/KNOWN-PROBLEMS.md).**"; else echo "This is a **phase $PHASE preview** of Ajar (working name): a KDE Plasma desktop on Fedora Atomic that starts from a USB stick, installs, updates itself in the background and can roll back."; fi)
 
           $([ "$PHASE" -ge 2 ] && echo "Phase 2 adds Windows apps (Wine, and Proton for games), the Universal Installer for packages from other Linux distributions, and a good default app for almost every kind of file.")
 
@@ -91,6 +92,8 @@ jobs:
           $([ "$PHASE" -ge 5 ] && echo "Phase 5 adds the Theme Center (8 themes in light and dark: Ajar, Catppuccin, Nord, Dracula, Gruvbox, Tokyo Night, Rosé Pine, Everforest; light, dark or automatic; Windows-like and Mac-like layouts on KDE; Undo; a warning before installing a downloaded theme that contains scripts) and Welcome to Ajar, which opens at first login to set language and keyboard and copy files and bookmarks from a Windows or Mac drive without changing it.")
 
           $([ "$PHASE" -ge 6 ] && echo "Phase 6 adds Mac Apps (experimental: checks a Mac app first, downloads Darling from its own server only after you agree; in our test 6 of 14 real Mac apps opened, see [MAC-APPS.md]($REPO_URL/blob/main/MAC-APPS.md)), Android Apps with Waydroid (Android downloaded after you agree, F-Droid on request), Backup to a USB drive with restore, Rescue Ajar on the USB stick's start menu, Games (Lutris, MangoHud overlay, controllers; Steam and Heroic from Flathub after asking), Drivers (and NVIDIA versions of the KDE and GNOME images), an Accessibility page and typing methods for many languages. No ads, no tracking, no account.")
+
+          $([ "$PHASE" -ge 7 ] && echo "Phase 7 ran every automatic test again on this version: 438 of 438 checks passed (see [FULL-TEST.md]($REPO_URL/blob/main/FULL-TEST.md)), and fixed two bugs it found (see [KNOWN-PROBLEMS.md]($REPO_URL/blob/main/KNOWN-PROBLEMS.md)). Earlier preview USB images (phase 3 to 6) don't offer \"Install beside\" on a freshly started USB stick; please use this one.")
 
           It passed every required check in the virtual machine test ([test run]($REPO_URL/actions/runs/$RUN_ID)). See [STATUS.md]($REPO_URL/blob/main/STATUS.md) for what works, what doesn't and what is untested.
 
@@ -120,7 +123,7 @@ jobs:
 
           ## Please note
 
-          - This is a preview, not a finished release. Try it on a spare computer or in a virtual machine first.
+          - $([ "$PRERELEASE" = "true" ] && echo "This is a preview, not a finished release. Try it on a spare computer or in a virtual machine first." || echo "Everything was tested in virtual machines, not on real computers. If you can, try it on a spare computer first.")
           - The installer asks which disk to use and confirms before erasing it. Back up anything important first.
           - Images and updates are **not signed yet**.
           - Ajar is based on Fedora but is not made by the Fedora Project.

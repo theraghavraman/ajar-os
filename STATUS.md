@@ -272,7 +272,7 @@ Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
 8. Phase 7: full test, known problems and the install guide, Dec 29 2026 (see above). The public release waits for Raghav's yes, and so do the final name and image signing.
 
 ## Decisions made
-- Working name: Ajar (others: Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
+- Name: Ajar, Raghav's pick on Dec 29 2026 (the others were Hingeway, Keyfold, Unlatch, Openmere; see NAMES.md).
 - Base: Universal Blue `kinoite-main:45`, the newest Fedora release they build (checked 2026-12-26: `latest` and `45` are both 45.20261222.0).
 - ISO: Titanoboa live ISO with Anaconda, the method Universal Blue's Bazzite uses.
 - Updates: `rpm-ostreed-automatic.timer` with `AutomaticUpdatePolicy=stage`.

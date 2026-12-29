@@ -13,8 +13,6 @@ something that isn't listed, please [open an issue](https://github.com/theraghav
   *Workaround:* check the USB image's SHA-256 against the release notes
   (see [INSTALL.md](INSTALL.md)). Signing will be switched on before the
   public release once the project owner adds a signing key.
-- **"Ajar" is a working name.** The final name and logo may change; an
-  installed system keeps updating after a rename.
 
 ## Installing
 
