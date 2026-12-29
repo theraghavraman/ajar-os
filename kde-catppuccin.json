@@ -1,0 +1,13 @@
+{
+ "family": "kde",
+ "scheme": "AjarCatppuccinDark",
+ "icons": "Papirus-Dark",
+ "cursor": "Breeze_Light",
+ "plasma": "breeze-dark",
+ "font": "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+ "fixed": "Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+ "wallpaper": "file:///usr/share/backgrounds/ajar/catppuccin-dark.svg",
+ "panels": "bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop",
+ "pinned": "preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop,applications:systemsettings.desktop",
+ "login": "# Written by Ajar's Theme Center. Delete this file to go back to the default.\n[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\nPreviewImage=file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\n"
+}

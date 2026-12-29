@@ -1,0 +1,194 @@
+[
+  {
+    "name": "KDE Plasma: the installed system starts",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the test user is logged in",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: at the first login the Ajar welcome app opens, and the desktop's own welcome window does not",
+    "ok": true,
+    "detail": "3982 /usr/bin/python3 -sP /usr/bin/ajar-welcome --first-start",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: theme files are in the image (icons, cursors, fonts, 15 wallpapers, 15 colour schemes)",
+    "ok": true,
+    "detail": "papirus-icon-theme-20250501-3.fc45.noarch\nadw-gtk3-theme-6.5-1.fc45.noarch\nbreeze-cursor-theme-6.8.4-1.fc45.noarch\nibm-plex-sans-fonts-20260526-2.fc45.noarch\n15\n15",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Catppuccin dark changes colours, icons, cursor, Plasma style and wallpaper together",
+    "ok": true,
+    "detail": "{\"family\": \"kde\", \"scheme\": \"AjarCatppuccinDark\", \"icons\": \"Papirus-Dark\", \"cursor\": \"Breeze_Light\", \"plasma\": \"breeze-dark\", \"font\": \"Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"fixed\": \"Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"wallpaper\": \"file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\", \"panels\": \"bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop\", \"pinned\": \"preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop,applications: | display: wayland-1 :2\nApplied.\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the Windows-like layout has one bottom taskbar with the menu, task list, tray and clock",
+    "ok": true,
+    "detail": "bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the apps pinned on the old taskbar stay pinned on the new one",
+    "ok": true,
+    "detail": "preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop,applications:systemsettings.desktop",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the login screen uses the theme's wallpaper",
+    "ok": true,
+    "detail": "# Written by Ajar's Theme Center. Delete this file to go back to the default.\n[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\nPreviewImage=file:///usr/share/backgrounds/ajar/catppuccin-dark.svg",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: GTK apps get the dark setting and the theme colours (KDE passes them on)",
+    "ok": true,
+    "detail": "gtk-application-prefer-dark-theme=true\ngtk-application-prefer-dark-theme=true\n5",
+    "required": false
+  },
+  {
+    "name": "KDE Plasma: the screen changed (screenshot)",
+    "ok": true,
+    "detail": "see 11-kde-catppuccin-dark.png",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Nord light applies (light colours, light icons, IBM Plex font)",
+    "ok": true,
+    "detail": "{\"family\": \"kde\", \"scheme\": \"AjarNordLight\", \"icons\": \"Papirus-Light\", \"cursor\": \"breeze_cursors\", \"plasma\": \"breeze-light\", \"font\": \"IBM Plex Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"fixed\": \"IBM Plex Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"wallpaper\": \"file:///usr/share/backgrounds/ajar/nord-light.svg\", \"panels\": \"top:org.kde.plasma.kickoff,org.kde.plasma.appmenu,org.kde.plasma.panelspacer,org.kde.plasma.systemtray,org.kde.plasma.digitalclock;bottom:org.kde.plasma.icontasks\", \"pinned\": \"preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop,applications:systemse",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: the Mac-like layout has a top bar with the app menu and a bottom dock",
+    "ok": true,
+    "detail": "top:org.kde.plasma.kickoff,org.kde.plasma.appmenu,org.kde.plasma.panelspacer,org.kde.plasma.systemtray,org.kde.plasma.digitalclock;bottom:org.kde.plasma.icontasks",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Undo goes back one step (to Catppuccin dark)",
+    "ok": true,
+    "detail": "{\"family\": \"kde\", \"scheme\": \"AjarCatppuccinDark\", \"icons\": \"Papirus-Dark\", \"cursor\": \"Breeze_Light\", \"plasma\": \"breeze-dark\", \"font\": \"Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"fixed\": \"Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"wallpaper\": \"file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\", \"panels\": \"bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop\", \"pinne | display: wayland-1 :2\nPut back the look from before.\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Undo again puts back exactly the look from before the Theme Center was used",
+    "ok": true,
+    "detail": "{}",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: Automatic mode is light in the day and switches to dark in the evening, by a timer",
+    "ok": true,
+    "detail": "day AjarGruvboxLight, night AjarGruvboxDark; ermission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied; timer enabled\nactive",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: a theme file that contains a script shows a warning first",
+    "ok": true,
+    "detail": "This theme contains scripts or programs. A theme only needs pictures and settings, so scripts are unusual: they can run anything on your computer, with your files. Install it only if you trust where i | display: wayland-1 :2\nNot installed.\nrc=1\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: saying no installs nothing",
+    "ok": true,
+    "detail": "display: wayland-1 :2\nNot installed.\nrc=1\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied0",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: saying yes installs the Plasma global theme, and Undo removes it",
+    "ok": true,
+    "detail": "ma/LookAndFeel). Undo removes it again.\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied | org.ajartest.scripted\norg.ajartest.scripted | 0",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma: a theme file without scripts installs without a warning",
+    "ok": true,
+    "detail": "tClean (colors). Undo removes it again.\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied | AjarTestClean.colors",
+    "required": true
+  },
+  {
+    "name": "Test drives made: a Windows drive (NTFS) and a Mac drive (HFS+)",
+    "ok": true,
+    "detail": "windows drive /dev/vdb, mac drive /dev/vdc\ndrives-ready",
+    "required": true
+  },
+  {
+    "name": "Welcome app: finds the Windows account and the Mac account, and skips Public and Shared",
+    "ok": true,
+    "detail": "[[\"Alex\", \"windows\"], [\"sam\", \"mac\"]] | dia/tester/MacintoshHD/Users/sam/Movies\",\n      \"size\": 100000\n     }\n    ],\n    \"browsers\": [\n     \"Firefox\",\n     \"Safari\"\n    ]\n   }\n  ]\n }\n]\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "Welcome app: opens the old drives read-only",
+    "ok": true,
+    "detail": "/run/media/tester/WINDOWS ro,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions,allow_other,blksize=4096",
+    "required": true
+  },
+  {
+    "name": "Welcome app: copies Windows Documents and Pictures (with subfolders) into \"From Windows (Alex)\" folders",
+    "ok": true,
+    "detail": "Desktop/.directory\nDocuments/Bookmarks from Chrome (Alex on Windows).html\nDocuments/Bookmarks from Edge (Alex on Windows).html\nDocuments/Bookmarks from Firefox (sam on Mac).html\nDocuments/Bookmarks from Safari (sam on Mac).html\nDocuments/From Mac (sam)/plan.txt\nDocuments/From Windows (Alex)/Taxes 2025/notes.txt\nDocuments/From Windows (Alex)/letter.txt\nPictures/From Windows (Alex)/Holiday/beach.jpg\nVideos/From Mac (sam)/clip.mov\n---\nmy newer letter |  {\n    \"browser\": \"Edge\",\n    \"file\": \"/var/home/tester/Documents/Bookmarks from Edge (Alex on Windows).html\",\n    \"links\": 1\n   }\n  ]\n }\n]\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "Welcome app: keeps a file that was already there instead of overwriting it",
+    "ok": true,
+    "detail": "dows (Alex)/letter.txt\nPictures/From Windows (Alex)/Holiday/beach.jpg\nVideos/From Mac (sam)/clip.mov\n---\nmy newer letter",
+    "required": true
+  },
+  {
+    "name": "Welcome app: leaves out Windows' desktop.ini and the Public account",
+    "ok": true,
+    "detail": "Desktop/.directory\nDocuments/Bookmarks from Chrome (Alex on Windows).html\nDocuments/Bookmarks from Edge (Alex on Windows).html\nDocuments/Bookmarks from Firefox (sam on Mac).html\nDocuments/Bookmarks from Safari (sam on Mac).html\nDocuments/From Mac (sam)/plan.txt\nDocuments/From Windows (Alex)/Taxes 2025/notes.txt\nDocuments/From Windows (Alex)/letter.txt\nPictures/From Windows (Alex)/Holiday/beach.jpg\nVideos/From Mac (sam)/clip.mov\n---\nmy newer letter",
+    "required": true
+  },
+  {
+    "name": "Welcome app: copies Mac Documents, and Movies into Videos",
+    "ok": true,
+    "detail": "Desktop/.directory\nDocuments/Bookmarks from Chrome (Alex on Windows).html\nDocuments/Bookmarks from Edge (Alex on Windows).html\nDocuments/Bookmarks from Firefox (sam on Mac).html\nDocuments/Bookmarks from Safari (sam on Mac).html\nDocuments/From Mac (sam)/plan.txt\nDocuments/From Windows (Alex)/Taxes 2025/notes.txt\nDocuments/From Windows (Alex)/letter.txt\nPictures/From Windows (Alex)/Holiday/beach.jpg\nVideos/From Mac (sam)/clip.mov\n---\nmy newer letter |   {\n    \"browser\": \"Safari\",\n    \"file\": \"/var/home/tester/Documents/Bookmarks from Safari (sam on Mac).html\",\n    \"links\": 1\n   }\n  ]\n }\n]\nrc=0\nbash: line 1: /proc/3049/environ: Permission denied\nbash: line 1: /proc/3051/environ: Permission denied\nbash: line 1: /proc/3272/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "Welcome app: saves Chrome and Edge bookmarks from Windows, with folders, as files any browser can import",
+    "ok": true,
+    "detail": "== Bookmarks from Chrome (Alex on Windows).html\nHREF=\"https://bpsc.bihar.gov.in/\"\nHREF=\"https://docs.snowflake.com/\"\nHREF=\"https://www.wikipedia.org/\"\n== Bookmarks from Edge (Alex on Windows).html\nHREF=\"https://kde.org/\"\n== Bookmarks from Firefox (sam on Mac).html\nHREF=\"https://www.mozilla.org/\"\n== Bookmarks from Safari (sam on Mac).html\nHREF=\"https://www.gnu.org/\"",
+    "required": true
+  },
+  {
+    "name": "Welcome app: saves Safari and Firefox bookmarks from the Mac",
+    "ok": true,
+    "detail": "== Bookmarks from Chrome (Alex on Windows).html\nHREF=\"https://bpsc.bihar.gov.in/\"\nHREF=\"https://docs.snowflake.com/\"\nHREF=\"https://www.wikipedia.org/\"\n== Bookmarks from Edge (Alex on Windows).html\nHREF=\"https://kde.org/\"\n== Bookmarks from Firefox (sam on Mac).html\nHREF=\"https://www.mozilla.org/\"\n== Bookmarks from Safari (sam on Mac).html\nHREF=\"https://www.gnu.org/\"",
+    "required": true
+  },
+  {
+    "name": "Welcome app: the old drives are exactly as they were (checksums before and after)",
+    "ok": true,
+    "detail": "UNCHANGED",
+    "required": true
+  },
+  {
+    "name": "Welcome app: sets the language and keyboard for the computer and for this person",
+    "ok": true,
+    "detail": "Done.\nDone.\nSystem Locale: LANG=de_DE.UTF-8\n    VC Keymap: de\n   X11 Layout: de\n[Formats]\nLANG=de_DE.UTF-8\n\n[Translations]\nLANGUAGE=de_DE\nLayoutList=de",
+    "required": true
+  },
+  {
+    "name": "Welcome app is set to start by itself at the first login",
+    "ok": true,
+    "detail": "[Desktop Entry]\nType=Application\nName=Welcome to Ajar\nExec=ajar-welcome --first-start\nIcon=ajar-logo-icon\nTerminal=false\nNoDisplay=true\nX-GNOME-Autostart-Delay=5",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
