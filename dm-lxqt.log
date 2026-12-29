@@ -1,0 +1,342 @@
+DM unit: sddm
+Dec 29 06:46:49 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 06:46:50 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 06:47:08 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 06:47:10 ajar sddm[1979]: Could not setup default cursor
+Dec 29 06:47:10 ajar sddm[1979]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 06:47:10 ajar sddm-helper[2134]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 06:47:10 ajar sddm-helper[2134]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=965) by (uid=0)
+Dec 29 06:47:11 ajar sddm-helper[2134]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-aQzZDc"
+Dec 29 06:47:17 ajar sddm[1979]: Signal received: SIGTERM
+Dec 29 06:47:17 ajar systemd[1]: Stopping sddm.service - Simple Desktop Display Manager...
+Dec 29 06:47:17 ajar sddm[1979]: Auth: sddm-helper exited with 3
+Dec 29 06:47:17 ajar systemd[1]: sddm.service: Deactivated successfully.
+Dec 29 06:47:17 ajar systemd[1]: Stopped sddm.service - Simple Desktop Display Manager.
+Dec 29 06:47:17 ajar systemd[1]: sddm.service: Consumed 2.107s CPU time over 9.113s wall clock time, 160.6M memory peak.
+Dec 29 06:47:17 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 06:47:17 ajar sddm[2399]: Could not setup default cursor
+Dec 29 06:47:17 ajar sddm-helper[2464]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 06:47:17 ajar sddm-helper[2464]: pam_unix(sddm-autologin:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 06:47:17 ajar sddm-helper[2464]: Starting X11 session: "" "/etc/X11/xinit/Xsession \"startlxqt\""
+===
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 06:46:34 fedora systemd-udevd[361]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 06:46:41 ajar kernel: kauditd_printk_skb: 42 callbacks suppressed
+Dec 29 06:46:48 ajar kernel: kauditd_printk_skb: 40 callbacks suppressed
+Dec 29 06:46:48 ajar (udev-worker)[650]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:46:49 ajar systemd-tmpfiles[723]: "/home" already exists and is not a directory.
+Dec 29 06:46:49 ajar systemd-tmpfiles[723]: "/srv" already exists and is not a directory.
+Dec 29 06:46:49 ajar systemd-tmpfiles[723]: "/root" already exists and is not a directory.
+Dec 29 06:46:49 ajar systemd-tmpfiles[723]: fchmod() of / failed: Read-only file system
+Dec 29 06:47:06 ajar systemd[1]: mcelog.service: Failed with result 'exit-code'.
+Dec 29 06:47:07 ajar accounts-daemon[1856]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:10 ajar sddm[1979]: Could not setup default cursor
+Dec 29 06:47:10 ajar sddm[1979]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 06:47:10 ajar sddm-helper[2134]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 06:47:11 ajar (udev-worker)[1916]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:12 ajar accounts-daemon[1856]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:12 ajar sddm-greeter-qt6[2196]: Member enabled of the object ImageButton_QMLTYPE_4 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 06:47:15 ajar accounts-daemon[1856]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:17 ajar sddm[1979]: Signal received: SIGTERM
+Dec 29 06:47:17 ajar sddm-greeter-qt6[2196]: The X11 connection broke (error 1). Did the X11 server die?
+Dec 29 06:47:17 ajar sddm-helper[2134]: Signal received: SIGTERM
+Dec 29 06:47:17 ajar sddm-greeter-qt6[2196]: The X11 connection broke: I/O error (code 1)
+Dec 29 06:47:17 ajar sddm-greeter-qt6[2196]: QObject::~QObject: Timers cannot be stopped from another thread
+Dec 29 06:47:17 ajar sddm[1979]: Auth: sddm-helper exited with 3
+Dec 29 06:47:17 ajar (udev-worker)[2389]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:17 ajar sddm[2399]: Could not setup default cursor
+Dec 29 06:47:17 ajar sddm-helper[2464]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 06:47:17 ajar accounts-daemon[1856]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:18 ajar (udev-worker)[2390]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 06:47:18 ajar accounts-daemon[1856]: Unable to open /etc/tcb: No such file or directory
+Dec 29 06:47:18 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:19 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:19 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:19 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:19 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:21 ajar wireplumber[2636]: spa.bluez5: BlueZ system service is not available
+Dec 29 06:47:24 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:25 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:25 ajar python3[2547]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:47:25 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:25 ajar pcmanfm-qt[2550]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:47:26 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:02 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:02 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:02 ajar python3[3285]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:28 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:28 ajar kate[3552]: Sonnet: No speller backends available!
+Dec 29 06:48:28 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:28 ajar kate[3552]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:33 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: QDBusConnection: couldn't handle call to SortOrderForUrl, no slot matched
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: QDBusConnection: couldn't handle call to SortOrderForUrl, no slot matched
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: Could not find slot ApplicationAdaptorFreeDesktopFileManager::SortOrderForUrl
+Dec 29 06:48:34 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:34 ajar gwenview[3571]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:38 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:39 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:39 ajar gwenview[3597]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:43 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar ksecretd[3642]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:44 ajar kwalletd6[3636]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.49'
+Dec 29 06:48:44 ajar kwalletd6[3636]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar kwalletd6[3636]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar okular[3623]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:50 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:52 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:54 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:54 ajar ark[3776]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:48:54 ajar ark[3776]: Icon theme "oxygen" not found.
+Dec 29 06:48:54 ajar ark[3776]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:48:54 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:54 ajar ark[3776]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:59 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:59 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:04 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:04 ajar kate[3936]: Sonnet: No speller backends available!
+Dec 29 06:49:04 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:04 ajar kate[3936]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:49:09 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:09 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:09 ajar python3[3958]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:49:19 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 06:49:19 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 06:49:19 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 06:49:36 ajar cupsd[4333]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 06:49:36 ajar cupsd[4333]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 06:50:01 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 06:50:01 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 06:50:01 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 06:50:06 ajar systemd[2331]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 06:50:06 ajar systemd[2331]: Failed to start grub-boot-success.service - Mark boot as successful.
+===
+[    48.143] Current Operating System: Linux ajar 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026 x86_64
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    48.158] (WW) Warning, couldn't open module fbdev
+[    48.158] (EE) Failed to load module "fbdev" (module does not exist, 0)
+[    48.158] (WW) Warning, couldn't open module vesa
+[    48.158] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    48.377] (II) Initializing extension MIT-SCREEN-SAVER
+vmware-user: VmCheck_IsVirtualWorld failed
+vmware-user: failed to start vmware-user
+xscreensaver-auth: 06:47:19.53: OOM: /proc/2561/oom_score_adj: No such file or directory
+xscreensaver-auth: 06:47:19.53:   To prevent the kernel from randomly unlocking
+xscreensaver-auth: 06:47:19.53:   your screen via the out-of-memory killer,
+xscreensaver-auth: 06:47:19.53:   "xscreensaver-auth" must be setuid root.
+[Notice] Started
+No icon found for 'software-update-available' in any search path; tray icon may be invisible
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:copr:copr.fedorainfracloud.org:ublue-os:akmods', 'description': 'Copr repo for akmods owned by ublue-os', 'total_to_download': -1}
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'description': 'Fedora 45 - x86_64', 'total_to_download': -1}
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora-cisco-openh264', 'description': 'Fedora 45 openh264 (From Cisco) - x86_64', 'total_to_download': -1}
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora-multimedia', 'description': 'negativo17 - Multimedia', 'total_to_download': -1}
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates', 'description': 'Fedora 45 - x86_64 - Updates', 'total_to_download': -1}
+Unmanaged event OnDownloadStart: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates-archive', 'description': 'Fedora 45 - x86_64 - Updates Archive', 'total_to_download': -1}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates', 'total_to_download': 0, 'downloaded': 0}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora-multimedia', 'total_to_download': 0, 'downloaded': 0}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:copr:copr.fedorainfracloud.org:ublue-os:akmods', 'total_to_download': 10, 'downloaded': 10}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates', 'total_to_download': 405480, 'downloaded': 245649}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates', 'status': 0, 'error': ''}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates-archive', 'total_to_download': 17514840, 'downloaded': 8094719}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora-cisco-openh264', 'status': 0, 'error': ''}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:updates-archive', 'status': 0, 'error': ''}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'total_to_download': 625433, 'downloaded': 99122}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'total_to_download': 1039218, 'downloaded': 996460}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora-multimedia', 'status': 0, 'error': ''}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:copr:copr.fedorainfracloud.org:ublue-os:akmods', 'status': 0, 'error': ''}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'total_to_download': 41234891, 'downloaded': 14345408}
+Unmanaged event OnDownloadProgress: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'total_to_download': 41234891, 'downloaded': 38315200}
+Unmanaged event OnDownloadEnd: {'session_object_path': '/org/rpm/dnf/v0/f8cb0134a83c5cc3803c16bae8b1bc45', 'download_id': 'repo:fedora', 'status': 0, 'error': ''}
+xorg-x11-server-Xorg-21.1.26-1.fc45.x86_64
+===
+Dec 29 06:47:26 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:47:26 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:47:52 ajar sshd-session[2969]: Received disconnect from 10.0.2.2 port 45028:11: disconnected by user
+Dec 29 06:47:52 ajar sshd-session[2969]: Disconnected from user tester 10.0.2.2 port 45028
+Dec 29 06:47:55 ajar sshd-session[3023]: Received disconnect from 10.0.2.2 port 37774:11: disconnected by user
+Dec 29 06:47:55 ajar sshd-session[3023]: Disconnected from user tester 10.0.2.2 port 37774
+Dec 29 06:48:00 ajar sshd-session[3060]: Received disconnect from 10.0.2.2 port 37786:11: disconnected by user
+Dec 29 06:48:00 ajar sshd-session[3060]: Disconnected from user tester 10.0.2.2 port 37786
+Dec 29 06:48:02 ajar systemd[2331]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 06:48:02 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:02 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:02 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:02 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:02 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:02 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:02 ajar python3[3285]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:27 ajar sshd-session[3101]: Received disconnect from 10.0.2.2 port 37796:11: disconnected by user
+Dec 29 06:48:27 ajar sshd-session[3101]: Disconnected from user tester 10.0.2.2 port 37796
+Dec 29 06:48:27 ajar sshd-session[3313]: Received disconnect from 10.0.2.2 port 45670:11: disconnected by user
+Dec 29 06:48:27 ajar sshd-session[3313]: Disconnected from user tester 10.0.2.2 port 45670
+Dec 29 06:48:28 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:28 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:28 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:28 ajar kate[3552]: Sonnet: No speller backends available!
+Dec 29 06:48:28 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:28 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:28 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:28 ajar kate[3552]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:33 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:33 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:33 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: QDBusConnection: couldn't handle call to SortOrderForUrl, no slot matched
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: QDBusConnection: couldn't handle call to SortOrderForUrl, no slot matched
+Dec 29 06:48:34 ajar pcmanfm-qt[2550]: Could not find slot ApplicationAdaptorFreeDesktopFileManager::SortOrderForUrl
+Dec 29 06:48:34 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:34 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:34 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:34 ajar gwenview[3571]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:38 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:38 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:38 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:39 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:39 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:39 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:39 ajar gwenview[3597]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:43 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:43 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:43 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar systemd[2331]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 06:48:44 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar systemd[2331]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 06:48:44 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar ksecretd[3642]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:44 ajar kwalletd6[3636]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.49'
+Dec 29 06:48:44 ajar kwalletd6[3636]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 06:48:44 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar kwalletd6[3636]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:44 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:44 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:44 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:44 ajar okular[3623]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:50 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:50 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:50 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:52 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:52 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:52 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:54 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:54 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:54 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:54 ajar ark[3776]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 06:48:54 ajar ark[3776]: Icon theme "oxygen" not found.
+Dec 29 06:48:54 ajar ark[3776]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 06:48:54 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:54 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:54 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:54 ajar ark[3776]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:48:59 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:59 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:59 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:48:59 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:48:59 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:48:59 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:49:04 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:49:04 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:04 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:49:04 ajar kate[3936]: Sonnet: No speller backends available!
+Dec 29 06:49:04 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:49:04 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:04 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:49:04 ajar kate[3936]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:49:09 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:49:09 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:09 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:49:09 ajar systemd[2331]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 06:49:09 ajar systemd[2331]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 06:49:09 ajar systemd[2331]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 06:49:09 ajar python3[3958]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 06:49:14 ajar sshd-session[3349]: Received disconnect from 10.0.2.2 port 45684:11: disconnected by user
+Dec 29 06:49:14 ajar sshd-session[3349]: Disconnected from user tester 10.0.2.2 port 45684
+Dec 29 06:49:16 ajar sshd-session[3967]: Received disconnect from 10.0.2.2 port 49788:11: disconnected by user
+Dec 29 06:49:16 ajar sshd-session[3967]: Disconnected from user tester 10.0.2.2 port 49788
+Dec 29 06:49:16 ajar sshd-session[4004]: Received disconnect from 10.0.2.2 port 49792:11: disconnected by user
+Dec 29 06:49:16 ajar sshd-session[4004]: Disconnected from user tester 10.0.2.2 port 49792
+Dec 29 06:50:05 ajar sshd-session[4040]: Received disconnect from 10.0.2.2 port 49796:11: disconnected by user
+Dec 29 06:50:05 ajar sshd-session[4040]: Disconnected from user tester 10.0.2.2 port 49796
+Dec 29 06:50:06 ajar systemd[2331]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 06:50:06 ajar grub2-set-bootflag[4536]: Creating tmpfile failed: Read-only file system
+Dec 29 06:50:06 ajar systemd[2331]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 06:50:06 ajar systemd[2331]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 06:50:06 ajar systemd[2331]: Failed to start grub-boot-success.service - Mark boot as successful.
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 06:46 .
+drwxr-xr-x. 18 root root       3920 Dec 29 06:47 ..
+drwxr-xr-x.  2 root root         80 Dec 29 06:46 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 06:47 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 06:46 renderD128
