@@ -240,6 +240,7 @@ Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
 - Android: 8 of 8: Android downloaded from Waydroid's server, F-Droid installed from its .apk, appears in the app menu and opens in a window.
 - NVIDIA images: KDE 8 of 8, GNOME 8 of 8: NVIDIA's driver 620.85.02 matches the kernel and is signed, the NVIDIA kernel settings are used, the driver is in the start-up files, and the desktop starts on a computer without an NVIDIA card. The driver itself can't load in the test machine (no NVIDIA card).
 - Mac apps: 11 of 11 checks; 14 real apps from their official sites, results in [MAC-APPS.md](MAC-APPS.md), failures included.
+- USB stick (ISO run 52428802744, main 9b74424, 7,008,645,120 bytes): 29 of 29 required checks, including the rescue: the "Rescue Ajar" entry starts the Rescue window by itself, it finds the installed system, opens the personal files, makes the previous version the default, puts back startup files that were deleted on purpose, checks the disk without changing it, and afterwards the computer starts Ajar again with Secure Boot on, in the previous version, while the other disk stays unchanged. Windows apps test on the same commit: 68 of 68 (run 52428802750).
 
 ### Known gaps in phase 6
 - Mac apps are experimental: in the test, 6 of 12 Intel-capable apps opened a window (VLC, KeePassXC, Transmission, HandBrake, Rectangle, and Audacity as far as its start screen); Firefox ran without a window; Maccy, AltTab, iTerm2 and Stats stop because Darling lacks parts of newer macOS (SwiftData, newer WebKit and CoreServices functions); Python's installer package installs, but IDLE stops because the package's after-install step needs a command Darling lacks.
@@ -248,6 +249,8 @@ Tests (VM, GitHub Actions run 52381441508): 73 of 73 checks pass.
 - Android runs in software drawing in the test machine; with a real Intel or AMD graphics card it uses the card. NVIDIA cards need software drawing (a Waydroid limit).
 - The NVIDIA driver could not be tested with a real NVIDIA card; only the parts that don't need the card are tested.
 - Changing the backup password after the first backup isn't supported yet.
+- In Rescue mode the live USB's own "Welcome to Ajar! / Install Ajar" window still opens on top of the Rescue window; it can be closed. To be fixed in phase 7.
+- "Repair startup" uses Fedora's own tool (bootupd) when it can; from a USB stick bootupd can't inspect the installed disk, so Ajar copies the system's own startup files and writes GRUB's pointer to /boot itself. Tested on the layout the installer makes (separate /boot), not on unusual layouts (RAID, several disks).
 - Steam and Heroic were not installed in the test (that needs the user's yes, and Steam needs an account).
 
 ## What comes next
