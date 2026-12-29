@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Theme: Catppuccin dark with the Windows-like layout is applied on KDE Plasma",
+    "ok": true,
+    "detail": "{\"family\": \"kde\", \"scheme\": \"AjarCatppuccinDark\", \"icons\": \"Papirus-Dark\", \"cursor\": \"Breeze_Light\", \"plasma\": \"breeze-dark\", \"font\": \"Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"fixed\": \"Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"wallpaper\": \"file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\", \"panels\": \"bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop\", \"pinne",
+    "required": true
+  },
+  {
+    "name": "KDE Plasma is running before the switch",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "Desktop Switcher: GNOME is downloaded and waits for a restart",
+    "ok": true,
+    "detail": "rc=0, 422 s; {\n \"current\": \"kde\",\n \"staged\": \"gnome\",\n \"previous\": null,\n \"deployments\": [\n  {\n   \"ref\": \"ostree-unverified-registry:10.0.2.2:5000/ajar-os-gnome:latest\",\n   \"image\": \"ajar-os-gnome\",\n   \"booted\": false,\n   \"staged\": true,\n   \"pinned\": false\n  },\n  {\n   \"ref\": \"ostree-unverified-registry:10.0.2.2:5000/ajar-os:latest\",\n   \"image\": \"ajar-os\",\n   \"booted\": true,\n   \"staged\": false,\n   \"pinned\": false\n  }\n ]\n} |",
+    "required": true
+  },
+  {
+    "name": "One restart starts the new system",
+    "ok": true,
+    "detail": "AVC avc:  denied  { open } for  pid=788 comm=\"bootupctl\" path=\"/sysroot/.bootc-aleph.json\" dev=\"vda3\" ino=377325 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1\n[  425.800343] ajar systemd[1]: Starting ostree-finalize-staged-hold.service - Hold /boot Open for OSTree Finalize Staged Deployment...\n[  425.819406] ajar systemd[1]: Started ostree-finalize-staged-hold.service - Hold /boot Open for OSTree Finalize Staged Deployment.\n[  425.818229] ajar audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-finalize-staged-hold comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'\n[  425.820875] ajar systemd[1]: Finished ostree-finalize-staged.service - OSTree Finalize Staged Deployment.\n[  425.820229] ajar audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-finalize-staged comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'\n[  488.689797] ajar systemd[1]: Stopping ostree-finalize-staged.service - OSTree Finalize Staged Deployment...\n[  494.290576] ajar systemd[1]: ostree-finalize-staged.service: Deactivated successfully.\n[  494.291195] ajar systemd[1]: Stopped ostree-finalize-staged.service - OSTree Finalize Staged Deployment.\n[  494.290229] ajar audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-finalize-staged comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'\n[  494.292157] ajar kernel: audit: type=1131 audit(1798528718.860:576): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-finalize-staged comm=\"systemd\" exe=\"/usr/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'\n[  494.300606] ajar systemd[1]: ostree-finalize-staged.service: Consumed 3.925s CPU time over 1min 8.470s wall clock time, 345.3M memory peak.\n[  494.308131] ajar systemd[1]: Unmounting sysroot-ostree-deploy-default-var.mount - /sysroot/ostree/deploy/default/var...\n[  494.311378] ajar systemd[1]: boot.mount: Deactivated successfully.\n[  494.336662] ajar systemd[1]: sysroot-ostree-deploy-default-var.mount: Deactivated successfully.\n[  494.337065] ajar systemd[1]: Unmounted sysroot-ostree-deploy-default-var.mount - /sysroot/ostree/deploy/default/var.\n=== what came before an early /boot unmount",
+    "required": true
+  },
+  {
+    "name": "After the switch: GNOME is running and the test user is logged in",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "After the switch: personal files are still there",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "After the switch: KDE's look settings are kept aside, not used by GNOME",
+    "ok": true,
+    "detail": "ID=gnome\nNAME=GNOME\nSESSION=gnome\nSESSION_FILE=/usr/share/wayland-sessions/gnome.desktop\nDM=gdm\nPROCESS=gnome-shell\nmy own file\n---\n---\n[Appearance]\nstyle=AjarTestKDELook",
+    "required": true
+  },
+  {
+    "name": "The Desktop Switcher offers to go back to KDE Plasma",
+    "ok": true,
+    "detail": ": \"gnome\",\n \"staged\": null,\n \"previous\": \"kde\",\n \"deployments\": [\n  {\n   \"ref\": \"ostree-unverified-registry:10.0.2.2:5000/ajar-os-gnome:latest\",\n   \"image\": \"ajar-os-gnome\",\n   \"booted\": true,\n   \"staged\": false,\n   \"pinned\": false\n  },\n  {\n   \"ref\": \"ostree-unverified-registry:10.0.2.2:5000/ajar-os:latest\",\n   \"image\": \"ajar-os\",\n   \"booted\": false,\n   \"staged\": false,\n   \"pinned\": false\n  }\n ]\n}",
+    "required": true
+  },
+  {
+    "name": "Go back: ready after one restart",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "After going back: KDE Plasma is running again",
+    "ok": true,
+    "detail": "ID=kde\nNAME=KDE Plasma\nSESSION=plasma\nSESSION_FILE=/usr/share/wayland-sessions/plasma.desktop\nDM=plasmalogin\nPROCESS=plasmashell\nmy own file\n---\n[Appearance]\nstyle=AjarTestKDELook\n---\n[Appearance]\nstyle=AjarTestGNOMELook",
+    "required": true
+  },
+  {
+    "name": "After going back: files are there and KDE's own look settings are back, GNOME's kept for later",
+    "ok": true,
+    "detail": "ID=kde\nNAME=KDE Plasma\nSESSION=plasma\nSESSION_FILE=/usr/share/wayland-sessions/plasma.desktop\nDM=plasmalogin\nPROCESS=plasmashell\nmy own file\n---\n[Appearance]\nstyle=AjarTestKDELook\n---\n[Appearance]\nstyle=AjarTestGNOMELook",
+    "required": true
+  },
+  {
+    "name": "Theme: after going back to KDE Plasma the Catppuccin theme is still there",
+    "ok": true,
+    "detail": "{\"family\": \"kde\", \"scheme\": \"AjarCatppuccinDark\", \"icons\": \"Papirus-Dark\", \"cursor\": \"Breeze_Light\", \"plasma\": \"breeze-dark\", \"font\": \"Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"fixed\": \"Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\", \"wallpaper\": \"file:///usr/share/backgrounds/ajar/catppuccin-dark.svg\", \"panels\": \"bottom:org.kde.plasma.kickoff,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop\", \"pinne",
+    "required": true
+  },
+  {
+    "name": "Theme: Undo puts back exactly the look from before (desktop and theme both undone)",
+    "ok": true,
+    "detail": "{} | display: wayland-1 :0\nPut back the look from before.\nbash: line 1: /proc/941/environ: Permission denied\nbash: line 1: /proc/969/environ: Permission denied\nbash: line 1: /proc/1133/environ: Permission denied",
+    "required": true
+  },
+  {
+    "name": "Test ran to the end",
+    "ok": true,
+    "detail": "",
+    "required": true
+  }
+]
