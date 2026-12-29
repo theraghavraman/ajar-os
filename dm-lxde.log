@@ -1,0 +1,305 @@
+DM unit: lightdm
+Dec 29 07:02:02 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:02:02 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:02:06 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 07:02:06 ajar lightdm[1956]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:02:06 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+Dec 29 07:02:07 ajar lightdm[2068]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=965) by (uid=0)
+Dec 29 07:02:14 ajar systemd[1]: Stopping lightdm.service - Light Display Manager...
+Dec 29 07:02:14 ajar systemd[1]: lightdm.service: Deactivated successfully.
+Dec 29 07:02:14 ajar systemd[1]: Stopped lightdm.service - Light Display Manager.
+Dec 29 07:02:14 ajar systemd[1]: lightdm.service: Consumed 359ms CPU time over 7.942s wall clock time, 162.4M memory peak.
+Dec 29 07:02:14 ajar systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 29 07:02:14 ajar lightdm[2525]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:02:14 ajar systemd[1]: Started lightdm.service - Light Display Manager.
+===
+Dec 29 07:01:56 fedora systemd-tmpfiles[255]: /usr/lib/tmpfiles.d/var.conf:15: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:01:56 fedora systemd-tmpfiles[255]: /usr/lib/tmpfiles.d/var.conf:16: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:01:56 fedora systemd-tmpfiles[255]: /usr/lib/tmpfiles.d/var.conf:17: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:13 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:34 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:43 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:44 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:45 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:46 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:01:56 fedora systemd-udevd[359]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:02:01 ajar (udev-worker)[659]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:02:02 ajar systemd-tmpfiles[718]: "/home" already exists and is not a directory.
+Dec 29 07:02:02 ajar systemd-tmpfiles[718]: "/srv" already exists and is not a directory.
+Dec 29 07:02:02 ajar systemd-tmpfiles[718]: "/root" already exists and is not a directory.
+Dec 29 07:02:02 ajar systemd-tmpfiles[718]: fchmod() of / failed: Read-only file system
+Dec 29 07:02:06 ajar accounts-daemon[1839]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:02:06 ajar lightdm[1956]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:02:07 ajar (udev-worker)[660]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:02:08 ajar accounts-daemon[1839]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:02:13 ajar accounts-daemon[1839]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:02:14 ajar (udev-worker)[2514]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:02:14 ajar lightdm[2525]: Failed to make cache directory /var/cache/lightdm: Permission denied
+Dec 29 07:02:14 ajar accounts-daemon[1839]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:02:15 ajar (udev-worker)[2518]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:02:15 ajar accounts-daemon[1839]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:02:16 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:16 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:16 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:16 ajar wireplumber[3123]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:02:16 ajar python3[2713]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:02:16 ajar python3[2713]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:02:16 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:17 ajar python3[2713]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:02:17 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:17 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:17 ajar systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:17 ajar python3[2721]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:02:17 ajar python3[2721]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:02:36 ip-10-0-2-15.ec2.internal systemd-hostnamed[1841]: Failed to remove "/run/systemd/default-hostname": Permission denied
+Dec 29 07:02:59 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:02:59 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:00 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:00 ip-10-0-2-15.ec2.internal python3[3792]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:00 ip-10-0-2-15.ec2.internal python3[3792]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:00 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:00 ip-10-0-2-15.ec2.internal python3[3792]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal kate[4115]: Sonnet: No speller backends available!
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal kate[4115]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal kate[4115]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:25 ip-10-0-2-15.ec2.internal kate[4115]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:30 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:30 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:30 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:31 ip-10-0-2-15.ec2.internal gwenview[4184]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:31 ip-10-0-2-15.ec2.internal gwenview[4184]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:31 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:31 ip-10-0-2-15.ec2.internal gwenview[4184]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:35 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:35 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:35 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:35 ip-10-0-2-15.ec2.internal gwenview[4260]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:35 ip-10-0-2-15.ec2.internal gwenview[4260]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:36 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:36 ip-10-0-2-15.ec2.internal gwenview[4260]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal kwalletd6[4353]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.66'
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal kwalletd6[4353]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:47 ip-10-0-2-15.ec2.internal soffice.bin[4461]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:47 ip-10-0-2-15.ec2.internal soffice.bin[4461]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal soffice.bin[4472]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal soffice.bin[4472]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:50 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: Sonnet: No speller backends available!
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: Failed to start grub-boot-success.service - Mark boot as successful.
+===
+[    21.385] Current Operating System: Linux ajar 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026 x86_64
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    21.396] (WW) Warning, couldn't open module fbdev
+[    21.396] (EE) Failed to load module "fbdev" (module does not exist, 0)
+[    21.396] (WW) Warning, couldn't open module vesa
+[    21.396] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    21.457] (II) Initializing extension MIT-SCREEN-SAVER
+** Message: 07:02:15.318: main.vala:113: Session is LXDE
+** Message: 07:02:15.318: main.vala:114: DE is LXDE
+** Message: 07:02:15.371: main.vala:145: log directory: /var/home/tester/.cache/lxsession/LXDE
+** Message: 07:02:15.371: main.vala:146: log path: /var/home/tester/.cache/lxsession/LXDE/run.log
+xorg-x11-server-Xorg-21.1.26-1.fc45.x86_64
+===
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:40 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal kwalletd6[4353]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.66'
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal kwalletd6[4353]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:41 ip-10-0-2-15.ec2.internal okular[4336]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:46 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:47 ip-10-0-2-15.ec2.internal soffice.bin[4461]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:47 ip-10-0-2-15.ec2.internal soffice.bin[4461]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal soffice.bin[4472]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:48 ip-10-0-2-15.ec2.internal soffice.bin[4472]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:50 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:50 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:50 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:51 ip-10-0-2-15.ec2.internal ark[4590]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:03:56 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: Sonnet: No speller backends available!
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:01 ip-10-0-2-15.ec2.internal kate[4848]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: dbus reply error: [ "org.freedesktop.DBus.Error.NameHasNoOwner" ] "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed"
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal systemd[2454]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:04:06 ip-10-0-2-15.ec2.internal python3[4920]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NameHasNoOwner", "Could not activate remote peer 'org.freedesktop.portal.Desktop': startup job failed")
+Dec 29 07:04:10 ip-10-0-2-15.ec2.internal sshd-session[3862]: Received disconnect from 10.0.2.2 port 33358:11: disconnected by user
+Dec 29 07:04:10 ip-10-0-2-15.ec2.internal sshd-session[3862]: Disconnected from user tester 10.0.2.2 port 33358
+Dec 29 07:04:12 ip-10-0-2-15.ec2.internal sshd-session[4933]: Received disconnect from 10.0.2.2 port 56902:11: disconnected by user
+Dec 29 07:04:12 ip-10-0-2-15.ec2.internal sshd-session[4933]: Disconnected from user tester 10.0.2.2 port 56902
+Dec 29 07:04:12 ip-10-0-2-15.ec2.internal sshd-session[4970]: Received disconnect from 10.0.2.2 port 56914:11: disconnected by user
+Dec 29 07:04:12 ip-10-0-2-15.ec2.internal sshd-session[4970]: Disconnected from user tester 10.0.2.2 port 56914
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal grub2-set-bootflag[5261]: Creating tmpfile failed: Read-only file system
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:04:46 ip-10-0-2-15.ec2.internal systemd[2454]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal systemd[2454]: Starting flatpak-user-update.service - Flatpak Automatic Update...
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal systemd[2454]: Starting ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in...
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal flatpak[5304]: Nothing unused to uninstall
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal flatpak[5310]: Nothing to update.
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal systemd[2454]: Finished ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in.
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal flatpak[5318]: Working on the user installation at /var/home/tester/.local/share/flatpak
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal flatpak[5318]: Checking remotes...
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal flatpak[5318]: Pruning objects
+Dec 29 07:05:46 ip-10-0-2-15.ec2.internal systemd[2454]: Finished flatpak-user-update.service - Flatpak Automatic Update.
+Dec 29 07:07:46 ip-10-0-2-15.ec2.internal systemd[2454]: Created slice background.slice - User Background Tasks Slice.
+Dec 29 07:07:46 ip-10-0-2-15.ec2.internal systemd[2454]: Starting systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories...
+Dec 29 07:07:46 ip-10-0-2-15.ec2.internal systemd[2454]: Finished systemd-tmpfiles-clean.service - Cleanup of User's Temporary Files and Directories.
+Dec 29 07:09:13 ip-10-0-2-15.ec2.internal sshd-session[5006]: Received disconnect from 10.0.2.2 port 56916:11: disconnected by user
+Dec 29 07:09:13 ip-10-0-2-15.ec2.internal sshd-session[5006]: Disconnected from user tester 10.0.2.2 port 56916
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:01 .
+drwxr-xr-x. 18 root root       3980 Dec 29 07:02 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:02 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:02 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:02 renderD128
