@@ -1,0 +1,304 @@
+DM unit: sddm
+Dec 29 07:05:18 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:05:18 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:05:22 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:05:22 ajar sddm[1988]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 07:05:22 ajar sddm-helper[2014]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:05:22 ajar sddm-helper[2014]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=965) by (uid=0)
+Dec 29 07:05:30 ajar systemd[1]: Stopping sddm.service - Simple Desktop Display Manager...
+Dec 29 07:05:30 ajar sddm[1988]: Signal received: SIGTERM
+Dec 29 07:05:30 ajar sddm[1988]: Auth: sddm-helper exited with 3
+Dec 29 07:05:30 ajar systemd[1]: sddm.service: Deactivated successfully.
+Dec 29 07:05:30 ajar systemd[1]: Stopped sddm.service - Simple Desktop Display Manager.
+Dec 29 07:05:30 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:05:30 ajar sddm-helper[2784]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:05:30 ajar sddm-helper[2784]: pam_unix(sddm-autologin:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 07:05:30 ajar sddm-helper[2784]: auto_start argument detected
+Dec 29 07:05:30 ajar sddm-helper[2784]: No stashed password found in session
+Dec 29 07:05:30 ajar sddm-helper[2784]: Starting Wayland user session: "/etc/sddm/wayland-session" "/usr/bin/miracle-wm-session"
+===
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:05:12 fedora systemd-udevd[364]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:05:17 ajar (udev-worker)[658]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:05:18 ajar systemd-tmpfiles[725]: "/home" already exists and is not a directory.
+Dec 29 07:05:18 ajar systemd-tmpfiles[725]: "/srv" already exists and is not a directory.
+Dec 29 07:05:18 ajar systemd-tmpfiles[725]: "/root" already exists and is not a directory.
+Dec 29 07:05:18 ajar systemd-tmpfiles[725]: fchmod() of / failed: Read-only file system
+Dec 29 07:05:21 ajar irqbalance[1749]: thermal: failed to receive messages.
+Dec 29 07:05:21 ajar irqbalance[1749]: Failed to initialize thermal events.
+Dec 29 07:05:21 ajar accounts-daemon[1833]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:05:22 ajar (atd)[1963]: atd.service: Referenced but unset environment variable evaluates to an empty string: OPTS
+Dec 29 07:05:22 ajar sddm[1988]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 07:05:22 ajar sddm-helper[2014]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:05:22 ajar (udev-worker)[675]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:05:22 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:22.795137] < -warning- > security: {\"datetime\": \"2026-12-29T07:05:22.795126439Z\", \"appid\": \"miracle-wm\", \"event\": \"sys_startup\", \"level\": \"WARN\", \"description\": \"Mir is starting up\" "
+Dec 29 07:05:22 ajar sddm-helper-start-wayland[2180]: "}\n"
+Dec 29 07:05:22 ajar accounts-daemon[1833]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: DRI2: failed to create screen\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: DRI2: failed to create screen\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: DRI2: failed to create screen\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\nMESA-EGL: warning: DRI2: failed to create screen\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "["
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "0"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "6"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "-"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "1"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "-"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "9"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: " "
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "0"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "7"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: ":"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "0"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "5"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: ":"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "3"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "."
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "2"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "7"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "1"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "3"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "8"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "3"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "]"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: " "
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "<"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: " "
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "-"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "w"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "a"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "r"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "i"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "g- > gbm-kms: Unable to determine the current display mode.\n[2026-12-29 07:05:23.272597] < -warning- > gbm-kms: Ignoring attempt to set zero length gamma\n"
+Dec 29 07:05:23 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:05:23 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:23.719106] < -warning- > mirserver: Cannot find app info for app with name:Quickshell\n[2026-12-29 07:05:23.719725] < - ERROR - > mirserver: Unable to watch directory /var/lib/flatpak/exports/share/applications\n[2026-12-29 07:05:23.719766] < - ERROR - > mirserver: Unable to watch directory /usr/local/share//applications\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:23.728176] < - ERROR - > display_config: Unable to watch the config file.\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\n"
+Dec 29 07:05:23 ajar sddm-helper-start-wayland[2180]: "MESA-EGL: warning: egl: failed to create dri2 screen\n"
+Dec 29 07:05:23 ajar sddm-greeter-qt6[2507]: Member enabled of the object ImageButton_QMLTYPE_0 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:05:24 ajar sddm-greeter-qt6[2507]: QQuickView(0x55e196d9f6a0) already has a shell integration. Call QWindow::close() first and show it again.
+Dec 29 07:05:24 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:24.182998] < -warning- > miracle: confirm_placement_on_display: window lacks container\n"
+Dec 29 07:05:24 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:24.431391] < -warning- > program_factory: Program is missing border_transform_uniform\n[2026-12-29 07:05:24.431477] < -warning- > program_factory: Program is missing borderColor\n"
+Dec 29 07:05:24 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:24.431513] < -warning- > program_factory: Program is missing borderWidth\n"
+Dec 29 07:05:29 ajar accounts-daemon[1833]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:05:30 ajar sddm[1988]: Signal received: SIGTERM
+Dec 29 07:05:30 ajar sddm-helper[2014]: Signal received: SIGTERM
+Dec 29 07:05:30 ajar sddm-helper-start-wayland[2180]: Signal received: SIGTERM
+Dec 29 07:05:30 ajar sddm-greeter-qt6[2507]: Signal received: SIGTERM
+Dec 29 07:05:30 ajar sddm-helper-start-wayland[2180]: "[2026-12-29 07:05:30.748461] < -warning- > security: {\"datetime\": \"2026-12-29T07:05:30.748454137Z\", \"appid\": \"miracle-wm\", \"event\": \"sys_shutdown\", \"level\": \"WARN\", \"description\": \"Mir is shutting down\" }\n"
+Dec 29 07:05:30 ajar sddm[1988]: Auth: sddm-helper exited with 3
+Dec 29 07:05:30 ajar sddm-helper[2784]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:05:31 ajar (udev-worker)[2773]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:05:31 ajar (udev-worker)[2772]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:05:31 ajar accounts-daemon[1833]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+Dec 29 07:05:31 ajar wireplumber[2971]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Settings as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+Dec 29 07:05:31 ajar /usr/libexec/xdg-desktop-portal[2982]: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+Dec 29 07:05:32 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:05:32 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:05:34 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:05:34 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:05:34 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:05:34 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:05:51 ip-10-0-2-15.us-west-2.compute.internal systemd-hostnamed[1857]: Failed to remove "/run/systemd/default-hostname": Permission denied
+Dec 29 07:06:49 ip-10-0-2-15.us-west-2.compute.internal kwalletd6[4759]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.59'
+Dec 29 07:06:49 ip-10-0-2-15.us-west-2.compute.internal kwalletd6[4759]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal soffice.bin[5050]: Ignoring unexpected wl_surface.enter received for output with id: 19 screen name: "Virtual-1" screen model: "QEMU Monitor" This is most likely a bug in the compositor.
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal ark[5332]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal ark[5332]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:07:24 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:07:35 ip-10-0-2-15.us-west-2.compute.internal cupsd[6582]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:07:35 ip-10-0-2-15.us-west-2.compute.internal cupsd[6582]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:07:55 ip-10-0-2-15.us-west-2.compute.internal kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: Failed to start grub-boot-success.service - Mark boot as successful.
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.435416] <information> mirserver: Successfully resolved app id from wm_class, id=libreoffice-startcenter
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.440935] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441036] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5050
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441063] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5050
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441078] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441106] < -warning- > mirserver: Failed to resolve app id, returning
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441185] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441306] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5050
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441321] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5050
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441332] <information> mirserver: Attempting to resolve app id from app_id=libreoffice-writer
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441339] <information> mirserver: Successfully resolved app id from wm_class, id=libreoffice-writer
+Dec 29 07:06:57 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:57.441358] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal soffice.bin[5050]: Ignoring unexpected wl_surface.enter received for output with id: 19 screen name: "Virtual-1" screen model: "QEMU Monitor" This is most likely a bug in the compositor.
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:58.545446] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:58.545588] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5050
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:58.545629] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5050
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:58.545650] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:06:58 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:58.545685] < -warning- > mirserver: Failed to resolve app id, returning
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.044085] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.044223] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5050
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.044256] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5050
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.044277] <information> mirserver: Attempting to resolve app id from app_id=libreoffice-writer
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.044287] <information> mirserver: Successfully resolved app id from wm_class, id=libreoffice-writer
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal ark[5332]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal ark[5332]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605458] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605600] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5332
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605642] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5332
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605659] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605691] <information> mirserver: Successfully resolved app id from executable, id=org.kde.ark
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605734] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.605811] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5332
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.606988] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5332
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.607041] <information> mirserver: Attempting to resolve app id from app_id=org.kde.ark
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.607054] <information> mirserver: Successfully resolved app id from basename, id=org.kde.ark
+Dec 29 07:06:59 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:06:59.607084] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.128132] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.128272] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5332
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.128342] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5332
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.128366] <information> mirserver: Attempting to resolve app id from app_id=org.kde.ark
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.128377] <information> mirserver: Successfully resolved app id from basename, id=org.kde.ark
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.997901] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998013] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5561
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998353] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5561
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998382] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998414] <information> mirserver: Successfully resolved app id from executable, id=org.aegisub.Aegisub
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998492] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998566] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5561
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998577] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5561
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998586] <information> mirserver: Attempting to resolve app id from app_id=aegisub
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998592] <information> mirserver: Successfully resolved app id from wm_class, id=org.aegisub.Aegisub
+Dec 29 07:07:04 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:04.998650] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.261548] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.261692] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5561
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.261733] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5561
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.261753] <information> mirserver: Attempting to resolve app id from app_id=aegisub
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.261811] <information> mirserver: Successfully resolved app id from wm_class, id=org.aegisub.Aegisub
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755275] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755472] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5912
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755507] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5912
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755524] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755546] <information> mirserver: Successfully resolved app id from executable, id=org.kde.kate
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755591] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755680] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5912
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755692] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5912
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755702] <information> mirserver: Attempting to resolve app id from app_id=org.kde.kate
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755709] <information> mirserver: Successfully resolved app id from basename, id=org.kde.kate
+Dec 29 07:07:09 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:09.755729] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.422371] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.422515] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 5912
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.422549] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 5912
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.422570] <information> mirserver: Attempting to resolve app id from app_id=org.kde.kate
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.422580] <information> mirserver: Successfully resolved app id from basename, id=org.kde.kate
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.877543] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.877744] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6141
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.877805] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 6141
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.877866] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.877912] < -warning- > mirserver: Failed to resolve app id, returning
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878084] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878370] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6141
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878408] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 6141
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878426] <information> mirserver: Attempting to resolve app id from app_id=ajar-apps
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878450] <information> mirserver: Successfully resolved app id from basename, id=ajar-apps
+Dec 29 07:07:14 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:14.878485] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:19.517783] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:19.518498] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6141
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:19.518535] < -warning- > mirserver: Failed to resolve desktop file via proc directory for pid 6141: /proc/6141/attr/current does not exist
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:19.518652] <information> mirserver: Attempting to resolve app id from app_id=ajar-apps
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:19.518662] <information> mirserver: Successfully resolved app id from basename, id=ajar-apps
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal sshd-session[3740]: Received disconnect from 10.0.2.2 port 36120:11: disconnected by user
+Dec 29 07:07:19 ip-10-0-2-15.us-west-2.compute.internal sshd-session[3740]: Disconnected from user tester 10.0.2.2 port 36120
+Dec 29 07:07:21 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6161]: Received disconnect from 10.0.2.2 port 59092:11: disconnected by user
+Dec 29 07:07:21 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6161]: Disconnected from user tester 10.0.2.2 port 59092
+Dec 29 07:07:22 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6200]: Received disconnect from 10.0.2.2 port 59094:11: disconnected by user
+Dec 29 07:07:22 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6200]: Disconnected from user tester 10.0.2.2 port 59094
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.741688] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.741799] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6470
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.741875] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 6470
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.741898] <information> mirserver: Attempting to resolve app id from app_id=
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.741942] < -warning- > mirserver: Failed to resolve app id, returning
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742047] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742146] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6470
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742168] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 6470
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742182] <information> mirserver: Attempting to resolve app id from app_id=wineboot.exe
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742205] < -warning- > mirserver: Failed to resolve app id, returning wineboot.exe
+Dec 29 07:07:23 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:23.742311] < - debug - > parent_container: Parent on workspace 1 receiving new window
+Dec 29 07:07:46 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:46.367310] < -warning- > mirserver: Unable to use AppArmor to resolve snap desktop file
+Dec 29 07:07:46 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:46.367928] <information> mirserver: Attempting to resolve desktop file via proc directory for pid: 6470
+Dec 29 07:07:46 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:46.367999] <information> mirserver: Failed to resolve desktop file from sandboxed_app_id  for pid 6470
+Dec 29 07:07:46 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:46.368031] <information> mirserver: Attempting to resolve app id from app_id=wineboot.exe
+Dec 29 07:07:46 ip-10-0-2-15.us-west-2.compute.internal miracle-wm[2822]: [2026-12-29 07:07:46.368103] < -warning- > mirserver: Failed to resolve app id, returning wineboot.exe
+Dec 29 07:07:58 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6237]: Received disconnect from 10.0.2.2 port 59100:11: disconnected by user
+Dec 29 07:07:58 ip-10-0-2-15.us-west-2.compute.internal sshd-session[6237]: Disconnected from user tester 10.0.2.2 port 59100
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal grub2-set-bootflag[6806]: Creating tmpfile failed: Read-only file system
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:08:00 ip-10-0-2-15.us-west-2.compute.internal systemd[2707]: Failed to start grub-boot-success.service - Mark boot as successful.
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:05 .
+drwxr-xr-x. 18 root root       3920 Dec 29 07:05 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:05 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:08 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:05 renderD128
