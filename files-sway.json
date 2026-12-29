@@ -1,0 +1,65 @@
+[
+ {
+  "file": "sample.txt",
+  "mime": "text/plain",
+  "default": "org.kde.kate.desktop",
+  "started": "kate -b /var/home/tester/ajar-files-check/sample.txt ",
+  "ok": true
+ },
+ {
+  "file": "sample.png",
+  "mime": "image/png",
+  "default": "org.kde.gwenview.desktop",
+  "started": "gwenview /var/home/tester/ajar-files-check/sample.png ",
+  "ok": true
+ },
+ {
+  "file": "sample.svg",
+  "mime": "image/svg+xml",
+  "default": "org.kde.gwenview.desktop",
+  "started": "gwenview /var/home/tester/ajar-files-check/sample.svg ",
+  "ok": true
+ },
+ {
+  "file": "sample.pdf",
+  "mime": "application/pdf",
+  "default": "org.kde.okular.desktop",
+  "started": "okular /var/home/tester/ajar-files-check/sample.pdf ",
+  "ok": true
+ },
+ {
+  "file": "sample.odt",
+  "mime": "application/vnd.oasis.opendocument.text",
+  "default": "libreoffice-writer.desktop",
+  "started": "/usr/lib64/libreoffice/program/oosplash --writer /var/home/tester/ajar-files-check/sample.odt ",
+  "ok": true
+ },
+ {
+  "file": "sample.zip",
+  "mime": "application/zip",
+  "default": "org.kde.ark.desktop",
+  "started": "ark /var/home/tester/ajar-files-check/sample.zip ",
+  "ok": true
+ },
+ {
+  "file": "sample.srt",
+  "mime": "application/x-subrip",
+  "default": "org.aegisub.Aegisub.desktop",
+  "started": "",
+  "ok": false
+ },
+ {
+  "file": "sample.vtt",
+  "mime": "text/vtt",
+  "default": "org.kde.kate.desktop",
+  "started": "kate -b /var/home/tester/ajar-files-check/sample.vtt ",
+  "ok": true
+ },
+ {
+  "file": "sample.mbox",
+  "mime": "application/mbox",
+  "default": "ajar-mail-viewer.desktop",
+  "started": "/usr/bin/python3 -sP /usr/bin/ajar-mail-viewer /var/home/tester/ajar-files-check/sample.mbox ",
+  "ok": true
+ }
+]

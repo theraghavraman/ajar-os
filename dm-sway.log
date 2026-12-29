@@ -1,0 +1,303 @@
+DM unit: sddm
+Dec 29 07:08:00 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:08:00 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:08:15 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:15 ajar sddm-helper[2020]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:15 ajar sddm-helper[2020]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=962) by (uid=0)
+Dec 29 07:08:27 ajar systemd[1]: Stopping sddm.service - Simple Desktop Display Manager...
+Dec 29 07:08:27 ajar sddm[1988]: Signal received: SIGTERM
+Dec 29 07:08:27 ajar sddm[1988]: Auth: sddm-helper exited with 3
+Dec 29 07:08:27 ajar systemd[1]: sddm.service: Deactivated successfully.
+Dec 29 07:08:27 ajar systemd[1]: Stopped sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:27 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:27 ajar sddm-helper[2735]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:27 ajar sddm-helper[2735]: pam_unix(sddm-autologin:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 07:08:27 ajar sddm-helper[2735]: auto_start argument detected
+Dec 29 07:08:27 ajar sddm-helper[2735]: No stashed password found in session
+Dec 29 07:08:27 ajar sddm-helper[2735]: Starting Wayland user session: "/etc/sddm/wayland-session" "start-sway"
+===
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: /usr/lib/tmpfiles.d/static-nodes-permissions.conf:19: Failed to resolve group 'kvm': Unknown group
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: /usr/lib/tmpfiles.d/static-nodes-permissions.conf:20: Failed to resolve group 'kvm': Unknown group
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-X,group:wheel:r-X", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[256]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: /usr/lib/tmpfiles.d/systemd.conf:11: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-X,group:wheel:r-X", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: Failed to parse ACL "d:group::r-x,d:group:adm:r-x,d:group:wheel:r-x,group::r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: Failed to parse ACL "d:group:adm:r-x,d:group:wheel:r-x,group:adm:r-x,group:wheel:r-x", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: Failed to parse ACL "group:adm:r--,group:wheel:r--", ignoring: Invalid argument
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: /usr/lib/tmpfiles.d/var.conf:15: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: /usr/lib/tmpfiles.d/var.conf:16: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:07:50 fedora systemd-tmpfiles[263]: /usr/lib/tmpfiles.d/var.conf:17: Failed to resolve group 'utmp': Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:13 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:34 Failed to resolve group 'clock', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:43 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:44 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:45 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:46 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:07:50 fedora systemd-udevd[365]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:07:56 ajar kernel: kauditd_printk_skb: 54 callbacks suppressed
+Dec 29 07:08:00 ajar (udev-worker)[681]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:00 ajar systemd-tmpfiles[724]: "/home" already exists and is not a directory.
+Dec 29 07:08:00 ajar systemd-tmpfiles[724]: "/srv" already exists and is not a directory.
+Dec 29 07:08:00 ajar systemd-tmpfiles[724]: "/root" already exists and is not a directory.
+Dec 29 07:08:00 ajar systemd-tmpfiles[724]: fchmod() of / failed: Read-only file system
+Dec 29 07:08:13 ajar irqbalance[1749]: thermal: failed to receive messages.
+Dec 29 07:08:13 ajar irqbalance[1749]: Failed to initialize thermal events.
+Dec 29 07:08:13 ajar systemd[1]: mcelog.service: Failed with result 'exit-code'.
+Dec 29 07:08:14 ajar accounts-daemon[1859]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:14 ajar (atd)[1976]: atd.service: Referenced but unset environment variable evaluates to an empty string: OPTS
+Dec 29 07:08:15 ajar sddm-helper[2020]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:15 ajar (udev-worker)[1919]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:16 ajar accounts-daemon[1859]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:17 ajar dbus-broker-launch[2460]: Service file '/usr/share//dbus-1/services/org.knopwob.dunst.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 07:08:17 ajar dbus-broker-launch[2460]: Service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 07:08:17 ajar dbus-broker-launch[2460]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+Dec 29 07:08:17 ajar dbus-broker-launch[2460]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+Dec 29 07:08:17 ajar dbus-broker-launch[2460]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+Dec 29 07:08:17 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:08:17 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA-EGL: warning: failed to get driver name for fd -1\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA-EGL: warning: MESA-LOADER: failed to retrieve device information\nMESA-EGL: warning: failed to get driver name for fd -1\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA: info: could not get caps: Function not implemented\nMESA: error: vdrm_device_connect failed\nradv/amdgpu: failed to initialize device.\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA: info: could not get caps: Function not implemented\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA: info: could not get caps: Function not implemented\nMESA: error: vdrm_device_connect failed\nradv/amdgpu: failed to initialize device.\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA: error: ZINK: failed to choose pdev\n"
+Dec 29 07:08:18 ajar sddm-helper-start-wayland[2256]: "MESA-EGL: warning: egl: failed to create dri2 screen\n"
+Dec 29 07:08:18 ajar sddm-greeter-qt6[2337]: Member enabled of the object Button_QMLTYPE_11 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:08:18 ajar sddm-greeter-qt6[2337]: Member implicitWidth of the object Button_QMLTYPE_11 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:08:18 ajar sddm-greeter-qt6[2337]: Member implicitHeight of the object Button_QMLTYPE_11 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:08:26 ajar dbus-broker-launch[2678]: Service file '/usr/share//dbus-1/services/org.knopwob.dunst.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 07:08:26 ajar dbus-broker-launch[2678]: Service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 29 07:08:26 ajar dbus-broker-launch[2678]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+Dec 29 07:08:26 ajar dbus-broker-launch[2678]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+Dec 29 07:08:26 ajar dbus-broker-launch[2678]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+Dec 29 07:08:26 ajar accounts-daemon[1859]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:27 ajar sddm[1988]: Signal received: SIGTERM
+Dec 29 07:08:27 ajar sddm-helper[2020]: Signal received: SIGTERM
+Dec 29 07:08:27 ajar sddm-helper-start-wayland[2256]: Signal received: SIGTERM
+Dec 29 07:08:27 ajar sddm-greeter-qt6[2337]: Signal received: SIGTERM
+Dec 29 07:08:27 ajar sddm[1988]: Auth: sddm-helper exited with 3
+Dec 29 07:08:27 ajar sddm-helper[2735]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:27 ajar (udev-worker)[2726]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:27 ajar (udev-worker)[2728]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:28 ajar systemd[2659]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:08:28 ajar accounts-daemon[1859]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:28 ajar wireplumber[2896]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:08:28 ajar lxqt-policykit-agent[2840]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for ''")
+Dec 29 07:08:28 ajar waybar[2836]: module temperature: Disabling module "temperature", Can't open /sys/class/thermal/thermal_zone0/temp
+Dec 29 07:08:28 ajar waybar[2836]: No batteries.
+Dec 29 07:08:29 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:08:29 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:08:29 ajar systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 29 07:08:29 ajar systemd[1]: Failed to start tuned-ppd.service - PPD-to-TuneD API Translation Daemon.
+Dec 29 07:08:29 ajar waybar[2836]: Failed to query power-profiles-daemon via dbus: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.hadess.PowerProfiles': startup job failed
+Dec 29 07:09:30 ajar kate[3707]: Sonnet: No speller backends available!
+Dec 29 07:09:45 ajar kwalletd6[4261]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.74'
+Dec 29 07:09:45 ajar kwalletd6[4261]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:09:55 ajar ark[4724]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:09:55 ajar ark[4724]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:10:33 ajar kate[5076]: Sonnet: No speller backends available!
+Dec 29 07:10:47 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:10:48 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:10:48 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:10:59 ajar cupsd[5614]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:10:59 ajar cupsd[5614]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:11:15 ajar systemd[2659]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:11:15 ajar systemd[2659]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:11:20 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:11:20 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:11:20 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 07:08:28 ajar systemd[2659]: graphical-session.target - Current graphical user session is inactive.
+Dec 29 07:08:28 ajar systemd[2659]: Dependency failed for xdg-desktop-portal.service - Portal service.
+Dec 29 07:08:28 ajar systemd[2659]: xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed with result 'dependency'.
+Dec 29 07:08:28 ajar systemd[2659]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+Dec 29 07:08:28 ajar systemctl[2854]: Environment variable $XCURSOR_THEME not set, ignoring.
+Dec 29 07:08:28 ajar systemd[2659]: Starting uresourced.service - User resource assignment daemon...
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-user-dirs.service - User folders update...
+Dec 29 07:08:28 ajar systemd[2659]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+Dec 29 07:08:28 ajar systemd[2659]: Starting gvfs-daemon.service - Virtual filesystem service...
+Dec 29 07:08:28 ajar systemd[2659]: Finished xdg-user-dirs.service - User folders update.
+Dec 29 07:08:28 ajar systemd[2659]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+Dec 29 07:08:28 ajar systemd[2659]: Started gvfs-daemon.service - Virtual filesystem service.
+Dec 29 07:08:28 ajar assign-cgroups.[2837]: /usr/lib/python3.15/site-packages/i3ipc/connection.py:507: SyntaxWarning: 'break' in a 'finally' block
+Dec 29 07:08:28 ajar assign-cgroups.[2837]:   break
+Dec 29 07:08:28 ajar assign-cgroups.[2837]: /usr/lib/python3.15/site-packages/i3ipc/connection.py:510: SyntaxWarning: 'break' in a 'finally' block
+Dec 29 07:08:28 ajar assign-cgroups.[2837]:   break
+Dec 29 07:08:28 ajar systemd[2659]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+Dec 29 07:08:28 ajar systemd[2659]: Started uresourced.service - User resource assignment daemon.
+Dec 29 07:08:28 ajar systemd[2659]: Reached target graphical-session.target - Current graphical user session.
+Dec 29 07:08:28 ajar systemd[2659]: Reached target sway-session.target - Sway session.
+Dec 29 07:08:28 ajar systemd[2659]: Started pipewire.service - PipeWire Multimedia Service.
+Dec 29 07:08:28 ajar systemd[2659]: spice-vdagent.service - Spice guest session agent skipped, unmet condition check ConditionPathExists=/run/spice-vdagentd/spice-vdagent-sock
+Dec 29 07:08:28 ajar systemd[2659]: Started wireplumber.service - Multimedia Service Session Manager.
+Dec 29 07:08:28 ajar systemd[2659]: Started at-spi-dbus-bus.service - Accessibility services bus.
+Dec 29 07:08:28 ajar dbus-broker-launch[2903]: Ready
+Dec 29 07:08:28 ajar waybar[2836]: Using configuration file /etc/xdg/waybar/config.jsonc
+Dec 29 07:08:28 ajar waybar[2836]: Using CSS file /etc/xdg/waybar/style.css
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-desktop-portal.service - Portal service...
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-permission-store.service - sandboxed app permission store...
+Dec 29 07:08:28 ajar systemd[2659]: Started xdg-permission-store.service - sandboxed app permission store.
+Dec 29 07:08:28 ajar assign-cgroups.[2837]: INFO:assign-cgroups:compositor:2742 /user.slice/user-1000.slice/session-8.scope
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-document-portal.service - flatpak document portal service...
+Dec 29 07:08:28 ajar systemd[2659]: Started xdg-document-portal.service - flatpak document portal service.
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Dec 29 07:08:28 ajar wireplumber[2896]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:08:28 ajar systemd[2659]: Started dbus-:1.13-org.a11y.atspi.Registry@0.service.
+Dec 29 07:08:28 ajar systemd[2659]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Dec 29 07:08:28 ajar at-spi2-registryd[2958]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Dec 29 07:08:28 ajar wireplumber[2896]: [0:00:43.296604018] [2896]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2
+Dec 29 07:08:28 ajar systemd[2659]: Starting xdg-desktop-portal-wlr.service - Portal service (wlroots implementation)...
+Dec 29 07:08:28 ajar systemd[2659]: Started xdg-desktop-portal-wlr.service - Portal service (wlroots implementation).
+Dec 29 07:08:28 ajar systemd[2659]: Started xdg-desktop-portal.service - Portal service.
+Dec 29 07:08:28 ajar lxqt-policykit-agent[2840]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for ''")
+Dec 29 07:08:28 ajar systemd[2659]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Dec 29 07:08:28 ajar waybar[2836]: module temperature: Disabling module "temperature", Can't open /sys/class/thermal/thermal_zone0/temp
+Dec 29 07:08:28 ajar waybar[2836]: No batteries.
+Dec 29 07:08:28 ajar waybar[2836]: Tray: No ignore-list configured
+Dec 29 07:08:28 ajar waybar[2836]: Bar configured (width: 1280, height: 30) for output: Virtual-1
+Dec 29 07:08:29 ajar waybar[2836]: Host: Found 0 pre-registered SNI items
+Dec 29 07:08:29 ajar wait-sni-ready[2843]: INFO:wait-sni-host:Successfully waited for org.kde.StatusNotifierHost
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-ajar\x2dwelcome@autostart.service - Welcome to Ajar...
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-blueman@autostart.service - Blueman Applet...
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-geoclue\x2ddemo\x2dagent@autostart.service - Geoclue Demo agent...
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-lxqt\x2dpolicykit\x2dagent@autostart.service - PolicyKit Handler...
+Dec 29 07:08:29 ajar waybar[2836]: Failed to query power-profiles-daemon via dbus: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.hadess.PowerProfiles': startup job failed
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-nm\x2dapplet@autostart.service - NetworkManager Applet...
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-vboxclient@autostart.service - vboxclient...
+Dec 29 07:08:29 ajar systemd[2659]: Starting app-vmware\x2duser@autostart.service - VMware User Agent...
+Dec 29 07:08:29 ajar systemd[2659]: Started app-blueman@autostart.service - Blueman Applet.
+Dec 29 07:08:29 ajar systemd[2659]: Started app-ajar\x2dwelcome@autostart.service - Welcome to Ajar.
+Dec 29 07:08:29 ajar systemd[2659]: Started app-vboxclient@autostart.service - vboxclient.
+Dec 29 07:08:29 ajar systemd[2659]: Started app-vmware\x2duser@autostart.service - VMware User Agent.
+Dec 29 07:08:29 ajar vmware-user-suid-wrapper[3014]: vmware-user: VmCheck_IsVirtualWorld failed
+Dec 29 07:08:29 ajar vmware-user-suid-wrapper[3014]: vmware-user: failed to start vmware-user
+Dec 29 07:08:29 ajar systemd[2659]: app-lxqt\x2dpolicykit\x2dagent@autostart.service: Skipped due to 'exec-condition'.
+Dec 29 07:08:29 ajar systemd[2659]: Condition check resulted in app-lxqt\x2dpolicykit\x2dagent@autostart.service - PolicyKit Handler being skipped.
+Dec 29 07:08:29 ajar systemd[2659]: Started app-geoclue\x2ddemo\x2dagent@autostart.service - Geoclue Demo agent.
+Dec 29 07:08:29 ajar systemd[2659]: Started app-nm\x2dapplet@autostart.service - NetworkManager Applet.
+Dec 29 07:08:29 ajar systemd[2659]: Reached target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+Dec 29 07:08:29 ajar systemd[2659]: Reached target sway-xdg-autostart.target - XDG autostart for Sway session.
+Dec 29 07:08:29 ajar systemd[2659]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 29 07:08:29 ajar systemd[2659]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 29 07:08:29 ajar waybar[2836]: Host::itemRegistered called with service: :1.31/org/ayatana/NotificationItem/nm_applet
+Dec 29 07:08:29 ajar waybar[2836]: Host::itemRegistered called with service: :1.31/org/ayatana/NotificationItem/nm_applet
+Dec 29 07:08:29 ajar waybar[2836]: Tray::onAdd - item bus_name=':1.31', category='SystemServices', icon_name='nm-device-wired', title='Network'
+Dec 29 07:08:29 ajar blueman-applet[3003]: blueman-applet 07.08.29 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+Dec 29 07:08:29 ajar blueman-applet[3003]: blueman-applet 07.08.29 WARNING  PluginManager:153 __load_plugin: Not loading DhcpClient because its conflict has higher priority
+Dec 29 07:08:29 ajar blueman-applet[3003]: blueman-applet 07.08.29 WARNING  PluginManager:153 __load_plugin: Not loading PPPSupport because its conflict has higher priority
+Dec 29 07:08:29 ajar systemd[2659]: Starting obex.service - Bluetooth OBEX service...
+Dec 29 07:08:29 ajar blueman-applet[3003]: blueman-applet 07.08.29 WARNING  DiscvManager:122 update_menuitems: warning: Adapter is None
+Dec 29 07:08:29 ajar obexd[3122]: OBEX daemon 5.88
+Dec 29 07:08:29 ajar mpris-proxy[2677]: org.bluez.obex appeared
+Dec 29 07:08:29 ajar systemd[2659]: Started obex.service - Bluetooth OBEX service.
+Dec 29 07:08:29 ajar mpris-proxy[2677]: Bluetooth Obex Client /org/bluez/obex found
+Dec 29 07:08:53 ajar sshd-session[3201]: Received disconnect from 10.0.2.2 port 55110:11: disconnected by user
+Dec 29 07:08:53 ajar sshd-session[3201]: Disconnected from user tester 10.0.2.2 port 55110
+Dec 29 07:08:57 ajar sshd-session[3247]: Received disconnect from 10.0.2.2 port 48742:11: disconnected by user
+Dec 29 07:08:57 ajar sshd-session[3247]: Disconnected from user tester 10.0.2.2 port 48742
+Dec 29 07:09:02 ajar sshd-session[3289]: Received disconnect from 10.0.2.2 port 48744:11: disconnected by user
+Dec 29 07:09:02 ajar sshd-session[3289]: Disconnected from user tester 10.0.2.2 port 48744
+Dec 29 07:09:15 ajar systemd[2659]: ajar-theme-auto.service - Ajar Theme Center: switch light and dark in automatic mode skipped, unmet condition check ConditionPathExists=/var/home/tester/.config/ajar/theme.json
+Dec 29 07:09:29 ajar sshd-session[3329]: Received disconnect from 10.0.2.2 port 39572:11: disconnected by user
+Dec 29 07:09:29 ajar sshd-session[3329]: Disconnected from user tester 10.0.2.2 port 39572
+Dec 29 07:09:29 ajar sshd-session[3427]: Received disconnect from 10.0.2.2 port 45926:11: disconnected by user
+Dec 29 07:09:29 ajar sshd-session[3427]: Disconnected from user tester 10.0.2.2 port 45926
+Dec 29 07:09:30 ajar kate[3707]: Sonnet: No speller backends available!
+Dec 29 07:09:35 ajar systemd[2659]: Starting thunar.service - Thunar file manager...
+Dec 29 07:09:35 ajar systemd[2659]: Starting xfconfd.service - Xfce configuration service...
+Dec 29 07:09:35 ajar systemd[2659]: Started xfconfd.service - Xfce configuration service.
+Dec 29 07:09:35 ajar systemd[2659]: Started thunar.service - Thunar file manager.
+Dec 29 07:09:45 ajar systemd[2659]: Started dbus-:1.2-org.kde.kwalletd6@0.service.
+Dec 29 07:09:45 ajar systemd[2659]: Started dbus-:1.2-org.kde.secretservicecompat@0.service.
+Dec 29 07:09:45 ajar kwalletd6[4261]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.74'
+Dec 29 07:09:45 ajar kwalletd6[4261]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:09:55 ajar ark[4724]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:09:55 ajar ark[4724]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:10:33 ajar kate[5076]: Sonnet: No speller backends available!
+Dec 29 07:10:43 ajar sshd-session[3463]: Received disconnect from 10.0.2.2 port 45942:11: disconnected by user
+Dec 29 07:10:43 ajar sshd-session[3463]: Disconnected from user tester 10.0.2.2 port 45942
+Dec 29 07:10:45 ajar sshd-session[5257]: Received disconnect from 10.0.2.2 port 41846:11: disconnected by user
+Dec 29 07:10:45 ajar sshd-session[5257]: Disconnected from user tester 10.0.2.2 port 41846
+Dec 29 07:10:45 ajar sshd-session[5294]: Received disconnect from 10.0.2.2 port 41856:11: disconnected by user
+Dec 29 07:10:45 ajar sshd-session[5294]: Disconnected from user tester 10.0.2.2 port 41856
+Dec 29 07:11:15 ajar systemd[2659]: Starting grub-boot-success.service - Mark boot as successful...
+Dec 29 07:11:15 ajar grub2-set-bootflag[5686]: Creating tmpfile failed: Read-only file system
+Dec 29 07:11:15 ajar systemd[2659]: grub-boot-success.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 07:11:15 ajar systemd[2659]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:11:15 ajar systemd[2659]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:11:22 ajar sshd-session[5330]: Received disconnect from 10.0.2.2 port 41872:11: disconnected by user
+Dec 29 07:11:22 ajar sshd-session[5330]: Disconnected from user tester 10.0.2.2 port 41872
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:07 .
+drwxr-xr-x. 18 root root       3920 Dec 29 07:08 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:08 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:08 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:08 renderD128
