@@ -155,6 +155,10 @@ def main(argv=None):
         with open("/proc/cmdline") as f:
             if "ajar.rescue" not in f.read():
                 return 0
+        # The live USB's own welcome window ("Install Ajar") starts in the same
+        # session and would cover the Rescue window, so close it as it appears.
+        subprocess.Popen(["sh", "-c", "for i in $(seq 45); do pkill -x plasma-welcome; sleep 2; done"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     return window()
 
 

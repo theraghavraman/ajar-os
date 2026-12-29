@@ -209,14 +209,18 @@ def main() -> int:
         p = live.vm.qmp.screenshot(out / "10-installer-pick-disk.png")
         R.add("Installer window opens with no disk picked", unique_colors(p) > 300,
               "see 10-installer-pick-disk.png", required=False)
-        for keys in (["tab"], ["down"]):
-            live.vm.qmp.send_keys(keys)
-            time.sleep(1)
-        live.vm.qmp.screenshot(out / "11-installer-disk-picked.png")
-        live.vm.qmp.send_keys(["alt", "n"])
-        time.sleep(4)
-        live.vm.qmp.screenshot(out / "12-installer-how.png")
         live.run("pkill -f '[a]jar-installer'; true")
+        # Pictures of the later steps for the install guide. A preview opens the
+        # window already at that step and never installs anything.
+        for name, prev in (("11-installer-disk-picked", "disk:AJARTARGET"),
+                           ("12-installer-how", "how:AJARTARGET:erase"),
+                           ("12b-installer-how-beside", "how:AJARWINDOWS:beside"),
+                           ("12c-installer-confirm", "confirm:AJARTARGET:erase"),
+                           ("12d-installer-confirm-beside", "confirm:AJARWINDOWS:beside")):
+            live.run(f"({SESSION_ENV}; nohup ajar-installer --preview {prev} >/tmp/ajar-preview.log 2>&1 &); true")
+            time.sleep(20)
+            live.vm.qmp.screenshot(out / f"{name}.png")
+            live.run("pkill -f '[a]jar-installer'; sleep 2; true")
 
         # Nothing picked: stop without touching a disk
         b_before = win_state(live)

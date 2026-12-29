@@ -137,7 +137,10 @@ def confirm_text(disk, mode, encrypt):
 
 # --- The window ----------------------------------------------------------------
 
-def gui():
+def gui(preview=None):
+    """preview: {"page": "how"|"confirm", "serial": ..., "mode": ...} opens the
+    window already at that step, for the install guide's pictures. A preview
+    never installs: the last step only says so."""
     from PyQt6 import QtCore, QtGui, QtWidgets
 
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv[:1])
@@ -357,6 +360,10 @@ def gui():
         def initializePage(self):
             disk, how = self.wiz.disk(), self.wiz.page(1)
             self.wiz.button(QtWidgets.QWizard.WizardButton.BackButton).setEnabled(False)
+            if preview:
+                self._finished(False, "")
+                self.status.setText("This was a preview for pictures. Nothing was installed.")
+                return
             if how.mode() == "manual":
                 self.status.setText("Fedora's installer is open in its own window.")
                 import threading
@@ -394,6 +401,20 @@ def gui():
 
     w = Wizard()
     w.show()
+    if preview:
+        page = w.page(0)
+        for i in range(page.list.count()):
+            d = next((x for x in w.disks if x["path"] == page.list.item(i).data(QtCore.Qt.ItemDataRole.UserRole)), {})
+            if d.get("serial") == preview.get("serial"):
+                page.list.setCurrentRow(i)
+        if preview.get("page") in ("how", "confirm") and page.isComplete():
+            w.next()
+            how = w.page(1)
+            {"erase": how.erase, "beside": how.beside, "manual": how.manual}.get(
+                preview.get("mode", "erase"), how.erase).setChecked(True)
+            if preview.get("page") == "confirm" and how.isComplete():
+                w.next()
+                w.page(2).sure.setChecked(True)
     return app.exec()
 
 
@@ -402,7 +423,11 @@ def main(argv=None):
     p.add_argument("--list", action="store_true", help="show the disks and what is on them")
     p.add_argument("--json", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="test mode: print the kickstart instead of installing")
+    p.add_argument("--preview", metavar="PAGE:SERIAL:MODE", help=argparse.SUPPRESS)
     a = p.parse_args(argv)
+    if a.preview:
+        page, serial, mode = (a.preview.split(":") + ["", "", ""])[:3]
+        return gui({"page": page, "serial": serial, "mode": mode or "erase"})
     if a.list:
         disks = di.disks()
         if a.json:

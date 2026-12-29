@@ -634,9 +634,12 @@ def rescue_test(R, iso, ovmf, work, target, bystander, key, shots, vars_installe
             s.send("\n")
             s.expect(r"\$ ", timeout=60)
         rc, _ = s.run("timeout 900 bash -c 'until pgrep -f [a]jar-rescue >/dev/null; do sleep 5; done'", timeout=960)
-        time.sleep(25)
+        time.sleep(40)
         png = vm.qmp.screenshot(shots / "07-rescue-window.png")
         R.add("Rescue: the Rescue Ajar window opens by itself", rc == 0, f"{unique_colors(png)} colours on screen")
+        _, out = s.run("pgrep -x plasma-welcome >/dev/null && echo W-OPEN-$((2*3)) || echo W-CLOSED-$((2*3))", timeout=60)
+        R.add("Rescue: the live USB's install window doesn't cover the Rescue window", "W-CLOSED-6" in out,
+              out.strip()[-200:])
         H = "sudo /usr/libexec/ajar/rescue-system"
         rc, out = s.run(f"{H} --find", timeout=600)
         found = _json_from(out) or {}
