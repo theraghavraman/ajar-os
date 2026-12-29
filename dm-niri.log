@@ -1,0 +1,302 @@
+DM unit: sddm
+Dec 29 07:08:16 ajar systemd[1]: Starting ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch...
+Dec 29 07:08:17 ajar systemd[1]: Finished ajar-desktop-settings.service - Ajar: keep each desktop's own look settings after a desktop switch.
+Dec 29 07:08:30 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:30 ajar sddm[1994]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 07:08:30 ajar sddm-helper[2022]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:30 ajar sddm-helper[2022]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=966) by (uid=0)
+Dec 29 07:08:40 ajar systemd[1]: Stopping sddm.service - Simple Desktop Display Manager...
+Dec 29 07:08:40 ajar sddm[1994]: Signal received: SIGTERM
+Dec 29 07:08:41 ajar sddm[1994]: Auth: sddm-helper exited with 3
+Dec 29 07:08:41 ajar systemd[1]: sddm.service: Deactivated successfully.
+Dec 29 07:08:41 ajar systemd[1]: Stopped sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:41 ajar systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 29 07:08:41 ajar sddm-helper[2401]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:41 ajar sddm-helper[2401]: pam_unix(sddm-autologin:session): session opened for user tester(uid=1000) by tester(uid=0)
+Dec 29 07:08:41 ajar sddm-helper[2401]: Starting Wayland user session: "/etc/sddm/wayland-session" "niri-session"
+===
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:45 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:46 Failed to resolve group 'tty', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:49 Failed to resolve group 'kmem', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:51 Failed to resolve group 'input', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:54 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:55 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:56 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:57 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:58 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:59 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:61 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:62 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:63 Failed to resolve group 'render', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:65 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:66 Failed to resolve group 'sgx', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:71 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:82 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:83 Failed to resolve group 'audio', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+Dec 29 07:08:04 fedora systemd-udevd[369]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+Dec 29 07:08:11 ajar kernel: kauditd_printk_skb: 49 callbacks suppressed
+Dec 29 07:08:16 ajar (udev-worker)[676]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:16 ajar kernel: kauditd_printk_skb: 40 callbacks suppressed
+Dec 29 07:08:16 ajar systemd-tmpfiles[723]: "/home" already exists and is not a directory.
+Dec 29 07:08:16 ajar systemd-tmpfiles[723]: "/srv" already exists and is not a directory.
+Dec 29 07:08:16 ajar systemd-tmpfiles[723]: "/root" already exists and is not a directory.
+Dec 29 07:08:16 ajar systemd-tmpfiles[723]: fchmod() of / failed: Read-only file system
+Dec 29 07:08:28 ajar systemd[1]: mcelog.service: Failed with result 'exit-code'.
+Dec 29 07:08:29 ajar accounts-daemon[1837]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:30 ajar sddm[1994]: The configured theme "01-breeze-fedora" doesn't exist, using the embedded theme instead
+Dec 29 07:08:30 ajar sddm-helper[2022]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:30 ajar (udev-worker)[1923]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "Date: 2026-12-29 UTC\n[07:08:30.964] weston 15.0.2\n               https://wayland.freedesktop.org\n               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/\n               Build: 15.0.2\n[07:08:30.964] Command line: /usr/bin/weston --shell=kiosk\n[07:08:30.964] OS: Linux, 7.3.8-300.fc45.x86_64, #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026, x86_64\n[07:08:30.964] Flight recorder: enabled, scopes subscribed: log\n"
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "[07:08:30.964] Starting with no config file.\n[07:08:30.964] Output repaint window is 7 ms maximum.\n[07:08:30.965] Loading module '/usr/lib64/libweston-15/drm-backend.so'\n"
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "[07:08:30.966] initializing drm backend\n[07:08:30.966] Trying libseat launcher...\n"
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "[07:08:30.966] [libseat/backend/seatd.c:64] Could not connect to socket /run/seatd.sock: No such file or directory\n[07:08:30.966] [libseat/libseat.c:76] Backend 'seatd' failed to open seat, skipping\n"
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "[07:08:30.969] [libseat/libseat.c:73] Seat opened with backend 'logind'\n[07:08:30.969] libseat: session control granted\n"
+Dec 29 07:08:30 ajar sddm-helper-start-wayland[2084]: "[07:08:30.971] using /dev/dri/card1\n[07:08:30.971] DRM: supports atomic modesetting\n[07:08:30.971] DRM: does not support GBM modifiers\n[07:08:30.971] DRM: does not support Atomic async page flip\n[07:08:30.971] DRM: supports picture aspect ratio\n"
+Dec 29 07:08:31 ajar accounts-daemon[1837]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.184] Loading module '/usr/lib64/libweston-15/gl-renderer.so'\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.192] Using rendering device: /dev/dri/renderD128\n[07:08:32.192] EGL version: 1.5\n[07:08:32.192] EGL vendor: Mesa Project\n[07:08:32.192] EGL client APIs: OpenGL OpenGL_ES \n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.192] EGL features:\n               EGL Wayland extension: no\n               context priority: no\n               buffer age: yes\n               partial update: no\n               swap buffers with damage: no\n               configless context: yes\n               surfaceless context: yes\n               dmabuf support: modifiers\n               fence sync: yes (native, wait)\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.202] GL version: OpenGL ES 3.2 Mesa 26.2.8\n[07:08:32.202] GLSL version: OpenGL ES GLSL ES 3.20\n[07:08:32.202] GL vendor: Mesa\n[07:08:32.202] GL renderer: virgl (LLVMPIPE (LLVM 22.1.2, 256 bits))\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.234] GL ES 3.2 - renderer features:\n               read-back format: ARGB8888\n               glReadPixels supports y-flip: yes\n               glReadPixels supports PBO: yes\n               wl_shm 10 bpc formats: yes\n               wl_shm 16 bpc formats: yes\n               wl_shm half-float formats: yes\n               internal R and RG formats: yes\n               OES_EGL_image_external: yes\n               GPU timeline: yes\n               Texture immutability: yes\n               Required precision: yes\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.234] Using GL renderer\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.262] event4  - QEMU Virtio Tablet: is tagged by udev as: Mouse\n[07:08:32.262] event4  - QEMU Virtio Tablet: emulating high-resolution scroll wheel events.\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.263] event4  - QEMU Virtio Tablet: device is a pointer\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.264] event0  - Power Button: is tagged by udev as: Keyboard\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.264] event0  - Power Button: device is a keyboard\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.266] event1  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.266] event1  - AT Translated Set 2 keyboard: device is a keyboard\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.268] event3  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n[07:08:32.268] event3  - VirtualPS/2 VMware VMMouse: emulating high-resolution scroll wheel events.\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.268] event3  - VirtualPS/2 VMware VMMouse: device is a pointer\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.270] event2  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.270] event2  - VirtualPS/2 VMware VMMouse: device is a pointer\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.272] event5  - PC Speaker: not tagged as supported input device\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.273] event5  - not using input device '/dev/input/event5'\n[07:08:32.273] libinput: configuring device \"QEMU Virtio Tablet\".\n[07:08:32.273] input device event4 has no enabled output associated (none named), skipping calibration for now.\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.295] libinput: configuring device \"Power Button\".\n[07:08:32.295] libinput: configuring device \"AT Translated Set 2 keyboard\".\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.295] libinput: configuring device \"VirtualPS/2 VMware VMMouse\".\n[07:08:32.295] libinput: configuring device \"VirtualPS/2 VMware VMMouse\".\n[07:08:32.295] input device event2 has no enabled output associated (none named), skipping calibration for now.\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] DRM: EDID for the following head fails conformity:\nBlock 1, CTA-861 Extension Block:\n  Padding: Contains non-zero bytes.\n\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] DRM: head 'Virtual-1' found, connector 41 is connected, EDID make 'Red Hat, Inc.', model 'QEMU Monitor', serial ''\n               Supported EOTF modes: SDR\n               Supported colorimetry modes: default\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "               Supported VRR modes: (none), \n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Registered plugin API 'weston_drm_output_api_v1' of size 40\n[07:08:32.296] Registered plugin API 'weston_drm_virtual_output_api_v2' of size 48\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Color manager: no-op\n                 protocol support: no\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Setting output 'Virtual-1' to color AUTO format\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Output 'Virtual-1' attempts EOTF mode SDR and colorimetry mode default.\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Output 'Virtual-1' using color profile: stock sRGB color profile\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.296] Chosen EGL config details: id:  61 rgba: 8 8 8 0 buf: 24 dep:  0 stcl: 0 int: 1-1 type: win val: fix vis_id: XRGB8888 (0x34325258)\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.297] Output Virtual-1 (crtc 40) video modes:\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "               1280x800@75.0, preferred, current, 107.3 MHz\n               5120x2160@50.0 64:27, 742.5 MHz\n               4096x2160@50.0 256:135, 594.0 MHz\n               3840x2160@60.0 16:9, 594.0 MHz\n               3840x2160@59.9 16:9, 593.4 MHz\n               3840x2160@50.0 16:9, 594.0 MHz\n               1920x1440@60.0, 234.0 MHz\n               2560x1080@50.0 64:27, 185.6 MHz\n               1856x1392@60.0, 218.2 MHz\n               1792x1344@60.0, 204.8 MHz\n               2048x1152@60.0, 162.0 MHz\n               1920x1200@59.9, 193.2 MHz\n               1920x1080@60.0, 148.5 MHz\n               1920x1080@50.0 16:9, 148.5 MHz\n               1600x1200@60.0, 162.0 MHz\n               1680x1050@60.0, 146.2 MHz\n               1400x1050@60.0, 121.8 MHz\n               1280x1024@60.0, 108.0 MHz\n               1440x900@59.9, 106.5 MHz\n               1280x960@60.0, 108.0 MHz\n               1360x768@60.0, 85.5 MHz\n               1280x768@59.9, 79.5 MHz\n               1024x768@60.0, 65.0 MHz\n               800x600@60.3, 40.0 MHz\n               640x480@60.0 4:3, 25.2 MHz\n               640x480@59.9, 25.2 MHz\n[07:08:32.297] associating input device event4 with output Virtual-1 (none by udev)\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.297] associating input device event0 with output Virtual-1 (none by udev)\n[07:08:32.297] associating input device event1 with output Virtual-1 (none by udev)\n[07:08:32.297] associating input device event3 with output Virtual-1 (none by udev)\n[07:08:32.297] associating input device event2 with output Virtual-1 (none by udev)\n"
+Dec 29 07:08:32 ajar sddm-helper-start-wayland[2084]: "[07:08:32.297] Output 'Virtual-1' enabled with head(s) Virtual-1\n[07:08:32.297] Compositor capabilities:\n               arbitrary surface rotation: yes\n               screen capture uses y-flip: yes\n               cursor planes: yes\n               arbitrary resolutions: no\n               view mask clipping: yes\n               explicit sync: yes\n               color operations: yes\n               color representation: yes\n               presentation clock: CLOCK_MONOTONIC, id 1\n               presentation clock resolution: 0.000000001 s\n[07:08:32.298] Loading module '/usr/lib64/weston/kiosk-shell.so'\n"
+Dec 29 07:08:32 ajar dbus-broker-launch[2135]: Service file '/usr/share//dbus-1/services/fr.emersion.mako.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 07:08:32 ajar sddm-greeter-qt6[2131]: Member enabled of the object ImageButton_QMLTYPE_11 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 29 07:08:39 ajar dbus-broker-launch[2342]: Service file '/usr/share//dbus-1/services/fr.emersion.mako.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 07:08:39 ajar accounts-daemon[1837]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:40 ajar sddm[1994]: Signal received: SIGTERM
+Dec 29 07:08:40 ajar sddm-helper[2022]: Signal received: SIGTERM
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: Signal received: SIGTERM
+Dec 29 07:08:40 ajar sddm-greeter-qt6[2131]: Signal received: SIGTERM
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.915] caught signal 15\n"
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.915] event4  - QEMU Virtio Tablet: device removed\n"
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.916] event0  - Power Button: device removed\n"
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.917] event1  - AT Translated Set 2 keyboard: device removed\n"
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.917] event3  - VirtualPS/2 VMware VMMouse: device removed\n"
+Dec 29 07:08:40 ajar sddm-helper-start-wayland[2084]: "[07:08:40.918] event2  - VirtualPS/2 VMware VMMouse: device removed\n"
+Dec 29 07:08:41 ajar sddm[1994]: Auth: sddm-helper exited with 3
+Dec 29 07:08:41 ajar sddm-helper[2401]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+                                        Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+                                        If this causes problems, reconfigure your locale. See the locale(1) manual
+                                        for more information.
+Dec 29 07:08:41 ajar (udev-worker)[2390]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:41 ajar (udev-worker)[2395]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 29 07:08:41 ajar accounts-daemon[1837]: Unable to open /etc/tcb: No such file or directory
+Dec 29 07:08:41 ajar wireplumber[2545]: spa.bluez5: BlueZ system service is not available
+Dec 29 07:08:43 ajar python3[2596]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 07:10:18 ajar kate[3952]: Sonnet: No speller backends available!
+Dec 29 07:10:33 ajar kwalletd6[4492]: QDBusConnection: name 'org.kde.secretservicecompat' had owner '' but we thought it was ':1.79'
+Dec 29 07:10:33 ajar kwalletd6[4492]: Error reading label: QDBusError("org.freedesktop.DBus.Error.UnknownInterface", "Interface 'org.freedesktop.Secret.Collection' was not found")
+Dec 29 07:10:38 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: No last focused toplevel, cannot focus window Window { res_id: 4194305 }
+Dec 29 07:10:43 ajar ark[4948]: QObject::disconnect: wildcard call disconnects from destroyed signal of KToggleAction::show-infopanel
+Dec 29 07:10:43 ajar ark[4948]: Failed to check which JobView API is supported "The name is not activatable"
+Dec 29 07:10:44 ajar systemd[2323]: grub-boot-success.service: Failed with result 'exit-code'.
+Dec 29 07:10:44 ajar systemd[2323]: Failed to start grub-boot-success.service - Mark boot as successful.
+Dec 29 07:10:49 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: No last focused toplevel, cannot focus window Window { res_id: 4194333 }
+Dec 29 07:10:53 ajar kate[5426]: Sonnet: No speller backends available!
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: No last focused toplevel, cannot focus window Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:11:07 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:11:07 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+Dec 29 07:11:20 ajar cupsd[5966]: No limit for Set-Printer-Attributes defined in policy default - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:11:20 ajar cupsd[5966]: No limit for Set-Printer-Attributes defined in policy authenticated - using CUPS-Add-Modify-Printers's policy.
+Dec 29 07:11:38 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+Dec 29 07:11:38 ajar kernel: I/O error, dev sr0, sector 0 op 0x0:(READ) flags 0x800000 phys_seg 8 prio class 2
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 0, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 1, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 2, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 3, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 4, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 5, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 6, async page read
+Dec 29 07:11:38 ajar kernel: Buffer I/O error on dev sr0, logical block 7, async page read
+===
+package xorg-x11-server-Xorg is not installed
+===
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 4194305 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 4194307 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: unmapping Window { res_id: 4195603 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 4195603 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 4194316 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: unmapping Window { res_id: 4194333 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: ChangeProperty failed (Window { res_id: 0 }: X(Window(ValueError { response_type: 0, error_code: 3, sequence: 246, bad_value: 0, minor_opcode: 0, major_opcode: 18, pad: 1 }), Some("x::ChangeProperty")))
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 4194333 }
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: deleting (surface 23)
+Dec 29 07:10:53 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: deleting (surface 29)
+Dec 29 07:10:53 ajar kate[5426]: Sonnet: No speller backends available!
+Dec 29 07:11:03 ajar sshd-session[3666]: Received disconnect from 10.0.2.2 port 42032:11: disconnected by user
+Dec 29 07:11:03 ajar sshd-session[3666]: Disconnected from user tester 10.0.2.2 port 42032
+Dec 29 07:11:05 ajar sshd-session[5606]: Received disconnect from 10.0.2.2 port 42760:11: disconnected by user
+Dec 29 07:11:05 ajar sshd-session[5606]: Disconnected from user tester 10.0.2.2 port 42760
+Dec 29 07:11:05 ajar sshd-session[5643]: Received disconnect from 10.0.2.2 port 45334:11: disconnected by user
+Dec 29 07:11:05 ajar sshd-session[5643]: Disconnected from user tester 10.0.2.2 port 45334
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 251, parent: Window { res_id: 1022 }, window: Window { res_id: 8388609 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 252, parent: Window { res_id: 1022 }, window: Window { res_id: 10485761 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 253, parent: Window { res_id: 1022 }, window: Window { res_id: 10485762 }, x: 0, y: 0, width: 166, height: 45, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 254, parent: Window { res_id: 1022 }, window: Window { res_id: 10485763 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 10485762 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 10485762 } WindowDims { x: 3, y: 22, width: 160, height: 20 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 257, parent: Window { res_id: 1022 }, window: Window { res_id: 12582913 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Got selection request for target TARGETS (selection: CLIPBOARD)
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 264, parent: Window { res_id: 1022 }, window: Window { res_id: 10485764 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 265, parent: Window { res_id: 1022 }, window: Window { res_id: 10485765 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 266, parent: Window { res_id: 1022 }, window: Window { res_id: 10485766 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 267, parent: Window { res_id: 1022 }, window: Window { res_id: 10485767 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 268, parent: Window { res_id: 1022 }, window: Window { res_id: 8388610 }, x: 0, y: 0, width: 116, height: 27, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 8388610 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 8388610 } WindowDims { x: 3, y: 22, width: 110, height: 2 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388610 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 271, parent: Window { res_id: 1022 }, window: Window { res_id: 6291457 }, x: 0, y: 0, width: 960, height: 600, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 272, parent: Window { res_id: 1022 }, window: Window { res_id: 6291458 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 6291457 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 6291457 } WindowDims { x: 4, y: 23, width: 952, height: 573 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 275, parent: Window { res_id: 1022 }, window: Window { res_id: 8388609 }, x: 487, y: 347, width: 306, height: 106, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 276, parent: Window { res_id: 1022 }, window: Window { res_id: 8388610 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 8388609 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 8388609 } WindowDims { x: 490, y: 369, width: 300, height: 81 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: requested to map Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: setting Window { res_id: 8388609 } hints WmNormalHints { min_size: Some(WinSize { width: 300, height: 81 }), max_size: Some(WinSize { width: 300, height: 81 }) }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: setting Window { res_id: 8388609 } decorations Decorations(Border | TitleBar)
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 8388609 } set to Toplevel - properties: override_redirect: false, has_transient_for: false, window_types: ["_NET_WM_WINDOW_TYPE_NORMAL"], motif_wm_hints: Some(Hints { functions: Some(Functions(Move)), decorations: Some(Decorations(Border | TitleBar)) }), wm_class: Some("wineboot.exe"), wm_normal_hints: Some(WmNormalHints { min_size: Some(WinSize { width: 300, height: 81 }), max_size: Some(WinSize { width: 300, height: 81 }) })
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: mapping Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: changed property "WM_STATE" for Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new surface (wl_surface@30[0])
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: associate wl_surface@30[0] with Window { res_id: 8388609 } (serial SurfaceSerial([4, 0]))
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: creating toplevel for Window { res_id: 8388609 } fullscreen: false
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: No last focused toplevel, cannot focus window Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: wl_surface@30[0] scale factor: 1
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: wl_surface@30[0] viewport: 300x81
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: configuring toplevel wl_surface@30[0] 300x81, []
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: configuring wl_surface@30[0] (Window { res_id: 8388609 }): 0x0, 300x56
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: wl_surface@30[0] viewport: 300x56
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: wl_surface@30[0] entered wl_output@10[0]
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: configuring toplevel wl_surface@30[0] 300x106, [4, 0, 0, 0]
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: configuring wl_surface@30[0] (Window { res_id: 8388609 }): 0x0, 300x81
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: wl_surface@30[0] viewport: 300x81
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: focusing (take_focus=false) window Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: set Virtual-1 as primary output
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Clipboard set from Wayland
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 304, parent: Window { res_id: 1022 }, window: Window { res_id: 8388611 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: changed property "WM_STATE" for Window { res_id: 8388609 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Got selection request for target TARGETS (selection: CLIPBOARD)
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 6291457 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 6291458 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: pointer entering wl_surface@30[0] (96 1)
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 326, parent: Window { res_id: 1022 }, window: Window { res_id: 14680065 }, x: 0, y: 0, width: 960, height: 600, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 327, parent: Window { res_id: 1022 }, window: Window { res_id: 14680066 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 14680065 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:07 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 14680065 } WindowDims { x: 4, y: 23, width: 952, height: 573 }
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 14680065 }
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 14680066 }
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 330, parent: Window { res_id: 1022 }, window: Window { res_id: 14680065 }, x: 0, y: 0, width: 960, height: 600, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 331, parent: Window { res_id: 1022 }, window: Window { res_id: 14680066 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 14680065 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:21 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 14680065 } WindowDims { x: 4, y: 30, width: 952, height: 566 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: unmapping Window { res_id: 8388609 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: ChangeProperty failed (Window { res_id: 0 }: X(Window(ValueError { response_type: 0, error_code: 3, sequence: 340, bad_value: 0, minor_opcode: 0, major_opcode: 18, pad: 1 }), Some("x::ChangeProperty")))
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388611 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388610 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: deleting (surface 30)
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388609 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 14680065 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 14680066 }
+Dec 29 07:11:30 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 352, parent: Window { res_id: 1022 }, window: Window { res_id: 6291457 }, x: -20, y: -20, width: 10, height: 10, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:32 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485767 }
+Dec 29 07:11:32 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485766 }
+Dec 29 07:11:32 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485765 }
+Dec 29 07:11:32 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485764 }
+Dec 29 07:11:35 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 12582913 }
+Dec 29 07:11:35 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485761 }
+Dec 29 07:11:35 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485762 }
+Dec 29 07:11:35 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485763 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 353, parent: Window { res_id: 1022 }, window: Window { res_id: 8388609 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 354, parent: Window { res_id: 1022 }, window: Window { res_id: 8388610 }, x: 0, y: 0, width: 166, height: 52, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 355, parent: Window { res_id: 1022 }, window: Window { res_id: 8388611 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Window { res_id: 8388610 } request: X | Y | WIDTH | HEIGHT | STACK_MODE
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Reconfiguring Window { res_id: 8388610 } WindowDims { x: 3, y: 29, width: 160, height: 20 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 358, parent: Window { res_id: 1022 }, window: Window { res_id: 8388612 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 359, parent: Window { res_id: 1022 }, window: Window { res_id: 8388613 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 360, parent: Window { res_id: 1022 }, window: Window { res_id: 8388614 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 361, parent: Window { res_id: 1022 }, window: Window { res_id: 8388615 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: true, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: new window: CreateNotifyEvent { response_type: 16, pad: 1, sequence: 362, parent: Window { res_id: 1022 }, window: Window { res_id: 10485761 }, x: 0, y: 0, width: 1, height: 1, border_width: 0, override_redirect: false, pad: 1 }
+Dec 29 07:11:39 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: Got selection request for target TARGETS (selection: CLIPBOARD)
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388615 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388614 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388613 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388612 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 10485761 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388609 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388610 }
+Dec 29 07:11:40 ajar xwayland-satell[3786]: ajar xwayland-satellite[3786]: destroying window Window { res_id: 8388611 }
+Dec 29 07:11:41 ajar sshd-session[5679]: Received disconnect from 10.0.2.2 port 45338:11: disconnected by user
+Dec 29 07:11:41 ajar sshd-session[5679]: Disconnected from user tester 10.0.2.2 port 45338
+Dec 29 07:11:43 ajar systemd[2323]: Starting ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in...
+Dec 29 07:11:43 ajar systemd[2323]: Finished ajar-backup.service - Ajar Backup: back up personal files when the backup drive is plugged in.
+total 0
+drwxr-xr-x.  3 root root        100 Dec 29 07:08 .
+drwxr-xr-x. 18 root root       3920 Dec 29 07:08 ..
+drwxr-xr-x.  2 root root         80 Dec 29 07:08 by-path
+crw-rw----+  1 root video  226,   1 Dec 29 07:11 card1
+crw-rw-rw-.  1 root render 226, 128 Dec 29 07:11 renderD128
