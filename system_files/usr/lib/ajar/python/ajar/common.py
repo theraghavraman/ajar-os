@@ -119,7 +119,23 @@ def _desktop_quote(arg):
     if re.fullmatch(r"[A-Za-z0-9_./:=+,@%-]+", arg) and "%" not in arg:
         return arg
     inner = re.sub(r'(["`$\\])', r"\\\1", arg)
-    return '"' + inner.replace("\\", "\\\\") + '"'
+    inner = inner.replace("\\", "\\\\")
+    # line breaks inside an argument use the string escapes, so Exec stays one line
+    inner = inner.replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    return '"' + inner + '"'
+
+
+# Characters that end a line for some desktop-file reader, or are invisible
+# control characters: never written inside a value.
+_VALUE_BREAKS = re.compile("[\x00-\x1f\x7f\x85\u2028\u2029]")
+_KEY = re.compile(r"[A-Za-z0-9-]+(\[[A-Za-z0-9_@.]+\])?")
+
+
+def _desktop_value(value):
+    """A free-text value (Name, Comment, Icon, ...) as one safe line: control
+    characters and line breaks become spaces, so a value can never start a new
+    key, and backslashes are escaped as the Desktop Entry spec asks."""
+    return _VALUE_BREAKS.sub(" ", str(value)).replace("\\", "\\\\")
 
 
 def exec_line(args):
@@ -131,15 +147,19 @@ def write_menu_entry(entry_id, name, args, icon=None, comment=None,
     """Write ~/.local/share/applications/<entry_id>.desktop and return its path."""
     ensure_dirs()
     path = os.path.join(APPS_MENU, entry_id + ".desktop")
-    lines = ["[Desktop Entry]", "Type=Application", f"Name={name}",
-             f"Exec={exec_line(args)}", f"Categories={categories}",
-             "X-Ajar-Installed=true"]
+    fields = [("Type", "Application"), ("Name", name), ("Categories", categories),
+              ("X-Ajar-Installed", "true")]
     if icon:
-        lines.append(f"Icon={icon}")
+        fields.append(("Icon", icon))
     if comment:
-        lines.append(f"Comment={comment}")
+        fields.append(("Comment", comment))
     for k, v in (extra or {}).items():
-        lines.append(f"{k}={v}")
+        if not _KEY.fullmatch(k) or k in ("Exec", "TryExec", "Type"):
+            raise ValueError(f"not an allowed desktop entry key: {k!r}")
+        fields.append((k, v))
+    lines = ["[Desktop Entry]"] + [f"{k}={_desktop_value(v)}" for k, v in fields]
+    # Exec is built by exec_line(), which does its own (spec) escaping
+    lines.insert(3, f"Exec={exec_line(args)}")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")
     refresh_menu()
