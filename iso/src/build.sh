@@ -157,6 +157,24 @@ XKBLAYOUT=us
 XKBMODEL=pc105
 VC
 cat /etc/vconsole.conf
+# The first VM run still showed "X11 Layout: (unset)" with the files above in
+# place, so the live session also sets it through localed once at start-up,
+# only while it is still unset (a layout chosen later is left alone).
+cat >/etc/systemd/system/ajar-live-keyboard.service <<'UNIT'
+[Unit]
+Description=Give the Ajar live USB a keyboard layout
+After=dbus.socket systemd-localed.service
+Before=display-manager.service
+ConditionPathExists=/run/initramfs/live
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'localectl status | grep -Eq "X11 Layout: [a-z]" || localectl set-x11-keymap us pc105'
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable ajar-live-keyboard.service
 install -d -m 755 /etc/X11/xorg.conf.d
 cat >/etc/X11/xorg.conf.d/00-keyboard.conf <<'XKB'
 # Written by Ajar's live USB build; "localectl set-x11-keymap" rewrites it.
