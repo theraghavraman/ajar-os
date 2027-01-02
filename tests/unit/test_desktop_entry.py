@@ -61,7 +61,7 @@ def test_fuzz_values(common):
         ks = keys(path)
         want = ["Type", "Name", "Exec", "Categories", "X-Ajar-Installed"] + (["Comment"] if name else [])
         assert sorted(ks) == sorted(want), repr(name)
-        assert common.tokenize_exec(common.read_desktop(path)["Exec"]) == ["/bin/app", name] or "%" in name
+        assert common.split_exec(common.read_desktop(path)["Exec"]) == ["/bin/app", name]
 
 
 def test_fuzz_exec_round_trip(common):
@@ -75,3 +75,31 @@ def test_fuzz_exec_round_trip(common):
         line = common.exec_line(args)
         assert "\n" not in line and "\r" not in line, repr(args)
         assert common.tokenize_exec(line) == args, repr(args)
+
+
+# ---- AJAR-10: a literal % in a command is written as %% ---------------------
+
+def test_percent_is_doubled(common):
+    line = common.exec_line(["/opt/100%/app", "--zoom=50%", "%f"])
+    assert "%f" not in line.replace("%%", "")      # no field code left for the launcher
+    assert line.count("%%") == 3
+    assert common.split_exec(line) == ["/opt/100%/app", "--zoom=50%", "%f"]
+
+
+def test_percent_round_trip_through_file(common, tmp_path):
+    path = common.write_menu_entry("p", "App", ["/opt/100% sure/app", "%U"])
+    value = common.read_desktop(path)["Exec"]
+    assert common.split_exec(value) == ["/opt/100% sure/app", "%U"]
+    assert common.exec_with_file(value, "/tmp/a b") == ["/opt/100% sure/app", "%U", "/tmp/a b"]
+
+
+def test_fuzz_exec_round_trip_with_percent(common):
+    rnd = random.Random(10)
+    alphabet = string.ascii_letters + " \"'`$\\\n%fFuU;"
+    for i in range(5000):
+        args = ["".join(rnd.choice(alphabet) for _ in range(rnd.randint(1, 10)))
+                for _ in range(rnd.randint(1, 4))]
+        line = common.exec_line(args)
+        assert common.split_exec(line) == args, repr(args)
+        # what the launcher sees: every % is part of a %% pair
+        assert "%" not in common._unescape_string(line).replace("%%", ""), repr(args)

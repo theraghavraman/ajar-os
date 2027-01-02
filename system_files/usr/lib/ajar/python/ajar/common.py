@@ -114,9 +114,11 @@ def warning_text(path):
 # --- Menu entries --------------------------------------------------------
 
 def _desktop_quote(arg):
-    # Desktop Entry spec: quote each argument, escape " ` $ \ inside quotes,
+    # Desktop Entry spec: a literal % is written %% (a single % starts a field
+    # code such as %f); quote each argument, escape " ` $ \ inside quotes,
     # then escape backslashes again because Exec is a string value.
-    if re.fullmatch(r"[A-Za-z0-9_./:=+,@%-]+", arg) and "%" not in arg:
+    arg = arg.replace("%", "%%")
+    if re.fullmatch(r"[A-Za-z0-9_./:=+,@-]+", arg):
         return arg
     inner = re.sub(r'(["`$\\])', r"\\\1", arg)
     inner = inner.replace("\\", "\\\\")
@@ -238,8 +240,10 @@ def tokenize_exec(exec_value):
 
 
 def split_exec(exec_value):
-    """Arguments of an Exec value, without field codes such as %f."""
-    return [p for p in tokenize_exec(exec_value) if not re.fullmatch(r"%[fFuUdDnNickvm]", p)]
+    """Arguments of an Exec value, without field codes such as %f, and with
+    %% turned back into a literal %."""
+    return [p.replace("%%", "%") for p in tokenize_exec(exec_value)
+            if not re.fullmatch(r"%[fFuUdDnNickvm]", p)]
 
 
 def exec_with_file(exec_value, path):
