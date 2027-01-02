@@ -113,8 +113,9 @@ def field(text, name):
 def live_checks(live, R, out):
     rc, loc = live.run("localectl status")
     rc2, files = live.run("for f in /etc/vconsole.conf /etc/locale.conf /etc/X11/xorg.conf.d/00-keyboard.conf; do "
-                          "echo \"== $f\"; ls -lZ $f; cat $f; done; systemctl status ajar-live-keyboard.service "
-                          "--no-pager | head -8; journalctl -b -u systemd-localed --no-pager | tail -5")
+                          "echo \"== $f\"; ls -lZ $f; cat $f; done; cat ~/.config/kxkbrc; pgrep -af ajar-welcome; "
+                          "journalctl -b -u systemd-localed --no-pager | tail -5; journalctl --user -b --no-pager "
+                          "| grep -i -E 'kxkb|keyboard|ajar-live' | tail -10")
     (out / "live-localectl.txt").write_text(loc + "\n\n" + files)
     layout, lang = field(loc, "X11 Layout"), field(loc, "System Locale")
     R.add("AJAR-07: the live USB has a keyboard layout and a language from the first boot",

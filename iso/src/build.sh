@@ -163,18 +163,22 @@ XKBLAYOUT=us
 XKBMODEL=pc105
 VC
 cat /etc/vconsole.conf
-# The VM runs showed "X11 Layout: (unset)" even with the files above: at
-# start-up the login manager's helper sets the system layout to '' (and
-# rewrites vconsole.conf without XKBLAYOUT). So the live session sets it
-# once the desktop has started, only while it is still unset; a layout
-# chosen later (installer, Welcome Center) is kept.
+# The VM runs showed "X11 Layout: (unset)" even with the files above: a few
+# seconds into the desktop session KDE hands its own keyboard list to the
+# system (for the login screen), and the live user has none yet, so the
+# system layout is set to '' and vconsole.conf loses XKBLAYOUT. Give the
+# live user a KDE keyboard list, and as a fallback set the layout from the
+# session once that hand-over is done, only while it is still unset; a
+# layout chosen later (installer, Welcome Center) is kept.
+mkdir -p /etc/skel/.config
+printf '[Layout]\nLayoutList=us\nUse=true\n' >/etc/skel/.config/kxkbrc
 cat >/etc/xdg/autostart/ajar-live-keyboard.desktop <<'DESK'
 [Desktop Entry]
 Type=Application
 Name=Ajar live USB keyboard layout
-Exec=sh -c 'localectl status | grep -Eq "X11 Layout: [a-z]" || ajar-welcome --set-keyboard us'
+Exec=sh -c 'sleep 20; localectl status | grep -Eq "X11 Layout: [a-z]" || ajar-welcome --set-keyboard us'
 NoDisplay=true
-X-KDE-autostart-phase=1
+X-KDE-autostart-phase=2
 DESK
 install -d -m 755 /etc/X11/xorg.conf.d
 cat >/etc/X11/xorg.conf.d/00-keyboard.conf <<'XKB'
