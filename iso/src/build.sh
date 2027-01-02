@@ -138,6 +138,25 @@ cp "$SRC/iso.yaml" /usr/lib/bootc-image-builder/iso.yaml
 rm -f /etc/localtime
 systemd-firstboot --timezone UTC
 
+# A defined language and keyboard layout from the first boot (AJAR-07): the
+# live session showed "X11 Layout: (unset)" and LANG=C.UTF-8. The install
+# kickstart copies the live session's layout, so the encrypted disk's
+# start-up prompt uses the layout the person typed their passphrase with.
+# They can change both in the installer (keyboard) or with ajar-welcome.
+# TODO(ajar): pick the default from the boot menu / firmware language once
+# there is a language menu on the USB stick; US English is the fallback.
+rm -f /etc/locale.conf /etc/vconsole.conf
+systemd-firstboot --locale=en_US.UTF-8 --keymap=us
+install -d -m 755 /etc/X11/xorg.conf.d
+cat >/etc/X11/xorg.conf.d/00-keyboard.conf <<'XKB'
+# Written by Ajar's live USB build; "localectl set-x11-keymap" rewrites it.
+Section "InputClass"
+        Identifier "system-keyboard"
+        MatchIsKeyboard "on"
+        Option "XkbLayout" "us"
+EndSection
+XKB
+
 # ostree needs lots of room in /var/tmp; give it a bigger tmpfs on the live system.
 rm -rf /var/tmp
 mkdir /var/tmp

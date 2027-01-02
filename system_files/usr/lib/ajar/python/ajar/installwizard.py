@@ -257,11 +257,39 @@ def gui(preview=None):
                 w.setPlaceholderText(ph)
                 w.textChanged.connect(self.completeChanged)
             self.encrypt.toggled.connect(self._toggle)
+            # AJAR-07: the passphrase is typed at start-up with the keyboard
+            # layout written into the install, which is the live session's.
+            # Changing it here changes the live session too, so the passphrase
+            # typed below is typed with the same layout as at start-up.
+            from . import welcome
+            self._welcome = welcome
+            self.kb_label = QtWidgets.QLabel("Keyboard layout for the passphrase (also used when the computer starts):")
+            self.kb = QtWidgets.QComboBox()
+            live = di.live_locale()
+            layouts = welcome.keyboards()
+            current = live.get("layout") or "us"
+            if current not in layouts:
+                layouts.insert(0, current)
+            self.kb.addItems(layouts)
+            self.kb.setCurrentText(current)
+            self.kb.activated.connect(self._layout_changed)
+            self.kb_note = self._note("Type your passphrase with this layout. Try it in the boxes below first.")
             lay.addWidget(self.encrypt)
+            lay.addWidget(self.kb_label)
+            lay.addWidget(self.kb)
+            lay.addWidget(self.kb_note)
             lay.addWidget(self.pass1)
             lay.addWidget(self.pass2)
             lay.addStretch(1)
             self._toggle(False)
+
+        def _layout_changed(self, _index):
+            errors = self._welcome.set_keyboard(self.kb.currentText())
+            self.kb_note.setText("; ".join(errors) if errors else
+                                 "Type your passphrase with this layout. Try it in the boxes below first.")
+            # the passphrase typed so far may have been typed with another layout
+            self.pass1.clear()
+            self.pass2.clear()
 
         def _note(self, text):
             label = QtWidgets.QLabel(text)
@@ -271,8 +299,8 @@ def gui(preview=None):
             return label
 
         def _toggle(self, on):
-            self.pass1.setVisible(on)
-            self.pass2.setVisible(on)
+            for w in (self.pass1, self.pass2, self.kb_label, self.kb, self.kb_note):
+                w.setVisible(on)
             self.completeChanged.emit()
 
         def initializePage(self):
