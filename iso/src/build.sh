@@ -78,6 +78,12 @@ cat >/usr/share/anaconda/ajar-payload.ks <<KS
 bootc --source-imgref=containers-storage:${PAYLOAD_REF} --target-imgref=${PAYLOAD_REF}
 
 # Fedora Atomic ignores btrfs mount options from fstab; keep compression on.
+# TODO(ajar): systemd-remount-fs.service then fails at every start ("overlay:
+# No changes allowed in reconfigure"): it tries to apply these rootflags to
+# the read-only composefs root. Harmless (the physical root is mounted with
+# compression), but it shows in "systemctl --failed" (AJAR-12). Options: keep
+# it, or drop the karg and set "btrfs property set ... compression zstd"
+# (level 3 instead of 1). A product call, so left as it is.
 bootloader --append "rootflags=compress=zstd:1"
 
 %pre
