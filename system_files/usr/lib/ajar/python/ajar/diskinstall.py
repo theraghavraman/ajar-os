@@ -73,16 +73,23 @@ def os_prober() -> dict[str, str]:
 
 
 def free_bytes(path: str, size: int, has_table: bool) -> int:
+    """The largest single unused region of the disk, in bytes.
+
+    Only one region counts: Anaconda puts the new partitions into one gap, so
+    two 20 GB gaps are not 40 GB of room."""
     if not has_table:
         return size
     out = _run(["sfdisk", "--list-free", "--bytes", path], root=True)
-    total = 0
+    m = re.search(r"Units: sectors of \d+ \* (\d+) = ", out)
+    sector = int(m.group(1)) if m else 512
+    largest = 0
     for line in out.splitlines():
         cols = line.split()
         # Start End Sectors Size
         if len(cols) >= 4 and cols[0].isdigit() and cols[2].isdigit():
-            total += int(cols[3]) if cols[3].isdigit() else int(cols[2]) * 512
-    return total
+            gap = int(cols[3]) if cols[3].isdigit() else int(cols[2]) * sector
+            largest = max(largest, gap)
+    return largest
 
 
 def disks(lsblk_json: str | None = None, prober: dict | None = None, live: set | None = None) -> list[dict]:
@@ -161,7 +168,7 @@ def describe(disk: dict) -> str:
             bits.append(f"has {p['system']}")
         lines.append("• " + ", ".join(bits))
     if disk["partitions"] and disk["free"] >= GB:
-        lines.append(f"• {human(disk['free'])} not used")
+        lines.append(f"• {human(disk['free'])} not used (the largest unused piece)")
     return "\n".join(lines)
 
 
@@ -170,8 +177,9 @@ def can_install_beside(disk: dict) -> tuple[bool, str]:
         return False, "This disk is empty, so there is nothing to keep. Choose “Erase this disk”."
     if disk["free"] >= MIN_BYTES:
         return True, f"Ajar will use the {human(disk['free'])} that is not used, and keep everything else."
-    return False, (f"Ajar needs {human(MIN_BYTES)} of unused space on this disk, and it has {human(disk['free'])}. "
-                   "You can make room by shrinking a partition in KDE Partition Manager, then check again.")
+    return False, (f"Ajar needs {human(MIN_BYTES)} of unused space in one piece on this disk, and the largest "
+                   f"unused piece is {human(disk['free'])}. You can make room by shrinking or moving a partition "
+                   "in KDE Partition Manager, then check again.")
 
 
 _LAYOUT = re.compile(r"[A-Za-z0-9_-]+")

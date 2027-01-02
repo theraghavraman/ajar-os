@@ -71,3 +71,51 @@ def test_bad_layout_is_refused(di, bad):
         di.kickstart(DISK, "erase", False, keyboard={"layout": bad}, lang="en_US.UTF-8")
     with pytest.raises(ValueError):
         di.kickstart(DISK, "erase", False, keyboard={"layout": "us"}, lang=bad)
+
+
+# ---- AJAR-04: "install beside" needs one free region that is big enough ----
+
+SFDISK_TWO_GAPS = """\
+Disk /dev/sda: 500 GiB, 536870912000 bytes, 1048576000 sectors
+Disk model: TEST
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+Unpartitioned space /dev/sda: 45 GB, 45000000000 bytes, 87890625 sectors
+
+    Start       End  Sectors        Size
+ 20973568  69801692 48828125 25000000000
+300000000 339062499 39062500 20000000000
+"""
+
+SFDISK_ONE_BIG_GAP = SFDISK_TWO_GAPS.replace("48828125 25000000000", "97656250 50000000000")
+
+
+def beside_disk(di, monkeypatch, sfdisk_out):
+    monkeypatch.setattr(di, "_run", lambda args, **k: sfdisk_out if args[0] == "sfdisk" else "")
+    free = di.free_bytes("/dev/sda", 500 * 10**9, True)
+    return free, dict(DISK, free=free)
+
+
+def test_two_small_gaps_are_not_enough(di, monkeypatch):
+    free, disk = beside_disk(di, monkeypatch, SFDISK_TWO_GAPS)
+    assert free == 25_000_000_000           # the largest gap, not 45 GB
+    ok, why = di.can_install_beside(disk)
+    assert not ok
+    assert "one piece" in why
+
+
+def test_one_big_gap_is_enough(di, monkeypatch):
+    free, disk = beside_disk(di, monkeypatch, SFDISK_ONE_BIG_GAP)
+    assert free == 50_000_000_000
+    assert di.can_install_beside(disk)[0]
+
+
+def test_gap_size_from_sectors_when_size_column_is_not_bytes(di, monkeypatch):
+    out = SFDISK_TWO_GAPS.replace("1 * 512 = 512", "1 * 4096 = 4096").replace(
+        " 25000000000", " 23.3G").replace(" 20000000000", " 18.6G")
+    free, _ = beside_disk(di, monkeypatch, out)
+    assert free == 48828125 * 4096
+
+
+def test_no_partition_table_counts_whole_disk(di):
+    assert di.free_bytes("/dev/sdb", 64 * 10**9, False) == 64 * 10**9
