@@ -139,6 +139,7 @@ def live_checks(live, R, out):
                         "systemd-analyze critical-chain --no-pager | head -20")
     (out / "live-boot-time.txt").write_text(boot)
     R.add("AJAR-13 (live USB, for information): boot time", True, boot.strip()[:400], required=False)
+    R.add("AJAR-13: ldconfig no longer runs at every live start", "ldconfig.service" not in boot, boot.strip()[:200])
 
     rc, mem = live.run("free -m")
     (out / "live-memory.txt").write_text(mem)

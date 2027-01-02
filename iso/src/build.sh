@@ -275,4 +275,11 @@ Icon=ajar-logo-icon
 Categories=System;
 DESK
 
+# AJAR-13: ldconfig.service rebuilt the library cache at every live start
+# (about 7 s of a 17 s start-up in the fixes VM test), because the USB
+# stick's /etc is new at every boot. Build the cache now and skip the unit
+# on the USB stick; an installed system runs it once after each update.
+ldconfig
+systemctl mask ldconfig.service
+
 dnf5 clean all
