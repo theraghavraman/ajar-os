@@ -8,9 +8,14 @@ on:
   workflow_dispatch:
     inputs:
       run-id:
-        description: "Run ID of the ISO build to test"
-        required: true
+        description: "Run ID of the ISO build to test (default: tests/vm/fixes-iso-run.txt)"
+        required: false
         type: string
+  # A new workflow can only be started by hand once it is on main; until then
+  # a push that changes fixes-iso-run.txt (the ISO run to test) starts it.
+  push:
+    paths:
+      - 'tests/vm/fixes-iso-run.txt'
 
 env:
   IMAGE_REF: "ghcr.io/theraghavraman/ajar-os:latest"
@@ -47,11 +52,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Which ISO run
+        id: iso
+        env:
+          INPUT_RUN: ${{ inputs.run-id }}
+        run: |
+          run="${INPUT_RUN:-$(tr -dc 0-9 < tests/vm/fixes-iso-run.txt)}"
+          case "$run" in ''|*[!0-9]*) echo "no ISO run id"; exit 1;; esac
+          echo "run-id=$run" >> "$GITHUB_OUTPUT"
+
       - name: Download the ISO
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ajar-live-iso
-          run-id: ${{ inputs.run-id }}
+          run-id: ${{ steps.iso.outputs.run-id }}
           github-token: ${{ github.token }}
           path: output
 
@@ -75,7 +89,7 @@ jobs:
         if: always()
         run: |
           if [ -f vm-results/results.md ]; then
-            { echo "## VM test results (ISO from run ${{ inputs.run-id }})"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY"
+            { echo "## VM test results (ISO from run ${{ steps.iso.outputs.run-id }})"; cat vm-results/results.md; } >> "$GITHUB_STEP_SUMMARY"
           fi
           mkdir -p vm-results/logs
           for d in /mnt/podman-storage/work/*/; do
@@ -98,7 +112,7 @@ jobs:
             echo "# Latest VM test results"
             echo
             echo "- Commit: ${GITHUB_SHA::7}"
-            echo "- Run: $RUN_URL (ISO from run ${{ inputs.run-id }})"
+            echo "- Run: $RUN_URL (ISO from run ${{ steps.iso.outputs.run-id }})"
             echo
             cat results.md 2>/dev/null || echo "No results file."
           } > README.md
