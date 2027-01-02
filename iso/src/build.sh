@@ -147,6 +147,13 @@ systemd-firstboot --timezone UTC
 # there is a language menu on the USB stick; US English is the fallback.
 rm -f /etc/locale.conf /etc/vconsole.conf
 systemd-firstboot --locale=en_US.UTF-8 --keymap=us
+# systemd-localed keeps the desktop (X11/Wayland) layout in vconsole.conf too;
+# without XKBLAYOUT there, localectl shows "X11 Layout: (unset)".
+cat >>/etc/vconsole.conf <<'VC'
+XKBLAYOUT=us
+XKBMODEL=pc105
+VC
+cat /etc/vconsole.conf
 install -d -m 755 /etc/X11/xorg.conf.d
 cat >/etc/X11/xorg.conf.d/00-keyboard.conf <<'XKB'
 # Written by Ajar's live USB build; "localectl set-x11-keymap" rewrites it.

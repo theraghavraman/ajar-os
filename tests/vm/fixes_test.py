@@ -82,12 +82,14 @@ class Live:
             s.send("\n")
             s.expect(r"\$ ", timeout=60)
         s.run("timeout 900 bash -c 'until pgrep -x plasmashell >/dev/null; do sleep 5; done'", timeout=960)
+        # no pager (it waits for a key on the serial console) and no colours
+        s.run("export SYSTEMD_PAGER=cat PAGER=cat SYSTEMD_COLORS=0 NO_COLOR=1", timeout=30)
         time.sleep(60)
 
     def run(self, cmd, timeout=300):
         rc, out = self.s.run(cmd, timeout=timeout)
         out = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", out)
-        out = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", out)
+        out = re.sub(r"\x1b\[[0-9;:?]*[A-Za-z]", "", out)
         return rc, "\n".join(ln for ln in out.splitlines() if "-RC=$?-END" not in ln)
 
     def close(self):
@@ -111,7 +113,8 @@ def live_checks(live, R, out):
     (out / "live-localectl.txt").write_text(loc)
     layout, lang = field(loc, "X11 Layout"), field(loc, "System Locale")
     R.add("AJAR-07: the live USB has a keyboard layout and a language from the first boot",
-          layout not in ("", "(unset)", "n/a") and "LANG=C" not in lang, f"X11 Layout {layout!r}, {lang}")
+          bool(re.fullmatch(r"[a-z]{2,3}(,[a-z]{2,3})*", layout)) and "LANG=en_US.UTF-8" in lang,
+          f"X11 Layout {layout!r}, VC Keymap {field(loc, 'VC Keymap')!r}, {lang}")
 
     rc, fw = live.run("sudo firewall-cmd --get-default-zone; sudo firewall-cmd --list-all; sudo ss -tulpnH")
     (out / "live-network.txt").write_text(fw)
@@ -197,6 +200,7 @@ def boot_installed(R, out, work, ovmf, key, memory_gb=4):
             + ["-netdev", f"user,id=n0,hostfwd=tcp:127.0.0.1:{SSH_PORT}-:22", "-device", "virtio-net-pci,netdev=n0"],
             memory_gb=memory_gb, no_reboot=False)
     ssh = SSH(key, user="tester")
+    # SSH runs commands without a terminal, so no pager or colours there
     try:
         up = False
         for i in range(60):                           # up to 20 minutes
