@@ -207,6 +207,12 @@ systemctl enable var-tmp.mount
 rm -f /mnt
 mkdir -p /mnt
 
+# AJAR-12: bootupd's start-up check fails on the USB stick ("Failed to find
+# block device from /boot or /sysroot": a live system has neither). It works
+# on an installed system (checked by tests/vm/fixes_test.py), so it is only
+# switched off here. mcelog fails only in virtual machines and is left alone.
+systemctl mask bootloader-update.service
+
 # No background updates or update checks on the live USB.
 for s in rpm-ostreed-automatic.timer rpm-ostree-countme.timer uupd.timer \
     flatpak-add-fedora-repos.service ublue-system-setup.service; do

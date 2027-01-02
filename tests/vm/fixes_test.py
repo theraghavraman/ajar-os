@@ -128,7 +128,8 @@ def live_checks(live, R, out):
 
     rc, failed = live.run("systemctl --failed --no-legend --plain; echo ---; systemctl --user --failed --no-legend --plain")
     (out / "live-failed-units.txt").write_text(failed)
-    R.add("AJAR-12 (live USB, for information): failed units", True, failed.strip()[:400] or "none", required=False)
+    R.add("AJAR-12: no failed Ajar units and no bootloader-update failure on the live USB",
+          "bootloader-update" not in failed and "ajar" not in failed, failed.strip()[:400] or "none")
 
     rc, why = live.run("journalctl --user -b -u plasma-ksplash --no-pager | tail -20; "
                        "sudo journalctl -b -u bootloader-update --no-pager | tail -10; "
