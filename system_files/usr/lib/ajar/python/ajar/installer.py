@@ -78,6 +78,13 @@ def _tar_list(path):
     return [l for l in _out(["tar", "-tf", path]).splitlines() if l]
 
 
+def _size_field(value):
+    """A package's size field as a number; digit grouping (12,345 or 12 345)
+    is allowed, anything else unreadable counts as 0 (unknown)."""
+    text = re.sub(r"[\s,.'_]", "", str(value or ""))
+    return int(text) if text.isdigit() else 0
+
+
 def deb_info(path):
     raw = _out(["dpkg-deb", "-f", path])
     fields = {}
@@ -100,7 +107,7 @@ def deb_info(path):
         "version": fields.get("Version"),
         "summary": (fields.get("Description", "").splitlines() or [""])[0],
         "depends": fields.get("Depends", ""),
-        "size": int(fields.get("Installed-Size", "0") or 0) * 1024,
+        "size": _size_field(fields.get("Installed-Size")) * 1024,
         "files": [f for f in files if f and not f.endswith("/")],
         "signature": "Signed with debsigs" if signed else
                      "Not signed (normal for single .deb files; apt only checks signatures of repositories)",
@@ -139,7 +146,7 @@ def arch_info(path):
     files = [m for m in _tar_list(path) if not m.startswith(".") and not m.endswith("/")]
     sig = path + ".sig"
     return {"name": get("pkgname") or os.path.basename(path), "version": get("pkgver"),
-            "summary": get("pkgdesc"), "size": int(get("size") or 0),
+            "summary": get("pkgdesc"), "size": _size_field(get("size")),
             "depends": ", ".join(f.get("depend", [])), "files": files,
             "signature": "Has a separate signature file (.sig), checked by pacman" if os.path.exists(sig)
                          else "Not signed (no .sig file next to it)",
@@ -158,7 +165,7 @@ def alpine_info(path):
     members = _out(["tar", "-tzf", path]).split()
     signed = any(m.startswith(".SIGN.") for m in members)
     return {"name": get("pkgname") or os.path.basename(path), "version": get("pkgver"),
-            "summary": get("pkgdesc"), "size": int(get("size") or 0),
+            "summary": get("pkgdesc"), "size": _size_field(get("size")),
             "depends": ", ".join(f.get("depend", [])),
             "files": [m for m in members if not m.startswith(".") and not m.endswith("/")],
             "signature": "Signed (apk checks the key)" if signed else "Not signed",
@@ -175,7 +182,7 @@ def xbps_info(path):
     deps = re.findall(r"<string>([^<]*)</string>", deps[0]) if deps else []
     files = [m.lstrip(".") for m in _tar_list(path) if not m.endswith(("/", "props.plist", "files.plist"))]
     return {"name": key("pkgname") or os.path.basename(path), "version": key("version"),
-            "summary": key("short_desc"), "size": int(key("installed_size") or 0),
+            "summary": key("short_desc"), "size": _size_field(key("installed_size")),
             "depends": ", ".join(deps), "files": files,
             "signature": "Signature is checked by xbps only for repositories", "family": "void"}
 

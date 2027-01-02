@@ -61,3 +61,19 @@ def test_install_refuses_broken_appimage_with_a_message(inst, tmp_path, home):
     assert not (home / "Applications" / "Half.AppImage").exists()
     assert not list((home / ".local/share/applications").glob("*.desktop")) \
         if (home / ".local/share/applications").exists() else True
+
+
+# ---- AJAR-09: grouped Installed-Size values don't stop a .deb import -------
+
+CONTROL = "Package: hello\nVersion: 2.10-3\nInstalled-Size: {}\nDescription: says hello\n"
+
+
+@pytest.mark.parametrize("value, kib", [
+    ("12,345", 12345), ("12 345", 12345), (" 280 ", 280), ("1'234", 1234), ("12.345", 12345),
+    ("", 0), ("big", 0), ("-5", 0),
+])
+def test_deb_installed_size(inst, monkeypatch, tmp_path, value, kib):
+    monkeypatch.setattr(inst, "_out", lambda cmd: CONTROL.format(value) if cmd[:2] == ["dpkg-deb", "-f"] else "")
+    info = inst.deb_info(str(tmp_path / "hello.deb"))
+    assert info["name"] == "hello"
+    assert info["size"] == kib * 1024
