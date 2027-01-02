@@ -30,6 +30,8 @@ something that isn't listed, please [open an issue](https://github.com/theraghav
 - **Unusual disk layouts** (custom partitions with no separate /home or
   /var) can make the installer run out of memory on computers with 6 GB of
   RAM or less.
+- **Less than 4 GB of memory is not supported.** At 2.5 GB the live session
+  has almost no free memory and gets slow; 4 GB is the tested minimum.
 - **Finishing KDE's first-start setup** (creating the account) isn't
   clicked through by the automatic test; the test checks that it starts.
 - **The install window's buttons aren't clicked by the test.** The test

@@ -143,8 +143,9 @@ def live_checks(live, R, out):
 
     rc, mem = live.run("free -m")
     (out / "live-memory.txt").write_text(mem)
-    R.add("AJAR-14: the live desktop runs in 4 GB (free -m at the desktop)", rc == 0, mem.strip()[:300],
-          required=False)
+    avail = re.search(r"^Mem:\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+(\d+)", mem, re.M)
+    R.add("AJAR-14: the live desktop at 4 GB keeps at least 1 GB available", bool(avail) and int(avail.group(1)) >= 1024,
+          mem.strip()[:300])
 
     rc, avc_all = live.run("sudo journalctl -b --no-pager | grep 'avc:  denied' > /tmp/live-avc.txt; "
                            "wc -l < /tmp/live-avc.txt; grep -o 'tcontext=[^ ]*' /tmp/live-avc.txt | sort | uniq -c "
