@@ -44,7 +44,9 @@ TARGET = "AJARTARGET"
 KS_SERIAL = "AJARTESTKS"
 PASSPHRASE = "zyzy1234"          # what is stored in LUKS
 TYPED_ON_US_KEYS = "yzyz1234"    # the same keys, as a US keyboard names them (German swaps y and z)
-AJAR_PATHS = ("/usr/lib/ajar", "/usr/libexec/ajar", "/usr/bin/ajar", "ajar-")
+# Ajar's own programs, and files Ajar's installer writes (AJAR-06)
+AJAR_PATHS = ("/usr/lib/ajar", "/usr/libexec/ajar", "/usr/bin/ajar", "ajar-", "xorg.conf.d/00-keyboard.conf",
+              "vconsole.conf", "locale.conf", 'name="journal"')
 
 
 def test_extra_ks(pubkey: str, password_hash: str) -> str:
@@ -110,7 +112,10 @@ def field(text, name):
 
 def live_checks(live, R, out):
     rc, loc = live.run("localectl status")
-    (out / "live-localectl.txt").write_text(loc)
+    rc2, files = live.run("for f in /etc/vconsole.conf /etc/locale.conf /etc/X11/xorg.conf.d/00-keyboard.conf; do "
+                          "echo \"== $f\"; ls -lZ $f; cat $f; done; systemctl status ajar-live-keyboard.service "
+                          "--no-pager | head -8; journalctl -b -u systemd-localed --no-pager | tail -5")
+    (out / "live-localectl.txt").write_text(loc + "\n\n" + files)
     layout, lang = field(loc, "X11 Layout"), field(loc, "System Locale")
     R.add("AJAR-07: the live USB has a keyboard layout and a language from the first boot",
           bool(re.fullmatch(r"[a-z]{2,3}(,[a-z]{2,3})*", layout)) and "LANG=en_US.UTF-8" in lang,
@@ -278,7 +283,14 @@ def boot_installed(R, out, work, ovmf, key, memory_gb=4):
 
         rc, kb = ssh("localectl status; cat /etc/vconsole.conf")
         (out / "installed-keyboard.txt").write_text(kb)
-        R.add("AJAR-03: the installed system's console keymap is German", "KEYMAP=de" in kb, kb[:300])
+        R.add("AJAR-03: the installed system's console keymap is German",
+              bool(re.search(r"^KEYMAP=\"?de", kb, re.M)), kb[:300])
+        rc, lab = ssh("ls -Z /etc/X11/xorg.conf.d/00-keyboard.conf /etc/vconsole.conf /etc/locale.conf; ls -dZ /var/log")
+        (out / "installed-labels.txt").write_text(lab)
+        R.add("AJAR-06: the files the installer wrote have their SELinux labels (not unlabeled_t / var_t)",
+              "unlabeled_t" not in lab and "var_log_t" in lab, lab[:400])
+        rc, rfs = ssh("systemctl status systemd-remount-fs --no-pager | head -20; cat /etc/fstab; findmnt / /sysroot /var")
+        (out / "installed-remount-fs.txt").write_text(rfs)
     finally:
         vm.kill()
 

@@ -113,6 +113,9 @@ fi
 %end
 ${SIGNED_UPDATES_POST}
 
+# Labels for the files the installer wrote (keyboard, language, logs).
+%include /usr/share/anaconda/post-scripts/relabel-installer-files.ks
+
 # Must run last because set-kargs writes a new bootversion.
 %include /usr/share/anaconda/post-scripts/set-vconsole-keymap.ks
 KS
