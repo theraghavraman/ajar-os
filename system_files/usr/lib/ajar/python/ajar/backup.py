@@ -159,17 +159,63 @@ def init_repo(conf, repo):
         raise RuntimeError("The backup folder could not be made: " + (r.stderr or r.stdout).strip()[-400:])
 
 
-def set_password(conf, password):
+def password_repo(conf):
+    """The backup folder whose password has to change along with the setting,
+    or None when no backup exists yet (then only the setting is recorded).
+
+    The password lives in the backup itself (a restic key), so it can only be
+    changed while the drive is plugged in."""
+    if not conf.get("drive_uuid"):
+        return None
+    d = find_drive(conf["drive_uuid"])
+    if not d:
+        if conf.get("last_success"):
+            raise RuntimeError("Plug in the backup drive first. The password is kept inside the backup "
+                               "itself, so it can only be changed while the drive is plugged in; "
+                               "nothing was changed.")
+        return None
+    repo = repo_path(mount(d))
+    return repo if is_repo(repo) else None
+
+
+def set_password(conf, password, repo=None):
+    """Turn the backup password on, off, or change it.
+
+    When a backup already exists (repo), its restic key is changed first
+    (restic key passwd), and the key file and setting only follow once restic
+    has done so.  If the backup does not open with the current setting the
+    change is refused, because re-keying or deleting the key file then could
+    leave the existing backups unreadable."""
     os.makedirs(CONF_DIR, exist_ok=True)
+    tmp = None
     if password:
-        fd = os.open(KEYFILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        tmp = KEYFILE + ".new"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(password)
-        conf["password"] = True
-    else:
-        if os.path.exists(KEYFILE):
-            os.remove(KEYFILE)
-        conf["password"] = False
+    try:
+        if repo and is_repo(repo):
+            r = restic(conf, repo, ["cat", "config"], timeout=300)
+            if r.returncode != 0:
+                raise RuntimeError("The backup on the drive does not open with the current password setting, "
+                                   "so its password was not changed (changing it now could lock you out of "
+                                   "your backups): " + (r.stderr or r.stdout).strip()[-300:])
+            new = ["--new-password-file", tmp] if password else ["--new-insecure-no-password"]
+            r = restic(conf, repo, ["key", "passwd"] + new, timeout=300)
+            if r.returncode != 0:
+                raise RuntimeError("The backup password could not be changed; the backup keeps its old "
+                                   "password: " + (r.stderr or r.stdout).strip()[-300:])
+        if password:
+            os.replace(tmp, KEYFILE)
+            tmp = None
+            conf["password"] = True
+        else:
+            if os.path.exists(KEYFILE):
+                os.remove(KEYFILE)
+            conf["password"] = False
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def snapshots(conf, repo):
@@ -412,17 +458,21 @@ def window():
             fill_snaps()
 
     def do_password():
-        if pw.isChecked() and not conf.get("password"):
-            text, ok = QtWidgets.QInputDialog.getText(w, "Backup password", "Choose a password. Write it down: "
-                                                     "without it the backup can't be restored.",
-                                                     QtWidgets.QLineEdit.EchoMode.Password)
-            if ok and text:
-                set_password(conf, text)
-            else:
-                pw.setChecked(False)
-        elif not pw.isChecked() and conf.get("password"):
-            set_password(conf, None)
+        try:
+            if pw.isChecked() and not conf.get("password"):
+                text, ok = QtWidgets.QInputDialog.getText(w, "Backup password", "Choose a password. Write it down: "
+                                                         "without it the backup can't be restored.",
+                                                         QtWidgets.QLineEdit.EchoMode.Password)
+                if ok and text:
+                    set_password(conf, text, password_repo(conf))
+            elif not pw.isChecked() and conf.get("password"):
+                set_password(conf, None, password_repo(conf))
+        except RuntimeError as e:
+            ui.message("password-failed", "Backup password", str(e), level="error")
         save_conf(conf)
+        pw.blockSignals(True)
+        pw.setChecked(bool(conf.get("password")))
+        pw.blockSignals(False)
 
     def do_backup():
         choose_drive()
@@ -480,7 +530,7 @@ def main(argv=None):
     ap.add_argument("--drives", action="store_true", help="list drives that can hold a backup")
     ap.add_argument("--use", metavar="UUID|DEVICE", help="choose the backup drive")
     ap.add_argument("--auto", choices=["on", "off"], help="turn daily automatic backups on or off")
-    ap.add_argument("--password", metavar="TEXT", help="protect new backups with this password ('' for none)")
+    ap.add_argument("--password", metavar="TEXT", help="protect the backups with this password ('' for none); the drive must be plugged in if it has backups")
     ap.add_argument("--now", action="store_true", help="back up now")
     ap.add_argument("--auto-check", action="store_true", help="what the timer runs")
     ap.add_argument("--list", action="store_true", help="list the backups on the drive")
@@ -503,7 +553,11 @@ def main(argv=None):
         save_conf(conf)
         print("Backup drive:", conf["drive_name"])
     if a.password is not None:
-        set_password(conf, a.password or None)
+        try:
+            set_password(conf, a.password or None, password_repo(conf))
+        except RuntimeError as e:
+            print(e, file=sys.stderr)
+            return 1
         save_conf(conf)
     if a.auto:
         conf["enabled"] = a.auto == "on"
