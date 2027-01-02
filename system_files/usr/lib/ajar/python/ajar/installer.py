@@ -182,18 +182,39 @@ def xbps_info(path):
 
 # --- AppImage without running it -------------------------------------------
 
+def _elf_section_end(path):
+    """(end, broken): where the ELF part of an AppImage ends (its squashfs
+    starts there), or end None.  broken is True when the file is not a
+    complete ELF file at all: too short, not ELF, a damaged header, or cut
+    off before its section table ends."""
+    try:
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            h = f.read(64)
+    except OSError:
+        return None, True
+    if len(h) < 0x34 or h[:4] != b"\x7fELF" or h[4] not in (1, 2) or h[5] not in (1, 2):
+        return None, True
+    endian = "<" if h[5] == 1 else ">"
+    try:
+        if h[4] == 2:  # 64-bit
+            shoff = struct.unpack_from(endian + "Q", h, 0x28)[0]
+            shentsize, shnum = struct.unpack_from(endian + "HH", h, 0x3A)
+        else:
+            shoff = struct.unpack_from(endian + "I", h, 0x20)[0]
+            shentsize, shnum = struct.unpack_from(endian + "HH", h, 0x2E)
+    except struct.error:
+        return None, True
+    end = shoff + shentsize * shnum
+    if end > size:
+        return None, True
+    if not shoff:
+        return None, False      # no section table: can't find the squashfs this way
+    return end, False
+
+
 def elf_end(path):
-    with open(path, "rb") as f:
-        h = f.read(64)
-    if h[:4] != b"\x7fELF":
-        return None
-    if h[4] == 2:  # 64-bit
-        shoff = struct.unpack_from("<Q", h, 0x28)[0]
-        shentsize, shnum = struct.unpack_from("<HH", h, 0x3A)
-    else:
-        shoff = struct.unpack_from("<I", h, 0x20)[0]
-        shentsize, shnum = struct.unpack_from("<HH", h, 0x2E)
-    return shoff + shentsize * shnum
+    return _elf_section_end(path)[0]
 
 
 def elf_sections(path):
@@ -202,10 +223,14 @@ def elf_sections(path):
 
 
 def appimage_info(path):
-    off = elf_end(path)
+    off, broken = _elf_section_end(path)
     info = {"name": os.path.splitext(os.path.basename(path))[0], "version": None,
             "summary": "", "files": [], "depends": "", "size": os.path.getsize(path),
-            "offset": None, "desktop": None, "icon_data": None}
+            "offset": None, "desktop": None, "icon_data": None, "broken": broken}
+    if broken:
+        # an AppImage is always an ELF program; this one is damaged or cut off
+        info["signature"], info["updates"] = "Not signed", False
+        return info
     secs = elf_sections(path)
     info["signature"] = ("Has a signature embedded by its developer" if ".sha256_sig" in secs and
                          _has_nonzero_section(path, ".sha256_sig") else "Not signed")
@@ -372,6 +397,11 @@ def install_package(path, kind, assume_yes=False):
 
 def install_appimage(path, assume_yes=False):
     info = appimage_info(path)
+    if info["broken"]:
+        ui.message("install-failed", f"{info['name']} can't be installed",
+                   "This file is not a complete AppImage: it is damaged or cut off, perhaps because "
+                   "the download didn't finish. Download it again, then try once more.", level="error")
+        return 1
     if not assume_yes and not confirm(
             path, info, "It will be copied to the Applications folder in your home folder "
                         "and added to your app menu. AppImages run with your normal permissions."):
