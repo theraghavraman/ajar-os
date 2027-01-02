@@ -1,0 +1,2474 @@
+DEBUG:anaconda.modules.common:The configuration is loaded from: ['/run/anaconda/anaconda.conf']
+INFO:program:Running... udevadm trigger --action=change --subsystem-match=block
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:LVM auto-activation is now disabled in /etc/lvm/lvmlocal.conf
+INFO:program:Running... systemctl start stratisd
+INFO:program:Failed to start stratisd.service: Unit stratisd.service not found.
+DEBUG:program:Return code of systemctl: 5
+DEBUG:anaconda.core.kickstart.version:Using ID_LIKE for version detection: fedora (from 'fedora')
+DEBUG:anaconda.core.kickstart.version:Attempting to convert version string: f45
+INFO:anaconda.core.kickstart.version:Detected kickstart version from platform ID: f45 -> 45000
+INFO:anaconda.core.kickstart.version:Using os-release detected kickstart version
+INFO:dasbus.connection:Connecting to the system bus.
+INFO:dasbus.connection:Connecting to the system bus.
+INFO:blivet:failed to get initiator name from iscsi firmware: No firmware found
+DEBUG:anaconda.modules.storage.bootloader.factory:The default class is set to 'None'.
+DEBUG:anaconda.modules.storage.bootloader.bootloader:The default type is set to 'BootloaderType.DEFAULT'.
+DEBUG:anaconda.modules.storage.fcoe.fcoe:Start up the FCoE module.
+INFO:program:[libkmod] custom logging function 0x7ff8a44d56b0 registered
+
+INFO:program:[libkmod] context 0x55aad2d2da90 released
+
+DEBUG:blivet:FCoE EDD script not found at /usr/libexec/fcoe/fcoe_edd.sh, skipping.
+DEBUG:anaconda.modules.storage.iscsi.iscsi:Start up the iSCSI module.
+DEBUG:anaconda.modules.storage.nvme.nvme:Start up the NVMe module.
+DEBUG:anaconda.modules.storage.zfcp.zfcp:Start up the zFCP module.
+DEBUG:blivet:               Ext4FS.supported: supported: True ;
+DEBUG:blivet:get_format('ext4') returning Ext4FS instance with object id 0
+DEBUG:blivet:            Ext4FS.supported: supported: True ;
+DEBUG:blivet:trying to set new default fstype to 'ext4'
+DEBUG:blivet:                  Ext4FS.supported: supported: True ;
+DEBUG:blivet:get_format('ext4') returning Ext4FS instance with object id 1
+DEBUG:blivet:               Ext4FS.supported: supported: True ;
+INFO:blivet:Fstab file '' does not exist, setting fstab read path to None
+INFO:program:Running... lsblk --bytes -a -o NAME,SIZE,OWNER,GROUP,MODE,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINT
+INFO:program:stdout:
+INFO:program:NAME         SIZE OWNER GROUP MODE       FSTYPE   LABEL     UUID                                 PARTUUID MOUNTPOINT
+INFO:program:loop0  6593368064 root  disk  brw-rw---- squashfs                                                         /run/rootfsbase
+INFO:program:sr0    7017988096 root  cdrom brw-rw---- iso9660  Ajar-Live 2027-01-02-14-09-57-00                        /run/initramfs/live
+INFO:program:zram0  4078960640 root  disk  brw-rw---- swap     zram0     f5c40381-c60f-4f26-8ec6-ae4a4955f6ee          [SWAP]
+INFO:program:vda   53687091200 root  disk  brw-rw----                                                                  
+INFO:program:vdb      67108864 root  disk  brw-rw---- vfat     AJARTEST  7C45-77A9                                     /run/ajartest
+DEBUG:program:Return code: 0
+DEBUG:blivet:lsblk output:
+NAME         SIZE OWNER GROUP MODE       FSTYPE   LABEL     UUID                                 PARTUUID MOUNTPOINT
+loop0  6593368064 root  disk  brw-rw---- squashfs                                                         /run/rootfsbase
+sr0    7017988096 root  cdrom brw-rw---- iso9660  Ajar-Live 2027-01-02-14-09-57-00                        /run/initramfs/live
+zram0  4078960640 root  disk  brw-rw---- swap     zram0     f5c40381-c60f-4f26-8ec6-ae4a4955f6ee          [SWAP]
+vda   53687091200 root  disk  brw-rw----                                                                  
+vdb      67108864 root  disk  brw-rw---- vfat     AJARTEST  7C45-77A9                                     /run/ajartest
+
+DEBUG:blivet:lvm filter: clearing the lvm devices list
+DEBUG:blivet:lvm filter: clearing the lvm devices list
+DEBUG:blivet:trying to set new default fstype to 'ext4'
+DEBUG:blivet:                Ext4FS.supported: supported: True ;
+DEBUG:blivet:get_format('ext4') returning Ext4FS instance with object id 2
+DEBUG:blivet:             Ext4FS.supported: supported: True ;
+DEBUG:anaconda.storage:trying to set new default luks version to 'luks2'
+DEBUG:blivet:              LUKS.__init__: luks_version: luks2 ;
+DEBUG:blivet:get_format('luks') returning LUKS instance with object id 3
+DEBUG:anaconda.modules.storage.storage:The storage model has changed.
+DEBUG:anaconda.modules.common.base.base:Publish the service.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Checker.
+INFO:anaconda.core.dbus:Connecting to the Anaconda bus at unix:path=/tmp/dbus-KFX4WMUFku,guid=ed3e298420d6ec761758d5796b390816.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/DeviceTree.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/DiskInitialization.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/DiskSelection.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Snapshot.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Bootloader.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/FCoE.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/iSCSI.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/NVMe.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/DASD.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/zFCP.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage.
+DEBUG:dasbus.connection:Registering a service name org.fedoraproject.Anaconda.Modules.Storage.
+DEBUG:anaconda.modules.common.base.base:Start the loop.
+WARNING:py.warnings:/usr/lib64/python3.15/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
+
+DEBUG:anaconda.modules.common.base.base:Reading kickstart...
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Can format unrecognized is set to 'False'.
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Default disk label is set to ''.
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Can initialize labels is set to 'True'.
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Can format LDL is set to 'False'.
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:The initialization mode is set to 'InitializationMode.CLEAR_ALL'.
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:anaconda.core.storage:disk/by-id/virtio-AJARTARGET matches ['vda'] for devicetree=None and disks_only=True
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Devices to clear are set to '[]'.
+DEBUG:anaconda.modules.storage.disk_initialization.initialization:Drives to clear are set to '['vda']'.
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:anaconda.core.storage:disk/by-id/virtio-AJARTARGET matches ['vda'] for devicetree=None and disks_only=True
+DEBUG:anaconda.modules.storage.disk_selection.selection:Selected disks are set to '['vda']'.
+DEBUG:anaconda.modules.storage.disk_selection.selection:Exclusive disks are set to '['vda']'.
+DEBUG:anaconda.modules.storage.disk_selection.selection:Ignored disks are set to '[]'.
+DEBUG:anaconda.modules.storage.bootloader.bootloader:Bootloader mode is set to 'BootloaderMode.ENABLED'.
+DEBUG:anaconda.modules.storage.bootloader.bootloader:Preferred location is set to 'MBR'.
+DEBUG:anaconda.modules.storage.bootloader.bootloader:Extra arguments are set to '['rootflags=compress=zstd:1']'.
+DEBUG:anaconda.modules.storage.storage:Created the partitioning AUTOMATIC.
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_module:Request is set to 'PartitioningRequest(backup_passphrase_enabled=False, cipher='', encrypted=True, escrow_certificate='', excluded_mount_points=[], file_system_type='', hibernation=False, luks_version='luks2', opal_admin_passphrase_set=False, partitioning_scheme=1, passphrase_set=True, pbkdf='', pbkdf_iterations=0, pbkdf_memory=0, pbkdf_time=0, reformatted_mount_points=[], removed_mount_points=[], reused_mount_points=[])'.
+DEBUG:anaconda.modules.common.base.base:Kickstarted is set to True.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Partitioning/1.
+DEBUG:anaconda.modules.common.base.base:Locale is set to en_US.UTF-8.
+DEBUG:anaconda.modules.storage.checker.checker:Constraint 'min_ram' is set to '335544320'.
+DEBUG:anaconda.modules.storage.disk_selection.selection:Disk images are set to '{}'.
+DEBUG:anaconda.storage:Creating a copy of the storage model.
+DEBUG:blivet:starting Blivet copy
+DEBUG:blivet:finished Blivet copy
+DEBUG:anaconda.storage:Finished a copy of the storage model.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/1.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-ScanDevicesTask-1 (140705745860288)
+INFO:anaconda.modules.common.task.task:Scan all devices
+INFO:blivet:resetting Blivet (version 3.14.2) instance <pyanaconda.modules.storage.devicetree.model.InstallerStorage object at 0x7ff8a043a990>
+DEBUG:blivet:lvm filter: clearing the lvm devices list
+INFO:blivet:DeviceTree.populate: ignored_disks is [] ; exclusive_disks is ['vda']
+WARNING:blivet:Failed to call the update_volume_info method: libstoragemgmt functionality not available
+INFO:program:Running [3] multipath --version ...
+INFO:program:stdout[3]: 
+INFO:program:stderr[3]: 83.358541 | /etc/multipath.conf does not exist, blacklisting all devices.
+83.358558 | You can run "/sbin/mpathconf --enable" to create
+83.358558 | /etc/multipath.conf. See man mpathconf(8) for more details
+Unknown switch: (null)
+multipath-tools v0.14.3 (02/05, 2026)
+Usage:
+  multipath [-v level] [-B|-d|-i|-q|-r] [-b file] [-p policy] [device]
+  multipath [-v level] [-R retries] -f device
+  multipath [-v level] [-R retries] -F
+  multipath [-v level] [-l|-ll] [device]
+  multipath [-v level] [-a|-w] device
+  multipath [-v level] [-A|-W]
+  multipath [-v level] [-i] [-c|-C] device
+  multipath [-v level] [-i] [-u|-U]
+  multipath [-h|-t|-T]
+
+Where:
+  -h      print this usage text
+  -l      show multipath topology (sysfs and DM info)
+  -ll     show multipath topology (maximum info)
+  -e      enable foreign libraries with -l/-ll
+  -f      flush a multipath device map
+  -F      flush all multipath device maps
+  -a      add a device wwid to the wwids file
+  -A      add devices from kernel command line mpath.wwids
+          parameters to wwids file
+  -c      check if a device should be a path in a multipath device
+  -C      check if a multipath device has usable paths
+  -q      allow queue_if_no_path when multipathd is not running
+  -d      dry run, do not create or update devmaps
+  -t      display the currently used multipathd configuration
+  -T      display the multipathd configuration without builtin defaults
+  -r      force devmap reload
+  -i      ignore wwids file
+  -B      treat the bindings file as read only
+  -b fil  bindings file location
+  -w      remove a device from the wwids file
+  -W      reset the wwids file include only the current devices
+  -R num  number of times to retry removes of in-use devices
+  -u      check if the device specified in the program environment should be a
+          path in a multipath device
+  -U      check if the device specified in the program environment is a
+          multipath device with usable paths, see -C flag
+  -p pol  force all maps to specified path grouping policy:
+          . failover            one path per priority group
+          . multibus            all paths in one priority group
+          . group_by_serial     one priority group per serial
+          . group_by_prio       one priority group per priority lvl
+          . group_by_node_name  one priority group per target node
+          . group_by_tpg        one priority group per ALUA target port group
+  -v lvl  verbosity level:
+          . 0 no output
+          . 1 print created devmap names only
+          . 2 default verbosity
+          . 3 print debug information
+  device  action limited to:
+          . multipath named 'device' (ex: mpath0)
+          . multipath whose wwid is 'device' (ex: 60051...)
+          . multipath including the path named 'device' (ex: /dev/sda or
+            /dev/dm-0)
+          . multipath including the path with maj:min 'device' (ex: 8:0)
+
+INFO:program:...done [3] (exit code: 1)
+INFO:program:Running [4] mpathconf --find_multipaths y --user_friendly_names y --with_multipathd y ...
+INFO:program:stdout[4]: 
+INFO:program:stderr[4]: 
+INFO:program:...done [4] (exit code: 0)
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:blivet:devices to scan: ['vda', 'vdb', 'sr0', 'loop0']
+DEBUG:blivet:                  DeviceTree.handle_device: name: vda ; info: {'CURRENT_TAGS': ':systemd:',
+ 'DEVLINKS': '/dev/disk/by-path/pci-0000:00:03.0 '
+             '/dev/disk/by-id/virtio-AJARTARGET '
+             '/dev/disk/by-path/virtio-pci-0000:00:03.0 /dev/disk/by-diskseq/1',
+ 'DEVNAME': '/dev/vda',
+ 'DEVPATH': '/devices/pci0000:00/0000:00:03.0/virtio1/block/vda',
+ 'DEVTYPE': 'disk',
+ 'DISKSEQ': '1',
+ 'ID_PATH': 'pci-0000:00:03.0',
+ 'ID_PATH_TAG': 'pci-0000_00_03_0',
+ 'ID_SERIAL': 'AJARTARGET',
+ 'MAJOR': '253',
+ 'MINOR': '0',
+ 'NVME_HOST_IFACE': 'none',
+ 'SUBSYSTEM': 'block',
+ 'SYS_NAME': 'vda',
+ 'SYS_PATH': '/sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda',
+ 'TAGS': ':systemd:',
+ 'USEC_INITIALIZED': '7932889'} ;
+INFO:blivet:scanning vda (/sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda)...
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/hidden: 300a
+INFO:program:Running [5] lvm lvs --nosuffix --units=b --reportformat json_std -a -o vg_name,lv_name,lv_uuid,lv_size,lv_attr,segtype,origin,pool_lv,data_lv,metadata_lv,lv_role,move_pv,data_percent,metadata_percent,copy_percent,lv_tags --config=log {level=7 file=/tmp/lvm.log syslog=0} ...
+INFO:program:stdout[5]:   {
+      "report": [
+          {
+              "lv": [
+              ]
+          }
+      ]
+      ,
+      "log": [
+      ]
+  }
+
+INFO:program:stderr[5]: 
+INFO:program:...done [5] (exit code: 0)
+DEBUG:blivet:                    DeviceTree.get_device_by_name: name: vda ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                    DeviceTree.get_device_by_name returned None
+INFO:program:Running [6] mdadm --version ...
+INFO:program:stdout[6]: 
+INFO:program:stderr[6]: mdadm - v4.6 - 2026-03-16
+
+INFO:program:...done [6] (exit code: 0)
+INFO:program:Running [7] dmsetup --version ...
+INFO:program:stdout[7]: Library version:   1.02.217 (2026-09-30)
+Driver version:    4.50.0
+
+INFO:program:stderr[7]: 
+INFO:program:...done [7] (exit code: 0)
+DEBUG:blivet:                   DiskDevicePopulator.run: name: vda ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/device/vendor: 3078316166340a
+WARNING:blivet:device/model is not a valid attribute
+INFO:blivet:vda is a disk
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 5
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 6
+DEBUG:blivet:                           DiskDevice._set_format: vda ; type: None ; current: None ;
+DEBUG:blivet:                         DiskDevice.update_sysfs_path: vda ; status: True ;
+DEBUG:blivet:vda sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda
+DEBUG:blivet:                             DiskDevice.read_current_size: exists: True ; path: /dev/vda ; sysfs_path: /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/size: 3130343835373630300a
+DEBUG:blivet:updated vda size to 50 GiB (50 GiB)
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/queue/rotational: 310a
+INFO:blivet:added disk vda (id 4) to device tree
+INFO:blivet:got device: DiskDevice instance (0x7ff8a034f0e0) --
+  name = vda  status = True  id = 4
+  children = []
+  parents = []
+  uuid = None  size = 50 GiB
+  format = existing None
+  major = 253  minor = 0  exists = True  protected = False
+  sysfs path = /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda
+  target size = 50 GiB  path = /dev/vda
+  format args = []  original_format = None  removable = False  wwn = None
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/ro: 300a
+DEBUG:blivet:                    DeviceTree.handle_format: name: vda ;
+DEBUG:blivet:no type or existing type for vda, bailing
+DEBUG:blivet:                  DeviceTree.handle_device: name: vdb ; info: {'CURRENT_TAGS': ':systemd:',
+ 'DEVLINKS': '/dev/disk/by-uuid/7C45-77A9 /dev/disk/by-label/AJARTEST '
+             '/dev/disk/by-diskseq/2 /dev/disk/by-id/virtio-AJARTESTKS '
+             '/dev/disk/by-path/pci-0000:00:04.0 '
+             '/dev/disk/by-path/virtio-pci-0000:00:04.0',
+ 'DEVNAME': '/dev/vdb',
+ 'DEVPATH': '/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb',
+ 'DEVTYPE': 'disk',
+ 'DISKSEQ': '2',
+ 'ID_FS_BLOCKSIZE': '2048',
+ 'ID_FS_LABEL': 'AJARTEST',
+ 'ID_FS_LABEL_ENC': 'AJARTEST',
+ 'ID_FS_SIZE': '67108864',
+ 'ID_FS_TYPE': 'vfat',
+ 'ID_FS_USAGE': 'filesystem',
+ 'ID_FS_UUID': '7C45-77A9',
+ 'ID_FS_UUID_ENC': '7C45-77A9',
+ 'ID_FS_VERSION': 'FAT16',
+ 'ID_PATH': 'pci-0000:00:04.0',
+ 'ID_PATH_TAG': 'pci-0000_00_04_0',
+ 'ID_SERIAL': 'AJARTESTKS',
+ 'MAJOR': '253',
+ 'MINOR': '16',
+ 'NVME_HOST_IFACE': 'none',
+ 'SUBSYSTEM': 'block',
+ 'SYS_NAME': 'vdb',
+ 'SYS_PATH': '/sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb',
+ 'TAGS': ':systemd:',
+ 'USEC_INITIALIZED': '7932939'} ;
+INFO:blivet:scanning vdb (/sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb)...
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb/hidden: 300a
+DEBUG:blivet:                    DeviceTree.get_device_by_name: name: vdb ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                    DeviceTree.get_device_by_name returned None
+DEBUG:blivet:                   DiskDevicePopulator.run: name: vdb ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb/device/vendor: 3078316166340a
+WARNING:blivet:device/model is not a valid attribute
+INFO:blivet:vdb is a disk
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 10
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 11
+DEBUG:blivet:                           DiskDevice._set_format: vdb ; type: None ; current: None ;
+DEBUG:blivet:                         DiskDevice.update_sysfs_path: vdb ; status: True ;
+DEBUG:blivet:vdb sysfs_path set to /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb
+DEBUG:blivet:                             DiskDevice.read_current_size: exists: True ; path: /dev/vdb ; sysfs_path: /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb/size: 3133313037320a
+DEBUG:blivet:updated vdb size to 64 MiB (64 MiB)
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb/queue/rotational: 310a
+INFO:blivet:added disk vdb (id 9) to device tree
+INFO:blivet:got device: DiskDevice instance (0x7ff8a035fd90) --
+  name = vdb  status = True  id = 9
+  children = []
+  parents = []
+  uuid = None  size = 64 MiB
+  format = existing None
+  major = 253  minor = 16  exists = True  protected = False
+  sysfs path = /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb
+  target size = 64 MiB  path = /dev/vdb
+  format args = []  original_format = None  removable = False  wwn = None
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:04.0/virtio2/block/vdb/ro: 300a
+DEBUG:blivet:                    DeviceTree.handle_format: name: vdb ;
+DEBUG:blivet:                                EFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('efi') returning EFIFS instance with object id 13
+DEBUG:blivet:                                  MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 14
+DEBUG:blivet:                                   MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 15
+INFO:blivet:type detected on 'vdb' is 'vfat'
+DEBUG:blivet:                          FATFS.supported: supported: True ;
+DEBUG:blivet:get_format('vfat') returning FATFS instance with object id 16
+DEBUG:blivet:                         DiskDevice._set_format: vdb ; type: vfat ; current: None ;
+INFO:blivet:got format: existing vfat filesystem
+DEBUG:blivet:                  DeviceTree.handle_device: name: sr0 ; info: {'CURRENT_TAGS': ':uaccess:seat:systemd:',
+ 'DEVLINKS': '/dev/disk/by-id/ata-QEMU_DVD-ROM_QM00011 /dev/cdrom '
+             '/dev/disk/by-uuid/2027-01-02-14-09-57-00 '
+             '/dev/disk/by-label/Ajar-Live '
+             '/dev/disk/by-path/pci-0000:00:1f.2-ata-6.0 '
+             '/dev/disk/by-diskseq/4 /dev/disk/by-path/pci-0000:00:1f.2-ata-6',
+ 'DEVNAME': '/dev/sr0',
+ 'DEVPATH': '/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0',
+ 'DEVTYPE': 'disk',
+ 'DISKSEQ': '4',
+ 'ID_ATA': '1',
+ 'ID_ATA_PERIPHERAL_DEVICE_TYPE': '5',
+ 'ID_ATA_SATA': '1',
+ 'ID_BUS': 'ata',
+ 'ID_CDROM': '1',
+ 'ID_CDROM_DVD': '1',
+ 'ID_CDROM_MEDIA': '1',
+ 'ID_CDROM_MEDIA_DVD': '1',
+ 'ID_CDROM_MEDIA_SESSION_COUNT': '1',
+ 'ID_CDROM_MEDIA_STATE': 'complete',
+ 'ID_CDROM_MEDIA_TRACK_COUNT': '1',
+ 'ID_CDROM_MEDIA_TRACK_COUNT_DATA': '1',
+ 'ID_FOR_SEAT': 'block-pci-0000_00_1f_2-ata-6_0',
+ 'ID_FS_BLOCKSIZE': '2048',
+ 'ID_FS_BOOT_SYSTEM_ID': 'EL\\x20TORITO\\x20SPECIFICATION',
+ 'ID_FS_DATA_PREPARER_ID': 'XORRISO-1.5.8\\x202026.05.22.150001\\x2c\\x20LIBISOBURN-1.5.8\\x2c\\x20LIBISOFS-1.5.8\\x2c\\x20LIBBURN-1.5.8',
+ 'ID_FS_LABEL': 'Ajar-Live',
+ 'ID_FS_LABEL_ENC': 'Ajar-Live',
+ 'ID_FS_SIZE': '7017988096',
+ 'ID_FS_TYPE': 'iso9660',
+ 'ID_FS_USAGE': 'filesystem',
+ 'ID_FS_UUID': '2027-01-02-14-09-57-00',
+ 'ID_FS_UUID_ENC': '2027-01-02-14-09-57-00',
+ 'ID_MODEL': 'QEMU_DVD-ROM',
+ 'ID_MODEL_ENC': 'QEMU\\x20DVD-ROM\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20',
+ 'ID_PART_GPT_SECTOR_SIZE': '512',
+ 'ID_PART_TABLE_TYPE': 'PMBR',
+ 'ID_PATH': 'pci-0000:00:1f.2-ata-6.0',
+ 'ID_PATH_ATA_COMPAT': 'pci-0000:00:1f.2-ata-6',
+ 'ID_PATH_TAG': 'pci-0000_00_1f_2-ata-6_0',
+ 'ID_REVISION': '2.5+',
+ 'ID_SERIAL': 'QEMU_DVD-ROM_QM00011',
+ 'ID_SERIAL_SHORT': 'QM00011',
+ 'ID_TYPE': 'cd',
+ 'MAJOR': '11',
+ 'MINOR': '0',
+ 'NVME_HOST_IFACE': 'none',
+ 'SUBSYSTEM': 'block',
+ 'SYSTEMD_MOUNT_DEVICE_BOUND': '1',
+ 'SYS_NAME': 'sr0',
+ 'SYS_PATH': '/sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0',
+ 'TAGS': ':uaccess:seat:systemd:',
+ 'USEC_INITIALIZED': '7932993'} ;
+INFO:blivet:scanning sr0 (/sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0)...
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0/hidden: 300a
+DEBUG:blivet:                    DeviceTree.get_device_by_name: name: sr0 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                    DeviceTree.get_device_by_name returned None
+DEBUG:blivet:                   OpticalDevicePopulator.run:
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 19
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 20
+DEBUG:blivet:                           OpticalDevice._set_format: sr0 ; type: None ; current: None ;
+DEBUG:blivet:                         OpticalDevice.update_sysfs_path: sr0 ; status: True ;
+DEBUG:blivet:sr0 sysfs_path set to /sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0
+DEBUG:blivet:                             OpticalDevice.read_current_size: exists: True ; path: /dev/sr0 ; sysfs_path: /sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0 ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0/size: 31333730373030380a
+DEBUG:blivet:updated sr0 size to 6.54 GiB (6.54 GiB)
+INFO:blivet:added cdrom sr0 (id 18) to device tree
+INFO:blivet:got device: OpticalDevice instance (0x7ff8a034fa10) --
+  name = sr0  status = True  id = 18
+  children = []
+  parents = []
+  uuid = None  size = 6.54 GiB
+  format = existing None
+  major = 11  minor = 0  exists = True  protected = False
+  sysfs path = /sys/devices/pci0000:00/0000:00:1f.2/ata6/host5/target5:0:0/5:0:0:0/block/sr0
+  target size = 6.54 GiB  path = /dev/sr0
+  format args = []  original_format = None
+DEBUG:blivet:                    DeviceTree.handle_format: name: sr0 ;
+DEBUG:blivet:                      OpticalDevice.media_present: sr0 ; status: True ;
+DEBUG:blivet:                                EFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('efi') returning EFIFS instance with object id 22
+DEBUG:blivet:                                  MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 23
+DEBUG:blivet:                                   MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 24
+INFO:blivet:type detected on 'sr0' is 'iso9660'
+DEBUG:blivet:                          Iso9660FS.supported: supported: True ;
+DEBUG:blivet:get_format('iso9660') returning Iso9660FS instance with object id 25
+DEBUG:blivet:                         OpticalDevice._set_format: sr0 ; type: iso9660 ; current: None ;
+INFO:blivet:got format: existing iso9660 filesystem
+DEBUG:blivet:                  DeviceTree.handle_device: name: loop0 ; info: {'CURRENT_TAGS': ':systemd:',
+ 'DEVLINKS': '/dev/disk/by-loop-ref/\\x2frun\\x2finitramfs\\x2flive\\x2fLiveOS\\x2fsquashfs.img '
+             '/dev/disk/by-diskseq/6 /dev/disk/by-loop-inode/11:0-2758',
+ 'DEVNAME': '/dev/loop0',
+ 'DEVPATH': '/devices/virtual/block/loop0',
+ 'DEVTYPE': 'disk',
+ 'DISKSEQ': '6',
+ 'ID_BLOCK_SUBSYSTEM': 'loop',
+ 'ID_FS_BLOCKSIZE': '131072',
+ 'ID_FS_SIZE': '6593365132',
+ 'ID_FS_TYPE': 'squashfs',
+ 'ID_FS_USAGE': 'filesystem',
+ 'ID_FS_VERSION': '4.0',
+ 'ID_LOOP_BACKING_DEVICE': '11:0',
+ 'ID_LOOP_BACKING_FILENAME': '/run/initramfs/live/LiveOS/squashfs.img',
+ 'ID_LOOP_BACKING_FILENAME_ENC': '\\x2frun\\x2finitramfs\\x2flive\\x2fLiveOS\\x2fsquashfs.img',
+ 'ID_LOOP_BACKING_INODE': '2758',
+ 'MAJOR': '7',
+ 'MINOR': '0',
+ 'NVME_HOST_IFACE': 'none',
+ 'SUBSYSTEM': 'block',
+ 'SYS_NAME': 'loop0',
+ 'SYS_PATH': '/sys/devices/virtual/block/loop0',
+ 'TAGS': ':systemd:',
+ 'USEC_INITIALIZED': '7933042'} ;
+INFO:blivet:scanning loop0 (/sys/devices/virtual/block/loop0)...
+DEBUG:testdata:sysfs attr /sys/devices/virtual/block/loop0/hidden: 300a
+DEBUG:blivet:                    DeviceTree.get_device_by_name: name: loop0 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                    DeviceTree.get_device_by_name returned None
+DEBUG:blivet:                   LoopDevicePopulator.run: name: loop0 ;
+DEBUG:blivet:                     DeviceTree.get_device_by_name: name: /LiveOS/squashfs.img ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                     DeviceTree.get_device_by_name returned None
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 28
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 29
+DEBUG:blivet:                           FileDevice._set_format: /LiveOS/squashfs.img ; type: None ; current: None ;
+INFO:blivet:added file /LiveOS/squashfs.img (id 27) to device tree
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 32
+DEBUG:blivet:                                FileDevice.add_child: name: /LiveOS/squashfs.img ; child: loop0 ; kids: 0 ;
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 33
+DEBUG:blivet:                           LoopDevice._set_format: loop0 ; type: None ; current: None ;
+INFO:blivet:added loop loop0 (id 31) to device tree
+INFO:blivet:got device: LoopDevice instance (0x7ff8a034f380) --
+  name = loop0  status = False  id = 31
+  children = []
+  parents = ['existing 0 B file /LiveOS/squashfs.img (27)']
+  uuid = None  size = 0 B
+  format = existing None
+  major = 0  minor = 0  exists = True  protected = False
+  sysfs path = 
+  target size = 0 B  path = /dev/loop0
+  format args = []  original_format = None
+DEBUG:testdata:sysfs attr /sys/devices/virtual/block/loop0/ro: 310a
+DEBUG:blivet:                    DeviceTree.handle_format: name: loop0 ;
+DEBUG:blivet:                                EFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('efi') returning EFIFS instance with object id 35
+DEBUG:blivet:                                  MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 36
+DEBUG:blivet:                                   MacEFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('macefi') returning MacEFIFS instance with object id 37
+INFO:blivet:type detected on 'loop0' is 'squashfs'
+DEBUG:blivet:get_format('squashfs') returning DeviceFormat instance with object id 38
+DEBUG:blivet:                         LoopDevice._set_format: loop0 ; type: None ; current: None ;
+INFO:blivet:got format: existing None
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:blivet:hiding device existing 64 MiB disk vdb (9) with existing vfat filesystem
+INFO:blivet:removed disk vdb (id 9) from device tree
+INFO:blivet:edd: collected mbr signatures: {}
+DEBUG:testdata:glob: /sys/firmware/edd/int13_dev*/
+DEBUG:blivet:               DeviceTree.get_device_by_name: name: sr0 ; incomplete: False ; hidden: True ;
+DEBUG:blivet:               DeviceTree.get_device_by_name returned existing 6.54 GiB cdrom sr0 (18) with existing iso9660 filesystem
+DEBUG:anaconda.storage:Resolved live device to sr0.
+DEBUG:anaconda.storage:Marking device sr0 as protected.
+DEBUG:anaconda.storage:Marking ancestor sr0 of device sr0 as protected.
+DEBUG:anaconda.storage:Marking device sr0 as protected.
+DEBUG:anaconda.storage:Marking ancestor sr0 of device sr0 as protected.
+DEBUG:anaconda.storage:Marking device sr0 as protected.
+DEBUG:anaconda.storage:Marking ancestor sr0 of device sr0 as protected.
+DEBUG:blivet:              DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                  DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:                  DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:anaconda.modules.storage.bootloader.base:Multiple "console=" kernel parameters found: tty0 ttyS0,115200
+DEBUG:anaconda.modules.storage.bootloader.base:Main console set to: ttyS0,115200
+DEBUG:anaconda.modules.storage.bootloader.base:Console is set to ttyS0 with options '115200'
+INFO:anaconda.modules.storage.bootloader.factory:Created the boot loader EFIGRUB.
+DEBUG:blivet:               DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                   DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:                   DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:                    Iso9660FS.supported: supported: True ;
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-ScanDevicesTask-1 (140705745860288)
+DEBUG:anaconda.modules.storage.disk_selection.selection:Skipping default disk selection, disks already selected: ['vda']
+DEBUG:anaconda.modules.storage.storage:The storage model has changed.
+DEBUG:anaconda.modules.storage.disk_selection.selection:Skipping default disk selection, disks already selected: ['vda']
+DEBUG:anaconda.modules.storage.storage:The storage model has changed.
+DEBUG:anaconda.modules.storage.storage:The partitioning NONE is applied.
+DEBUG:anaconda.modules.storage.partitioning.base:Creating a new storage playground for AUTOMATIC with selected disks ['vda'].
+DEBUG:anaconda.storage:Creating a copy of the storage model.
+DEBUG:blivet:starting Blivet copy
+DEBUG:blivet:finished Blivet copy
+DEBUG:anaconda.storage:Finished a copy of the storage model.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/2.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-AutomaticPartitioningTask-1 (140705737467584)
+INFO:anaconda.modules.common.task.task:Configure the partitioning
+DEBUG:anaconda.modules.storage.partitioning.automatic.noninteractive_partitioning:Looking at disk: vda
+DEBUG:blivet:             DeviceTree.get_dependent_devices: dep: existing 50 GiB disk vda (4) ; hidden: False ;
+DEBUG:blivet:dep is a leaf
+DEBUG:anaconda.modules.storage.partitioning.automatic.noninteractive_partitioning:Removing vda.
+DEBUG:blivet:removing vda
+DEBUG:blivet:                DeviceTree.get_dependent_devices: dep: existing 50 GiB disk vda (4) ; hidden: False ;
+DEBUG:blivet:dep is a leaf
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 56
+DEBUG:blivet:                      DiskDevice._set_format: vda ; type: None ; current: None ;
+INFO:blivet:registered action: [55] destroy format None on disk vda (id 4)
+DEBUG:anaconda.modules.storage.disk_initialization.configuration:Can vda be initialized?
+DEBUG:blivet:              DeviceTree.get_dependent_devices: dep: existing 50 GiB disk vda (4) ; hidden: False ;
+DEBUG:blivet:dep is a leaf
+DEBUG:anaconda.modules.storage.disk_initialization.configuration:The clearable disk can be initialized.
+DEBUG:anaconda.modules.storage.partitioning.automatic.noninteractive_partitioning:Initializing vda.
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 58
+DEBUG:blivet:                    DiskDevice._set_format: vda ; type: None ; current: None ;
+INFO:blivet:registered action: [57] destroy format None on disk vda (id 4)
+DEBUG:blivet:               DiskLabel.__init__: device: /dev/vda ;
+DEBUG:blivet:selecting None disklabel for vda based on size
+DEBUG:blivet:                     DiskLabel.fresh_parted_disk: device: /dev/vda ; label_type: gpt ;
+DEBUG:blivet:selecting None disklabel for vda based on size
+DEBUG:blivet:Clear pmbr_boot on parted.Disk instance --
+  type: gpt  primaryPartitionCount: 0
+  lastPartitionNumber: -1  maxPrimaryPartitionCount: 128
+  partitions: []
+  device: <parted.device.Device object at 0x7ff8a028d810>
+  PedDisk: <_ped.Disk object at 0x7ff8a02e74c0>
+DEBUG:blivet:get_format('disklabel') returning DiskLabel instance with object id 59
+DEBUG:blivet:                    DiskDevice._set_format: vda ; type: disklabel ; current: None ;
+INFO:blivet:registered action: [60] create format gpt disklabel on disk vda (id 4)
+DEBUG:blivet:              DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                  DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:storage.roots.mounts []
+DEBUG:anaconda.modules.storage.bootloader.execution:Execute the bootloader with dry run True.
+DEBUG:anaconda.modules.storage.bootloader.base:new disk list: [DiskDevice instance (0x7ff8a02a39d0) --
+  name = vda  status = True  id = 4
+  children = []
+  parents = []
+  uuid = None  size = 50 GiB
+  format = non-existent gpt disklabel
+  major = 253  minor = 0  exists = True  protected = False
+  sysfs path = /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda
+  target size = 50 GiB  path = /dev/vda
+  format args = []  original_format = None  removable = False  wwn = None]
+DEBUG:anaconda.modules.storage.bootloader.execution:Applying bootloader location: MBR
+DEBUG:anaconda.modules.storage.bootloader.execution:Applying drive order: []
+DEBUG:anaconda.modules.storage.bootloader.base:new disk order: []
+DEBUG:anaconda.modules.storage.bootloader.base:Is /LiveOS/squashfs.img a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type file
+DEBUG:anaconda.modules.storage.bootloader.base:Is loop0 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type loop
+DEBUG:anaconda.modules.storage.bootloader.base:Is sr0 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type cdrom
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type disk
+DEBUG:anaconda.modules.storage.bootloader.execution:No usable drive with a valid stage1 was found.
+DEBUG:anaconda.modules.storage.bootloader.execution:Use the first usable drive.
+DEBUG:anaconda.modules.storage.bootloader.execution:Using a boot drive: vda
+DEBUG:blivet:                DeviceTree.get_device_by_name: name: vda ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                DeviceTree.get_device_by_name returned existing 50 GiB disk vda (4) with non-existent gpt disklabel
+DEBUG:blivet:resolved 'vda' to 'vda' (disk)
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:Executing the automatic partitioning.
+DEBUG:anaconda.modules.storage.partitioning.automatic.utils:Using default PBKDF args.
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:scheme: 1
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:requests:
+PartSpec instance (0x7ff8a02b9160) -- 
+  mountpoint = /boot/efi  lv = False  thin = False  btrfs = False  stratis = False
+  weight = 0  fstype = efi  encrypted = False
+  size = 500 MiB  max_size = 600 MiB  grow = True
+  required_space = 0
+  schemes = set()PartSpec instance (0x7ff8a0149590) -- 
+  mountpoint = /boot  lv = False  thin = False  btrfs = False  stratis = False
+  weight = 0  fstype = ext4  encrypted = False
+  size = 2 GiB  max_size = None  grow = False
+  required_space = 0
+  schemes = set()PartSpec instance (0x7ff8a01496d0) -- 
+  mountpoint = /  lv = True  thin = True  btrfs = True  stratis = True
+  weight = 0  fstype = ext4  encrypted = True
+  size = 1024 MiB  max_size = 70 GiB  grow = True
+  required_space = 0
+  schemes = set()PartSpec instance (0x7ff8a028e190) -- 
+  mountpoint = /home  lv = True  thin = True  btrfs = True  stratis = True
+  weight = 0  fstype = ext4  encrypted = True
+  size = 500 MiB  max_size = None  grow = True
+  required_space = 50 GiB
+  schemes = set()PartSpec instance (0x7ff8a028e060) -- 
+  mountpoint = /var  lv = True  thin = True  btrfs = True  stratis = True
+  weight = 0  fstype = ext4  encrypted = True
+  size = None  max_size = None  grow = False
+  required_space = 0
+  schemes = {1}
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:encrypted: True
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:storage.disks: ['vda']
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:storage.partitioned: ['vda']
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:all names: ['/LiveOS/squashfs.img', 'loop0', 'sr0', 'vda']
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:boot disk: vda
+DEBUG:anaconda.modules.storage.partitioning.automatic.automatic_partitioning:candidate disks: ['vda']
+DEBUG:anaconda.modules.storage.partitioning.automatic.utils:Found disks for implicit partitions: ['vda']
+DEBUG:blivet:                LUKS.__init__: mountpoint: None ; passphrase: Skipped ; cipher:  ; luks_version: luks2 ; pbkdf_args: None ; escrow_cert: None ; add_backup_passphrase: False ; opal_admin_passphrase:  ;
+DEBUG:blivet:get_format('luks') returning LUKS instance with object id 61
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 63
+DEBUG:blivet:                          DiskDevice.add_child: name: vda ; child: req0 ; kids: 0 ;
+DEBUG:blivet:                     PartitionDevice._set_format: req0 ; type: luks ; current: None ;
+DEBUG:blivet:                        DiskDevice.remove_child: name: vda ; child: req0 ; kids: 1 ;
+INFO:blivet:added partition req0 (id 62) to device tree
+INFO:blivet:registered action: [65] create device partition req0 (id 62)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 67
+DEBUG:blivet:                     PartitionDevice._set_format: req0 ; type: luks ; current: luks ;
+INFO:blivet:registered action: [66] create format luks on partition req0 (id 62)
+DEBUG:anaconda.modules.storage.partitioning.automatic.utils:Created the implicit partition req0 for vda.
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type disk
+DEBUG:blivet:                    EFIFS.supported: supported: True ;
+DEBUG:blivet:get_format('efi') returning EFIFS instance with object id 68
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 70
+DEBUG:blivet:                          DiskDevice.add_child: name: vda ; child: req1 ; kids: 0 ;
+DEBUG:blivet:                     PartitionDevice._set_format: req1 ; type: efi ; current: None ;
+DEBUG:blivet:                        DiskDevice.remove_child: name: vda ; child: req1 ; kids: 1 ;
+INFO:blivet:added partition req1 (id 69) to device tree
+INFO:blivet:registered action: [72] create device partition req1 (id 69)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 74
+DEBUG:blivet:                     PartitionDevice._set_format: req1 ; type: efi ; current: efi ;
+INFO:blivet:registered action: [73] create format efi filesystem mounted at /boot/efi on partition req1 (id 69)
+DEBUG:blivet:                  Ext4FS.supported: supported: True ;
+DEBUG:blivet:get_format('ext4') returning Ext4FS instance with object id 75
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 77
+DEBUG:blivet:                          DiskDevice.add_child: name: vda ; child: req2 ; kids: 0 ;
+DEBUG:blivet:                     PartitionDevice._set_format: req2 ; type: ext4 ; current: None ;
+DEBUG:blivet:                        DiskDevice.remove_child: name: vda ; child: req2 ; kids: 1 ;
+INFO:blivet:added partition req2 (id 76) to device tree
+INFO:blivet:registered action: [79] create device partition req2 (id 76)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 81
+DEBUG:blivet:                     PartitionDevice._set_format: req2 ; type: ext4 ; current: ext4 ;
+INFO:blivet:registered action: [80] create format ext4 filesystem mounted at /boot on partition req2 (id 76)
+DEBUG:blivet:             DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:removing all non-preexisting partitions ['req0(id 62)', 'req1(id 69)', 'req2(id 76)'] from disk(s) ['vda']
+DEBUG:blivet:allocate_partitions: disks=['vda'] ; partitions=['req0(id 62)', 'req1(id 69)', 'req2(id 76)']
+DEBUG:blivet:removing all non-preexisting partitions ['req1(id 69)', 'req2(id 76)', 'req0(id 62)'] from disk(s) ['vda']
+DEBUG:blivet:allocating partition: req1 ; id: 69 ; disks: ['vda'] ;
+boot: True ; primary: False ; size: 500 MiB ; grow: True ; max_size: 600 MiB ; start: None ; end: None
+DEBUG:blivet:checking freespace on vda
+DEBUG:blivet:get_best_free_space_region: disk=/dev/vda part_type=0 req_size=500 MiB boot=True best=None grow=True start=None
+DEBUG:blivet:checking 34-104857566 (50 GiB)
+DEBUG:blivet:current free range is 34-104857566 (50 GiB)
+DEBUG:blivet:evaluating growth potential for new layout
+DEBUG:blivet:calculating growth for disk /dev/vda
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:adjusted start sector from 34 to 2048
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req1 ;
+DEBUG:blivet:device req1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a02c8f50>  PedPartition: <_ped.Partition object at 0x7ff8a01d67a0>
+DEBUG:blivet:                PartitionDevice._set_disk: vda1 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda1 ; kids: 0 ;
+DEBUG:blivet:adding request 69 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:Chunk.grow_requests: 104853504 (2048-104855551) on /dev/vda start = 2048  end = 104855551
+sector_size = 512 B
+
+DEBUG:blivet:req: PartitionRequest instance --
+id = 69  name = vda1  growable = True
+base = 1024000  growth = 0  max_grow = 204800
+done = False
+DEBUG:blivet:1 requests and 103829504 (49.51 GiB) left in chunk
+DEBUG:blivet:adding 103829504 (49.51 GiB) to 69 (vda1)
+DEBUG:blivet:taking back 103624704 (49.41 GiB) from 69 (vda1)
+DEBUG:blivet:new grow amount for request 69 (vda1) is 204800 units, or 100 MiB
+DEBUG:blivet:request 69 (vda1) growth: 204800 (100 MiB) size: 600 MiB
+DEBUG:blivet:disk /dev/vda growth: 204800 (100 MiB)
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition None
+DEBUG:blivet:                PartitionDevice._set_disk: req1 ; old: vda ; new: None ;
+DEBUG:blivet:                         DiskDevice.remove_child: name: vda ; child: req1 ; kids: 1 ;
+DEBUG:blivet:total growth: 204800 sectors
+DEBUG:blivet:updating use_disk to vda, type: 0
+DEBUG:blivet:new free: 34-104857566 / 50 GiB
+DEBUG:blivet:new free allows for 204800 sectors of growth
+DEBUG:blivet:found free space for bootable request
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:adjusted start sector from 34 to 2048
+DEBUG:blivet:created partition vda1 of 500 MiB and added it to /dev/vda
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req1 ;
+DEBUG:blivet:device req1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a015d0f0>  PedPartition: <_ped.Partition object at 0x7ff8a01e0a40>
+DEBUG:blivet:                PartitionDevice._set_disk: vda1 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda1 ; kids: 0 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a03c0e90>  PedPartition: <_ped.Partition object at 0x7ff8a01d57b0>
+DEBUG:blivet:allocating partition: req2 ; id: 76 ; disks: ['vda'] ;
+boot: True ; primary: False ; size: 2 GiB ; grow: False ; max_size: 0 B ; start: None ; end: None
+DEBUG:blivet:checking freespace on vda
+DEBUG:blivet:get_best_free_space_region: disk=/dev/vda part_type=0 req_size=2 GiB boot=True best=None grow=False start=None
+DEBUG:blivet:checking 34-2047 (1007 KiB)
+DEBUG:blivet:current free range is 34-2047 (1007 KiB)
+DEBUG:blivet:checking 1026048-104857566 (49.51 GiB)
+DEBUG:blivet:current free range is 1026048-104857566 (49.51 GiB)
+DEBUG:blivet:evaluating growth potential for new layout
+DEBUG:blivet:calculating growth for disk /dev/vda
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req2 ;
+DEBUG:blivet:device req2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a0156f00>  PedPartition: <_ped.Partition object at 0x7ff8a01d67a0>
+DEBUG:blivet:                PartitionDevice._set_disk: vda2 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda2 ; kids: 1 ;
+DEBUG:blivet:adding request 69 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:adding request 76 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:Chunk.grow_requests: 104853504 (2048-104855551) on /dev/vda start = 2048  end = 104855551
+sector_size = 512 B
+
+DEBUG:blivet:req: PartitionRequest instance --
+id = 69  name = vda1  growable = True
+base = 1024000  growth = 0  max_grow = 204800
+done = False
+DEBUG:blivet:req: PartitionRequest instance --
+id = 76  name = vda2  growable = False
+base = 4194304  growth = 0  max_grow = 0
+done = True
+DEBUG:blivet:1 requests and 99635200 (47.51 GiB) left in chunk
+DEBUG:blivet:adding 99635200 (47.51 GiB) to 69 (vda1)
+DEBUG:blivet:taking back 99430400 (47.41 GiB) from 69 (vda1)
+DEBUG:blivet:new grow amount for request 69 (vda1) is 204800 units, or 100 MiB
+DEBUG:blivet:request 69 (vda1) growth: 204800 (100 MiB) size: 600 MiB
+DEBUG:blivet:request 76 (vda2) growth: 0 (0 B) size: 2 GiB
+DEBUG:blivet:disk /dev/vda growth: 204800 (100 MiB)
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition None
+DEBUG:blivet:                PartitionDevice._set_disk: req2 ; old: vda ; new: None ;
+DEBUG:blivet:                         DiskDevice.remove_child: name: vda ; child: req2 ; kids: 2 ;
+DEBUG:blivet:total growth: 204800 sectors
+DEBUG:blivet:updating use_disk to vda, type: 0
+DEBUG:blivet:new free: 1026048-104857566 / 49.51 GiB
+DEBUG:blivet:new free allows for 204800 sectors of growth
+DEBUG:blivet:found free space for bootable request
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:created partition vda2 of 2 GiB and added it to /dev/vda
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req2 ;
+DEBUG:blivet:device req2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a01a4210>  PedPartition: <_ped.Partition object at 0x7ff8a01d68e0>
+DEBUG:blivet:                PartitionDevice._set_disk: vda2 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda2 ; kids: 1 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a019fd10>  PedPartition: <_ped.Partition object at 0x7ff8a01a96c0>
+DEBUG:blivet:allocating partition: req0 ; id: 62 ; disks: ['vda'] ;
+boot: False ; primary: False ; size: 500 MiB ; grow: True ; max_size: 0 B ; start: None ; end: None
+DEBUG:blivet:checking freespace on vda
+DEBUG:blivet:get_best_free_space_region: disk=/dev/vda part_type=0 req_size=500 MiB boot=False best=None grow=True start=None
+DEBUG:blivet:checking 34-2047 (1007 KiB)
+DEBUG:blivet:current free range is 34-2047 (1007 KiB)
+DEBUG:blivet:checking 5220352-104857566 (47.51 GiB)
+DEBUG:blivet:current free range is 5220352-104857566 (47.51 GiB)
+DEBUG:blivet:evaluating growth potential for new layout
+DEBUG:blivet:calculating growth for disk /dev/vda
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req0 ;
+DEBUG:blivet:device req0 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a019f890>  PedPartition: <_ped.Partition object at 0x7ff8a01a8180>
+DEBUG:blivet:                PartitionDevice._set_disk: vda3 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda3 ; kids: 2 ;
+DEBUG:blivet:adding request 69 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:adding request 76 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:adding request 62 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:Chunk.grow_requests: 104853504 (2048-104855551) on /dev/vda start = 2048  end = 104855551
+sector_size = 512 B
+
+DEBUG:blivet:req: PartitionRequest instance --
+id = 69  name = vda1  growable = True
+base = 1024000  growth = 0  max_grow = 204800
+done = False
+DEBUG:blivet:req: PartitionRequest instance --
+id = 76  name = vda2  growable = False
+base = 4194304  growth = 0  max_grow = 0
+done = True
+DEBUG:blivet:req: PartitionRequest instance --
+id = 62  name = vda3  growable = True
+base = 1024000  growth = 0  max_grow = 36028797017939968
+done = False
+DEBUG:blivet:2 requests and 98611200 (47.02 GiB) left in chunk
+DEBUG:blivet:adding 49305600 (23.51 GiB) to 69 (vda1)
+DEBUG:blivet:taking back 49100800 (23.41 GiB) from 69 (vda1)
+DEBUG:blivet:new grow amount for request 69 (vda1) is 204800 units, or 100 MiB
+DEBUG:blivet:adding 49305600 (23.51 GiB) to 62 (vda3)
+DEBUG:blivet:new grow amount for request 62 (vda3) is 49305600 units, or 23.51 GiB
+DEBUG:blivet:1 requests and 49100800 (23.41 GiB) left in chunk
+DEBUG:blivet:adding 49100800 (23.41 GiB) to 62 (vda3)
+DEBUG:blivet:new grow amount for request 62 (vda3) is 98406400 units, or 46.92 GiB
+DEBUG:blivet:request 69 (vda1) growth: 204800 (100 MiB) size: 600 MiB
+DEBUG:blivet:request 76 (vda2) growth: 0 (0 B) size: 2 GiB
+DEBUG:blivet:request 62 (vda3) growth: 98406400 (46.92 GiB) size: 47.41 GiB
+DEBUG:blivet:disk /dev/vda growth: 98611200 (47.02 GiB)
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition None
+DEBUG:blivet:                PartitionDevice._set_disk: req0 ; old: vda ; new: None ;
+DEBUG:blivet:                         DiskDevice.remove_child: name: vda ; child: req0 ; kids: 3 ;
+DEBUG:blivet:total growth: 98611200 sectors
+DEBUG:blivet:updating use_disk to vda, type: 0
+DEBUG:blivet:new free: 5220352-104857566 / 47.51 GiB
+DEBUG:blivet:new free allows for 98611200 sectors of growth
+DEBUG:blivet:using alignment: parted.Alignment instance --
+  offset: 0  grainSize: 2048
+  PedAlignment: <_ped.Alignment object at 0x7ff8a2f1bdc0>
+DEBUG:blivet:created partition vda3 of 500 MiB and added it to /dev/vda
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req0 ;
+DEBUG:blivet:device req0 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a01df4d0>  PedPartition: <_ped.Partition object at 0x7ff8a017a840>
+DEBUG:blivet:                PartitionDevice._set_disk: vda3 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda3 ; kids: 2 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af10c50>  PedPartition: <_ped.Partition object at 0x7ff8a01e09f0>
+DEBUG:blivet:grow_partitions: disks=['vda'], partitions=['vda3(id 62)', 'vda1(id 69)', 'vda2(id 76)']
+DEBUG:blivet:growable partitions are ['vda3', 'vda1']
+DEBUG:blivet:adding request 62 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:adding request 69 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:adding request 76 to chunk 104853504 (2048-104855551) on /dev/vda
+DEBUG:blivet:disk vda has 1 chunks
+DEBUG:blivet:Chunk.grow_requests: 104853504 (2048-104855551) on /dev/vda start = 2048  end = 104855551
+sector_size = 512 B
+
+DEBUG:blivet:req: PartitionRequest instance --
+id = 69  name = vda1  growable = True
+base = 1024000  growth = 0  max_grow = 204800
+done = False
+DEBUG:blivet:req: PartitionRequest instance --
+id = 76  name = vda2  growable = False
+base = 4194304  growth = 0  max_grow = 0
+done = True
+DEBUG:blivet:req: PartitionRequest instance --
+id = 62  name = vda3  growable = True
+base = 1024000  growth = 0  max_grow = 36028797017939968
+done = False
+DEBUG:blivet:2 requests and 98611200 (47.02 GiB) left in chunk
+DEBUG:blivet:adding 49305600 (23.51 GiB) to 69 (vda1)
+DEBUG:blivet:taking back 49100800 (23.41 GiB) from 69 (vda1)
+DEBUG:blivet:new grow amount for request 69 (vda1) is 204800 units, or 100 MiB
+DEBUG:blivet:adding 49305600 (23.51 GiB) to 62 (vda3)
+DEBUG:blivet:new grow amount for request 62 (vda3) is 49305600 units, or 23.51 GiB
+DEBUG:blivet:1 requests and 49100800 (23.41 GiB) left in chunk
+DEBUG:blivet:adding 49100800 (23.41 GiB) to 62 (vda3)
+DEBUG:blivet:new grow amount for request 62 (vda3) is 98406400 units, or 46.92 GiB
+DEBUG:blivet:growing partitions on vda
+DEBUG:blivet:partition vda1 (69): 0
+DEBUG:blivet:new geometry for vda1: parted.Geometry instance --
+  start: 2048  end: 1230847  length: 1228800
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00ff4f0>
+DEBUG:blivet:partition vda2 (76): 0
+DEBUG:blivet:new geometry for vda2: parted.Geometry instance --
+  start: 1230848  end: 5425151  length: 4194304
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00fe830>
+DEBUG:blivet:partition vda3 (62): 0
+DEBUG:blivet:new geometry for vda3: parted.Geometry instance --
+  start: 5425152  end: 104855551  length: 99430400
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00ffc10>
+DEBUG:blivet:removing all non-preexisting partitions ['vda1(id 69)', 'vda2(id 76)', 'vda3(id 62)'] from disk(s) ['vda']
+DEBUG:blivet:                 PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition None
+DEBUG:blivet:                 PartitionDevice._set_disk: req1 ; old: vda ; new: None ;
+DEBUG:blivet:                          DiskDevice.remove_child: name: vda ; child: req1 ; kids: 3 ;
+DEBUG:blivet:                 PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition None
+DEBUG:blivet:                 PartitionDevice._set_disk: req2 ; old: vda ; new: None ;
+DEBUG:blivet:                          DiskDevice.remove_child: name: vda ; child: req2 ; kids: 2 ;
+DEBUG:blivet:                 PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition None
+DEBUG:blivet:                 PartitionDevice._set_disk: req0 ; old: vda ; new: None ;
+DEBUG:blivet:                          DiskDevice.remove_child: name: vda ; child: req0 ; kids: 1 ;
+DEBUG:blivet:back from remove_new_partitions
+DEBUG:blivet:extended: None
+DEBUG:blivet:setting req1 new geometry: parted.Geometry instance --
+  start: 2048  end: 1230847  length: 1228800
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00ff4f0>
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req1 ;
+DEBUG:blivet:device req1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a019deb0>  PedPartition: <_ped.Partition object at 0x7ff8a0178310>
+DEBUG:blivet:                PartitionDevice._set_disk: vda1 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda1 ; kids: 0 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a0180ef0>  PedPartition: <_ped.Partition object at 0x7ff8a01e18f0>
+DEBUG:blivet:setting req2 new geometry: parted.Geometry instance --
+  start: 1230848  end: 5425151  length: 4194304
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00fe830>
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req2 ;
+DEBUG:blivet:device req2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a0180590>  PedPartition: <_ped.Partition object at 0x7ff8a017b510>
+DEBUG:blivet:                PartitionDevice._set_disk: vda2 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda2 ; kids: 1 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a0294e30>  PedPartition: <_ped.Partition object at 0x7ff8a01e19e0>
+DEBUG:blivet:setting req0 new geometry: parted.Geometry instance --
+  start: 5425152  end: 104855551  length: 99430400
+  device: <parted.device.Device object at 0x7ff8a02b8440>  PedGeometry: <_ped.Geometry object at 0x7ff8a00ffc10>
+DEBUG:blivet:                PartitionDevice._set_parted_partition: req0 ;
+DEBUG:blivet:device req0 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff8a01cf770>  PedPartition: <_ped.Partition object at 0x7ff8a01d58a0>
+DEBUG:blivet:                PartitionDevice._set_disk: vda3 ; old: None ; new: vda ;
+DEBUG:blivet:                     DiskDevice.add_child: name: vda ; child: vda3 ; kids: 2 ;
+DEBUG:blivet:                PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a035fc50>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af10110>  PedPartition: <_ped.Partition object at 0x7ff8a01e1bc0>
+DEBUG:blivet:fixing size of non-existent 600 MiB partition vda1 (69) with non-existent efi filesystem mounted at /boot/efi
+DEBUG:blivet:fixing size of non-existent 2 GiB partition vda2 (76) with non-existent ext4 filesystem mounted at /boot
+DEBUG:blivet:fixing size of non-existent 47.41 GiB partition vda3 (62) with non-existent luks
+DEBUG:blivet:                    BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 82
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 84
+DEBUG:blivet:                              PartitionDevice.add_child: name: vda3 ; child: luks-vda3 ; kids: 0 ;
+DEBUG:blivet:                         LUKSDevice._set_format: luks-vda3 ; type: btrfs ; current: None ;
+INFO:blivet:added luks/dm-crypt luks-vda3 (id 83) to device tree
+INFO:blivet:registered action: [86] create device luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 88
+DEBUG:blivet:                       LUKSDevice._set_format: luks-vda3 ; type: btrfs ; current: btrfs ;
+INFO:blivet:registered action: [87] create format btrfs filesystem on luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:new_btrfs: args = () ; kwargs = {'parents': [LUKSDevice instance (0x7ff8a02b9940) --
+  name = luks-vda3  status = False  id = 83
+  children = []
+  parents = ['non-existent 47.41 GiB partition vda3 (62) with non-existent luks']
+  uuid = None  size = 47.4 GiB
+  format = non-existent btrfs filesystem
+  major = 0  minor = 0  exists = False  protected = False
+  sysfs path = 
+  target size = 0 B  path = /dev/mapper/luks-vda3
+  format args = []  original_format = btrfs  target = crypt  dm_uuid = None]}
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 90
+DEBUG:blivet:                             BTRFSVolumeDevice._add_parent: anaconda ; parent: luks-vda3 ;
+DEBUG:blivet:                                 LUKSDevice.add_child: name: luks-vda3 ; child: anaconda ; kids: 0 ;
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 91
+DEBUG:blivet:                            BTRFSVolumeDevice._set_format: anaconda ; type: None ; current: None ;
+DEBUG:blivet:                       BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 93
+DEBUG:blivet:                      BTRFSVolumeDevice._set_format: btrfs.89 ; type: btrfs ; current: None ;
+DEBUG:blivet:                     BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 95
+DEBUG:blivet:                    BTRFSVolumeDevice._set_format: btrfs.89 ; type: btrfs ; current: btrfs ;
+INFO:program:Running [8] btrfs --version ...
+INFO:program:stdout[8]: btrfs-progs v7.1
+-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt
+
+INFO:program:stderr[8]: 
+INFO:program:...done [8] (exit code: 0)
+INFO:program:[libkmod] custom logging function 0x7ff8a44d56b0 registered
+
+INFO:program:[libkmod] context 0x7ff89002d7f0 released
+
+INFO:blivet:added btrfs volume anaconda (id 89) to device tree
+INFO:blivet:registered action: [96] create device btrfs volume anaconda (id 89)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 98
+DEBUG:blivet:                        BTRFSVolumeDevice._set_format: anaconda ; type: btrfs ; current: btrfs ;
+INFO:blivet:registered action: [97] create format btrfs filesystem on btrfs volume anaconda (id 89)
+DEBUG:blivet:new_btrfs: args = () ; kwargs = {'parents': [BTRFSVolumeDevice instance (0x7ff8a02b9be0) --
+  name = anaconda  status = False  id = 89
+  children = []
+  parents = ['non-existent 47.4 GiB luks/dm-crypt luks-vda3 (83) with non-existent btrfs '
+ 'filesystem']
+  uuid = e0195946-c3b1-4172-8785-db4b0d3b1168  size = 47.4 GiB
+  format = non-existent btrfs filesystem
+  major = 0  minor = 0  exists = False  protected = False
+  sysfs path = 
+  target size = 0 B  path = /dev/mapper/luks-vda3
+  format args = []  original_format = btrfs], 'mountpoint': '/', 'size': Size (1024 MiB), 'subvol': True}
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 100
+DEBUG:blivet:                             BTRFSVolumeDevice.add_child: name: anaconda ; child: root ; kids: 0 ;
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 101
+DEBUG:blivet:                          BTRFSSubVolumeDevice._set_format: root ; type: None ; current: None ;
+DEBUG:blivet:                     BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 103
+DEBUG:blivet:                    BTRFSSubVolumeDevice._set_format: root ; type: btrfs ; current: None ;
+INFO:blivet:added btrfs subvolume root (id 99) to device tree
+INFO:blivet:registered action: [104] create device btrfs subvolume root (id 99)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 106
+DEBUG:blivet:                        BTRFSSubVolumeDevice._set_format: root ; type: btrfs ; current: btrfs ;
+INFO:blivet:registered action: [105] create format btrfs filesystem mounted at / on btrfs subvolume root (id 99)
+DEBUG:blivet:new_btrfs: args = () ; kwargs = {'parents': [BTRFSVolumeDevice instance (0x7ff8a02b9be0) --
+  name = anaconda  status = False  id = 89
+  children = ['non-existent 47.4 GiB btrfs subvolume root (99) with non-existent btrfs '
+ 'filesystem mounted at /']
+  parents = ['non-existent 47.4 GiB luks/dm-crypt luks-vda3 (83) with non-existent btrfs '
+ 'filesystem']
+  uuid = e0195946-c3b1-4172-8785-db4b0d3b1168  size = 47.4 GiB
+  format = non-existent btrfs filesystem
+  major = 0  minor = 0  exists = False  protected = False
+  sysfs path = 
+  target size = 0 B  path = /dev/mapper/luks-vda3
+  format args = []  original_format = btrfs], 'mountpoint': '/home', 'size': Size (500 MiB), 'subvol': True}
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 108
+DEBUG:blivet:                             BTRFSVolumeDevice.add_child: name: anaconda ; child: home ; kids: 1 ;
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 109
+DEBUG:blivet:                          BTRFSSubVolumeDevice._set_format: home ; type: None ; current: None ;
+DEBUG:blivet:                     BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 111
+DEBUG:blivet:                    BTRFSSubVolumeDevice._set_format: home ; type: btrfs ; current: None ;
+INFO:blivet:added btrfs subvolume home (id 107) to device tree
+INFO:blivet:registered action: [112] create device btrfs subvolume home (id 107)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 114
+DEBUG:blivet:                        BTRFSSubVolumeDevice._set_format: home ; type: btrfs ; current: btrfs ;
+INFO:blivet:registered action: [113] create format btrfs filesystem mounted at /home on btrfs subvolume home (id 107)
+DEBUG:blivet:new_btrfs: args = () ; kwargs = {'parents': [BTRFSVolumeDevice instance (0x7ff8a02b9be0) --
+  name = anaconda  status = False  id = 89
+  children = ['non-existent 47.4 GiB btrfs subvolume home (107) with non-existent btrfs '
+ 'filesystem mounted at /home',
+ 'non-existent 47.4 GiB btrfs subvolume root (99) with non-existent btrfs '
+ 'filesystem mounted at /']
+  parents = ['non-existent 47.4 GiB luks/dm-crypt luks-vda3 (83) with non-existent btrfs '
+ 'filesystem']
+  uuid = e0195946-c3b1-4172-8785-db4b0d3b1168  size = 47.4 GiB
+  format = non-existent btrfs filesystem
+  major = 0  minor = 0  exists = False  protected = False
+  sysfs path = 
+  target size = 0 B  path = /dev/mapper/luks-vda3
+  format args = []  original_format = btrfs], 'mountpoint': '/var', 'size': None, 'subvol': True}
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 116
+DEBUG:blivet:                             BTRFSVolumeDevice.add_child: name: anaconda ; child: var ; kids: 2 ;
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 117
+DEBUG:blivet:                          BTRFSSubVolumeDevice._set_format: var ; type: None ; current: None ;
+DEBUG:blivet:                     BTRFS.supported: supported: True ;
+DEBUG:blivet:get_format('btrfs') returning BTRFS instance with object id 119
+DEBUG:blivet:                    BTRFSSubVolumeDevice._set_format: var ; type: btrfs ; current: None ;
+INFO:blivet:added btrfs subvolume var (id 115) to device tree
+INFO:blivet:registered action: [120] create device btrfs subvolume var (id 115)
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 122
+DEBUG:blivet:                        BTRFSSubVolumeDevice._set_format: var ; type: btrfs ; current: btrfs ;
+INFO:blivet:registered action: [121] create format btrfs filesystem mounted at /var on btrfs subvolume var (id 115)
+DEBUG:anaconda.modules.storage.bootloader.execution:Execute the bootloader with dry run False.
+DEBUG:anaconda.modules.storage.bootloader.base:new disk list: [DiskDevice instance (0x7ff8a02a39d0) --
+  name = vda  status = True  id = 4
+  children = ['non-existent 600 MiB partition vda1 (69) with non-existent efi filesystem '
+ 'mounted at /boot/efi',
+ 'non-existent 2 GiB partition vda2 (76) with non-existent ext4 filesystem '
+ 'mounted at /boot',
+ 'non-existent 47.41 GiB partition vda3 (62) with non-existent luks']
+  parents = []
+  uuid = None  size = 50 GiB
+  format = non-existent gpt disklabel
+  major = 253  minor = 0  exists = True  protected = False
+  sysfs path = /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda
+  target size = 50 GiB  path = /dev/vda
+  format args = []  original_format = None  removable = False  wwn = None]
+DEBUG:anaconda.modules.storage.bootloader.execution:Applying bootloader location: MBR
+DEBUG:anaconda.modules.storage.bootloader.execution:Applying drive order: []
+DEBUG:anaconda.modules.storage.bootloader.base:new disk order: []
+DEBUG:anaconda.modules.storage.bootloader.base:Is /LiveOS/squashfs.img a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type file
+DEBUG:anaconda.modules.storage.bootloader.base:Is anaconda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs volume
+DEBUG:anaconda.modules.storage.bootloader.base:Is home a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is loop0 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type loop
+DEBUG:anaconda.modules.storage.bootloader.base:Is luks-vda3 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type luks/dm-crypt
+DEBUG:anaconda.modules.storage.bootloader.base:Is root a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is sr0 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type cdrom
+DEBUG:anaconda.modules.storage.bootloader.base:Is var a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type disk
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda1 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_location(vda1) returning True
+WARNING:anaconda.modules.storage.bootloader.base:vda1 not bootable
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage1_device(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.execution:Found a drive with a valid stage1: vda
+DEBUG:anaconda.modules.storage.bootloader.execution:Use a usable drive with a valid stage1 device.
+DEBUG:anaconda.modules.storage.bootloader.execution:Using a boot drive: vda
+DEBUG:blivet:                DeviceTree.get_device_by_name: name: vda ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                DeviceTree.get_device_by_name returned existing 50 GiB disk vda (4) with non-existent gpt disklabel
+DEBUG:blivet:resolved 'vda' to 'vda' (disk)
+DEBUG:anaconda.modules.storage.bootloader.bootloader:Drive is set to 'vda'.
+DEBUG:anaconda.modules.storage.bootloader.base:Is anaconda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs volume
+DEBUG:anaconda.modules.storage.bootloader.base:Is home a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is luks-vda3 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type luks/dm-crypt
+DEBUG:anaconda.modules.storage.bootloader.base:Is root a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is var a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type btrfs subvolume
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:stage1 device cannot be of type disk
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda1 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_location(vda1) returning True
+WARNING:anaconda.modules.storage.bootloader.base:vda1 not bootable
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage1_device(vda1) returning True
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-AutomaticPartitioningTask-1 (140705737467584)
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/3.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-StorageValidateTask-1 (140705745860288)
+INFO:anaconda.modules.common.task.task:Validate a storage model
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda1 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_location(vda1) returning True
+WARNING:anaconda.modules.storage.bootloader.base:vda1 not bootable
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage1_device(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda2 a valid stage2 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_partition(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage2_device(vda2) returning True
+DEBUG:anaconda.modules.storage.checker.utils:Available memory: 1.36 GiB
+DEBUG:blivet:            DeviceTree.get_device_by_path: path: /dev/vda1 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:            DeviceTree.get_device_by_path returned non-existent 600 MiB partition vda1 (69) with non-existent efi filesystem mounted at /boot/efi
+DEBUG:blivet:            DeviceTree.get_device_by_path: path: /dev/vda2 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:            DeviceTree.get_device_by_path returned non-existent 2 GiB partition vda2 (76) with non-existent ext4 filesystem mounted at /boot
+DEBUG:blivet:            DeviceTree.get_device_by_path: path: /dev/vda3 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:            DeviceTree.get_device_by_path returned non-existent 47.41 GiB partition vda3 (62) with non-existent luks
+DEBUG:anaconda.modules.storage.partitioning.validate:Storage check started with constraints {'min_ram': Size (320 MiB), 'root_device_types': set(), 'min_partition_sizes': {'/': Size (250 MiB), '/usr': Size (250 MiB), '/tmp': Size (50 MiB), '/var': Size (384 MiB), '/home': Size (100 MiB), '/boot': Size (1024 MiB), '/boot/efi': Size (500 MiB)}, 'req_partition_sizes': {}, 'must_be_on_linuxfs': {'/usr/share', '/usr', '/var', '/home', '/', '/tmp', '/usr/lib'}, 'must_be_on_root': {'/dev', '/bin', '/mnt', '/proc', '/lib', 'lost+found', '/root', '/etc', '/sbin'}, 'must_not_be_on_root': set(), 'reformat_allowlist': {'/tmp', '/usr', '/var', '/boot'}, 'reformat_blocklist': {'/home', '/opt', '/var/www', '/usr/local'}, 'swap_is_recommended': False, 'luks2_min_ram': Size (128 MiB)}.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_s390_constraints.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_formatting.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_sizes.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_format_sizes.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_bootloader.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_gpt_biosboot.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_opal_compatibility.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_swap.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_swap_uuid.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_on_linuxfs.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_on_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_not_on_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_unlocked_devices_have_key.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_luks_devices_have_key.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_luks2_memory_requirements.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mounted_partitions.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_lvm_destruction.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_requests.
+DEBUG:anaconda.modules.storage.partitioning.validate:Storage check finished with success.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-StorageValidateTask-1 (140705745860288)
+DEBUG:anaconda.storage:Creating a copy of the storage model.
+DEBUG:blivet:starting Blivet copy
+DEBUG:blivet:                  DeviceTree.get_device_by_id: id_num: 4 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                  DeviceTree.get_device_by_id returned existing 50 GiB disk vda (4) with non-existent gpt disklabel
+DEBUG:blivet:                   PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a028c770>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af0bdd0>  PedPartition: <_ped.Partition object at 0x7ff89af42160>
+DEBUG:blivet:                  DeviceTree.get_device_by_id: id_num: 4 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                  DeviceTree.get_device_by_id returned existing 50 GiB disk vda (4) with non-existent gpt disklabel
+DEBUG:blivet:                   PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a028c770>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af0be90>  PedPartition: <_ped.Partition object at 0x7ff89af421b0>
+DEBUG:blivet:                  DeviceTree.get_device_by_id: id_num: 4 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                  DeviceTree.get_device_by_id returned existing 50 GiB disk vda (4) with non-existent gpt disklabel
+DEBUG:blivet:                   PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a028c770>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af0bf50>  PedPartition: <_ped.Partition object at 0x7ff89af42200>
+DEBUG:blivet:finished Blivet copy
+DEBUG:anaconda.storage:Finished a copy of the storage model.
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda1 a valid stage1 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_location(vda1) returning True
+WARNING:anaconda.modules.storage.bootloader.base:vda1 not bootable
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage1_device(vda1) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:Is vda2 a valid stage2 target device?
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_disklabel(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_size(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_partition(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:_is_valid_format(vda2) returning True
+DEBUG:anaconda.modules.storage.bootloader.base:is_valid_stage2_device(vda2) returning True
+DEBUG:anaconda.modules.storage.checker.utils:Available memory: 1.36 GiB
+DEBUG:blivet:                 DeviceTree.get_device_by_path: path: /dev/vda1 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                 DeviceTree.get_device_by_path returned non-existent 600 MiB partition vda1 (69) with non-existent efi filesystem mounted at /boot/efi
+DEBUG:blivet:                 DeviceTree.get_device_by_path: path: /dev/vda2 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                 DeviceTree.get_device_by_path returned non-existent 2 GiB partition vda2 (76) with non-existent ext4 filesystem mounted at /boot
+DEBUG:blivet:                 DeviceTree.get_device_by_path: path: /dev/vda3 ; incomplete: False ; hidden: False ;
+DEBUG:blivet:                 DeviceTree.get_device_by_path returned non-existent 47.41 GiB partition vda3 (62) with non-existent luks
+DEBUG:anaconda.modules.storage.partitioning.validate:Storage check started with constraints {'min_ram': Size (320 MiB), 'root_device_types': set(), 'min_partition_sizes': {'/': Size (250 MiB), '/usr': Size (250 MiB), '/tmp': Size (50 MiB), '/var': Size (384 MiB), '/home': Size (100 MiB), '/boot': Size (1024 MiB), '/boot/efi': Size (500 MiB)}, 'req_partition_sizes': {}, 'must_be_on_linuxfs': {'/usr/share', '/usr', '/var', '/home', '/', '/tmp', '/usr/lib'}, 'must_be_on_root': {'/dev', '/bin', '/mnt', '/proc', '/lib', 'lost+found', '/root', '/etc', '/sbin'}, 'must_not_be_on_root': set(), 'reformat_allowlist': {'/tmp', '/usr', '/var', '/boot'}, 'reformat_blocklist': {'/home', '/opt', '/var/www', '/usr/local'}, 'swap_is_recommended': False, 'luks2_min_ram': Size (128 MiB)}.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_s390_constraints.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_formatting.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_sizes.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_partition_format_sizes.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_bootloader.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_gpt_biosboot.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_opal_compatibility.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_swap.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_swap_uuid.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_on_linuxfs.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_on_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mountpoints_not_on_root.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_unlocked_devices_have_key.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_luks_devices_have_key.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_luks2_memory_requirements.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_mounted_partitions.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_lvm_destruction.
+DEBUG:anaconda.modules.storage.partitioning.validate:Run sanity check verify_requests.
+DEBUG:anaconda.modules.storage.partitioning.validate:Storage check finished with success.
+DEBUG:anaconda.modules.storage.disk_selection.selection:Skipping default disk selection, disks already selected: ['vda']
+DEBUG:anaconda.modules.storage.storage:The storage model has changed.
+DEBUG:anaconda.modules.storage.storage:The partitioning AUTOMATIC is applied.
+DEBUG:anaconda.storage:Free size of mount point /: 56998578093
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/4.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/5.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/6.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/7.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CreateStorageLayoutTask-1 (140705745860288)
+INFO:anaconda.modules.common.task.task:Create storage layout
+DEBUG:blivet:            PartitionDevice.teardown: vda1 ; status: False ; controllable: True ;
+DEBUG:blivet:                DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                    DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:            PartitionDevice.teardown: vda2 ; status: False ; controllable: True ;
+DEBUG:blivet:                DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                    DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:            BTRFSSubVolumeDevice.teardown: root ; status: False ; controllable: True ;
+DEBUG:blivet:                BTRFSVolumeDevice.teardown: anaconda ; status: False ; controllable: True ;
+DEBUG:blivet:                    LUKSDevice.teardown: luks-vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                        PartitionDevice.teardown: vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                            DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                                DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:            BTRFSSubVolumeDevice.teardown: home ; status: False ; controllable: True ;
+DEBUG:blivet:                BTRFSVolumeDevice.teardown: anaconda ; status: False ; controllable: True ;
+DEBUG:blivet:                    LUKSDevice.teardown: luks-vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                        PartitionDevice.teardown: vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                            DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                                DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:            BTRFSSubVolumeDevice.teardown: var ; status: False ; controllable: True ;
+DEBUG:blivet:                BTRFSVolumeDevice.teardown: anaconda ; status: False ; controllable: True ;
+DEBUG:blivet:                    LUKSDevice.teardown: luks-vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                        PartitionDevice.teardown: vda3 ; status: False ; controllable: True ;
+DEBUG:blivet:                            DiskDevice.teardown: vda ; status: True ; controllable: True ;
+DEBUG:blivet:                                DeviceFormat.teardown: device: /dev/vda ; type: None ; status: False ;
+DEBUG:blivet:action: [55] destroy format None on disk vda (id 4)
+DEBUG:blivet:action: [57] destroy format None on disk vda (id 4)
+DEBUG:blivet:action: [60] create format gpt disklabel on disk vda (id 4)
+DEBUG:blivet:action: [65] create device partition vda3 (id 62)
+DEBUG:blivet:action: [66] create format luks on partition vda3 (id 62)
+DEBUG:blivet:action: [72] create device partition vda1 (id 69)
+DEBUG:blivet:action: [73] create format efi filesystem mounted at /boot/efi on partition vda1 (id 69)
+DEBUG:blivet:action: [79] create device partition vda2 (id 76)
+DEBUG:blivet:action: [80] create format ext4 filesystem mounted at /boot on partition vda2 (id 76)
+DEBUG:blivet:action: [86] create device luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:action: [87] create format btrfs filesystem on luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:action: [96] create device btrfs volume anaconda (id 89)
+DEBUG:blivet:action: [97] create format btrfs filesystem on btrfs volume anaconda (id 89)
+DEBUG:blivet:action: [104] create device btrfs subvolume root (id 99)
+DEBUG:blivet:action: [105] create format btrfs filesystem mounted at / on btrfs subvolume root (id 99)
+DEBUG:blivet:action: [112] create device btrfs subvolume home (id 107)
+DEBUG:blivet:action: [113] create format btrfs filesystem mounted at /home on btrfs subvolume home (id 107)
+DEBUG:blivet:action: [120] create device btrfs subvolume var (id 115)
+DEBUG:blivet:action: [121] create format btrfs filesystem mounted at /var on btrfs subvolume var (id 115)
+INFO:blivet:pruning action queue...
+INFO:blivet:removing obsolete action 57 (55)
+INFO:blivet:resetting parted disks...
+DEBUG:blivet:                DiskLabel.reset_parted_disk: device: /dev/vda ;
+DEBUG:blivet:                PartitionDevice.pre_commit_fixup: vda1 ;
+DEBUG:blivet:                PartitionDevice.pre_commit_fixup: vda2 ;
+DEBUG:blivet:                PartitionDevice.pre_commit_fixup: vda3 ;
+INFO:blivet:sorting actions...
+DEBUG:blivet:action: [55] destroy format None on disk vda (id 4)
+DEBUG:blivet:action: [60] create format gpt disklabel on disk vda (id 4)
+DEBUG:blivet:action: [72] create device partition vda1 (id 69)
+DEBUG:blivet:action: [79] create device partition vda2 (id 76)
+DEBUG:blivet:action: [80] create format ext4 filesystem mounted at /boot on partition vda2 (id 76)
+DEBUG:blivet:action: [65] create device partition vda3 (id 62)
+DEBUG:blivet:action: [66] create format luks on partition vda3 (id 62)
+DEBUG:blivet:action: [86] create device luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:action: [87] create format btrfs filesystem on luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:action: [96] create device btrfs volume anaconda (id 89)
+DEBUG:blivet:action: [97] create format btrfs filesystem on btrfs volume anaconda (id 89)
+DEBUG:blivet:action: [120] create device btrfs subvolume var (id 115)
+DEBUG:blivet:action: [121] create format btrfs filesystem mounted at /var on btrfs subvolume var (id 115)
+DEBUG:blivet:action: [112] create device btrfs subvolume home (id 107)
+DEBUG:blivet:action: [113] create format btrfs filesystem mounted at /home on btrfs subvolume home (id 107)
+DEBUG:blivet:action: [104] create device btrfs subvolume root (id 99)
+DEBUG:blivet:action: [105] create format btrfs filesystem mounted at / on btrfs subvolume root (id 99)
+DEBUG:blivet:action: [73] create format efi filesystem mounted at /boot/efi on partition vda1 (id 69)
+INFO:blivet:executing action: [55] destroy format None on disk vda (id 4)
+DEBUG:blivet:                DiskDevice.setup: vda ; orig: True ; status: True ; controllable: True ;
+DEBUG:blivet:                DeviceFormat.destroy: device: /dev/vda ; type: None ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:executing action: [60] create format gpt disklabel on disk vda (id 4)
+DEBUG:blivet:                DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                DiskLabel.create: device: /dev/vda ; type: disklabel ; status: False ;
+DEBUG:blivet:                  DiskLabel._create: device: /dev/vda ; type: disklabel ; status: False ;
+DEBUG:blivet:                    DiskLabel.commit: device: /dev/vda ; numparts: 0 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                DiskDevice.update_sysfs_path: vda ; status: True ;
+DEBUG:blivet:vda sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda
+INFO:blivet:executing action: [72] create device partition vda1 (id 69)
+DEBUG:blivet:                PartitionDevice.create: vda1 ; status: False ;
+DEBUG:blivet:                    PartitionDevice.setup_parents: name: vda1 ; orig: False ;
+DEBUG:blivet:                      DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      DiskLabel.setup: device: /dev/vda ; type: disklabel ; status: False ;
+DEBUG:blivet:                  PartitionDevice._create: vda1 ; status: False ;
+DEBUG:blivet:Discovered partition type UUID c12a7328-f81f-11d2-ba4b-00a0c93ec93b for mount '/boot/efi'
+DEBUG:blivet:                    PartitionDevice._wipe: vda1 ; status: False ;
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=2048 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0141295 s, 74.2 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=1228799 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0123614 s, 84.8 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                    DiskLabel.commit: device: /dev/vda ; numparts: 1 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:post-commit partition path is /dev/vda1
+DEBUG:blivet:                      PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: None
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af68ad0>  PedPartition: <_ped.Partition object at 0x7ff89af53ec0>
+DEBUG:blivet:                    DeviceFormat.destroy: device: /dev/vda1 ; type: None ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                      PartitionDevice.setup: vda1 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      PartitionDevice.update_sysfs_path: vda1 ; status: True ;
+DEBUG:blivet:vda1 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda1
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                            PartitionDevice.read_current_size: exists: True ; path: /dev/vda1 ; sysfs_path: /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda1 ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda1/size: 313232383830300a
+DEBUG:blivet:updated vda1 size to 600 MiB (600 MiB)
+INFO:blivet:executing action: [79] create device partition vda2 (id 76)
+DEBUG:blivet:                PartitionDevice.create: vda2 ; status: False ;
+DEBUG:blivet:                    PartitionDevice.setup_parents: name: vda2 ; orig: False ;
+DEBUG:blivet:                      DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      DiskLabel.setup: device: /dev/vda ; type: disklabel ; status: False ;
+DEBUG:blivet:                  PartitionDevice._create: vda2 ; status: False ;
+DEBUG:blivet:Discovered partition type UUID None for mount '/boot'
+DEBUG:blivet:                    PartitionDevice._wipe: vda2 ; status: False ;
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=1230848 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.015101 s, 69.4 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=5423103 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0157982 s, 66.4 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                    DiskLabel.commit: device: /dev/vda ; numparts: 2 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:post-commit partition path is /dev/vda2
+DEBUG:blivet:                      PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: None
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af79790>  PedPartition: <_ped.Partition object at 0x7ff89af53f10>
+DEBUG:blivet:                    DeviceFormat.destroy: device: /dev/vda2 ; type: None ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                      PartitionDevice.setup: vda2 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      PartitionDevice.update_sysfs_path: vda2 ; status: True ;
+DEBUG:blivet:vda2 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda2
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                            PartitionDevice.read_current_size: exists: True ; path: /dev/vda2 ; sysfs_path: /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda2 ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda2/size: 343139343330340a
+DEBUG:blivet:updated vda2 size to 2 GiB (2 GiB)
+INFO:blivet:executing action: [80] create format ext4 filesystem mounted at /boot on partition vda2 (id 76)
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 1 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 2 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 3 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 4 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 5 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 6 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 8 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 9 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 10 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 11 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 12 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 13 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 14 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 15 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 16 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 17 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 18 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 19 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 20 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 21 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda2 ; flag: 22 ;
+DEBUG:blivet:Discovered partition type UUID None for mount '/boot'
+DEBUG:blivet:                DiskLabel.commit_to_disk: device: /dev/vda ; numparts: 2 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.setup: vda2 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                Ext4FS.create: device: /dev/vda2 ; type: ext4 ; status: False ;
+DEBUG:blivet:                  Ext4FS._create: type: ext4 ; device: /dev/vda2 ; mountpoint: /boot ;
+WARNING:py.warnings:/usr/lib/python3.15/site-packages/blivet/tasks/fsmkfs.py:279: DeprecationWarning: Passing arguments to gi.types.Boxed.__init__() is deprecated. All arguments passed will be ignored.
+  bd_options = BlockDev.FSMkfsOptions(label=self.fs.label if label else None,
+
+INFO:program:Running [9] mke2fs -t ext4 /dev/vda2 ...
+INFO:program:stdout[9]: Discarding device blocks:      0/524288             done                            
+Creating filesystem with 524288 4k blocks and 131072 inodes
+Filesystem UUID: ddf59c91-5286-4a17-9661-8650edc7880e
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+
+INFO:program:stderr[9]: mke2fs 1.47.4 (6-Mar-2025)
+
+INFO:program:...done [9] (exit code: 0)
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.update_sysfs_path: vda2 ; status: True ;
+DEBUG:blivet:vda2 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda2
+INFO:blivet:executing action: [65] create device partition vda3 (id 62)
+DEBUG:blivet:                PartitionDevice.create: vda3 ; status: False ;
+DEBUG:blivet:                    PartitionDevice.setup_parents: name: vda3 ; orig: False ;
+DEBUG:blivet:                      DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      DiskLabel.setup: device: /dev/vda ; type: disklabel ; status: False ;
+DEBUG:blivet:                  PartitionDevice._create: vda3 ; status: False ;
+DEBUG:blivet:                    PartitionDevice._wipe: vda3 ; status: False ;
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=5425152 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0147528 s, 71.1 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:program:Running... dd if=/dev/zero of=/dev/vda bs=512 seek=104853503 count=2048
+INFO:program:stderr:
+INFO:program:b'2048+0 records in'
+INFO:program:b'2048+0 records out'
+INFO:program:b'1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0123445 s, 84.9 MB/s'
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                    DiskLabel.commit: device: /dev/vda ; numparts: 3 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:post-commit partition path is /dev/vda3
+DEBUG:blivet:                      PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af62db0>  PedPartition: <_ped.Partition object at 0x7ff8a03df830>
+DEBUG:blivet:                    DeviceFormat.destroy: device: /dev/vda3 ; type: None ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                      PartitionDevice.setup: vda3 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      PartitionDevice.update_sysfs_path: vda3 ; status: True ;
+DEBUG:blivet:vda3 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda3
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                            PartitionDevice.read_current_size: exists: True ; path: /dev/vda3 ; sysfs_path: /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda3 ;
+DEBUG:testdata:sysfs attr /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda3/size: 39393433303430300a
+DEBUG:blivet:updated vda3 size to 47.41 GiB (47.41 GiB)
+INFO:blivet:executing action: [66] create format luks on partition vda3 (id 62)
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 1 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 2 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 3 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 4 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 5 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 6 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 8 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 9 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 10 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 11 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 12 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 13 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 14 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 15 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 16 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 17 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 18 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 19 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 20 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 21 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda3 ; flag: 22 ;
+DEBUG:blivet:                DiskLabel.commit_to_disk: device: /dev/vda ; numparts: 3 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.setup: vda3 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                LUKS.create: device: /dev/vda3 ; type: luks ; status: False ;
+DEBUG:blivet:                  LUKS._create: device: /dev/vda3 ; type: luks ; status: False ;
+INFO:program:Running... blockdev --getss /dev/vda3
+INFO:program:stdout:
+INFO:program:512
+DEBUG:program:Return code: 0
+INFO:program:Running... blockdev --getpbsz /dev/vda3
+INFO:program:stdout:
+INFO:program:512
+DEBUG:program:Return code: 0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.update_sysfs_path: vda3 ; status: True ;
+DEBUG:blivet:vda3 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda3
+INFO:blivet:executing action: [86] create device luks/dm-crypt luks-vda3 (id 83)
+DEBUG:blivet:                LUKSDevice.create: luks-vda3 ; status: False ;
+DEBUG:blivet:                    LUKSDevice.setup_parents: name: luks-vda3 ; orig: False ;
+DEBUG:blivet:                      PartitionDevice.setup: vda3 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      LUKS.setup: device: /dev/vda3 ; type: luks ; status: False ;
+DEBUG:blivet:                        LUKS._setup: device: /dev/vda3 ; map_name: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; type: luks ; status: False ;
+DEBUG:blivet:                      LUKSDevice._set_name: luks-vda3 ; status: False ;
+DEBUG:blivet:                      LUKSDevice.setup: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                      LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                          LUKSDevice.read_current_size: exists: True ; path: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; sysfs_path: /sys/devices/virtual/block/dm-0 ;
+DEBUG:testdata:sysfs attr /sys/devices/virtual/block/dm-0/size: 39393339373633320a
+DEBUG:blivet:updated luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 size to 47.4 GiB (47.4 GiB)
+INFO:blivet:executing action: [87] create format btrfs filesystem on luks/dm-crypt luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (id 83)
+DEBUG:blivet:                LUKSDevice.setup: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:blivet:executing action: [96] create device btrfs volume anaconda (id 89)
+DEBUG:blivet:                BTRFSVolumeDevice.create: anaconda ; status: False ;
+DEBUG:blivet:                      BTRFSVolumeDevice.setup_parents: name: anaconda ; orig: False ;
+DEBUG:blivet:                        LUKSDevice.setup: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:                        BTRFS.setup: device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; type: btrfs ; status: False ;
+DEBUG:blivet:                          BTRFS._pre_setup: type: btrfs ; device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; mountpoint: None ;
+DEBUG:blivet:                  BTRFSVolumeDevice._create: anaconda ; status: False ;
+INFO:program:Running [10] mkfs.btrfs --label anaconda /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 -U e0195946-c3b1-4172-8785-db4b0d3b1168 ...
+INFO:program:stdout[10]: btrfs-progs v7.1
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (47.40GiB) ...
+NOTE: default settings have changed in version 6.19 (supported since linux 6.1):
+      - enable block-group-tree (-O bgt)
+
+Label:              anaconda
+UUID:               e0195946-c3b1-4172-8785-db4b0d3b1168
+Node size:          16384
+Sector size:        4096	(CPU page size: 4096)
+Filesystem size:    47.40GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP             256.00MiB
+  System:           DUP               8.00MiB
+SSD detected:       no
+Zoned device:       no
+Features:           extref, skinny-metadata, no-holes, free-space-tree, block-group-tree
+Checksum:           crc32c
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH                                                 
+    1    47.40GiB  /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+
+
+INFO:program:stderr[10]: 
+INFO:program:...done [10] (exit code: 0)
+DEBUG:blivet:                        BTRFSVolumeDevice.setup: anaconda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                        BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                          LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:executing action: [97] create format btrfs filesystem on btrfs volume anaconda (id 89)
+DEBUG:blivet:                BTRFSVolumeDevice.setup: anaconda ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                  LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:blivet:executing action: [120] create device btrfs subvolume var (id 115)
+DEBUG:blivet:                BTRFSSubVolumeDevice.create: var ; status: False ;
+DEBUG:blivet:                    BTRFSSubVolumeDevice.setup_parents: name: var ; orig: False ;
+DEBUG:blivet:                      BTRFSVolumeDevice.setup: anaconda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                  BTRFSSubVolumeDevice._create: var ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /tmp/btrfs-tmp.893p9yjihc with options: 
+INFO:program:Running [11] btrfs subvol create /tmp/btrfs-tmp.893p9yjihc/var ...
+INFO:program:stdout[11]: Create subvolume '/tmp/btrfs-tmp.893p9yjihc/var'
+
+INFO:program:stderr[11]: 
+INFO:program:...done [11] (exit code: 0)
+INFO:program:Unmounting /tmp/btrfs-tmp.893p9yjihc
+DEBUG:blivet:                        BTRFSSubVolumeDevice.setup: var ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                        BTRFSSubVolumeDevice.update_sysfs_path: var ; status: True ;
+DEBUG:blivet:                          BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                            LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:var sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:executing action: [121] create format btrfs filesystem mounted at /var on btrfs subvolume var (id 115)
+DEBUG:blivet:                BTRFSSubVolumeDevice.setup: var ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                BTRFSSubVolumeDevice.update_sysfs_path: var ; status: True ;
+DEBUG:blivet:                  BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                    LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:var sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:blivet:executing action: [112] create device btrfs subvolume home (id 107)
+DEBUG:blivet:                BTRFSSubVolumeDevice.create: home ; status: False ;
+DEBUG:blivet:                    BTRFSSubVolumeDevice.setup_parents: name: home ; orig: False ;
+DEBUG:blivet:                      BTRFSVolumeDevice.setup: anaconda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                  BTRFSSubVolumeDevice._create: home ; status: False ;
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /tmp/btrfs-tmp.89yge84kyn with options: 
+INFO:program:Running [12] btrfs subvol create /tmp/btrfs-tmp.89yge84kyn/home ...
+INFO:program:stdout[12]: Create subvolume '/tmp/btrfs-tmp.89yge84kyn/home'
+
+INFO:program:stderr[12]: 
+INFO:program:...done [12] (exit code: 0)
+INFO:program:Unmounting /tmp/btrfs-tmp.89yge84kyn
+DEBUG:blivet:                        BTRFSSubVolumeDevice.setup: home ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                        BTRFSSubVolumeDevice.update_sysfs_path: home ; status: True ;
+DEBUG:blivet:                          BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                            LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:home sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:executing action: [113] create format btrfs filesystem mounted at /home on btrfs subvolume home (id 107)
+DEBUG:blivet:                BTRFSSubVolumeDevice.setup: home ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                BTRFSSubVolumeDevice.update_sysfs_path: home ; status: True ;
+DEBUG:blivet:                  BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                    LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:home sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:blivet:executing action: [104] create device btrfs subvolume root (id 99)
+DEBUG:blivet:                BTRFSSubVolumeDevice.create: root ; status: False ;
+DEBUG:blivet:                    BTRFSSubVolumeDevice.setup_parents: name: root ; orig: False ;
+DEBUG:blivet:                      BTRFSVolumeDevice.setup: anaconda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                  BTRFSSubVolumeDevice._create: root ; status: False ;
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /tmp/btrfs-tmp.89_i7jr3cx with options: 
+INFO:program:Running [13] btrfs subvol create /tmp/btrfs-tmp.89_i7jr3cx/root ...
+INFO:program:stdout[13]: Create subvolume '/tmp/btrfs-tmp.89_i7jr3cx/root'
+
+INFO:program:stderr[13]: 
+INFO:program:...done [13] (exit code: 0)
+INFO:program:Unmounting /tmp/btrfs-tmp.89_i7jr3cx
+DEBUG:blivet:                        BTRFSSubVolumeDevice.setup: root ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                        BTRFSSubVolumeDevice.update_sysfs_path: root ; status: True ;
+DEBUG:blivet:                          BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                            LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:root sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+INFO:blivet:executing action: [105] create format btrfs filesystem mounted at / on btrfs subvolume root (id 99)
+DEBUG:blivet:                BTRFSSubVolumeDevice.setup: root ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                BTRFSSubVolumeDevice.update_sysfs_path: root ; status: True ;
+DEBUG:blivet:                  BTRFSVolumeDevice.update_sysfs_path: anaconda ; status: True ;
+DEBUG:blivet:                    LUKSDevice.update_sysfs_path: luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; status: True ;
+DEBUG:blivet:luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:anaconda sysfs_path set to /sys/devices/virtual/block/dm-0
+DEBUG:blivet:root sysfs_path set to /sys/devices/virtual/block/dm-0
+INFO:blivet:executing action: [73] create format efi filesystem mounted at /boot/efi on partition vda1 (id 69)
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 2 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 3 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 4 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 5 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 6 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 8 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 9 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 10 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 11 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 12 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 13 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 14 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 15 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 16 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 17 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 18 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 19 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 20 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 21 ;
+DEBUG:blivet:                PartitionDevice.unset_flag: path: /dev/vda1 ; flag: 22 ;
+DEBUG:blivet:                PartitionDevice.set_flag: path: /dev/vda1 ; flag: 1 ;
+DEBUG:blivet:Discovered partition type UUID c12a7328-f81f-11d2-ba4b-00a0c93ec93b for mount '/boot/efi'
+DEBUG:blivet:Discovered partition type UUID c12a7328-f81f-11d2-ba4b-00a0c93ec93b for mount '/boot/efi'
+DEBUG:blivet:                DiskLabel.commit_to_disk: device: /dev/vda ; numparts: 3 ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.setup: vda1 ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:                EFIFS.create: device: /dev/vda1 ; type: efi ; status: False ;
+DEBUG:blivet:                  EFIFS._create: type: vfat ; device: /dev/vda1 ; mountpoint: /boot/efi ;
+WARNING:py.warnings:/usr/lib/python3.15/site-packages/blivet/tasks/fsmkfs.py:279: DeprecationWarning: Passing arguments to gi.types.Boxed.__init__() is deprecated. All arguments passed will be ignored.
+  bd_options = BlockDev.FSMkfsOptions(label=self.fs.label if label else None,
+
+INFO:program:Running [14] mkfs.vfat /dev/vda1 ...
+INFO:program:stdout[14]: mkfs.fat 4.2 (2021-01-31)
+
+INFO:program:stderr[14]: 
+INFO:program:...done [14] (exit code: 0)
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:blivet:                PartitionDevice.update_sysfs_path: vda1 ; status: True ;
+DEBUG:blivet:vda1 sysfs_path set to /sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vda/vda1
+DEBUG:blivet:                  PartitionDevice._set_parted_partition: vda1 ;
+DEBUG:blivet:device vda1 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: <parted.filesystem.FileSystem object at 0x7ff8a0275d90>
+  number: 1  path: /dev/vda1  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af6ac30>  PedPartition: <_ped.Partition object at 0x7ff8a02ae980>
+DEBUG:blivet:                  PartitionDevice._set_parted_partition: vda2 ;
+DEBUG:blivet:device vda2 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: <parted.filesystem.FileSystem object at 0x7ff8a03667a0>
+  number: 2  path: /dev/vda2  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af689b0>  PedPartition: <_ped.Partition object at 0x7ff8a02ad7b0>
+DEBUG:blivet:                  PartitionDevice._set_parted_partition: vda3 ;
+DEBUG:blivet:device vda3 new parted_partition parted.Partition instance --
+  disk: <parted.disk.Disk object at 0x7ff8a02b2e70>  fileSystem: None
+  number: 3  path: /dev/vda3  type: 0
+  name:   active: True  busy: False
+  geometry: <parted.geometry.Geometry object at 0x7ff89af68350>  PedPartition: <_ped.Partition object at 0x7ff8a02ad620>
+INFO:anaconda.modules.storage.installation:setting boot flag on vda1
+DEBUG:blivet:             PartitionDevice.set_flag: path: /dev/vda1 ; flag: 1 ;
+INFO:anaconda.modules.storage.installation:Setting label on existing 600 MiB partition vda1 (69) with existing efi filesystem mounted at /boot/efi to 'EFI System Partition'
+DEBUG:blivet:           DiskDevice.setup: vda ; orig: False ; status: True ; controllable: True ;
+DEBUG:blivet:           DiskLabel.commit_to_disk: device: /dev/vda ; numparts: 3 ;
+DEBUG:blivet:                  BTRFS.supported: supported: True ;
+DEBUG:blivet:                  BTRFS.supported: supported: True ;
+DEBUG:blivet:                    BTRFS.supported: supported: True ;
+DEBUG:blivet:                  BTRFS.supported: supported: True ;
+DEBUG:blivet:                  Iso9660FS.supported: supported: True ;
+DEBUG:blivet:                  BTRFS.supported: supported: True ;
+DEBUG:blivet:                      EFIFS.supported: supported: True ;
+DEBUG:blivet:                    Ext4FS.supported: supported: True ;
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CreateStorageLayoutTask-1 (140705745860288)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-MountFilesystemsTask-1 (140705737467584)
+INFO:anaconda.modules.common.task.task:Mount filesystems
+DEBUG:blivet:                  BindFS.supported: supported: False ;
+DEBUG:blivet:get_format('bind') returning BindFS instance with object id 205
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 207
+DEBUG:blivet:                     DirectoryDevice._set_format: /dev ; type: bind ; current: None ;
+DEBUG:blivet:updated /dev size to 3.93 KiB (3.93 KiB)
+DEBUG:blivet:                      TmpFS.supported: supported: True ;
+DEBUG:blivet:get_format('tmpfs') returning TmpFS instance with object id 209
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 211
+DEBUG:blivet:                     NoDevice._set_format: tmpfs ; type: tmpfs ; current: None ;
+DEBUG:blivet:                    DevPtsFS.supported: supported: False ;
+DEBUG:blivet:get_format('devpts') returning DevPtsFS instance with object id 213
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 215
+DEBUG:blivet:                     NoDevice._set_format: devpts ; type: devpts ; current: None ;
+DEBUG:blivet:                    SysFS.supported: supported: False ;
+DEBUG:blivet:get_format('sysfs') returning SysFS instance with object id 217
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 219
+DEBUG:blivet:                     NoDevice._set_format: sysfs ; type: sysfs ; current: None ;
+DEBUG:blivet:                    ProcFS.supported: supported: False ;
+DEBUG:blivet:get_format('proc') returning ProcFS instance with object id 221
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 223
+DEBUG:blivet:                     NoDevice._set_format: proc ; type: proc ; current: None ;
+DEBUG:blivet:                    SELinuxFS.supported: supported: False ;
+DEBUG:blivet:get_format('selinuxfs') returning SELinuxFS instance with object id 225
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 227
+DEBUG:blivet:                     NoDevice._set_format: selinuxfs ; type: selinuxfs ; current: None ;
+DEBUG:blivet:                    USBFS.supported: supported: False ;
+DEBUG:blivet:get_format('usbfs') returning USBFS instance with object id 229
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 231
+DEBUG:blivet:                     NoDevice._set_format: usbfs ; type: usbfs ; current: None ;
+DEBUG:blivet:                  BindFS.supported: supported: False ;
+DEBUG:blivet:get_format('bind') returning BindFS instance with object id 233
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 235
+DEBUG:blivet:                     DirectoryDevice._set_format: /run ; type: bind ; current: None ;
+DEBUG:blivet:updated /run size to 1.45 KiB (1.45 KiB)
+DEBUG:blivet:                    EFIVarFS.supported: supported: False ;
+DEBUG:blivet:get_format('efivarfs') returning EFIVarFS instance with object id 237
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 239
+DEBUG:blivet:                     NoDevice._set_format: efivarfs ; type: efivarfs ; current: None ;
+DEBUG:blivet:                      TmpFS.supported: supported: True ;
+DEBUG:blivet:get_format('tmpfs') returning TmpFS instance with object id 241
+DEBUG:blivet:get_format('None') returning DeviceFormat instance with object id 243
+DEBUG:blivet:                     NoDevice._set_format: tmpfs ; type: tmpfs ; current: None ;
+DEBUG:blivet:            BTRFSSubVolumeDevice.setup: root ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            BTRFS.setup: device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; type: btrfs ; status: False ;
+DEBUG:blivet:              BTRFS._pre_setup: type: btrfs ; device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; mountpoint: / ;
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /mnt/sysimage with options: subvol=root,compress=zstd:1
+DEBUG:blivet:            PartitionDevice.setup: vda2 ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            Ext4FS.setup: device: /dev/vda2 ; type: ext4 ; status: False ;
+INFO:program:Mounting /dev/vda2 (fstype ext4) to /mnt/sysimage/boot with options: defaults
+DEBUG:blivet:            PartitionDevice.setup: vda1 ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            EFIFS.setup: device: /dev/vda1 ; type: efi ; status: False ;
+INFO:program:Mounting /dev/vda1 (fstype vfat) to /mnt/sysimage/boot/efi with options: umask=0077,shortname=winnt
+DEBUG:blivet:            DirectoryDevice.setup: /dev ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            BindFS.setup: device: /dev ; type: bind ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting /dev (fstype bind) to /mnt/sysimage/dev with options: bind,defaults
+DEBUG:blivet:            NoDevice.setup: devpts ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            DevPtsFS.setup: device: devpts ; type: devpts ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting devpts (fstype devpts) to /mnt/sysimage/dev/pts with options: gid=5,mode=620
+DEBUG:blivet:            NoDevice.setup: tmpfs ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            TmpFS.setup: device: tmpfs ; type: tmpfs ; status: True ;
+INFO:program:Mounting tmpfs (fstype tmpfs) to /mnt/sysimage/dev/shm with options: defaults
+DEBUG:blivet:            BTRFSSubVolumeDevice.setup: home ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            BTRFS.setup: device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; type: btrfs ; status: False ;
+DEBUG:blivet:              BTRFS._pre_setup: type: btrfs ; device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; mountpoint: /home ;
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /mnt/sysimage/home with options: subvol=home,compress=zstd:1
+DEBUG:blivet:            NoDevice.setup: proc ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            ProcFS.setup: device: proc ; type: proc ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting proc (fstype proc) to /mnt/sysimage/proc with options: defaults
+INFO:program:[libkmod] custom logging function 0x7ff8a44d56b0 registered
+
+INFO:program:[libkmod] context 0x7ff8900ff850 released
+
+DEBUG:blivet:            DirectoryDevice.setup: /run ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            BindFS.setup: device: /run ; type: bind ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting /run (fstype bind) to /mnt/sysimage/run with options: bind,defaults
+DEBUG:blivet:            NoDevice.setup: sysfs ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            SysFS.setup: device: sysfs ; type: sysfs ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting sysfs (fstype sysfs) to /mnt/sysimage/sys with options: defaults
+DEBUG:blivet:            NoDevice.setup: efivarfs ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            EFIVarFS.setup: device: efivarfs ; type: efivarfs ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting efivarfs (fstype efivarfs) to /mnt/sysimage/sys/firmware/efi/efivars with options: defaults
+DEBUG:blivet:            NoDevice.setup: selinuxfs ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            SELinuxFS.setup: device: selinuxfs ; type: selinuxfs ; status: False ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Mounting selinuxfs (fstype selinuxfs) to /mnt/sysimage/sys/fs/selinux with options: defaults
+DEBUG:blivet:            NoDevice.setup: tmpfs ; orig: False ; status: False ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            TmpFS.setup: device: tmpfs ; type: tmpfs ; status: True ;
+INFO:program:Mounting tmpfs (fstype tmpfs) to /mnt/sysimage/tmp with options: defaults
+DEBUG:blivet:            BTRFSSubVolumeDevice.setup: var ; orig: False ; status: True ; controllable: True ;
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+INFO:program:Running... udevadm settle --timeout=300
+DEBUG:program:Return code: 0
+DEBUG:testdata:sysfs attr /sys/class/block/sr0/device/model: 51454d55204456442d524f4d202020200a
+DEBUG:blivet:            BTRFS.setup: device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; type: btrfs ; status: False ;
+DEBUG:blivet:              BTRFS._pre_setup: type: btrfs ; device: /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 ; mountpoint: /var ;
+INFO:program:Mounting /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 (fstype btrfs) to /mnt/sysimage/var with options: subvol=var,compress=zstd:1
+INFO:program:Running... findmnt -rn /mnt/sysroot
+DEBUG:program:Return code of findmnt: 1
+INFO:program:Running... mount --rbind /mnt/sysimage /mnt/sysroot
+DEBUG:program:Return code of mount: 0
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-MountFilesystemsTask-1 (140705737467584)
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/8.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CollectKernelArgumentsTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Collect kernel arguments
+DEBUG:anaconda.modules.storage.bootloader.installation:Collecting the kernel arguments.
+INFO:anaconda.modules.storage.bootloader.installation:boot loader stage1 target device is vda1
+INFO:anaconda.modules.storage.bootloader.installation:boot loader stage2 target device is vda2
+DEBUG:anaconda.modules.storage.bootloader.base:Multiple "console=" kernel parameters to be preserved
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CollectKernelArgumentsTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-WriteConfigurationTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Write the storage configuration
+DEBUG:anaconda.modules.storage.installation:adding x-initrd.attach option for LUKS device containing / volume to /etc/crypttab
+DEBUG:anaconda.modules.storage.installation:Added 'ro' mount option for OSTree installation on /boot: ro
+DEBUG:anaconda.modules.storage.installation:Added 'ro' mount option for OSTree installation on /: subvol=root,compress=zstd:1,ro
+INFO:anaconda.modules.storage.devicetree.fsset:not writing out mpath configuration
+DEBUG:anaconda.modules.storage.iscsi.iscsi:Write iSCSI configuration.
+DEBUG:anaconda.modules.storage.fcoe.fcoe:Write FCoE configuration.
+DEBUG:anaconda.modules.storage.nvme.nvme:Write NVMe configuration.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-WriteConfigurationTask-1 (140705728026304)
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/9.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/10.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/11.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/12.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/13.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CreateRescueImagesTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Create rescue images
+DEBUG:anaconda.modules.storage.bootloader.installation:Only live payloads require this fix.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CreateRescueImagesTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-ConfigureBootloaderTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Configure the bootloader
+DEBUG:anaconda.modules.storage.bootloader.installation:Don't configure bootloader on rpm-ostree systems.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-ConfigureBootloaderTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CollectKernelArgumentsTask-2 (140705728026304)
+INFO:anaconda.modules.common.task.task:Collect kernel arguments
+DEBUG:anaconda.modules.storage.bootloader.installation:Collecting the kernel arguments.
+INFO:anaconda.modules.storage.bootloader.installation:boot loader stage1 target device is vda1
+INFO:anaconda.modules.storage.bootloader.installation:boot loader stage2 target device is vda2
+DEBUG:anaconda.modules.storage.bootloader.base:Multiple "console=" kernel parameters to be preserved
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CollectKernelArgumentsTask-2 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CreateBLSEntriesTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Create the BLS entries
+DEBUG:anaconda.modules.storage.bootloader.installation:Only live payloads require this fix.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CreateBLSEntriesTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-InstallBootloaderTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Install the bootloader
+DEBUG:anaconda.modules.storage.bootloader.installation:Will not install regular bootloader for ostree with bootupd
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-InstallBootloaderTask-1 (140705728026304)
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/14.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Storage/Task/15.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-RecreateInitrdsTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Recreate the initrds
+DEBUG:anaconda.modules.storage.bootloader.installation:Don't regenerate initramfs on rpm-ostree systems.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-RecreateInitrdsTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-FixBTRFSBootloaderTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Fix the bootloader on BTRFS
+DEBUG:anaconda.modules.storage.bootloader.installation:Only live payloads require this fix.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-FixBTRFSBootloaderTask-1 (140705728026304)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-FixZIPLBootloaderTask-1 (140705728026304)
+INFO:anaconda.modules.common.task.task:Rerun zipl
+DEBUG:anaconda.modules.storage.bootloader.installation:ZIPL can be run only on s390x.
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-FixZIPLBootloaderTask-1 (140705728026304)
+DEBUG:anaconda.modules.common.base.base:Generating kickstart...

@@ -1,0 +1,33 @@
+ajar
+ajar (default, active)
+  target: default
+  ingress-priority: 0
+  egress-priority: 0
+  icmp-block-inversion: no
+  interfaces: enp0s3
+  sources: 
+  services: dhcpv6-client kdeconnect mdns samba-client ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+udp UNCONN 0      0          127.0.0.1:323  0.0.0.0:* users:(("chronyd",pid=5720,fd=4))
+udp UNCONN 0      0            0.0.0.0:5353 0.0.0.0:* users:(("avahi-daemon",pid=5718,fd=12))
+udp UNCONN 0      0         127.0.0.54:53   0.0.0.0:* users:(("systemd-resolve",pid=5667,fd=16))
+udp UNCONN 0      0      127.0.0.53%lo:53   0.0.0.0:* users:(("systemd-resolve",pid=5667,fd=14))
+udp UNCONN 0      0              [::1]:323     [::]:* users:(("chronyd",pid=5720,fd=5))
+udp UNCONN 0      0               [::]:5353    [::]:* users:(("avahi-daemon",pid=5718,fd=13))
+udp UNCONN 0      0                  *:1716       *:* users:(("kdeconnectd",pid=7138,fd=15))
+tcp LISTEN 0      4096   127.0.0.53%lo:53   0.0.0.0:* users:(("systemd-resolve",pid=5667,fd=15))
+tcp LISTEN 0      4096       127.0.0.1:631  0.0.0.0:* users:(("cupsd",pid=7111,fd=9))
+tcp LISTEN 0      4096      127.0.0.54:53   0.0.0.0:* users:(("systemd-resolve",pid=5667,fd=17))
+tcp LISTEN 0      128          0.0.0.0:22   0.0.0.0:* users:(("sshd",pid=5927,fd=6))
+tcp LISTEN 0      50                 *:1716       *:* users:(("kdeconnectd",pid=7138,fd=17))
+tcp LISTEN 0      4096           [::1]:631     [::]:* users:(("cupsd",pid=7111,fd=8))
+tcp LISTEN 0      128             [::]:22      [::]:* users:(("sshd",pid=5927,fd=7))
+       Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported

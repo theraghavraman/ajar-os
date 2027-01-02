@@ -1,0 +1,28 @@
+14:22:14,556 INF program: Running... losetup --list
+14:22:14,564 INF program: Running... auditctl -e 0
+14:22:14,568 INF program: enabled 0
+14:22:14,568 INF program: failure 1
+14:22:14,568 INF program: pid 1089
+14:22:14,568 INF program: rate_limit 0
+14:22:14,568 INF program: backlog_limit 64
+14:22:14,568 INF program: lost 0
+14:22:14,568 INF program: backlog 1
+14:22:14,568 INF program: backlog_wait_time 60000
+14:22:14,568 INF program: backlog_wait_time_actual 0
+14:22:14,569 DBG program: Return code of auditctl: 0
+14:22:14,570 INF program: Running... dbus-daemon --print-address --syslog --config-file=/usr/share/anaconda/dbus/anaconda-bus.conf
+14:22:16,852 INF program: Running... /bin/sh /tmp/ks-script-xqbl5kgx
+14:22:16,859 DBG program: Return code of /bin/sh: 0
+14:22:17,203 INF program: Running... setfont eurlatgr
+14:22:17,209 DBG program: Return code of setfont: 0
+14:22:17,457 INF program: Running... losetup --list
+14:22:17,474 INF program: Running... udevadm settle --timeout=300
+14:22:17,481 DBG program: Return code: 0
+14:22:17,483 INF program: Running... udevadm settle --timeout=300
+14:22:17,490 DBG program: Return code: 0
+14:22:17,500 INF program: Running... hwclock --hctosys --utc
+14:22:17,529 INF program: Running... systemctl start chronyd
+14:22:17,540 INF program: Warning: The unit file, source configuration file or drop-ins of chronyd.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+14:22:17,540 DBG program: Return code of systemctl: 0
+14:22:27,523 INF program: hwclock: select() to /dev/rtc to wait for clock tick timed out
+14:22:27,523 DBG program: Return code of hwclock: 1

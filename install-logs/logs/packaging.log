@@ -1,0 +1,145 @@
+DEBUG:anaconda.modules.common:The configuration is loaded from: ['/run/anaconda/anaconda.conf']
+DEBUG:anaconda.core.kickstart.version:Using ID_LIKE for version detection: fedora (from 'fedora')
+DEBUG:anaconda.core.kickstart.version:Attempting to convert version string: f45
+INFO:anaconda.core.kickstart.version:Detected kickstart version from platform ID: f45 -> 45000
+INFO:anaconda.core.kickstart.version:Using os-release detected kickstart version
+DEBUG:anaconda.modules.common.base.base:Publish the service.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads.
+INFO:anaconda.core.dbus:Connecting to the Anaconda bus at unix:path=/tmp/dbus-KFX4WMUFku,guid=ed3e298420d6ec761758d5796b390816.
+DEBUG:dasbus.connection:Registering a service name org.fedoraproject.Anaconda.Modules.Payloads.
+DEBUG:anaconda.modules.common.base.base:Start the loop.
+WARNING:py.warnings:/usr/lib64/python3.15/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
+
+DEBUG:anaconda.modules.common.base.base:Reading kickstart...
+DEBUG:anaconda.modules.payloads.payload.payload_base:The kernel version list is set to: []
+DEBUG:anaconda.modules.payloads.payloads:Created the payload PayloadType.RPM_OSTREE.
+DEBUG:anaconda.modules.payloads.source.bootc.bootc:Configuration is set to 'BootcConfigurationData(sourceImgRef='containers-storage:ghcr.io/theraghavraman/ajar-os:latest', stateroot='default', targetImgRef='ghcr.io/theraghavraman/ajar-os:latest')'.
+DEBUG:anaconda.modules.payloads.payload.payload_base:New sources [Source(type='BOOTC', stateroot='default', sourceImgRef='containers-storage:ghcr.io/theraghavraman/ajar-os:latest', targetImgRef='ghcr.io/theraghavraman/ajar-os:latest')] were added.
+DEBUG:anaconda.modules.payloads.payloads:Activated the payload PayloadType.RPM_OSTREE.
+DEBUG:anaconda.modules.common.base.base:Kickstarted is set to True.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Payload/1.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Source/1.
+DEBUG:anaconda.modules.common.base.base:Locale is set to en_US.UTF-8.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/1.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-SetUpSourcesTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Set up installation sources
+DEBUG:anaconda.modules.payloads.base.initialization:Setting up sources...
+DEBUG:anaconda.modules.payloads.base.initialization:Setting up a source: Source(type='BOOTC', stateroot='default', sourceImgRef='containers-storage:ghcr.io/theraghavraman/ajar-os:latest', targetImgRef='ghcr.io/theraghavraman/ajar-os:latest')
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-SetUpSourcesTask-1 (140113569314496)
+DEBUG:anaconda.modules.payloads.payloads:Main payload size: 500000000, side payload size: 0, total: 500000000
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/2.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/3.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/4.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/5.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/6.
+DEBUG:dasbus.connection:Publishing an object at /org/fedoraproject/Anaconda/Modules/Payloads/Task/7.
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-PrepareSystemForInstallationTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Prepare system for installation
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-PrepareSystemForInstallationTask-1 (140113569314496)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CollectBootcKernelArgumentsTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Collect kernel arguments for bootc
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CollectBootcKernelArgumentsTask-1 (140113569314496)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-DeployBootcTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Deploy bootc
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Run the bootc based installation
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Bootc workaround: add missing configuration file
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Bootc workaround: cleaning physroot for bootc install
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Preserving /mnt/sysimage/boot (mount point or ancestor)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Unmounting /mnt/sysimage/dev
+INFO:program:Running... umount -l /mnt/sysimage/dev
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... rm -rf /mnt/sysimage/dev
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Preserving /mnt/sysimage/home (mount point or ancestor)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Unmounting /mnt/sysimage/proc
+INFO:program:Running... umount -l /mnt/sysimage/proc
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... rm -rf /mnt/sysimage/proc
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Unmounting /mnt/sysimage/run
+INFO:program:Running... umount -l /mnt/sysimage/run
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... rm -rf /mnt/sysimage/run
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Unmounting /mnt/sysimage/sys
+INFO:program:Running... umount -l /mnt/sysimage/sys
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... rm -rf /mnt/sysimage/sys
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Unmounting /mnt/sysimage/tmp
+INFO:program:Running... umount -l /mnt/sysimage/tmp
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... rm -rf /mnt/sysimage/tmp
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Preserving /mnt/sysimage/var (mount point or ancestor)
+INFO:program:Running... rm -rf /mnt/sysimage/root
+DEBUG:program:Return code of rm: 0
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:Executing bootc install command
+INFO:program:Running... bootc install to-filesystem --bootloader=grub --karg=rootflags=compress=zstd:1 --karg=rd.luks.uuid=luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 --karg=console=tty0 --karg=console=ttyS0,115200 --stateroot=default --source-imgref=containers-storage:ghcr.io/theraghavraman/ajar-os:latest --target-imgref=ghcr.io/theraghavraman/ajar-os:latest /mnt/sysimage
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installing image: docker://ghcr.io/theraghavraman/ajar-os:latest
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Initializing ostree layout
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: layers already present: 0; layers needed: 261 (6.5 GB)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Deploying container image...done (66 seconds)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Bootloader: grub
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installing bootloader via bootupd
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Executing: "efibootmgr" "--create" "--disk" "/dev/vda" "--part" "1" "--loader" "\\EFI\\fedora\\shimx64.efi" "--label" "Fedora"
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Timeout: 0 seconds
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: BootOrder: 0002,0000,0001
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Boot0000* BootManagerMenuApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(eec25bdc-67f2-4d95-b1d5-f81b2039d11d)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Boot0001* EFI Firmware Setup	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Boot0002* Fedora	HD(1,GPT,39023cc9-2b44-4f72-988b-648611927df6,0x800,0x12c000)/\EFI\fedora\shimx64.efi
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Added 01_users.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Added 10_blscfg.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Added 14_menu_show_once.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Added 30_uefi-firmware.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Added 41_custom.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installed: grub.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installed: bootuuid.cfg
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installed: "EFI/fedora/grub.cfg"
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installed: "EFI/fedora/bootuuid.cfg"
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Trimming root
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: .: 35.9 GiB (38513872896 bytes) trimmed
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Finalizing filesystem root
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Trimming boot
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: boot: 1.6 GiB (1764495360 bytes) trimmed
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Finalizing filesystem boot
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.installation:bootc output: Installation complete!
+INFO:anaconda.modules.payloads.payload.rpm_ostree.installation:Bootc deploy complete
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-DeployBootcTask-1 (140113569314496)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-SetSystemRootTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Set OSTree system root
+INFO:program:Running... findmnt -rn /mnt/sysroot
+INFO:program:/mnt/sysroot /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0[/root] btrfs ro,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=258,subvol=/root
+DEBUG:program:Return code of findmnt: 0
+INFO:program:Running... mount --make-rprivate /mnt/sysroot
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... umount --recursive /mnt/sysroot
+DEBUG:program:Return code of umount: 0
+INFO:program:Running... mount --rbind /mnt/sysimage/ostree/deploy/default/deploy/48f5c92edabf9858a32a53d675a55f5bbdd7756bc591b2b1f03820a65ebf5bc5.0 /mnt/sysroot
+DEBUG:program:Return code of mount: 0
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-SetSystemRootTask-1 (140113569314496)
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-PrepareBootcMountTargetsTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Prepare Bootc mount targets
+INFO:program:Running... mount -o remount,rw /mnt/sysroot
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount -o remount,rw /mnt/sysimage
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /proc /mnt/sysroot/proc
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /sys /mnt/sysroot/sys
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /mnt/sysimage/var /mnt/sysroot/var
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /mnt/sysimage/boot /mnt/sysroot/boot
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /mnt/sysimage/home /mnt/sysroot/var/home
+DEBUG:program:Return code of mount: 0
+INFO:program:Running... mount --bind /mnt/sysimage/boot/efi /mnt/sysroot/boot/efi
+DEBUG:program:Return code of mount: 0
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-PrepareBootcMountTargetsTask-1 (140113569314496)
+DEBUG:anaconda.modules.payloads.payload.rpm_ostree.rpm_ostree:Internal mounts are set to: ['/mnt/sysroot/proc', '/mnt/sysroot/sys', '/mnt/sysroot/var', '/mnt/sysroot/boot', '/mnt/sysroot/var/home', '/mnt/sysroot/boot/efi']
+INFO:anaconda.core.threads:Running Thread: AnaTaskThread-CopyDriverDisksFilesTask-1 (140113569314496)
+INFO:anaconda.modules.common.task.task:Copy driver disks files
+INFO:anaconda.core.threads:Thread Done: AnaTaskThread-CopyDriverDisksFilesTask-1 (140113569314496)
+DEBUG:anaconda.modules.common.base.base:Generating kickstart...

@@ -1,0 +1,9 @@
+
+Jan 02 14:21:04 localhost-live systemd[2019]: Starting plasma-ksplash.service - Splash screen shown during boot...
+Jan 02 14:21:10 localhost-live ksplashqml[2121]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Jan 02 14:21:12 localhost-live systemd[2019]: Finished plasma-ksplash.service - Splash screen shown during boot.
+Jan 02 14:21:12 localhost-live systemd[2019]: plasma-ksplash.service: Consumed 1.920s CPU time over 7.320s wall clock time, 205.4M memory peak.
+-- No entries --
+/usr 2027-01-02 13:28:10.000000000 +0000
+/etc/.updated 2027-01-02 13:28:10.000000000 +0000
+/var/.updated 2027-01-02 13:28:10.000000000 +0000

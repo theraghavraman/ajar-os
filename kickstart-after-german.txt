@@ -1,0 +1,10 @@
+
+System Locale: LANG=en_US.UTF-8
+    VC Keymap: de
+   X11 Layout: de
+----
+
+[   78.339388] SGI XFS with ACLs, security attributes, realtime, scrub, repair, quota, no debug enabled
+[   78.367736] JFS: nTxBlock = 8192, nTxLock = 65536
+lang en_US.UTF-8
+keyboard --vckeymap=de --xlayouts='de'

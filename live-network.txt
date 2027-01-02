@@ -1,0 +1,30 @@
+
+ajar
+ajar (default, active)
+  target: default
+  ingress-priority: 0
+  egress-priority: 0
+  icmp-block-inversion: no
+  interfaces: enp0s2
+  sources: 
+  services: dhcpv6-client kdeconnect mdns samba-client
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+udp    UNCONN    0         0               127.0.0.54:53           0.0.0.0:*     users:(("systemd-resolve",pid=1074,fd=17))                                     
+udp    UNCONN    0         0            127.0.0.53%lo:53           0.0.0.0:*     users:(("systemd-resolve",pid=1074,fd=15))                                     
+udp    UNCONN    0         0                127.0.0.1:323          0.0.0.0:*     users:(("chronyd",pid=1343,fd=4))                                              
+udp    UNCONN    0         0                  0.0.0.0:5353         0.0.0.0:*     users:(("avahi-daemon",pid=1145,fd=12))                                        
+udp    UNCONN    0         0                        *:1716               *:*     users:(("kdeconnectd",pid=2386,fd=15))                                         
+udp    UNCONN    0         0                    [::1]:323             [::]:*     users:(("chronyd",pid=1343,fd=5))                                              
+udp    UNCONN    0         0                     [::]:5353            [::]:*     users:(("avahi-daemon",pid=1145,fd=13))                                        
+tcp    LISTEN    0         4096         127.0.0.53%lo:53           0.0.0.0:*     users:(("systemd-resolve",pid=1074,fd=16))                                     
+tcp    LISTEN    0         4096            127.0.0.54:53           0.0.0.0:*     users:(("systemd-resolve",pid=1074,fd=18))                                     
+tcp    LISTEN    0         4096             127.0.0.1:631          0.0.0.0:*     users:(("cupsd",pid=2583,fd=9))                                                
+tcp    LISTEN    0         4096                 [::1]:631             [::]:*     users:(("cupsd",pid=2583,fd=8))                                                
+tcp    LISTEN    0         50                       *:1716               *:*     users:(("kdeconnectd",pid=2386,fd=16))                                         

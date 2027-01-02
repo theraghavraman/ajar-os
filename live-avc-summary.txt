@@ -1,0 +1,32 @@
+
+232
+     32 tcontext=system_u:system_r:kernel_t:s0
+     22 tcontext=system_u:object_r:sysctl_net_t:s0
+     16 tcontext=unconfined_u:unconfined_r:unconfined_t:s0
+      9 tcontext=system_u:object_r:proc_t:s0
+      8 tcontext=system_u:object_r:unlabeled_t:s0
+      6 tcontext=system_u:object_r:security_t:s0
+      5 tcontext=system_u:object_r:tmpfs_t:s0
+      5 tcontext=system_u:object_r:sysctl_t:s0
+      5 tcontext=system_u:object_r:proc_psi_t:s0
+      5 tcontext=system_u:object_r:nsfs_t:s0
+      5 tcontext=system_u:object_r:cgroup_t:s0
+      4 tcontext=system_u:object_r:sysfs_t:s0
+      4 tcontext=system_u:object_r:sysctl_irq_t:s0
+      4 tcontext=system_u:object_r:fixed_disk_device_t:s0
+      4 tcontext=system_u:object_r:devpts_t:s0
+     23 comm="NetworkManager"
+     21 comm="systemd"
+     20 comm="(systemd-local)"
+     13 comm="systemd-sysctl"
+     13 comm="(systemd-resol)"
+     12 comm="(systemd-oomd)"
+      9 comm="(systemd-userd)"
+      9 comm="(accounts-daem)"
+      8 comm="(rtkit-daemon)"
+      6 comm="plasmalogin-hel"
+      5 comm="systemd-resolve"
+      5 comm="(systemd-journ)"
+      5 comm="(polkitd)"
+      4 comm="(systemd-hostn)"
+      4 comm="mount"

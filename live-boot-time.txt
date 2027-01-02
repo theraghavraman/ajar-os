@@ -1,0 +1,38 @@
+
+Startup finished in 1.190s (kernel) + 2.574s (initrd) + 7.117s (userspace) = 10.882s 
+graphical.target reached after 6.989s in userspace.
+5.245s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
+5.245s dev-ttyS2.device
+5.183s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
+5.183s dev-ttyS0.device
+5.173s dev-disk-by\x2did-virtio\x2dAJARTESTKS.device
+5.173s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:04.0.device
+5.173s dev-disk-by\x2duuid-7C45\x2d77A9.device
+5.173s sys-devices-pci0000:00-0000:00:04.0-virtio2-block-vdb.device
+5.173s dev-disk-by\x2ddiskseq-2.device
+5.173s dev-disk-by\x2dpath-pci\x2d0000:00:04.0.device
+5.173s dev-vdb.device
+5.173s dev-disk-by\x2dlabel-AJARTEST.device
+5.170s dev-ttyS3.device
+5.170s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+5.158s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:03.0.device
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @6.989s
+������multi-user.target @6.989s
+  ������tuned-ppd.service @6.608s +380ms
+    ������tuned.service @5.739s +866ms
+      ������network.target @5.721s
+        ������NetworkManager.service @5.205s +516ms
+          ������network-pre.target @5.202s
+            ������firewalld.service @5.202s
+              ������basic.target @5.182s
+                ������dbus-broker.service @5.150s +30ms
+                  ������dbus.socket @5.112s +337us
+                    ������sysinit.target @5.106s
+                      ������systemd-resolved.service @4.339s +766ms
+                        �����systemd-sysusers.service @2.504s +1.546s
+                          ������systemd-tmpfiles-setup-dev-early.service @2.378s +120ms
+                            ������kmod-static-nodes.service @2.235s +139ms
+                              ������systemd-journald.socket

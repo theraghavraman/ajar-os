@@ -1,0 +1,106 @@
+Starting installer, one moment...
+terminal size detection failed, using default width
+anaconda 45.30-1.fc45 for anaconda bluesky (pre-release) started.
+ * installation log files are stored in /tmp during the installation
+ * shell is available on TTY2 and in second TMUX pane (ctrl+b, then press 2)
+ * if the graphical installation interface fails to start, try again with the
+   inst.text boot option to start text installation
+ * when reporting a bug add logs from /tmp as separate text/plain attachments
+14:22:16 Running pre-installation scripts
+14:22:17 Not asking for remote desktop session because of an automated install
+14:22:17 Not asking for remote desktop because we don't have grdctl
+Starting automated install.Saving storage configuration...
+Checking storage configuration...
+
+
+
+================================================================================
+================================================================================
+Installation
+
+1) [x] Language settings                 2) [x] Time settings
+       (English (United States))                (UTC timezone)
+3) [x] Installation Destination
+       (Automatic partitioning
+       selected)
+
+================================================================================
+================================================================================
+Progress
+
+Setting up the installation environment
+.
+Configuring storage
+Creating disklabel on /dev/vda
+Creating ext4 on /dev/vda2
+Creating luks on /dev/vda3
+Creating btrfs on /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+Creating btrfs on /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+Creating btrfs on /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+Creating btrfs on /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+Creating btrfs on /dev/mapper/luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0
+Creating efi on /dev/vda1
+.
+Running pre-installation scripts
+.
+Running pre-installation tasks
+.
+Installing the software
+Bootc deployment in progress: containers-storage:ghcr.io/theraghavraman/ajar-os:latest
+Deploying image...
+Deploying image: Installing image: docker://ghcr.io/theraghavraman/ajar-os:latest
+Deploying image: Initializing ostree layout
+Deploying image: layers already present: 0; layers needed: 261 (6.5 GB)
+Deploying image: Deploying container image...done (66 seconds)
+Deploying image: Bootloader: grub
+Deploying image: Installing bootloader via bootupd
+Deploying image: Executing: "efibootmgr" "--create" "--disk" "/dev/vda" "--part" "1" "--loader" "\\EFI\\fedora\\shimx64.efi" "--label" "Fedora"
+Deploying image: Timeout: 0 seconds
+Deploying image: BootOrder: 0002,0000,0001
+Deploying image: Boot0000* BootManagerMenuApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(eec25bdc-67f2-4d95-b1d5-f81b2039d11d)
+Deploying image: Boot0001* EFI Firmware Setup	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+Deploying image: Boot0002* Fedora	HD(1,GPT,39023cc9-2b44-4f72-988b-648611927df6,0x800,0x12c000)/\EFI\fedora\shimx64.efi
+Deploying image: Added 01_users.cfg
+Deploying image: Added 10_blscfg.cfg
+Deploying image: Added 14_menu_show_once.cfg
+Deploying image: Added 30_uefi-firmware.cfg
+Deploying image: Added 41_custom.cfg
+Deploying image: Installed: grub.cfg
+Deploying image: Installed: bootuuid.cfg
+Deploying image: Installed: "EFI/fedora/grub.cfg"
+Deploying image: Installed: "EFI/fedora/bootuuid.cfg"
+Deploying image: Trimming root
+Deploying image: .: 35.9 GiB (38513872896 bytes) trimmed
+Deploying image: Finalizing filesystem root
+Deploying image: Trimming boot
+Deploying image: boot: 1.6 GiB (1764495360 bytes) trimmed
+Deploying image: Finalizing filesystem boot
+Deploying image: Installation complete!
+Bootc deployment complete: containers-storage:ghcr.io/theraghavraman/ajar-os:latest
+.
+Configuring storage
+.
+Installing boot loader
+.
+Performing post-installation setup tasks
+.
+Importing certificates
+.
+Configuring installed system
+.
+Writing network configuration
+.
+Creating users
+.
+Configuring addons
+.
+Generating initramfs
+....
+Storing configuration files and kickstarts
+.
+Running post-installation scripts
+.
+Finalizing installation
+.
+Complete!
+Installation complete. Press ENTER to quit: 

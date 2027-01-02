@@ -1,0 +1,7 @@
+Jan 02 14:35:00 ajar audit[4598]: AVC avc:  denied  { create } for  pid=4598 comm="systemd-journal" name="journal" scontext=system_u:system_r:syslogd_t:s0 tcontext=system_u:object_r:var_t:s0 tclass=dir permissive=0
+Jan 02 14:35:08 ajar audit[6472]: AVC avc:  denied  { mac_admin } for  pid=6472 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Jan 02 14:35:08 ajar audit[6476]: AVC avc:  denied  { mac_admin } for  pid=6476 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Jan 02 14:35:08 ajar audit[6818]: AVC avc:  denied  { mac_admin } for  pid=6818 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Jan 02 14:35:08 ajar audit[6819]: AVC avc:  denied  { mac_admin } for  pid=6819 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Jan 02 14:35:08 ajar audit[6863]: AVC avc:  denied  { mac_admin } for  pid=6863 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0
+Jan 02 14:35:08 ajar audit[6864]: AVC avc:  denied  { mac_admin } for  pid=6864 comm="chcon" capability=33  scontext=system_u:system_r:tuned_t:s0 tcontext=system_u:system_r:tuned_t:s0 tclass=capability2 permissive=0

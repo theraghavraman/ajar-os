@@ -1,0 +1,42 @@
+Startup finished in 985ms (kernel) + 2min 26.831s (initrd) + 19.339s (userspace) = 2min 47.156s 
+graphical.target reached after 19.338s in userspace.
+2min 29.379s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
+2min 29.379s dev-ttyS2.device
+2min 29.373s dev-sr0.device
+2min 29.373s dev-disk-by\x2ddiskseq-3.device
+2min 29.373s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+2min 29.373s dev-cdrom.device
+2min 29.373s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+2min 29.373s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+2min 29.373s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+2min 29.368s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
+2min 29.368s dev-ttyS0.device
+2min 29.353s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
+2min 29.353s dev-ttyS1.device
+2min 29.343s dev-ttyS3.device
+2min 29.343s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+2min 29.338s dev-disk-by\x2dpath-pci\x2d0000:00:02.0\x2dpart1.device
+2min 29.338s dev-disk-by\x2dpath-pci\x2d0000:00:02.0\x2dpart-by\x2dpartnum-1.device
+2min 29.338s dev-disk-by\x2dpath-pci\x2d0000:00:02.0\x2dpart-by\x2dpartlabel-EFI\x5cx20System\x5cx20Partition.device
+2min 29.338s sys-devices-pci0000:00-0000:00:02.0-virtio1-block-vda-vda1.device
+2min 29.338s dev-disk-by\x2dpartlabel-EFI\x5cx20System\x5cx20Partition.device
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @19.338s
+└─multi-user.target @19.338s
+  └─fedora-atomic-desktop-mandb-update.service @9.946s +9.390s
+    └─basic.target @9.813s
+      └─dbus-broker.service @9.751s +61ms
+        └─dbus.socket @9.739s +536us
+          └─sysinit.target @9.732s
+            └─systemd-update-done.service @9.715s +16ms
+              └─ldconfig.service @6.316s +3.396s
+                └─systemd-tmpfiles-setup.service @6.230s +68ms
+                  └─local-fs.target @4.845s
+                    └─run-user-967-doc.mount @14.792s
+                      └─run-user-967.mount @10.749s
+                        └─swap.target @4.068s
+                          └─dev-zram0.swap @4.020s +44ms
+                            └─systemd-zram-setup@zram0.service @3.979s +38ms
+                              └─dev-zram0.device @3.975s

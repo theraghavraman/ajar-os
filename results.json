@@ -1,0 +1,128 @@
+[
+  {
+    "name": "AJAR-07: the live USB has a keyboard layout and a language from the first boot",
+    "ok": false,
+    "detail": "X11 Layout '(unset)', VC Keymap 'us', LANG=en_US.UTF-8",
+    "required": true
+  },
+  {
+    "name": "AJAR-11: the live USB's default firewall zone is Ajar's",
+    "ok": true,
+    "detail": "ajar\najar (default, active)\n  target: default\n  ingress-priority: 0\n  egress-priority: 0\n  icmp-block-inversion: no\n  interfaces: enp0s2\n  sources: \n  services: dhcpv6-client kdeconnect mdns samba-client\n  ports: \n  protocols: \n  forward: yes\n  masquerade: no\n  forward-ports: \n  source-ports: \n  ic",
+    "required": true
+  },
+  {
+    "name": "AJAR-12: no failed Ajar units and no bootloader-update failure on the live USB",
+    "ok": true,
+    "detail": "---",
+    "required": true
+  },
+  {
+    "name": "AJAR-13 (live USB, for information): boot time",
+    "ok": true,
+    "detail": "Startup finished in 1.190s (kernel) + 2.574s (initrd) + 7.117s (userspace) = 10.882s \ngraphical.target reached after 6.989s in userspace.\n5.245s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device\n5.245s dev-ttyS2.device\n5.183s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device\n5.183s dev-ttyS0.device\n5.173s dev-disk-by\\x2did-virtio\\x2dAJARTESTKS.device\n5.173s dev-d",
+    "required": false
+  },
+  {
+    "name": "AJAR-13: ldconfig no longer runs at every live start",
+    "ok": true,
+    "detail": "Startup finished in 1.190s (kernel) + 2.574s (initrd) + 7.117s (userspace) = 10.882s \ngraphical.target reached after 6.989s in userspace.\n5.245s sys-devices-platform-serial8250-serial8250:0-serial8250",
+    "required": true
+  },
+  {
+    "name": "AJAR-14: the live desktop at 4 GB keeps at least 1 GB available",
+    "ok": true,
+    "detail": "total        used        free      shared  buff/cache   available\nMem:            3890        1953         598         101        1664        1937\nSwap:           3889           0        3889",
+    "required": true
+  },
+  {
+    "name": "AJAR-06 (live USB runs permissive on purpose, for information): AVC denials this boot",
+    "ok": true,
+    "detail": "18\nPermissive",
+    "required": false
+  },
+  {
+    "name": "AJAR-03/07: after choosing German, the install kickstart uses the German keyboard",
+    "ok": true,
+    "detail": "[   78.339388] SGI XFS with ACLs, security attributes, realtime, scrub, repair, quota, no debug enabled\n[   78.367736] JFS: nTxBlock = 8192, nTxLock = 65536\nlang en_US.UTF-8\nkeyboard --vckeymap=de --xlayouts='de'",
+    "required": true
+  },
+  {
+    "name": "AJAR-14: the installer finishes in a 4 GB VM",
+    "ok": true,
+    "detail": "the installer reported 'Installation complete' and restarted the computer",
+    "required": false
+  },
+  {
+    "name": "Ajar installed with its own kickstart (encrypted, German keyboard from the live session)",
+    "ok": true,
+    "detail": "",
+    "required": true
+  },
+  {
+    "name": "AJAR-03: the encrypted install unlocks with the passphrase typed on the German layout",
+    "ok": true,
+    "detail": "SSH login after typing the German-layout keys",
+    "required": true
+  },
+  {
+    "name": "AJAR-06: the installed system runs with SELinux enforcing",
+    "ok": true,
+    "detail": "Enforcing\nBOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-68d1e9589a477ae51ac31a9815f7ec14e11a871755c7fe7869faf2178567616f/vmlinuz-7.3.11-300.fc45.x86_64 root=UUID=e0195946-c3b1-4172-8785-db4b0d3b1168 rootflags=subvol=/root rw boot=UUID=ddf59c91-5286-4a17-9661-8650edc7880e rootflags=compress=zstd:1 rd.luks.uuid=luks-a0d9a0ae-d746-48f8-aee6-05381918c1d0 console=tty0 console=ttyS0,115200 ostree=/ostree/boot.0/default/68d1e9589a477ae51ac31a9815f7ec14e11a871755c7fe7869faf2178567616f/0 vconsole.keymap=de",
+    "required": true
+  },
+  {
+    "name": "AJAR-06: no SELinux denials for Ajar's own programs on the enforcing install",
+    "ok": false,
+    "detail": "7 denials in all, 1 for Ajar (all in avc.txt): Jan 02 14:35:00 ajar audit[4598]: AVC avc:  denied  { create } for  pid=4598 comm=\"systemd-journal\" name=\"journal\" scontext=system_u:system_r:syslogd_t:s0 tcontext=system_u:object_r:var_t:s0 tclass=dir permissive=0",
+    "required": true
+  },
+  {
+    "name": "AJAR-06 (for information): all SELinux denials this boot",
+    "ok": true,
+    "detail": "7; see avc.txt",
+    "required": false
+  },
+  {
+    "name": "AJAR-12: no failed Ajar units on the installed system",
+    "ok": true,
+    "detail": "systemd-remount-fs.service loaded failed failed Remount Root and Kernel File Systems\n---",
+    "required": true
+  },
+  {
+    "name": "AJAR-12: bootloader-update.service works on an installed system",
+    "ok": true,
+    "detail": "systemd-remount-fs.service loaded failed failed Remount Root and Kernel File Systems",
+    "required": true
+  },
+  {
+    "name": "AJAR-13 (for information): installed system's boot time (4 CPUs, 4 GB)",
+    "ok": true,
+    "detail": "Startup finished in 985ms (kernel) + 2min 26.831s (initrd) + 19.339s (userspace) = 2min 47.156s \ngraphical.target reached after 19.338s in userspace.\n2min 29.379s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device\n2min 29.379s dev-ttyS2.device\n2min 29.373s dev-sr0.device\n2min 29.373s dev-disk-by\\x2ddiskseq-3.device\n2min 29.373s dev-disk-by\\x2did-ata\\x2dQEMU_DVD\\x2dROM_QM00005.device\n2min 29.373s dev-cdrom.device\n2min 29.373s sys-devices-pci0000:00-0000:00:1f.2-ata3-host",
+    "required": false
+  },
+  {
+    "name": "AJAR-11: the installed system's default zone is Ajar's and opens no port range",
+    "ok": true,
+    "detail": "ajar\najar (default, active)\n  target: default\n  ingress-priority: 0\n  egress-priority: 0\n  icmp-block-inversion: no\n  interfaces: enp0s3\n  sources: \n  services: dhcpv6-client kdeconnect mdns samba-client ssh\n  ports: \n  protocols: \n  forward: yes\n  masquerade: no\n  forward-ports: \n  source-ports: \n  icmp-blocks: \n  rich rules: \nudp UNCONN 0      0          127.0.0.1:323  0.0.0.0:* users:((\"chronyd\",pid=5720,fd=4))\nudp UNCONN 0      0            0.0.0.0:5353 0.0.0.0:* users:((\"avahi-daemon\",pid=5",
+    "required": true
+  },
+  {
+    "name": "AJAR-14 (for information): memory on the installed desktop at 4 GB",
+    "ok": true,
+    "detail": "total        used        free      shared  buff/cache   available\nMem:            3806        2050         122          96        1976        1755\nSwap:           3805           0        3805\nsome avg10=0.00 avg60=0.00 avg300=0.00 total=85561\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=68704",
+    "required": false
+  },
+  {
+    "name": "AJAR-03: the installed system's console keymap is German",
+    "ok": true,
+    "detail": "System Locale: LANG=en_US.UTF-8\n    VC Keymap: de\n   X11 Layout: de\n    X11 Model: pc105\nKEYMAP=\"de\"\nFONT=\"eurlatgr\"",
+    "required": true
+  },
+  {
+    "name": "AJAR-06: the files the installer wrote have their SELinux labels (not unlabeled_t / var_t)",
+    "ok": true,
+    "detail": "system_u:object_r:locale_t:s0 /etc/locale.conf\n     system_u:object_r:locale_t:s0 /etc/vconsole.conf\nsystem_u:object_r:xserver_etc_t:s0 /etc/X11/xorg.conf.d/00-keyboard.conf\nsystem_u:object_r:var_log_t:s0 /var/log",
+    "required": true
+  }
+]

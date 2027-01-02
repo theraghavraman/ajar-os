@@ -1,0 +1,4 @@
+system_u:object_r:locale_t:s0 /etc/locale.conf
+     system_u:object_r:locale_t:s0 /etc/vconsole.conf
+system_u:object_r:xserver_etc_t:s0 /etc/X11/xorg.conf.d/00-keyboard.conf
+system_u:object_r:var_log_t:s0 /var/log

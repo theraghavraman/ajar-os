@@ -1,0 +1,36 @@
+× systemd-remount-fs.service - Remount Root and Kernel File Systems
+     Loaded: loaded (/usr/lib/systemd/system/systemd-remount-fs.service; enabled-runtime; preset: disabled)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: failed (Result: exit-code) since Sat 2027-01-02 14:34:58 UTC; 13min ago
+ Invocation: 4234ad3636e1433eadb1613db39cabbd
+       Docs: man:systemd-remount-fs.service(8)
+             https://systemd.io/API_FILE_SYSTEMS
+    Process: 4604 ExecStart=/usr/lib/systemd/systemd-remount-fs (code=exited, status=1/FAILURE)
+   Main PID: 4604 (code=exited, status=1/FAILURE)
+   Mem peak: 1.6M
+        CPU: 10ms
+
+Jan 02 14:34:58 ajar systemd-remount-fs[4609]: mount: /: fsconfig() failed: overlay: No changes allowed in reconfigure.
+Jan 02 14:34:58 ajar systemd-remount-fs[4609]:        dmesg(1) may have more information after failed mount system call.
+Jan 02 14:34:58 ajar systemd-remount-fs[4604]: /usr/bin/mount for / exited with exit status 32.
+Jan 02 14:34:58 ajar systemd[1]: systemd-remount-fs.service: Main process exited, code=exited, status=1/FAILURE
+Jan 02 14:34:58 ajar systemd[1]: systemd-remount-fs.service: Failed with result 'exit-code'.
+Jan 02 14:34:58 ajar systemd[1]: Failed to start systemd-remount-fs.service - Remount Root and Kernel File Systems.
+Warning: journal has been rotated since unit was started and some journal files were not opened due to insufficient permissions, output may be incomplete.
+
+#
+# /etc/fstab
+# Created by anaconda on Sat Jan  2 14:32:06 2027
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+UUID=e0195946-c3b1-4172-8785-db4b0d3b1168 / btrfs subvol=root,compress=zstd:1,ro,x-systemd.device-timeout=0 0 0
+UUID=ddf59c91-5286-4a17-9661-8650edc7880e /boot ext4 ro 1 2
+UUID=828A-94A9 /boot/efi vfat umask=0077,shortname=winnt 0 2
+UUID=e0195946-c3b1-4172-8785-db4b0d3b1168 /home btrfs subvol=home,compress=zstd:1,x-systemd.device-timeout=0 0 0
+UUID=e0195946-c3b1-4172-8785-db4b0d3b1168 /var btrfs subvol=var,compress=zstd:1,x-systemd.device-timeout=0 0 0

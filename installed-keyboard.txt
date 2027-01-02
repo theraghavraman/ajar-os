@@ -1,0 +1,6 @@
+System Locale: LANG=en_US.UTF-8
+    VC Keymap: de
+   X11 Layout: de
+    X11 Model: pc105
+KEYMAP="de"
+FONT="eurlatgr"

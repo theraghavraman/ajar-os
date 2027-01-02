@@ -1,0 +1,24 @@
+
+System Locale: LANG=en_US.UTF-8
+    VC Keymap: us
+   X11 Layout: (unset)
+
+
+== /etc/vconsole.conf
+-rw-r--r--. 1 root root system_u:object_r:locale_t:s0 162 Jan  2 14:21 /etc/vconsole.conf
+# Written by systemd-localed(8) or systemd-firstboot(1), read by systemd-localed
+# and systemd-vconsole-setup(8). Use localectl(1) to update this file.
+KEYMAP=us
+== /etc/locale.conf
+-rw-r--r--. 1 root root system_u:object_r:locale_t:s0 17 Jan  2 13:51 /etc/locale.conf
+LANG=en_US.UTF-8
+== /etc/X11/xorg.conf.d/00-keyboard.conf
+ls: cannot access '/etc/X11/xorg.conf.d/00-keyboard.conf': No such file or directory
+cat: /etc/X11/xorg.conf.d/00-keyboard.conf: No such file or directory
+Unit ajar-live-keyboard.service could not be found.
+
+Jan 02 14:21:03 localhost-live systemd[1]: Started systemd-localed.service - Locale Service.
+Jan 02 14:21:07 localhost-live systemd-localed[2093]: Changed X11 keyboard layout to '' model '' variant '' options ''
+Jan 02 14:21:39 localhost-live systemd[1]: systemd-localed.service: Deactivated successfully.
+Jan 02 14:22:07 localhost-live systemd[1]: Starting systemd-localed.service - Locale Service...
+Jan 02 14:22:07 localhost-live systemd[1]: Started systemd-localed.service - Locale Service.
