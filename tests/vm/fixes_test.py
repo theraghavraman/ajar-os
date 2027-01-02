@@ -125,7 +125,12 @@ def live_checks(live, R, out):
     (out / "live-failed-units.txt").write_text(failed)
     R.add("AJAR-12 (live USB, for information): failed units", True, failed.strip()[:400] or "none", required=False)
 
-    rc, boot = live.run("systemd-analyze; systemd-analyze blame --no-pager | head -15")
+    rc, why = live.run("journalctl --user -b -u plasma-ksplash --no-pager | tail -20; "
+                       "sudo journalctl -b -u bootloader-update --no-pager | tail -10; "
+                       "stat -c '%n %y' /usr /etc/.updated /var/.updated 2>&1", timeout=120)
+    (out / "live-failed-units-why.txt").write_text(why)
+    rc, boot = live.run("systemd-analyze; systemd-analyze blame --no-pager | head -15; "
+                        "systemd-analyze critical-chain --no-pager | head -20")
     (out / "live-boot-time.txt").write_text(boot)
     R.add("AJAR-13 (live USB, for information): boot time", True, boot.strip()[:400], required=False)
 
@@ -134,6 +139,11 @@ def live_checks(live, R, out):
     R.add("AJAR-14: the live desktop runs in 4 GB (free -m at the desktop)", rc == 0, mem.strip()[:300],
           required=False)
 
+    rc, avc_all = live.run("sudo journalctl -b --no-pager | grep 'avc:  denied' > /tmp/live-avc.txt; "
+                           "wc -l < /tmp/live-avc.txt; grep -o 'tcontext=[^ ]*' /tmp/live-avc.txt | sort | uniq -c "
+                           "| sort -rn | head -15; grep -o 'comm=\"[^\"]*\"' /tmp/live-avc.txt | sort | uniq -c "
+                           "| sort -rn | head -15", timeout=120)
+    (out / "live-avc-summary.txt").write_text(avc_all)
     rc, avc = live.run("sudo journalctl -b -k --no-pager | grep -c 'avc:  denied' ; getenforce")
     R.add("AJAR-06 (live USB runs permissive on purpose, for information): AVC denials this boot", True,
           avc.strip()[:200], required=False)
