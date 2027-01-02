@@ -131,6 +131,41 @@ def repo_path(mountpoint, user=None):
     return os.path.join(mountpoint, REPO_DIRNAME, user or getpass.getuser())
 
 
+def backup_sets(mountpoint):
+    """[(name, repo)] for every backup on the drive: one folder per user name
+    it was made under, this user's own first."""
+    top = os.path.join(mountpoint, REPO_DIRNAME)
+    try:
+        names = sorted(os.listdir(top))
+    except OSError:
+        return []
+    me = getpass.getuser()
+    found = [(n, os.path.join(top, n)) for n in names if is_repo(os.path.join(top, n))]
+    return sorted(found, key=lambda x: x[0] != me)
+
+
+def repo_for_restore(mountpoint, source=None):
+    """The backup to restore from. Backups are kept per user name, but a
+    person may restore on a computer where their user name is different:
+    their own name is used when there is a backup under it, otherwise the
+    only backup on the drive; with several, source (a user name) says which."""
+    sets = dict(backup_sets(mountpoint))
+    if source:
+        if source not in sets:
+            raise RuntimeError(f"There is no backup for “{source}” on the drive. Backups on it: "
+                               + (", ".join(sets) or "none") + ".")
+        return sets[source]
+    own = repo_path(mountpoint)
+    if is_repo(own):
+        return own
+    if len(sets) == 1:
+        return next(iter(sets.values()))
+    if not sets:
+        raise RuntimeError("There are no backups on this drive.")
+    raise RuntimeError("The drive has backups made under several user names: " + ", ".join(sets)
+                       + ". Say which one to restore from.")
+
+
 def restic_env(conf):
     env = dict(os.environ)
     env.pop("RESTIC_PASSWORD", None)
@@ -159,17 +194,63 @@ def init_repo(conf, repo):
         raise RuntimeError("The backup folder could not be made: " + (r.stderr or r.stdout).strip()[-400:])
 
 
-def set_password(conf, password):
+def password_repo(conf):
+    """The backup folder whose password has to change along with the setting,
+    or None when no backup exists yet (then only the setting is recorded).
+
+    The password lives in the backup itself (a restic key), so it can only be
+    changed while the drive is plugged in."""
+    if not conf.get("drive_uuid"):
+        return None
+    d = find_drive(conf["drive_uuid"])
+    if not d:
+        if conf.get("last_success"):
+            raise RuntimeError("Plug in the backup drive first. The password is kept inside the backup "
+                               "itself, so it can only be changed while the drive is plugged in; "
+                               "nothing was changed.")
+        return None
+    repo = repo_path(mount(d))
+    return repo if is_repo(repo) else None
+
+
+def set_password(conf, password, repo=None):
+    """Turn the backup password on, off, or change it.
+
+    When a backup already exists (repo), its restic key is changed first
+    (restic key passwd), and the key file and setting only follow once restic
+    has done so.  If the backup does not open with the current setting the
+    change is refused, because re-keying or deleting the key file then could
+    leave the existing backups unreadable."""
     os.makedirs(CONF_DIR, exist_ok=True)
+    tmp = None
     if password:
-        fd = os.open(KEYFILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        tmp = KEYFILE + ".new"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(password)
-        conf["password"] = True
-    else:
-        if os.path.exists(KEYFILE):
-            os.remove(KEYFILE)
-        conf["password"] = False
+    try:
+        if repo and is_repo(repo):
+            r = restic(conf, repo, ["cat", "config"], timeout=300)
+            if r.returncode != 0:
+                raise RuntimeError("The backup on the drive does not open with the current password setting, "
+                                   "so its password was not changed (changing it now could lock you out of "
+                                   "your backups): " + (r.stderr or r.stdout).strip()[-300:])
+            new = ["--new-password-file", tmp] if password else ["--new-insecure-no-password"]
+            r = restic(conf, repo, ["key", "passwd"] + new, timeout=300)
+            if r.returncode != 0:
+                raise RuntimeError("The backup password could not be changed; the backup keeps its old "
+                                   "password: " + (r.stderr or r.stdout).strip()[-300:])
+        if password:
+            os.replace(tmp, KEYFILE)
+            tmp = None
+            conf["password"] = True
+        else:
+            if os.path.exists(KEYFILE):
+                os.remove(KEYFILE)
+            conf["password"] = False
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def snapshots(conf, repo):
@@ -281,12 +362,24 @@ def restore(conf, repo, snap_id, target=None, paths=None):
         # the files come back under their full path inside the target folder
         args = ["restore", snap_id, "--target", target] + sum((["--include", p] for p in paths), [])
     else:
-        # the whole home folder, straight into the target folder
-        args = ["restore", f"{snap_id}:{HOME}", "--target", target]
+        # the whole home folder, straight into the target folder. The folder
+        # is the one that was backed up, which is not this computer's home
+        # folder when the backup was made under another user name.
+        args = ["restore", f"{snap_id}:{snapshot_home(conf, repo, snap_id)}", "--target", target]
     r = restic(conf, repo, args, timeout=None)
     if r.returncode != 0:
         raise RuntimeError("The restore did not finish: " + (r.stderr or r.stdout).strip()[-400:])
     return target
+
+
+def snapshot_home(conf, repo, snap_id):
+    """The home folder a backup was made of (its first backed-up path)."""
+    r = restic(conf, repo, ["snapshots", "--json", snap_id], timeout=300)
+    try:
+        snaps = json.loads(r.stdout or "[]") or []
+        return snaps[-1]["paths"][0]
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise RuntimeError("The backup could not be read: " + (r.stderr or r.stdout).strip()[-300:])
 
 
 def open_backup(conf, repo):
@@ -391,13 +484,16 @@ def window():
         return repo_path(mount(d))
 
     def fill_snaps():
+        # every backup on the drive, also those made under another user name
+        # (restoring on a new computer)
         snaps_list.clear()
         try:
-            repo = current_repo()
-            if repo and is_repo(repo):
+            d = drive_combo.currentData()
+            for name, repo in (backup_sets(mount(d)) if d else []):
+                other = "" if name == getpass.getuser() else f"   [{name}]"
                 for s in snapshots(conf, repo):
-                    it = QtWidgets.QListWidgetItem(snap_label(s))
-                    it.setData(QtCore.Qt.ItemDataRole.UserRole, s["short_id"])
+                    it = QtWidgets.QListWidgetItem(snap_label(s) + other)
+                    it.setData(QtCore.Qt.ItemDataRole.UserRole, [repo, s["short_id"]])
                     snaps_list.addItem(it)
         except RuntimeError as e:
             snaps_list.addItem(f"Could not read the backups: {e}")
@@ -412,17 +508,21 @@ def window():
             fill_snaps()
 
     def do_password():
-        if pw.isChecked() and not conf.get("password"):
-            text, ok = QtWidgets.QInputDialog.getText(w, "Backup password", "Choose a password. Write it down: "
-                                                     "without it the backup can't be restored.",
-                                                     QtWidgets.QLineEdit.EchoMode.Password)
-            if ok and text:
-                set_password(conf, text)
-            else:
-                pw.setChecked(False)
-        elif not pw.isChecked() and conf.get("password"):
-            set_password(conf, None)
+        try:
+            if pw.isChecked() and not conf.get("password"):
+                text, ok = QtWidgets.QInputDialog.getText(w, "Backup password", "Choose a password. Write it down: "
+                                                         "without it the backup can't be restored.",
+                                                         QtWidgets.QLineEdit.EchoMode.Password)
+                if ok and text:
+                    set_password(conf, text, password_repo(conf))
+            elif not pw.isChecked() and conf.get("password"):
+                set_password(conf, None, password_repo(conf))
+        except RuntimeError as e:
+            ui.message("password-failed", "Backup password", str(e), level="error")
         save_conf(conf)
+        pw.blockSignals(True)
+        pw.setChecked(bool(conf.get("password")))
+        pw.blockSignals(False)
 
     def do_backup():
         choose_drive()
@@ -443,18 +543,25 @@ def window():
         fill_snaps()
 
     def do_open():
-        repo = current_repo()
+        d = drive_combo.currentData()
+        it = snaps_list.currentItem()
+        picked = it.data(QtCore.Qt.ItemDataRole.UserRole) if it else None
+        try:
+            repo = picked[0] if picked else (repo_for_restore(mount(d)) if d else None)
+        except RuntimeError as e:
+            ui.message("open-failed", "Open backups", str(e), level="error")
+            return
         if repo and is_repo(repo):
             open_backup(conf, repo)
 
     def do_restore():
         it = snaps_list.currentItem()
-        repo = current_repo()
-        if not it or not repo or not it.data(QtCore.Qt.ItemDataRole.UserRole):
+        if not it or not it.data(QtCore.Qt.ItemDataRole.UserRole):
             ui.message("restore-pick", "Restore", "Pick a backup in the list first.")
             return
+        repo, sid = it.data(QtCore.Qt.ItemDataRole.UserRole)
         try:
-            t = restore(conf, repo, it.data(QtCore.Qt.ItemDataRole.UserRole))
+            t = restore(conf, repo, sid)
             ui.message("restore-done", "Restore", f"The backup is back in the folder “{t}”. "
                        "Nothing else at home was changed: copy what you need from there.")
             subprocess.Popen(["xdg-open", t], start_new_session=True)
@@ -480,13 +587,15 @@ def main(argv=None):
     ap.add_argument("--drives", action="store_true", help="list drives that can hold a backup")
     ap.add_argument("--use", metavar="UUID|DEVICE", help="choose the backup drive")
     ap.add_argument("--auto", choices=["on", "off"], help="turn daily automatic backups on or off")
-    ap.add_argument("--password", metavar="TEXT", help="protect new backups with this password ('' for none)")
+    ap.add_argument("--password", metavar="TEXT", help="protect the backups with this password ('' for none); the drive must be plugged in if it has backups")
     ap.add_argument("--now", action="store_true", help="back up now")
     ap.add_argument("--auto-check", action="store_true", help="what the timer runs")
     ap.add_argument("--list", action="store_true", help="list the backups on the drive")
     ap.add_argument("--restore", metavar="ID", help="put a backup back into a new folder ('latest' for the newest)")
     ap.add_argument("--to", metavar="DIR", help="folder for --restore (must be empty or new)")
     ap.add_argument("--path", action="append", help="restore only this file or folder (full path); can repeat")
+    ap.add_argument("--from", dest="source", metavar="USER",
+                    help="restore from the backup made under this user name (on another computer)")
     ap.add_argument("--status", action="store_true")
     a = ap.parse_args(argv)
     conf = load_conf()
@@ -503,7 +612,11 @@ def main(argv=None):
         save_conf(conf)
         print("Backup drive:", conf["drive_name"])
     if a.password is not None:
-        set_password(conf, a.password or None)
+        try:
+            set_password(conf, a.password or None, password_repo(conf))
+        except RuntimeError as e:
+            print(e, file=sys.stderr)
+            return 1
         save_conf(conf)
     if a.auto:
         conf["enabled"] = a.auto == "on"
@@ -522,7 +635,11 @@ def main(argv=None):
         if not d:
             print("The backup drive is not plugged in.", file=sys.stderr)
             return 1
-        repo = repo_path(mount(d))
+        try:
+            repo = repo_for_restore(mount(d), a.source)
+        except RuntimeError as e:
+            print(e, file=sys.stderr)
+            return 1
         snaps = snapshots(conf, repo)
         if a.list:
             print(json.dumps([{"id": s["short_id"], "time": s["time"], "host": s.get("hostname"),

@@ -73,16 +73,23 @@ def os_prober() -> dict[str, str]:
 
 
 def free_bytes(path: str, size: int, has_table: bool) -> int:
+    """The largest single unused region of the disk, in bytes.
+
+    Only one region counts: Anaconda puts the new partitions into one gap, so
+    two 20 GB gaps are not 40 GB of room."""
     if not has_table:
         return size
     out = _run(["sfdisk", "--list-free", "--bytes", path], root=True)
-    total = 0
+    m = re.search(r"Units: sectors of \d+ \* (\d+) = ", out)
+    sector = int(m.group(1)) if m else 512
+    largest = 0
     for line in out.splitlines():
         cols = line.split()
         # Start End Sectors Size
         if len(cols) >= 4 and cols[0].isdigit() and cols[2].isdigit():
-            total += int(cols[3]) if cols[3].isdigit() else int(cols[2]) * 512
-    return total
+            gap = int(cols[3]) if cols[3].isdigit() else int(cols[2]) * sector
+            largest = max(largest, gap)
+    return largest
 
 
 def disks(lsblk_json: str | None = None, prober: dict | None = None, live: set | None = None) -> list[dict]:
@@ -161,7 +168,7 @@ def describe(disk: dict) -> str:
             bits.append(f"has {p['system']}")
         lines.append("• " + ", ".join(bits))
     if disk["partitions"] and disk["free"] >= GB:
-        lines.append(f"• {human(disk['free'])} not used")
+        lines.append(f"• {human(disk['free'])} not used (the largest unused piece)")
     return "\n".join(lines)
 
 
@@ -170,19 +177,82 @@ def can_install_beside(disk: dict) -> tuple[bool, str]:
         return False, "This disk is empty, so there is nothing to keep. Choose “Erase this disk”."
     if disk["free"] >= MIN_BYTES:
         return True, f"Ajar will use the {human(disk['free'])} that is not used, and keep everything else."
-    return False, (f"Ajar needs {human(MIN_BYTES)} of unused space on this disk, and it has {human(disk['free'])}. "
-                   "You can make room by shrinking a partition in KDE Partition Manager, then check again.")
+    return False, (f"Ajar needs {human(MIN_BYTES)} of unused space in one piece on this disk, and the largest "
+                   f"unused piece is {human(disk['free'])}. You can make room by shrinking or moving a partition "
+                   "in KDE Partition Manager, then check again.")
 
 
-def kickstart(disk: dict, mode: str, encrypt: bool, passphrase: str = "") -> str:
-    """Kickstart answers for one install. Only ever names the chosen disk."""
+_LAYOUT = re.compile(r"[A-Za-z0-9_-]+")
+_KEYMAP = re.compile(r"[A-Za-z0-9_.-]+")
+_LANG = re.compile(r"[A-Za-z]{2,3}(_[A-Za-z]{2})?(\.[A-Za-z0-9-]+)?(@[A-Za-z0-9]+)?")
+
+
+def parse_localectl(text: str) -> dict:
+    """Language and keyboard from `localectl status` output; unset values are None."""
+    found = {"lang": None, "layout": None, "variant": None, "vckeymap": None}
+    keys = {"VC Keymap": "vckeymap", "X11 Layout": "layout", "X11 Variant": "variant"}
+    for line in text.splitlines():
+        name, _, value = line.strip().partition(":")
+        value = value.strip()
+        if name == "System Locale" and "LANG=" in value:
+            found["lang"] = value.split("LANG=", 1)[1].split()[0]
+        elif name in keys and value and value not in ("(unset)", "n/a"):
+            # several layouts are listed with commas; the first is the one in use
+            found[keys[name]] = value.split(",")[0].strip() or None
+    return found
+
+
+def live_locale() -> dict:
+    """The live session's language and keyboard: what the person chose in the
+    Welcome Center (or the live image's default)."""
+    return parse_localectl(_run(["localectl", "status"]))
+
+
+def _check(value: str, pattern: re.Pattern, what: str) -> str:
+    if not isinstance(value, str) or not pattern.fullmatch(value):
+        raise ValueError(f"not a valid {what}: {value!r}")
+    return value
+
+
+def keyboard_line(kb: dict) -> str:
+    """The kickstart keyboard line. The console keymap is what the encrypted
+    disk's passphrase prompt uses at start-up, so it is written whenever known."""
+    parts = ["keyboard"]
+    if kb.get("vckeymap"):
+        parts.append("--vckeymap=" + _check(kb["vckeymap"], _KEYMAP, "console keymap"))
+    if kb.get("layout"):
+        x = _check(kb["layout"], _LAYOUT, "keyboard layout")
+        if kb.get("variant"):
+            x += f" ({_check(kb['variant'], _LAYOUT, 'keyboard variant')})"
+        parts.append(f"--xlayouts='{x}'")
+    if len(parts) == 1:
+        # TODO(ajar): nothing is set in the live session (AJAR-07 seeds a
+        # layout, so this should not happen); US is the only safe guess left.
+        parts.append("--vckeymap=us --xlayouts='us'")
+    return " ".join(parts)
+
+
+def kickstart(disk: dict, mode: str, encrypt: bool, passphrase: str = "",
+              keyboard: dict | None = None, lang: str | None = None) -> str:
+    """Kickstart answers for one install. Only ever names the chosen disk.
+
+    keyboard ({"layout", "variant", "vckeymap"}) and lang default to the live
+    session's settings, never to a fixed layout: on an encrypted install the
+    start-up passphrase prompt uses this keyboard."""
     if mode not in ("erase", "beside"):
         raise ValueError(mode)
+    live = live_locale() if keyboard is None or lang is None else {}
+    if keyboard is None:
+        keyboard = {k: live.get(k) for k in ("layout", "variant", "vckeymap")}
+    if lang is None:
+        lang = live.get("lang") or ""
+        if lang.split(".")[0] in ("", "C", "POSIX"):
+            lang = "en_US.UTF-8"   # C.UTF-8 is not an install language
     target = disk["by_id"]
     lines = [
         "# Written by Ajar's installer for one install; deleted afterwards.",
-        "lang en_US.UTF-8",
-        "keyboard us",
+        "lang " + _check(lang, _LANG, "language"),
+        keyboard_line(keyboard),
         "timezone UTC --utc",
         f"ignoredisk --only-use={target}",
     ]

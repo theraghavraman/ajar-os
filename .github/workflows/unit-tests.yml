@@ -1,0 +1,31 @@
+---
+name: Unit tests
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+      - 'fix/**'
+    paths:
+      - 'system_files/usr/lib/ajar/python/**'
+      - 'tests/unit/**'
+      - '.github/workflows/unit-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    name: pytest (ajar package)
+    runs-on: ubuntu-latest
+    # Fedora, like the image: its restic is new enough for --insecure-no-password
+    container: quay.io/fedora/fedora:45
+    permissions:
+      contents: read
+    steps:
+      - name: Install test tools
+        run: dnf -y install --setopt=install_weak_deps=False python3-pytest restic git
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run unit tests
+        run: python3 -m pytest -v tests/unit

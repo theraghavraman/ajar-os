@@ -92,6 +92,31 @@ Run 52226532818, branches `bench-results-windows`, `bench-results-linux`,
 | Ubuntu (GitHub's own machine, no VM) | 4 | 23,394 | 0.696 | 0.418 |
 | Ajar KDE (VM, section 1, other machine) | 4 | 13,864 | 1.454 | 0.565 |
 
+## 4. Start-up time and memory (Jan 2 2027, AJAR-13 and AJAR-14)
+
+From `tests/vm/fixes_test.py` (run 53288661203, branch `test-results-fixes`):
+a KVM virtual PC with 4 CPU cores and **4 GB** memory. (The adversarial
+test's 2 min 19 s was measured on a slower host with 2.5 GB.)
+
+| Measure | Live USB | Installed (first start) |
+|---|---|---|
+| Start-up after the kernel to graphical target (s) | 16.7 | 32.2 |
+| of which ldconfig.service (s) | 6.9 | 8.0 |
+| of which first-start manual-page index (s) | - | 12.9 |
+| Memory available at the desktop (MiB of 3,892 / 3,808) | 1,979 | 1,781 |
+| Install finished at 4 GB | yes | - |
+
+- ldconfig runs on the installed system only at the first start after an
+  install or update; the live USB now builds the cache when the ISO is made
+  and skips the unit (it ran at every live start).
+- The first-start manual-page index is Fedora's own one-off job.
+- The installed system's 2 min 26 s in the initrd is the test waiting before
+  it types the disk passphrase, not start-up work.
+- **Minimum memory: 4 GB.** The live USB, the installer and the installed
+  desktop were all tested at 4 GB. 8 GB is recommended for Windows programs,
+  Android apps and switching desktops. At 2.5 GB the adversarial test's live
+  session had 66 MB free.
+
 ## How to run them again
 
 - `.github/workflows/bench.yml`: sections 1 and 3 (about 1.5 hours).

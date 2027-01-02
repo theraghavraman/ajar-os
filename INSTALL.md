@@ -10,6 +10,9 @@ your screen will look much the same but your disks will have other names.
 
 - A USB stick of 8 GB or more. Everything on it will be erased.
 - At least 40 GB free on the computer's disk (or a whole spare disk).
+- At least 4 GB of memory (RAM); 8 GB is better for Windows programs and
+  Android apps. Ajar's tests try the USB stick, the installer and the
+  installed desktop at 4 GB.
 - Back up anything important. The installer asks before it erases a disk,
   but a backup is still the safe choice.
 - An internet connection helps (updates, apps), but isn't needed to install.

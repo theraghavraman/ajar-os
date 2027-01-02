@@ -64,4 +64,10 @@ sed -i 's/^countme=.*/countme=0/' /etc/dnf/dnf.conf 2>/dev/null || true
 grep -q '^countme=' /etc/dnf/dnf.conf 2>/dev/null || echo 'countme=0' >> /etc/dnf/dnf.conf
 for f in /etc/yum.repos.d/*.repo; do sed -i 's/^countme=1/countme=0/' "$f"; done
 
+# Firewall (AJAR-11): the base's FedoraWorkstation zone opens every port from
+# 1025 to 65535. Ajar's own zone (system_files/usr/lib/firewalld/zones/ajar.xml)
+# only lets in what the desktop needs; see docs/firewall.md.
+firewall-offline-cmd --set-default-zone=ajar
+firewall-offline-cmd --get-default-zone | grep -qx ajar
+
 rpm -q "${pkgs[@]}" 2>/dev/null | grep -v "not installed" > /usr/share/ajar/phase6-packages.txt || true

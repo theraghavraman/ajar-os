@@ -78,6 +78,12 @@ cat >/usr/share/anaconda/ajar-payload.ks <<KS
 bootc --source-imgref=containers-storage:${PAYLOAD_REF} --target-imgref=${PAYLOAD_REF}
 
 # Fedora Atomic ignores btrfs mount options from fstab; keep compression on.
+# TODO(ajar): systemd-remount-fs.service then fails at every start ("overlay:
+# No changes allowed in reconfigure"): it tries to apply these rootflags to
+# the read-only composefs root. Harmless (the physical root is mounted with
+# compression), but it shows in "systemctl --failed" (AJAR-12). Options: keep
+# it, or drop the karg and set "btrfs property set ... compression zstd"
+# (level 3 instead of 1). A product call, so left as it is.
 bootloader --append "rootflags=compress=zstd:1"
 
 %pre
@@ -113,6 +119,9 @@ fi
 %end
 ${SIGNED_UPDATES_POST}
 
+# Labels for the files the installer wrote (keyboard, language, logs).
+%include /usr/share/anaconda/post-scripts/relabel-installer-files.ks
+
 # Must run last because set-kargs writes a new bootversion.
 %include /usr/share/anaconda/post-scripts/set-vconsole-keymap.ks
 KS
@@ -138,6 +147,49 @@ cp "$SRC/iso.yaml" /usr/lib/bootc-image-builder/iso.yaml
 rm -f /etc/localtime
 systemd-firstboot --timezone UTC
 
+# A defined language and keyboard layout from the first boot (AJAR-07): the
+# live session showed "X11 Layout: (unset)" and LANG=C.UTF-8. The install
+# kickstart copies the live session's layout, so the encrypted disk's
+# start-up prompt uses the layout the person typed their passphrase with.
+# They can change both in the installer (keyboard) or with ajar-welcome.
+# TODO(ajar): pick the default from the boot menu / firmware language once
+# there is a language menu on the USB stick; US English is the fallback.
+rm -f /etc/locale.conf /etc/vconsole.conf
+systemd-firstboot --locale=en_US.UTF-8 --keymap=us
+# systemd-localed keeps the desktop (X11/Wayland) layout in vconsole.conf too;
+# without XKBLAYOUT there, localectl shows "X11 Layout: (unset)".
+cat >>/etc/vconsole.conf <<'VC'
+XKBLAYOUT=us
+XKBMODEL=pc105
+VC
+cat /etc/vconsole.conf
+# The VM runs showed "X11 Layout: (unset)" even with the files above: a few
+# seconds into the desktop session KDE hands its own keyboard list to the
+# system (for the login screen), and the live user has none yet, so the
+# system layout is set to '' and vconsole.conf loses XKBLAYOUT. Give the
+# live user a KDE keyboard list, and as a fallback set the layout from the
+# session once that hand-over is done, only while it is still unset; a
+# layout chosen later (installer, Welcome Center) is kept.
+mkdir -p /etc/skel/.config
+printf '[Layout]\nLayoutList=us\nUse=true\n' >/etc/skel/.config/kxkbrc
+cat >/etc/xdg/autostart/ajar-live-keyboard.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Ajar live USB keyboard layout
+Exec=sh -c 'sleep 20; localectl status | grep -Eq "X11 Layout: [a-z]" || ajar-welcome --set-keyboard us'
+NoDisplay=true
+X-KDE-autostart-phase=2
+DESK
+install -d -m 755 /etc/X11/xorg.conf.d
+cat >/etc/X11/xorg.conf.d/00-keyboard.conf <<'XKB'
+# Written by Ajar's live USB build; "localectl set-x11-keymap" rewrites it.
+Section "InputClass"
+        Identifier "system-keyboard"
+        MatchIsKeyboard "on"
+        Option "XkbLayout" "us"
+EndSection
+XKB
+
 # ostree needs lots of room in /var/tmp; give it a bigger tmpfs on the live system.
 rm -rf /var/tmp
 mkdir /var/tmp
@@ -159,6 +211,12 @@ systemctl enable var-tmp.mount
 # systemd-tmpfiles fails to label the install target when /mnt is a symlink
 rm -f /mnt
 mkdir -p /mnt
+
+# AJAR-12: bootupd's start-up check fails on the USB stick ("Failed to find
+# block device from /boot or /sysroot": a live system has neither). It works
+# on an installed system (checked by tests/vm/fixes_test.py), so it is only
+# switched off here. mcelog fails only in virtual machines and is left alone.
+systemctl mask bootloader-update.service
 
 # No background updates or update checks on the live USB.
 for s in rpm-ostreed-automatic.timer rpm-ostree-countme.timer uupd.timer \
@@ -221,5 +279,12 @@ Exec=ajar-rescue
 Icon=ajar-logo-icon
 Categories=System;
 DESK
+
+# AJAR-13: ldconfig.service rebuilt the library cache at every live start
+# (about 7 s of a 17 s start-up in the fixes VM test), because the USB
+# stick's /etc is new at every boot. Build the cache now and skip the unit
+# on the USB stick; an installed system runs it once after each update.
+ldconfig
+systemctl mask ldconfig.service
 
 dnf5 clean all

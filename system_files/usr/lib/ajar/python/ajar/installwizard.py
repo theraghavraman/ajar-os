@@ -41,9 +41,10 @@ def unmount_disk(disk):
             sudo(["umount", mp], capture_output=True)
 
 
-def run_anaconda(disk, mode, encrypt, passphrase, on_line=None):
-    """Install with a kickstart naming only the chosen disk. Returns (ok, output)."""
-    ks = di.kickstart(disk, mode, encrypt, passphrase)
+def run_anaconda(disk, mode, encrypt, passphrase, on_line=None, keyboard=None, lang=None):
+    """Install with a kickstart naming only the chosen disk. Returns (ok, output).
+    keyboard and lang default to the live session's (see di.kickstart)."""
+    ks = di.kickstart(disk, mode, encrypt, passphrase, keyboard=keyboard, lang=lang)
     path = os.path.join(WORK, "ajar-install.ks")
     write_root_file(path, ks)
     unmount_disk(disk)
@@ -110,9 +111,11 @@ def scripted(dry_run=False):
     if not ans.get("confirm"):
         return 1
     if dry_run:
-        print(di.kickstart(disk, mode, bool(ans.get("encrypt")), ans.get("passphrase", "")))
+        print(di.kickstart(disk, mode, bool(ans.get("encrypt")), ans.get("passphrase", ""),
+                           keyboard=ans.get("keyboard"), lang=ans.get("lang")))
         return 0
-    ok, text = run_anaconda(disk, mode, bool(ans.get("encrypt")), ans.get("passphrase", ""))
+    ok, text = run_anaconda(disk, mode, bool(ans.get("encrypt")), ans.get("passphrase", ""),
+                            keyboard=ans.get("keyboard"), lang=ans.get("lang"))
     ui.log_event("installer-done", "installer-done", ok=ok, tail=text[-1500:])
     return 0 if ok else 1
 
@@ -131,6 +134,13 @@ def confirm_text(disk, mode, encrypt):
                  f"{disk['title']} ({disk['path']}). Nothing that is already there will be changed."]
     lines.append("The disk will be encrypted: you'll type your passphrase each time the computer starts."
                  if encrypt else "The disk will not be encrypted.")
+    if encrypt:
+        kb = di.live_locale()
+        name = kb.get("layout") or kb.get("vckeymap") or "us"
+        if kb.get("layout") and kb.get("variant"):
+            name += f" ({kb['variant']})"
+        lines.append(f"At start-up the passphrase is typed with the “{name}” keyboard layout, the one in use "
+                     "now. To use another, change it in Welcome Center before installing.")
     lines.append("No other disk will be touched.")
     return "\n".join(lines)
 
@@ -247,11 +257,39 @@ def gui(preview=None):
                 w.setPlaceholderText(ph)
                 w.textChanged.connect(self.completeChanged)
             self.encrypt.toggled.connect(self._toggle)
+            # AJAR-07: the passphrase is typed at start-up with the keyboard
+            # layout written into the install, which is the live session's.
+            # Changing it here changes the live session too, so the passphrase
+            # typed below is typed with the same layout as at start-up.
+            from . import welcome
+            self._welcome = welcome
+            self.kb_label = QtWidgets.QLabel("Keyboard layout for the passphrase (also used when the computer starts):")
+            self.kb = QtWidgets.QComboBox()
+            live = di.live_locale()
+            layouts = welcome.keyboards()
+            current = live.get("layout") or "us"
+            if current not in layouts:
+                layouts.insert(0, current)
+            self.kb.addItems(layouts)
+            self.kb.setCurrentText(current)
+            self.kb.activated.connect(self._layout_changed)
+            self.kb_note = self._note("Type your passphrase with this layout. Try it in the boxes below first.")
             lay.addWidget(self.encrypt)
+            lay.addWidget(self.kb_label)
+            lay.addWidget(self.kb)
+            lay.addWidget(self.kb_note)
             lay.addWidget(self.pass1)
             lay.addWidget(self.pass2)
             lay.addStretch(1)
             self._toggle(False)
+
+        def _layout_changed(self, _index):
+            errors = self._welcome.set_keyboard(self.kb.currentText())
+            self.kb_note.setText("; ".join(errors) if errors else
+                                 "Type your passphrase with this layout. Try it in the boxes below first.")
+            # the passphrase typed so far may have been typed with another layout
+            self.pass1.clear()
+            self.pass2.clear()
 
         def _note(self, text):
             label = QtWidgets.QLabel(text)
@@ -261,8 +299,8 @@ def gui(preview=None):
             return label
 
         def _toggle(self, on):
-            self.pass1.setVisible(on)
-            self.pass2.setVisible(on)
+            for w in (self.pass1, self.pass2, self.kb_label, self.kb, self.kb_note):
+                w.setVisible(on)
             self.completeChanged.emit()
 
         def initializePage(self):

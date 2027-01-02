@@ -16,18 +16,67 @@ TOOLS = {
 NO_SUDO = {"yay", "paru", "apt-cache", "xbps-query"}
 CHANGING = {"install", "add", "remove", "purge", "autoremove", "del", "erase", "reinstall",
             "in", "rm", "localinstall", "upgrade", "dist-upgrade", "full-upgrade", "dup", "up"}
+# words that change packages for one family only ("update" only refreshes
+# the package lists for apt and apk, but upgrades for dnf and zypper)
+CHANGING_FOR = {
+    "dnf": {"swap", "update", "downgrade", "distro-sync", "distrosync", "dsync"},
+    "yum": {"swap", "update", "downgrade", "distro-sync"},
+    "zypper": {"update", "patch", "install-new-recommends", "inr"},
+}
+DPKG_CHANGING = {"-i", "--install", "-r", "--remove", "-P", "--purge", "--unpack", "--configure"}
+
+# pacman's long options, as the letter of the short one
+PACMAN_OPS = {"sync": "S", "remove": "R", "upgrade": "U", "query": "Q", "files": "F",
+              "database": "D", "deptest": "T", "version": "V", "help": "h"}
+PACMAN_MODS = {"search": "s", "info": "i", "list": "l", "groups": "g", "print": "p", "refresh": "y",
+               "sysupgrade": "u", "clean": "c", "downloadonly": "w"}
+
+
+def _pacman_changes(tool, args):
+    """pacman (and yay/paru, which take the same options): -R and -U always
+    change packages; -S does unless it only searches, shows, lists, prints,
+    cleans the cache, downloads or refreshes the package lists."""
+    op, mods, targets = None, set(), []
+    rest = iter(args)
+    for a in rest:
+        if a == "--":
+            targets += list(rest)
+            break
+        if a.startswith("--"):
+            word = a[2:].split("=", 1)[0]
+            if word in PACMAN_OPS and op is None:
+                op = PACMAN_OPS[word]
+            elif word in PACMAN_MODS:
+                mods.add(PACMAN_MODS[word])
+        elif a.startswith("-") and len(a) > 1:
+            for c in a[1:]:
+                if c in "SRUQFDTVh" and op is None:
+                    op = c
+                else:
+                    mods.add(c)
+        else:
+            targets.append(a)
+    if op is None:
+        # yay/paru alone upgrade everything; "yay NAME" searches and installs
+        return tool in ("yay", "paru")
+    if op in "RU":
+        return "p" not in mods
+    if op == "S":
+        if mods & set("silgpcw"):
+            return False
+        return bool(targets) or "u" in mods
+    return False
 
 
 def changes_packages(tool, args):
     if tool in ("pacman", "yay", "paru"):
-        for a in args:
-            if a.startswith("-") and not a.startswith("--") and any(c in a for c in "SUR") \
-                    and not any(c in a[1:] for c in "sQiFg"):
-                return True
-        return tool in ("yay", "paru") and not args
+        return _pacman_changes(tool, args)
     if tool in ("xbps-install", "xbps-remove"):
         return True
-    return any(a in CHANGING for a in args)
+    if tool == "dpkg":
+        return any(a in DPKG_CHANGING or a.split("=", 1)[0] in DPKG_CHANGING for a in args)
+    words = CHANGING | CHANGING_FOR.get(tool, set())
+    return any(a in words for a in args)
 
 
 def ensure_aur_helper(tool):

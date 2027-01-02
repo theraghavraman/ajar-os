@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajar's default firewall zone (AJAR-11). See docs/firewall.md. -->
+<zone>
+  <short>Ajar</short>
+  <description>Ajar's default. Incoming connections are refused except DHCPv6 replies, printer and device discovery (mDNS), Windows network browsing replies and KDE Connect's phone link. Nothing is open for remote login or file sharing.</description>
+  <service name="dhcpv6-client"/>
+  <service name="mdns"/>
+  <service name="samba-client"/>
+  <!-- TODO(ajar): KDE Connect stays reachable on the local network (ports
+       1714-1764) so phone pairing keeps working; it only acts for paired
+       devices. Closing it here, or opening it only on networks marked
+       trusted, is a product decision for Raghav. -->
+  <service name="kdeconnect"/>
+  <forward/>
+</zone>

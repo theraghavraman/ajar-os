@@ -30,6 +30,16 @@ something that isn't listed, please [open an issue](https://github.com/theraghav
 - **Unusual disk layouts** (custom partitions with no separate /home or
   /var) can make the installer run out of memory on computers with 6 GB of
   RAM or less.
+- **"systemctl --failed" lists systemd-remount-fs on an installed system.**
+  It tries to apply Ajar's btrfs compression option to the read-only system
+  root and is refused; nothing is wrong and compression works. mcelog also
+  fails inside virtual machines (no machine-check hardware there).
+- **One SELinux message at the first start:** journald is refused creating
+  its folder in the new system's /var, so the first start's log is kept in
+  memory only. Ajar's own programs have no SELinux denials (checked with
+  SELinux enforcing); the other messages come from Fedora's tuned.
+- **Less than 4 GB of memory is not supported.** At 2.5 GB the live session
+  has almost no free memory and gets slow; 4 GB is the tested minimum.
 - **Finishing KDE's first-start setup** (creating the account) isn't
   clicked through by the automatic test; the test checks that it starts.
 - **The install window's buttons aren't clicked by the test.** The test
